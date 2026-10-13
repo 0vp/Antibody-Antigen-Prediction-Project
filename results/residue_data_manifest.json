@@ -1,0 +1,2595 @@
+{
+  "purpose": "Auxiliary residue-context features on the original approximate 48-complex pilot",
+  "known_data_quality_issue": "Historical antibody chains were chosen independently and may belong to different Fab copies; records include a joint-connectivity audit, but original data is preserved. Use curated data for primary conclusions.",
+  "original_surface_dataset_sha256": "e1fb6355aec21aaa67954d03ec9678b3429de4d0ca9f07a7fa75fea19eb61d3f",
+  "output_sha256": "d2d48145edb48283c7e171e6a108c9ead3bd0f113e3120d7c7ec30c1d5db3bf0",
+  "builder_sha256": "59bdb489973239514b6703d5ee9308c5d088f844762824552ce3e034e9e3b0ac",
+  "node_feature_names": [
+    "aa_A",
+    "aa_C",
+    "aa_D",
+    "aa_E",
+    "aa_F",
+    "aa_G",
+    "aa_H",
+    "aa_I",
+    "aa_K",
+    "aa_L",
+    "aa_M",
+    "aa_N",
+    "aa_P",
+    "aa_Q",
+    "aa_R",
+    "aa_S",
+    "aa_T",
+    "aa_V",
+    "aa_W",
+    "aa_Y",
+    "aa_unknown",
+    "hydropathy_over_4_5",
+    "sidechain_charge",
+    "polar",
+    "aromatic",
+    "glycine",
+    "proline",
+    "relative_sasa",
+    "log1p_sasa_over_6",
+    "ca_neighbors_6A_over_32",
+    "ca_neighbors_8A_over_32",
+    "ca_neighbors_10A_over_32",
+    "knn8_mean_distance_over_10",
+    "knn8_std_distance_over_10",
+    "knn8_min_distance_over_10",
+    "knn8_max_distance_over_10",
+    "surface_owner_count_over_8",
+    "has_sampled_surface_point"
+  ],
+  "edge_feature_names": [
+    "distance_over_10",
+    "sequential_bond",
+    "same_chain",
+    "log1p_sequence_separation_over_log1000",
+    "rbf_distance_center_0A",
+    "rbf_distance_center_1A",
+    "rbf_distance_center_2A",
+    "rbf_distance_center_3A",
+    "rbf_distance_center_4A",
+    "rbf_distance_center_5A",
+    "rbf_distance_center_6A",
+    "rbf_distance_center_7A",
+    "rbf_distance_center_8A",
+    "rbf_distance_center_9A",
+    "rbf_distance_center_10A",
+    "rbf_distance_center_11A",
+    "rbf_distance_center_12A",
+    "rbf_distance_center_13A",
+    "rbf_distance_center_14A",
+    "rbf_distance_center_15A",
+    "rbf_distance_center_16A"
+  ],
+  "graph": {
+    "spatial_radius_A": 8.0,
+    "max_sequential_CA_distance_A": 4.5,
+    "coordinates": "independently centered within each partner"
+  },
+  "sasa": {
+    "algorithm": "Biopython ShrakeRupley",
+    "probe_radius_A": 1.4,
+    "sphere_points": 100,
+    "partner": "isolated protein partner",
+    "rsa_reference": "Tien et al. 2013 theoretical maximum ASA"
+  },
+  "embeddings": {
+    "model": "esm2_t6_8M_UR50D",
+    "layer": 6,
+    "dimension": 320,
+    "frozen": true,
+    "separate_antibody_chains": true,
+    "included": true,
+    "source": "https://github.com/facebookresearch/esm",
+    "checkpoint_sha256": "46f002a9870c9bdecd0ea887acb1f9a38a6b561e8f8bf8a6990b679b9d31b928"
+  },
+  "labels": {
+    "heavy_atom_contact_A": 4.0,
+    "directly_on_residues": true,
+    "evaluation": "identical sampled exposed residue IDs and labels as original pilot"
+  },
+  "included": [
+    {
+      "id": "1mlc",
+      "antigen_chain": "E",
+      "antibody_chains": [
+        "A",
+        "B"
+      ],
+      "antigen_residues": 129,
+      "antibody_residues": 432,
+      "antigen_directed_edges": 1290,
+      "antibody_directed_edges": 4258,
+      "evaluation_residues": 93,
+      "positive_evaluation_residues": 14,
+      "antibody_copy_pairing": {
+        "historical": {
+          "chains": [
+            "A",
+            "B"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "A",
+              "second": "B",
+              "min_distance_A": 2.518864166317259,
+              "contacting_atoms_each_side_min": 201
+            }
+          ]
+        },
+        "suggested_connected_copy": {
+          "chains": [
+            "A",
+            "B"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "A",
+              "second": "B",
+              "min_distance_A": 2.518864166317259,
+              "contacting_atoms_each_side_min": 201
+            }
+          ],
+          "antigen_contact_residues_4A": 16
+        },
+        "contact_radius_A": 5.0,
+        "min_contacting_atoms_each_side": 10,
+        "selection_status": "diagnostic only; historical dataset is preserved",
+        "limitation": "geometric connectivity is a heuristic and does not establish biological assembly"
+      },
+      "raw_pdb_sha256": "a93936ffa0a90d4eec6516d0969a8b8557037717dbdb3465fa7c374f595eb5c3"
+    },
+    {
+      "id": "1n8z",
+      "antigen_chain": "C",
+      "antibody_chains": [
+        "A",
+        "B"
+      ],
+      "antigen_residues": 581,
+      "antibody_residues": 434,
+      "antigen_directed_edges": 5986,
+      "antibody_directed_edges": 4436,
+      "evaluation_residues": 230,
+      "positive_evaluation_residues": 11,
+      "antibody_copy_pairing": {
+        "historical": {
+          "chains": [
+            "A",
+            "B"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "A",
+              "second": "B",
+              "min_distance_A": 2.5217800537008515,
+              "contacting_atoms_each_side_min": 201
+            }
+          ]
+        },
+        "suggested_connected_copy": {
+          "chains": [
+            "A",
+            "B"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "A",
+              "second": "B",
+              "min_distance_A": 2.5217800537008515,
+              "contacting_atoms_each_side_min": 201
+            }
+          ],
+          "antigen_contact_residues_4A": 17
+        },
+        "contact_radius_A": 5.0,
+        "min_contacting_atoms_each_side": 10,
+        "selection_status": "diagnostic only; historical dataset is preserved",
+        "limitation": "geometric connectivity is a heuristic and does not establish biological assembly"
+      },
+      "raw_pdb_sha256": "90ed521113bd3cd8fb14966ed1842d22156919d2aef64328ce310f83990b1928"
+    },
+    {
+      "id": "1ahw",
+      "antigen_chain": "F",
+      "antibody_chains": [
+        "A",
+        "E"
+      ],
+      "antigen_residues": 200,
+      "antibody_residues": 428,
+      "antigen_directed_edges": 1874,
+      "antibody_directed_edges": 4172,
+      "evaluation_residues": 132,
+      "positive_evaluation_residues": 21,
+      "antibody_copy_pairing": {
+        "historical": {
+          "chains": [
+            "A",
+            "E"
+          ],
+          "connected": false,
+          "pairs": [
+            {
+              "first": "A",
+              "second": "E",
+              "min_distance_A": 21.046065299915917,
+              "contacting_atoms_each_side_min": 0
+            }
+          ]
+        },
+        "suggested_connected_copy": {
+          "chains": [
+            "D",
+            "E"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "D",
+              "second": "E",
+              "min_distance_A": 2.7580971779752046,
+              "contacting_atoms_each_side_min": 199
+            }
+          ],
+          "antigen_contact_residues_4A": 21
+        },
+        "contact_radius_A": 5.0,
+        "min_contacting_atoms_each_side": 10,
+        "selection_status": "diagnostic only; historical dataset is preserved",
+        "limitation": "geometric connectivity is a heuristic and does not establish biological assembly"
+      },
+      "raw_pdb_sha256": "c0f985b1cb89f9227758a25a5e68eb6fd17f0f203ba551c6f88e5277927143e0"
+    },
+    {
+      "id": "1jrh",
+      "antigen_chain": "I",
+      "antibody_chains": [
+        "L",
+        "H"
+      ],
+      "antigen_residues": 95,
+      "antibody_residues": 347,
+      "antigen_directed_edges": 852,
+      "antibody_directed_edges": 3298,
+      "evaluation_residues": 77,
+      "positive_evaluation_residues": 14,
+      "antibody_copy_pairing": {
+        "historical": {
+          "chains": [
+            "L",
+            "H"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "L",
+              "second": "H",
+              "min_distance_A": 2.6788787150754274,
+              "contacting_atoms_each_side_min": 137
+            }
+          ]
+        },
+        "suggested_connected_copy": {
+          "chains": [
+            "L",
+            "H"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "L",
+              "second": "H",
+              "min_distance_A": 2.6788787150754274,
+              "contacting_atoms_each_side_min": 137
+            }
+          ],
+          "antigen_contact_residues_4A": 15
+        },
+        "contact_radius_A": 5.0,
+        "min_contacting_atoms_each_side": 10,
+        "selection_status": "diagnostic only; historical dataset is preserved",
+        "limitation": "geometric connectivity is a heuristic and does not establish biological assembly"
+      },
+      "raw_pdb_sha256": "9462b771ef13f626323503bc4987b7cf1692a73615afcbc9c069cd066b975af5"
+    },
+    {
+      "id": "1fbi",
+      "antigen_chain": "X",
+      "antibody_chains": [
+        "L",
+        "H"
+      ],
+      "antigen_residues": 129,
+      "antibody_residues": 435,
+      "antigen_directed_edges": 1254,
+      "antibody_directed_edges": 4264,
+      "evaluation_residues": 95,
+      "positive_evaluation_residues": 15,
+      "antibody_copy_pairing": {
+        "historical": {
+          "chains": [
+            "L",
+            "H"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "L",
+              "second": "H",
+              "min_distance_A": 2.623748421301352,
+              "contacting_atoms_each_side_min": 225
+            }
+          ]
+        },
+        "suggested_connected_copy": {
+          "chains": [
+            "L",
+            "H"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "L",
+              "second": "H",
+              "min_distance_A": 2.623748421301352,
+              "contacting_atoms_each_side_min": 225
+            }
+          ],
+          "antigen_contact_residues_4A": 15
+        },
+        "contact_radius_A": 5.0,
+        "min_contacting_atoms_each_side": 10,
+        "selection_status": "diagnostic only; historical dataset is preserved",
+        "limitation": "geometric connectivity is a heuristic and does not establish biological assembly"
+      },
+      "raw_pdb_sha256": "448c34f27b6d02fc390bfa23f0db62e763da0fdf3239de5b78a0cdc803d890da"
+    },
+    {
+      "id": "1vfb",
+      "antigen_chain": "C",
+      "antibody_chains": [
+        "A",
+        "B"
+      ],
+      "antigen_residues": 129,
+      "antibody_residues": 223,
+      "antigen_directed_edges": 1250,
+      "antibody_directed_edges": 2238,
+      "evaluation_residues": 91,
+      "positive_evaluation_residues": 12,
+      "antibody_copy_pairing": {
+        "historical": {
+          "chains": [
+            "A",
+            "B"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "A",
+              "second": "B",
+              "min_distance_A": 2.7196998072546754,
+              "contacting_atoms_each_side_min": 100
+            }
+          ]
+        },
+        "suggested_connected_copy": {
+          "chains": [
+            "A",
+            "B"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "A",
+              "second": "B",
+              "min_distance_A": 2.7196998072546754,
+              "contacting_atoms_each_side_min": 100
+            }
+          ],
+          "antigen_contact_residues_4A": 15
+        },
+        "contact_radius_A": 5.0,
+        "min_contacting_atoms_each_side": 10,
+        "selection_status": "diagnostic only; historical dataset is preserved",
+        "limitation": "geometric connectivity is a heuristic and does not establish biological assembly"
+      },
+      "raw_pdb_sha256": "c8b593359245ac5527c82eb9b8ca7479af67a2a0216532d1a10fefcac29acda2"
+    },
+    {
+      "id": "1wej",
+      "antigen_chain": "F",
+      "antibody_chains": [
+        "L",
+        "H"
+      ],
+      "antigen_residues": 104,
+      "antibody_residues": 437,
+      "antigen_directed_edges": 998,
+      "antibody_directed_edges": 4394,
+      "evaluation_residues": 84,
+      "positive_evaluation_residues": 10,
+      "antibody_copy_pairing": {
+        "historical": {
+          "chains": [
+            "L",
+            "H"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "L",
+              "second": "H",
+              "min_distance_A": 2.033120276003203,
+              "contacting_atoms_each_side_min": 231
+            }
+          ]
+        },
+        "suggested_connected_copy": {
+          "chains": [
+            "L",
+            "H"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "L",
+              "second": "H",
+              "min_distance_A": 2.033120276003203,
+              "contacting_atoms_each_side_min": 231
+            }
+          ],
+          "antigen_contact_residues_4A": 11
+        },
+        "contact_radius_A": 5.0,
+        "min_contacting_atoms_each_side": 10,
+        "selection_status": "diagnostic only; historical dataset is preserved",
+        "limitation": "geometric connectivity is a heuristic and does not establish biological assembly"
+      },
+      "raw_pdb_sha256": "48ff8fc6bbd3d8497b3f40d0e51c89c380d4f0fb365b17090b7ddff0a3139bd5"
+    },
+    {
+      "id": "1dqj",
+      "antigen_chain": "C",
+      "antibody_chains": [
+        "A",
+        "B"
+      ],
+      "antigen_residues": 129,
+      "antibody_residues": 424,
+      "antigen_directed_edges": 1256,
+      "antibody_directed_edges": 4208,
+      "evaluation_residues": 94,
+      "positive_evaluation_residues": 20,
+      "antibody_copy_pairing": {
+        "historical": {
+          "chains": [
+            "A",
+            "B"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "A",
+              "second": "B",
+              "min_distance_A": 2.5123069718925284,
+              "contacting_atoms_each_side_min": 201
+            }
+          ]
+        },
+        "suggested_connected_copy": {
+          "chains": [
+            "A",
+            "B"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "A",
+              "second": "B",
+              "min_distance_A": 2.5123069718925284,
+              "contacting_atoms_each_side_min": 201
+            }
+          ],
+          "antigen_contact_residues_4A": 21
+        },
+        "contact_radius_A": 5.0,
+        "min_contacting_atoms_each_side": 10,
+        "selection_status": "diagnostic only; historical dataset is preserved",
+        "limitation": "geometric connectivity is a heuristic and does not establish biological assembly"
+      },
+      "raw_pdb_sha256": "1b34d79c0c302b6c40f15b6f206f8791b3226cf088d730795e5d528a8f15a633"
+    },
+    {
+      "id": "1e6j",
+      "antigen_chain": "P",
+      "antibody_chains": [
+        "H",
+        "L"
+      ],
+      "antigen_residues": 210,
+      "antibody_residues": 429,
+      "antigen_directed_edges": 1736,
+      "antibody_directed_edges": 4158,
+      "evaluation_residues": 144,
+      "positive_evaluation_residues": 11,
+      "antibody_copy_pairing": {
+        "historical": {
+          "chains": [
+            "H",
+            "L"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "H",
+              "second": "L",
+              "min_distance_A": 2.6214785595559107,
+              "contacting_atoms_each_side_min": 195
+            }
+          ]
+        },
+        "suggested_connected_copy": {
+          "chains": [
+            "H",
+            "L"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "H",
+              "second": "L",
+              "min_distance_A": 2.6214785595559107,
+              "contacting_atoms_each_side_min": 195
+            }
+          ],
+          "antigen_contact_residues_4A": 12
+        },
+        "contact_radius_A": 5.0,
+        "min_contacting_atoms_each_side": 10,
+        "selection_status": "diagnostic only; historical dataset is preserved",
+        "limitation": "geometric connectivity is a heuristic and does not establish biological assembly"
+      },
+      "raw_pdb_sha256": "ac4ba88567dcf42737be6fda2750b527f214b95d85352ae6a42486ca225226ec"
+    },
+    {
+      "id": "1egj",
+      "antigen_chain": "A",
+      "antibody_chains": [
+        "L",
+        "H"
+      ],
+      "antigen_residues": 101,
+      "antibody_residues": 435,
+      "antigen_directed_edges": 894,
+      "antibody_directed_edges": 4368,
+      "evaluation_residues": 82,
+      "positive_evaluation_residues": 11,
+      "antibody_copy_pairing": {
+        "historical": {
+          "chains": [
+            "L",
+            "H"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "L",
+              "second": "H",
+              "min_distance_A": 2.5774162292914076,
+              "contacting_atoms_each_side_min": 218
+            }
+          ]
+        },
+        "suggested_connected_copy": {
+          "chains": [
+            "L",
+            "H"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "L",
+              "second": "H",
+              "min_distance_A": 2.5774162292914076,
+              "contacting_atoms_each_side_min": 218
+            }
+          ],
+          "antigen_contact_residues_4A": 11
+        },
+        "contact_radius_A": 5.0,
+        "min_contacting_atoms_each_side": 10,
+        "selection_status": "diagnostic only; historical dataset is preserved",
+        "limitation": "geometric connectivity is a heuristic and does not establish biological assembly"
+      },
+      "raw_pdb_sha256": "1f3429d73b2329fb0af977f26dc67cdee9bcf20e4427f8fffc8f58ada5bad101"
+    },
+    {
+      "id": "1fj1",
+      "antigen_chain": "F",
+      "antibody_chains": [
+        "A",
+        "B"
+      ],
+      "antigen_residues": 251,
+      "antibody_residues": 426,
+      "antigen_directed_edges": 2520,
+      "antibody_directed_edges": 4226,
+      "evaluation_residues": 163,
+      "positive_evaluation_residues": 15,
+      "antibody_copy_pairing": {
+        "historical": {
+          "chains": [
+            "A",
+            "B"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "A",
+              "second": "B",
+              "min_distance_A": 2.4820239209908537,
+              "contacting_atoms_each_side_min": 200
+            }
+          ]
+        },
+        "suggested_connected_copy": {
+          "chains": [
+            "A",
+            "B"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "A",
+              "second": "B",
+              "min_distance_A": 2.4820239209908537,
+              "contacting_atoms_each_side_min": 200
+            }
+          ],
+          "antigen_contact_residues_4A": 17
+        },
+        "contact_radius_A": 5.0,
+        "min_contacting_atoms_each_side": 10,
+        "selection_status": "diagnostic only; historical dataset is preserved",
+        "limitation": "geometric connectivity is a heuristic and does not establish biological assembly"
+      },
+      "raw_pdb_sha256": "c9191e68cce3179b25a5607b0c479d6ef3e73fa5c5ca64a90bdc8d413d8075a8"
+    },
+    {
+      "id": "1jps",
+      "antigen_chain": "T",
+      "antibody_chains": [
+        "L",
+        "H"
+      ],
+      "antigen_residues": 200,
+      "antibody_residues": 426,
+      "antigen_directed_edges": 1872,
+      "antibody_directed_edges": 4306,
+      "evaluation_residues": 131,
+      "positive_evaluation_residues": 19,
+      "antibody_copy_pairing": {
+        "historical": {
+          "chains": [
+            "L",
+            "H"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "L",
+              "second": "H",
+              "min_distance_A": 2.8423283672877955,
+              "contacting_atoms_each_side_min": 185
+            }
+          ]
+        },
+        "suggested_connected_copy": {
+          "chains": [
+            "L",
+            "H"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "L",
+              "second": "H",
+              "min_distance_A": 2.8423283672877955,
+              "contacting_atoms_each_side_min": 185
+            }
+          ],
+          "antigen_contact_residues_4A": 21
+        },
+        "contact_radius_A": 5.0,
+        "min_contacting_atoms_each_side": 10,
+        "selection_status": "diagnostic only; historical dataset is preserved",
+        "limitation": "geometric connectivity is a heuristic and does not establish biological assembly"
+      },
+      "raw_pdb_sha256": "7a7f798e7dacef5608f86e9b6f8bd206c35ea2051ae227100de45ab7c1804896"
+    },
+    {
+      "id": "1nca",
+      "antigen_chain": "N",
+      "antibody_chains": [
+        "L",
+        "H"
+      ],
+      "antigen_residues": 389,
+      "antibody_residues": 435,
+      "antigen_directed_edges": 4328,
+      "antibody_directed_edges": 4372,
+      "evaluation_residues": 171,
+      "positive_evaluation_residues": 15,
+      "antibody_copy_pairing": {
+        "historical": {
+          "chains": [
+            "L",
+            "H"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "L",
+              "second": "H",
+              "min_distance_A": 2.015344770898035,
+              "contacting_atoms_each_side_min": 224
+            }
+          ]
+        },
+        "suggested_connected_copy": {
+          "chains": [
+            "L",
+            "H"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "L",
+              "second": "H",
+              "min_distance_A": 2.015344770898035,
+              "contacting_atoms_each_side_min": 224
+            }
+          ],
+          "antigen_contact_residues_4A": 21
+        },
+        "contact_radius_A": 5.0,
+        "min_contacting_atoms_each_side": 10,
+        "selection_status": "diagnostic only; historical dataset is preserved",
+        "limitation": "geometric connectivity is a heuristic and does not establish biological assembly"
+      },
+      "raw_pdb_sha256": "aa10b7e4baeb7b667a821467dfa9af54df921ca07e2b9161cfbf3b67bcee2db6"
+    },
+    {
+      "id": "1osp",
+      "antigen_chain": "O",
+      "antibody_chains": [
+        "L",
+        "H"
+      ],
+      "antigen_residues": 251,
+      "antibody_residues": 432,
+      "antigen_directed_edges": 2496,
+      "antibody_directed_edges": 4276,
+      "evaluation_residues": 160,
+      "positive_evaluation_residues": 14,
+      "antibody_copy_pairing": {
+        "historical": {
+          "chains": [
+            "L",
+            "H"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "L",
+              "second": "H",
+              "min_distance_A": 2.6557187832808893,
+              "contacting_atoms_each_side_min": 199
+            }
+          ]
+        },
+        "suggested_connected_copy": {
+          "chains": [
+            "L",
+            "H"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "L",
+              "second": "H",
+              "min_distance_A": 2.6557187832808893,
+              "contacting_atoms_each_side_min": 199
+            }
+          ],
+          "antigen_contact_residues_4A": 19
+        },
+        "contact_radius_A": 5.0,
+        "min_contacting_atoms_each_side": 10,
+        "selection_status": "diagnostic only; historical dataset is preserved",
+        "limitation": "geometric connectivity is a heuristic and does not establish biological assembly"
+      },
+      "raw_pdb_sha256": "5ea0773ba9be4a123511f41f51bc1cd461ca6091d4207556d60bb3e5e1a2cd33"
+    },
+    {
+      "id": "1qfu",
+      "antigen_chain": "A",
+      "antibody_chains": [
+        "L",
+        "H"
+      ],
+      "antigen_residues": 317,
+      "antibody_residues": 440,
+      "antigen_directed_edges": 3100,
+      "antibody_directed_edges": 4444,
+      "evaluation_residues": 172,
+      "positive_evaluation_residues": 15,
+      "antibody_copy_pairing": {
+        "historical": {
+          "chains": [
+            "L",
+            "H"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "L",
+              "second": "H",
+              "min_distance_A": 2.49727084661199,
+              "contacting_atoms_each_side_min": 234
+            }
+          ]
+        },
+        "suggested_connected_copy": {
+          "chains": [
+            "L",
+            "H"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "L",
+              "second": "H",
+              "min_distance_A": 2.49727084661199,
+              "contacting_atoms_each_side_min": 234
+            }
+          ],
+          "antigen_contact_residues_4A": 19
+        },
+        "contact_radius_A": 5.0,
+        "min_contacting_atoms_each_side": 10,
+        "selection_status": "diagnostic only; historical dataset is preserved",
+        "limitation": "geometric connectivity is a heuristic and does not establish biological assembly"
+      },
+      "raw_pdb_sha256": "9f22f6f1dc95c6a31fd14d6088a33c401c31a2227f2da3371521e5702d3eda65"
+    },
+    {
+      "id": "1rzj",
+      "antigen_chain": "G",
+      "antibody_chains": [
+        "L",
+        "H"
+      ],
+      "antigen_residues": 305,
+      "antibody_residues": 443,
+      "antigen_directed_edges": 2880,
+      "antibody_directed_edges": 4432,
+      "evaluation_residues": 176,
+      "positive_evaluation_residues": 10,
+      "antibody_copy_pairing": {
+        "historical": {
+          "chains": [
+            "L",
+            "H"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "L",
+              "second": "H",
+              "min_distance_A": 2.744413485517994,
+              "contacting_atoms_each_side_min": 209
+            }
+          ]
+        },
+        "suggested_connected_copy": {
+          "chains": [
+            "L",
+            "H"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "L",
+              "second": "H",
+              "min_distance_A": 2.744413485517994,
+              "contacting_atoms_each_side_min": 209
+            }
+          ],
+          "antigen_contact_residues_4A": 11
+        },
+        "contact_radius_A": 5.0,
+        "min_contacting_atoms_each_side": 10,
+        "selection_status": "diagnostic only; historical dataset is preserved",
+        "limitation": "geometric connectivity is a heuristic and does not establish biological assembly"
+      },
+      "raw_pdb_sha256": "71fd75df9e913ae3d80777b756d2614a6366ec0c532501fb027a3ebdb3ac87ab"
+    },
+    {
+      "id": "1tqb",
+      "antigen_chain": "A",
+      "antibody_chains": [
+        "B",
+        "C"
+      ],
+      "antigen_residues": 102,
+      "antibody_residues": 431,
+      "antigen_directed_edges": 854,
+      "antibody_directed_edges": 4308,
+      "evaluation_residues": 82,
+      "positive_evaluation_residues": 17,
+      "antibody_copy_pairing": {
+        "historical": {
+          "chains": [
+            "B",
+            "C"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "B",
+              "second": "C",
+              "min_distance_A": 2.560137199701425,
+              "contacting_atoms_each_side_min": 190
+            }
+          ]
+        },
+        "suggested_connected_copy": {
+          "chains": [
+            "B",
+            "C"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "B",
+              "second": "C",
+              "min_distance_A": 2.560137199701425,
+              "contacting_atoms_each_side_min": 190
+            }
+          ],
+          "antigen_contact_residues_4A": 18
+        },
+        "contact_radius_A": 5.0,
+        "min_contacting_atoms_each_side": 10,
+        "selection_status": "diagnostic only; historical dataset is preserved",
+        "limitation": "geometric connectivity is a heuristic and does not establish biological assembly"
+      },
+      "raw_pdb_sha256": "32b0ea63f92ed286e1854ac7f66cfdd1bf8355d9d565146a2b0cf62d90faacf4"
+    },
+    {
+      "id": "1uj3",
+      "antigen_chain": "C",
+      "antibody_chains": [
+        "A",
+        "B"
+      ],
+      "antigen_residues": 205,
+      "antibody_residues": 431,
+      "antigen_directed_edges": 1932,
+      "antibody_directed_edges": 4326,
+      "evaluation_residues": 135,
+      "positive_evaluation_residues": 15,
+      "antibody_copy_pairing": {
+        "historical": {
+          "chains": [
+            "A",
+            "B"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "A",
+              "second": "B",
+              "min_distance_A": 2.035884951852059,
+              "contacting_atoms_each_side_min": 210
+            }
+          ]
+        },
+        "suggested_connected_copy": {
+          "chains": [
+            "A",
+            "B"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "A",
+              "second": "B",
+              "min_distance_A": 2.035884951852059,
+              "contacting_atoms_each_side_min": 210
+            }
+          ],
+          "antigen_contact_residues_4A": 20
+        },
+        "contact_radius_A": 5.0,
+        "min_contacting_atoms_each_side": 10,
+        "selection_status": "diagnostic only; historical dataset is preserved",
+        "limitation": "geometric connectivity is a heuristic and does not establish biological assembly"
+      },
+      "raw_pdb_sha256": "99505e83ceee7b668094a91d229951a21cdcbed3e239f05538cae18f6fcec8b7"
+    },
+    {
+      "id": "1w72",
+      "antigen_chain": "A",
+      "antibody_chains": [
+        "H",
+        "L"
+      ],
+      "antigen_residues": 274,
+      "antibody_residues": 433,
+      "antigen_directed_edges": 2622,
+      "antibody_directed_edges": 4374,
+      "evaluation_residues": 166,
+      "positive_evaluation_residues": 13,
+      "antibody_copy_pairing": {
+        "historical": {
+          "chains": [
+            "H",
+            "L"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "H",
+              "second": "L",
+              "min_distance_A": 2.7196901715375486,
+              "contacting_atoms_each_side_min": 205
+            }
+          ]
+        },
+        "suggested_connected_copy": {
+          "chains": [
+            "H",
+            "L"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "H",
+              "second": "L",
+              "min_distance_A": 2.7196901715375486,
+              "contacting_atoms_each_side_min": 205
+            }
+          ],
+          "antigen_contact_residues_4A": 15
+        },
+        "contact_radius_A": 5.0,
+        "min_contacting_atoms_each_side": 10,
+        "selection_status": "diagnostic only; historical dataset is preserved",
+        "limitation": "geometric connectivity is a heuristic and does not establish biological assembly"
+      },
+      "raw_pdb_sha256": "d5de79476d96285f404ab09755b148d0fe88e7bad438dfff43200a82a5124ab4"
+    },
+    {
+      "id": "1yyl",
+      "antigen_chain": "P",
+      "antibody_chains": [
+        "Q",
+        "R"
+      ],
+      "antigen_residues": 301,
+      "antibody_residues": 443,
+      "antigen_directed_edges": 2784,
+      "antibody_directed_edges": 4390,
+      "evaluation_residues": 182,
+      "positive_evaluation_residues": 12,
+      "antibody_copy_pairing": {
+        "historical": {
+          "chains": [
+            "Q",
+            "R"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "Q",
+              "second": "R",
+              "min_distance_A": 2.725816509209457,
+              "contacting_atoms_each_side_min": 206
+            }
+          ]
+        },
+        "suggested_connected_copy": {
+          "chains": [
+            "Q",
+            "R"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "Q",
+              "second": "R",
+              "min_distance_A": 2.725816509209457,
+              "contacting_atoms_each_side_min": 206
+            }
+          ],
+          "antigen_contact_residues_4A": 15
+        },
+        "contact_radius_A": 5.0,
+        "min_contacting_atoms_each_side": 10,
+        "selection_status": "diagnostic only; historical dataset is preserved",
+        "limitation": "geometric connectivity is a heuristic and does not establish biological assembly"
+      },
+      "raw_pdb_sha256": "4c24777966f238cc09bf24842a19bbb336f5428d352f693f4d671c622d041760"
+    },
+    {
+      "id": "2ny7",
+      "antigen_chain": "G",
+      "antibody_chains": [
+        "H",
+        "L"
+      ],
+      "antigen_residues": 290,
+      "antibody_residues": 445,
+      "antigen_directed_edges": 2730,
+      "antibody_directed_edges": 4420,
+      "evaluation_residues": 176,
+      "positive_evaluation_residues": 19,
+      "antibody_copy_pairing": {
+        "historical": {
+          "chains": [
+            "H",
+            "L"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "H",
+              "second": "L",
+              "min_distance_A": 2.0354229097314844,
+              "contacting_atoms_each_side_min": 245
+            }
+          ]
+        },
+        "suggested_connected_copy": {
+          "chains": [
+            "H",
+            "L"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "H",
+              "second": "L",
+              "min_distance_A": 2.0354229097314844,
+              "contacting_atoms_each_side_min": 245
+            }
+          ],
+          "antigen_contact_residues_4A": 23
+        },
+        "contact_radius_A": 5.0,
+        "min_contacting_atoms_each_side": 10,
+        "selection_status": "diagnostic only; historical dataset is preserved",
+        "limitation": "geometric connectivity is a heuristic and does not establish biological assembly"
+      },
+      "raw_pdb_sha256": "c2eef550013f8bd43b3daabaaff200ea0bc2d6efbd5ab34f49c8fd1082b75610"
+    },
+    {
+      "id": "2r29",
+      "antigen_chain": "A",
+      "antibody_chains": [
+        "H",
+        "L"
+      ],
+      "antigen_residues": 97,
+      "antibody_residues": 420,
+      "antigen_directed_edges": 908,
+      "antibody_directed_edges": 4130,
+      "evaluation_residues": 79,
+      "positive_evaluation_residues": 15,
+      "antibody_copy_pairing": {
+        "historical": {
+          "chains": [
+            "H",
+            "L"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "H",
+              "second": "L",
+              "min_distance_A": 2.3413256514408904,
+              "contacting_atoms_each_side_min": 213
+            }
+          ]
+        },
+        "suggested_connected_copy": {
+          "chains": [
+            "H",
+            "L"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "H",
+              "second": "L",
+              "min_distance_A": 2.3413256514408904,
+              "contacting_atoms_each_side_min": 213
+            }
+          ],
+          "antigen_contact_residues_4A": 16
+        },
+        "contact_radius_A": 5.0,
+        "min_contacting_atoms_each_side": 10,
+        "selection_status": "diagnostic only; historical dataset is preserved",
+        "limitation": "geometric connectivity is a heuristic and does not establish biological assembly"
+      },
+      "raw_pdb_sha256": "b23caad8b3fe5e3f2b22fe864f47a47c3526024052e13f1d517ff3c7429e4af4"
+    },
+    {
+      "id": "2vxt",
+      "antigen_chain": "I",
+      "antibody_chains": [
+        "H",
+        "L"
+      ],
+      "antigen_residues": 156,
+      "antibody_residues": 420,
+      "antigen_directed_edges": 1526,
+      "antibody_directed_edges": 4150,
+      "evaluation_residues": 110,
+      "positive_evaluation_residues": 16,
+      "antibody_copy_pairing": {
+        "historical": {
+          "chains": [
+            "H",
+            "L"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "H",
+              "second": "L",
+              "min_distance_A": 2.735327642446701,
+              "contacting_atoms_each_side_min": 179
+            }
+          ]
+        },
+        "suggested_connected_copy": {
+          "chains": [
+            "H",
+            "L"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "H",
+              "second": "L",
+              "min_distance_A": 2.735327642446701,
+              "contacting_atoms_each_side_min": 179
+            }
+          ],
+          "antigen_contact_residues_4A": 19
+        },
+        "contact_radius_A": 5.0,
+        "min_contacting_atoms_each_side": 10,
+        "selection_status": "diagnostic only; historical dataset is preserved",
+        "limitation": "geometric connectivity is a heuristic and does not establish biological assembly"
+      },
+      "raw_pdb_sha256": "c6b3f9be17af92cc3f37c8ecebcbb96e5cbb132d5e402ecea198b9975158fb9a"
+    },
+    {
+      "id": "2w9e",
+      "antigen_chain": "A",
+      "antibody_chains": [
+        "H",
+        "L"
+      ],
+      "antigen_residues": 99,
+      "antibody_residues": 427,
+      "antigen_directed_edges": 846,
+      "antibody_directed_edges": 4270,
+      "evaluation_residues": 76,
+      "positive_evaluation_residues": 14,
+      "antibody_copy_pairing": {
+        "historical": {
+          "chains": [
+            "H",
+            "L"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "H",
+              "second": "L",
+              "min_distance_A": 2.6794165012131543,
+              "contacting_atoms_each_side_min": 199
+            }
+          ]
+        },
+        "suggested_connected_copy": {
+          "chains": [
+            "H",
+            "L"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "H",
+              "second": "L",
+              "min_distance_A": 2.6794165012131543,
+              "contacting_atoms_each_side_min": 199
+            }
+          ],
+          "antigen_contact_residues_4A": 15
+        },
+        "contact_radius_A": 5.0,
+        "min_contacting_atoms_each_side": 10,
+        "selection_status": "diagnostic only; historical dataset is preserved",
+        "limitation": "geometric connectivity is a heuristic and does not establish biological assembly"
+      },
+      "raw_pdb_sha256": "64dd21d1c197126dbf0125167ae488d13c415ba5b10ad9c0bb3c8751dc39852c"
+    },
+    {
+      "id": "3b2u",
+      "antigen_chain": "S",
+      "antibody_chains": [
+        "U",
+        "T"
+      ],
+      "antigen_residues": 194,
+      "antibody_residues": 429,
+      "antigen_directed_edges": 1962,
+      "antibody_directed_edges": 4144,
+      "evaluation_residues": 120,
+      "positive_evaluation_residues": 17,
+      "antibody_copy_pairing": {
+        "historical": {
+          "chains": [
+            "U",
+            "T"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "U",
+              "second": "T",
+              "min_distance_A": 2.648841084217242,
+              "contacting_atoms_each_side_min": 167
+            }
+          ]
+        },
+        "suggested_connected_copy": {
+          "chains": [
+            "U",
+            "T"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "U",
+              "second": "T",
+              "min_distance_A": 2.648841084217242,
+              "contacting_atoms_each_side_min": 167
+            }
+          ],
+          "antigen_contact_residues_4A": 21
+        },
+        "contact_radius_A": 5.0,
+        "min_contacting_atoms_each_side": 10,
+        "selection_status": "diagnostic only; historical dataset is preserved",
+        "limitation": "geometric connectivity is a heuristic and does not establish biological assembly"
+      },
+      "raw_pdb_sha256": "f73d07bf6b092c4026c7040de32116216441559c58956ae6cd5ffaf8a255a91f"
+    },
+    {
+      "id": "3d85",
+      "antigen_chain": "C",
+      "antibody_chains": [
+        "A",
+        "B"
+      ],
+      "antigen_residues": 133,
+      "antibody_residues": 429,
+      "antigen_directed_edges": 1154,
+      "antibody_directed_edges": 4288,
+      "evaluation_residues": 94,
+      "positive_evaluation_residues": 15,
+      "antibody_copy_pairing": {
+        "historical": {
+          "chains": [
+            "A",
+            "B"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "A",
+              "second": "B",
+              "min_distance_A": 2.824898912971142,
+              "contacting_atoms_each_side_min": 183
+            }
+          ]
+        },
+        "suggested_connected_copy": {
+          "chains": [
+            "A",
+            "B"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "A",
+              "second": "B",
+              "min_distance_A": 2.824898912971142,
+              "contacting_atoms_each_side_min": 183
+            }
+          ],
+          "antigen_contact_residues_4A": 17
+        },
+        "contact_radius_A": 5.0,
+        "min_contacting_atoms_each_side": 10,
+        "selection_status": "diagnostic only; historical dataset is preserved",
+        "limitation": "geometric connectivity is a heuristic and does not establish biological assembly"
+      },
+      "raw_pdb_sha256": "180a1ca39b3c601dff18f870f15fb5ac04574c84a9fb79c62a3b2f4439b5b27a"
+    },
+    {
+      "id": "3g6d",
+      "antigen_chain": "A",
+      "antibody_chains": [
+        "L",
+        "H"
+      ],
+      "antigen_residues": 106,
+      "antibody_residues": 433,
+      "antigen_directed_edges": 860,
+      "antibody_directed_edges": 4364,
+      "evaluation_residues": 84,
+      "positive_evaluation_residues": 13,
+      "antibody_copy_pairing": {
+        "historical": {
+          "chains": [
+            "L",
+            "H"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "L",
+              "second": "H",
+              "min_distance_A": 2.700335112360862,
+              "contacting_atoms_each_side_min": 206
+            }
+          ]
+        },
+        "suggested_connected_copy": {
+          "chains": [
+            "L",
+            "H"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "L",
+              "second": "H",
+              "min_distance_A": 2.700335112360862,
+              "contacting_atoms_each_side_min": 206
+            }
+          ],
+          "antigen_contact_residues_4A": 14
+        },
+        "contact_radius_A": 5.0,
+        "min_contacting_atoms_each_side": 10,
+        "selection_status": "diagnostic only; historical dataset is preserved",
+        "limitation": "geometric connectivity is a heuristic and does not establish biological assembly"
+      },
+      "raw_pdb_sha256": "702f1855f87547b687537982c3d5c7511aa21aa2d926fab385ee3dc0a24dca69"
+    },
+    {
+      "id": "3h42",
+      "antigen_chain": "B",
+      "antibody_chains": [
+        "L",
+        "H"
+      ],
+      "antigen_residues": 492,
+      "antibody_residues": 435,
+      "antigen_directed_edges": 5346,
+      "antibody_directed_edges": 4330,
+      "evaluation_residues": 199,
+      "positive_evaluation_residues": 16,
+      "antibody_copy_pairing": {
+        "historical": {
+          "chains": [
+            "L",
+            "H"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "L",
+              "second": "H",
+              "min_distance_A": 2.6462979035612197,
+              "contacting_atoms_each_side_min": 193
+            }
+          ]
+        },
+        "suggested_connected_copy": {
+          "chains": [
+            "L",
+            "H"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "L",
+              "second": "H",
+              "min_distance_A": 2.6462979035612197,
+              "contacting_atoms_each_side_min": 193
+            }
+          ],
+          "antigen_contact_residues_4A": 22
+        },
+        "contact_radius_A": 5.0,
+        "min_contacting_atoms_each_side": 10,
+        "selection_status": "diagnostic only; historical dataset is preserved",
+        "limitation": "geometric connectivity is a heuristic and does not establish biological assembly"
+      },
+      "raw_pdb_sha256": "899249677728f8e12771260aca4800a2c91fb23fae2836256c547812455b13d1"
+    },
+    {
+      "id": "3hfm",
+      "antigen_chain": "Y",
+      "antibody_chains": [
+        "L",
+        "H"
+      ],
+      "antigen_residues": 129,
+      "antibody_residues": 429,
+      "antigen_directed_edges": 1266,
+      "antibody_directed_edges": 4256,
+      "evaluation_residues": 89,
+      "positive_evaluation_residues": 16,
+      "antibody_copy_pairing": {
+        "historical": {
+          "chains": [
+            "L",
+            "H"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "L",
+              "second": "H",
+              "min_distance_A": 2.060411687161226,
+              "contacting_atoms_each_side_min": 197
+            }
+          ]
+        },
+        "suggested_connected_copy": {
+          "chains": [
+            "L",
+            "H"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "L",
+              "second": "H",
+              "min_distance_A": 2.060411687161226,
+              "contacting_atoms_each_side_min": 197
+            }
+          ],
+          "antigen_contact_residues_4A": 17
+        },
+        "contact_radius_A": 5.0,
+        "min_contacting_atoms_each_side": 10,
+        "selection_status": "diagnostic only; historical dataset is preserved",
+        "limitation": "geometric connectivity is a heuristic and does not establish biological assembly"
+      },
+      "raw_pdb_sha256": "92e652ba664827076d679ab553e75eca64a1e25423d3360100901215a06f46d2"
+    },
+    {
+      "id": "3l5w",
+      "antigen_chain": "I",
+      "antibody_chains": [
+        "L",
+        "H"
+      ],
+      "antigen_residues": 101,
+      "antibody_residues": 436,
+      "antigen_directed_edges": 842,
+      "antibody_directed_edges": 4394,
+      "evaluation_residues": 78,
+      "positive_evaluation_residues": 10,
+      "antibody_copy_pairing": {
+        "historical": {
+          "chains": [
+            "L",
+            "H"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "L",
+              "second": "H",
+              "min_distance_A": 2.750282267424158,
+              "contacting_atoms_each_side_min": 245
+            }
+          ]
+        },
+        "suggested_connected_copy": {
+          "chains": [
+            "L",
+            "H"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "L",
+              "second": "H",
+              "min_distance_A": 2.750282267424158,
+              "contacting_atoms_each_side_min": 245
+            }
+          ],
+          "antigen_contact_residues_4A": 10
+        },
+        "contact_radius_A": 5.0,
+        "min_contacting_atoms_each_side": 10,
+        "selection_status": "diagnostic only; historical dataset is preserved",
+        "limitation": "geometric connectivity is a heuristic and does not establish biological assembly"
+      },
+      "raw_pdb_sha256": "fd316651867166a2a556d952913f9577ec29f72cf11b715554f5bd5aab6ee091"
+    },
+    {
+      "id": "3mxw",
+      "antigen_chain": "A",
+      "antibody_chains": [
+        "L",
+        "H"
+      ],
+      "antigen_residues": 153,
+      "antibody_residues": 432,
+      "antigen_directed_edges": 1512,
+      "antibody_directed_edges": 4348,
+      "evaluation_residues": 105,
+      "positive_evaluation_residues": 18,
+      "antibody_copy_pairing": {
+        "historical": {
+          "chains": [
+            "L",
+            "H"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "L",
+              "second": "H",
+              "min_distance_A": 2.6238690439817463,
+              "contacting_atoms_each_side_min": 209
+            }
+          ]
+        },
+        "suggested_connected_copy": {
+          "chains": [
+            "L",
+            "H"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "L",
+              "second": "H",
+              "min_distance_A": 2.6238690439817463,
+              "contacting_atoms_each_side_min": 209
+            }
+          ],
+          "antigen_contact_residues_4A": 22
+        },
+        "contact_radius_A": 5.0,
+        "min_contacting_atoms_each_side": 10,
+        "selection_status": "diagnostic only; historical dataset is preserved",
+        "limitation": "geometric connectivity is a heuristic and does not establish biological assembly"
+      },
+      "raw_pdb_sha256": "837d41fb0f1669c3ed276a1be22f90dc053f0ff47599496b64a7f043951beec0"
+    },
+    {
+      "id": "3n85",
+      "antigen_chain": "A",
+      "antibody_chains": [
+        "L",
+        "H"
+      ],
+      "antigen_residues": 605,
+      "antibody_residues": 428,
+      "antigen_directed_edges": 6108,
+      "antibody_directed_edges": 4240,
+      "evaluation_residues": 231,
+      "positive_evaluation_residues": 12,
+      "antibody_copy_pairing": {
+        "historical": {
+          "chains": [
+            "L",
+            "H"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "L",
+              "second": "H",
+              "min_distance_A": 2.544067651897992,
+              "contacting_atoms_each_side_min": 187
+            }
+          ]
+        },
+        "suggested_connected_copy": {
+          "chains": [
+            "L",
+            "H"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "L",
+              "second": "H",
+              "min_distance_A": 2.544067651897992,
+              "contacting_atoms_each_side_min": 187
+            }
+          ],
+          "antigen_contact_residues_4A": 26
+        },
+        "contact_radius_A": 5.0,
+        "min_contacting_atoms_each_side": 10,
+        "selection_status": "diagnostic only; historical dataset is preserved",
+        "limitation": "geometric connectivity is a heuristic and does not establish biological assembly"
+      },
+      "raw_pdb_sha256": "70329f2a6e1c4be89ec195401805dc584eba50733960d83b0d4a15ec665710d8"
+    },
+    {
+      "id": "3nps",
+      "antigen_chain": "A",
+      "antibody_chains": [
+        "B",
+        "C"
+      ],
+      "antigen_residues": 241,
+      "antibody_residues": 437,
+      "antigen_directed_edges": 2542,
+      "antibody_directed_edges": 4430,
+      "evaluation_residues": 139,
+      "positive_evaluation_residues": 17,
+      "antibody_copy_pairing": {
+        "historical": {
+          "chains": [
+            "B",
+            "C"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "B",
+              "second": "C",
+              "min_distance_A": 2.5418207391530436,
+              "contacting_atoms_each_side_min": 195
+            }
+          ]
+        },
+        "suggested_connected_copy": {
+          "chains": [
+            "B",
+            "C"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "B",
+              "second": "C",
+              "min_distance_A": 2.5418207391530436,
+              "contacting_atoms_each_side_min": 195
+            }
+          ],
+          "antigen_contact_residues_4A": 25
+        },
+        "contact_radius_A": 5.0,
+        "min_contacting_atoms_each_side": 10,
+        "selection_status": "diagnostic only; historical dataset is preserved",
+        "limitation": "geometric connectivity is a heuristic and does not establish biological assembly"
+      },
+      "raw_pdb_sha256": "7e8f99afcedc651887e8badb4e741dae7defa339a75a93047fb3b2310f49e65c"
+    },
+    {
+      "id": "3p0y",
+      "antigen_chain": "A",
+      "antibody_chains": [
+        "H",
+        "L"
+      ],
+      "antigen_residues": 194,
+      "antibody_residues": 431,
+      "antigen_directed_edges": 2024,
+      "antibody_directed_edges": 4358,
+      "evaluation_residues": 116,
+      "positive_evaluation_residues": 13,
+      "antibody_copy_pairing": {
+        "historical": {
+          "chains": [
+            "H",
+            "L"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "H",
+              "second": "L",
+              "min_distance_A": 2.6123421867524064,
+              "contacting_atoms_each_side_min": 208
+            }
+          ]
+        },
+        "suggested_connected_copy": {
+          "chains": [
+            "H",
+            "L"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "H",
+              "second": "L",
+              "min_distance_A": 2.6123421867524064,
+              "contacting_atoms_each_side_min": 208
+            }
+          ],
+          "antigen_contact_residues_4A": 17
+        },
+        "contact_radius_A": 5.0,
+        "min_contacting_atoms_each_side": 10,
+        "selection_status": "diagnostic only; historical dataset is preserved",
+        "limitation": "geometric connectivity is a heuristic and does not establish biological assembly"
+      },
+      "raw_pdb_sha256": "6320fa3c5030529df4b1f7fa3f4a833e16e9afb79e0c32e758af894796114747"
+    },
+    {
+      "id": "3rhw",
+      "antigen_chain": "D",
+      "antibody_chains": [
+        "I",
+        "O"
+      ],
+      "antigen_residues": 340,
+      "antibody_residues": 394,
+      "antigen_directed_edges": 3142,
+      "antibody_directed_edges": 3890,
+      "evaluation_residues": 192,
+      "positive_evaluation_residues": 12,
+      "antibody_copy_pairing": {
+        "historical": {
+          "chains": [
+            "I",
+            "O"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "I",
+              "second": "O",
+              "min_distance_A": 2.6924244685934413,
+              "contacting_atoms_each_side_min": 231
+            }
+          ]
+        },
+        "suggested_connected_copy": {
+          "chains": [
+            "I",
+            "O"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "I",
+              "second": "O",
+              "min_distance_A": 2.6924244685934413,
+              "contacting_atoms_each_side_min": 231
+            }
+          ],
+          "antigen_contact_residues_4A": 15
+        },
+        "contact_radius_A": 5.0,
+        "min_contacting_atoms_each_side": 10,
+        "selection_status": "diagnostic only; historical dataset is preserved",
+        "limitation": "geometric connectivity is a heuristic and does not establish biological assembly"
+      },
+      "raw_pdb_sha256": "b2ceaed718662357725613939e0fe6d19e024edcef1efd4c413e3d54ffd373c7"
+    },
+    {
+      "id": "3rvv",
+      "antigen_chain": "A",
+      "antibody_chains": [
+        "C",
+        "D"
+      ],
+      "antigen_residues": 223,
+      "antibody_residues": 427,
+      "antigen_directed_edges": 2254,
+      "antibody_directed_edges": 4272,
+      "evaluation_residues": 128,
+      "positive_evaluation_residues": 13,
+      "antibody_copy_pairing": {
+        "historical": {
+          "chains": [
+            "C",
+            "D"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "C",
+              "second": "D",
+              "min_distance_A": 2.4877953091102167,
+              "contacting_atoms_each_side_min": 231
+            }
+          ]
+        },
+        "suggested_connected_copy": {
+          "chains": [
+            "C",
+            "D"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "C",
+              "second": "D",
+              "min_distance_A": 2.4877953091102167,
+              "contacting_atoms_each_side_min": 231
+            }
+          ],
+          "antigen_contact_residues_4A": 15
+        },
+        "contact_radius_A": 5.0,
+        "min_contacting_atoms_each_side": 10,
+        "selection_status": "diagnostic only; historical dataset is preserved",
+        "limitation": "geometric connectivity is a heuristic and does not establish biological assembly"
+      },
+      "raw_pdb_sha256": "be2c21ac3bc6ef50a7df5b2841481d8b4ab2fae91d2b31044ec24798f288ba28"
+    },
+    {
+      "id": "3s35",
+      "antigen_chain": "X",
+      "antibody_chains": [
+        "H",
+        "L"
+      ],
+      "antigen_residues": 112,
+      "antibody_residues": 428,
+      "antigen_directed_edges": 1036,
+      "antibody_directed_edges": 4222,
+      "evaluation_residues": 82,
+      "positive_evaluation_residues": 16,
+      "antibody_copy_pairing": {
+        "historical": {
+          "chains": [
+            "H",
+            "L"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "H",
+              "second": "L",
+              "min_distance_A": 2.5326394130644525,
+              "contacting_atoms_each_side_min": 190
+            }
+          ]
+        },
+        "suggested_connected_copy": {
+          "chains": [
+            "H",
+            "L"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "H",
+              "second": "L",
+              "min_distance_A": 2.5326394130644525,
+              "contacting_atoms_each_side_min": 190
+            }
+          ],
+          "antigen_contact_residues_4A": 18
+        },
+        "contact_radius_A": 5.0,
+        "min_contacting_atoms_each_side": 10,
+        "selection_status": "diagnostic only; historical dataset is preserved",
+        "limitation": "geometric connectivity is a heuristic and does not establish biological assembly"
+      },
+      "raw_pdb_sha256": "269b966df8262ba505b88dd3f73b3bca9e113922197ddf8007fa4e12cb06bb4a"
+    },
+    {
+      "id": "3u7y",
+      "antigen_chain": "G",
+      "antibody_chains": [
+        "H",
+        "L"
+      ],
+      "antigen_residues": 340,
+      "antibody_residues": 429,
+      "antigen_directed_edges": 3232,
+      "antibody_directed_edges": 4220,
+      "evaluation_residues": 185,
+      "positive_evaluation_residues": 26,
+      "antibody_copy_pairing": {
+        "historical": {
+          "chains": [
+            "H",
+            "L"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "H",
+              "second": "L",
+              "min_distance_A": 2.7884055108496617,
+              "contacting_atoms_each_side_min": 199
+            }
+          ]
+        },
+        "suggested_connected_copy": {
+          "chains": [
+            "H",
+            "L"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "H",
+              "second": "L",
+              "min_distance_A": 2.7884055108496617,
+              "contacting_atoms_each_side_min": 199
+            }
+          ],
+          "antigen_contact_residues_4A": 36
+        },
+        "contact_radius_A": 5.0,
+        "min_contacting_atoms_each_side": 10,
+        "selection_status": "diagnostic only; historical dataset is preserved",
+        "limitation": "geometric connectivity is a heuristic and does not establish biological assembly"
+      },
+      "raw_pdb_sha256": "cc0308a36cba7d05cee676f8372d7a89765c643b340c69106381a054d19c9960"
+    },
+    {
+      "id": "4d9q",
+      "antigen_chain": "B",
+      "antibody_chains": [
+        "D",
+        "E"
+      ],
+      "antigen_residues": 228,
+      "antibody_residues": 425,
+      "antigen_directed_edges": 2410,
+      "antibody_directed_edges": 4240,
+      "evaluation_residues": 124,
+      "positive_evaluation_residues": 14,
+      "antibody_copy_pairing": {
+        "historical": {
+          "chains": [
+            "D",
+            "E"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "D",
+              "second": "E",
+              "min_distance_A": 2.5930761677205316,
+              "contacting_atoms_each_side_min": 172
+            }
+          ]
+        },
+        "suggested_connected_copy": {
+          "chains": [
+            "D",
+            "E"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "D",
+              "second": "E",
+              "min_distance_A": 2.5930761677205316,
+              "contacting_atoms_each_side_min": 172
+            }
+          ],
+          "antigen_contact_residues_4A": 16
+        },
+        "contact_radius_A": 5.0,
+        "min_contacting_atoms_each_side": 10,
+        "selection_status": "diagnostic only; historical dataset is preserved",
+        "limitation": "geometric connectivity is a heuristic and does not establish biological assembly"
+      },
+      "raw_pdb_sha256": "09bd1716da2ad318d861b766a327d9b277b4b78de176ed4d750a9394f7aaffa1"
+    },
+    {
+      "id": "4h88",
+      "antigen_chain": "A",
+      "antibody_chains": [
+        "H",
+        "L"
+      ],
+      "antigen_residues": 102,
+      "antibody_residues": 431,
+      "antigen_directed_edges": 844,
+      "antibody_directed_edges": 4264,
+      "evaluation_residues": 83,
+      "positive_evaluation_residues": 10,
+      "antibody_copy_pairing": {
+        "historical": {
+          "chains": [
+            "H",
+            "L"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "H",
+              "second": "L",
+              "min_distance_A": 2.6330325154934977,
+              "contacting_atoms_each_side_min": 194
+            }
+          ]
+        },
+        "suggested_connected_copy": {
+          "chains": [
+            "H",
+            "L"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "H",
+              "second": "L",
+              "min_distance_A": 2.6330325154934977,
+              "contacting_atoms_each_side_min": 194
+            }
+          ],
+          "antigen_contact_residues_4A": 12
+        },
+        "contact_radius_A": 5.0,
+        "min_contacting_atoms_each_side": 10,
+        "selection_status": "diagnostic only; historical dataset is preserved",
+        "limitation": "geometric connectivity is a heuristic and does not establish biological assembly"
+      },
+      "raw_pdb_sha256": "de5c4e7a9abde743c4d1ee5477884eeda3bea62b64117ea5ce39949dd29d050f"
+    },
+    {
+      "id": "4jpv",
+      "antigen_chain": "G",
+      "antibody_chains": [
+        "H",
+        "L"
+      ],
+      "antigen_residues": 342,
+      "antibody_residues": 420,
+      "antigen_directed_edges": 3216,
+      "antibody_directed_edges": 4018,
+      "evaluation_residues": 180,
+      "positive_evaluation_residues": 17,
+      "antibody_copy_pairing": {
+        "historical": {
+          "chains": [
+            "H",
+            "L"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "H",
+              "second": "L",
+              "min_distance_A": 2.749135564310062,
+              "contacting_atoms_each_side_min": 188
+            }
+          ]
+        },
+        "suggested_connected_copy": {
+          "chains": [
+            "H",
+            "L"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "H",
+              "second": "L",
+              "min_distance_A": 2.749135564310062,
+              "contacting_atoms_each_side_min": 188
+            }
+          ],
+          "antigen_contact_residues_4A": 23
+        },
+        "contact_radius_A": 5.0,
+        "min_contacting_atoms_each_side": 10,
+        "selection_status": "diagnostic only; historical dataset is preserved",
+        "limitation": "geometric connectivity is a heuristic and does not establish biological assembly"
+      },
+      "raw_pdb_sha256": "366c76d123c8508bd5e1b2ff7a89a9fbb9436dd75606ce68f513deb88b9be6cc"
+    },
+    {
+      "id": "4k3j",
+      "antigen_chain": "B",
+      "antibody_chains": [
+        "H",
+        "L"
+      ],
+      "antigen_residues": 499,
+      "antibody_residues": 438,
+      "antigen_directed_edges": 5070,
+      "antibody_directed_edges": 4380,
+      "evaluation_residues": 210,
+      "positive_evaluation_residues": 11,
+      "antibody_copy_pairing": {
+        "historical": {
+          "chains": [
+            "H",
+            "L"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "H",
+              "second": "L",
+              "min_distance_A": 2.85776494943078,
+              "contacting_atoms_each_side_min": 205
+            }
+          ]
+        },
+        "suggested_connected_copy": {
+          "chains": [
+            "H",
+            "L"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "H",
+              "second": "L",
+              "min_distance_A": 2.85776494943078,
+              "contacting_atoms_each_side_min": 205
+            }
+          ],
+          "antigen_contact_residues_4A": 19
+        },
+        "contact_radius_A": 5.0,
+        "min_contacting_atoms_each_side": 10,
+        "selection_status": "diagnostic only; historical dataset is preserved",
+        "limitation": "geometric connectivity is a heuristic and does not establish biological assembly"
+      },
+      "raw_pdb_sha256": "82976c5403e84541384b69b2d13990cb281a1a91bb982b9ef2365aa8b631f610"
+    },
+    {
+      "id": "4k24",
+      "antigen_chain": "U",
+      "antibody_chains": [
+        "H",
+        "L"
+      ],
+      "antigen_residues": 273,
+      "antibody_residues": 430,
+      "antigen_directed_edges": 2808,
+      "antibody_directed_edges": 4252,
+      "evaluation_residues": 161,
+      "positive_evaluation_residues": 9,
+      "antibody_copy_pairing": {
+        "historical": {
+          "chains": [
+            "H",
+            "L"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "H",
+              "second": "L",
+              "min_distance_A": 1.9616072112515464,
+              "contacting_atoms_each_side_min": 238
+            }
+          ]
+        },
+        "suggested_connected_copy": {
+          "chains": [
+            "H",
+            "L"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "H",
+              "second": "L",
+              "min_distance_A": 1.9616072112515464,
+              "contacting_atoms_each_side_min": 238
+            }
+          ],
+          "antigen_contact_residues_4A": 12
+        },
+        "contact_radius_A": 5.0,
+        "min_contacting_atoms_each_side": 10,
+        "selection_status": "diagnostic only; historical dataset is preserved",
+        "limitation": "geometric connectivity is a heuristic and does not establish biological assembly"
+      },
+      "raw_pdb_sha256": "7a8a4a379df7d3b6e36734051e02b56af4f8a3ac176b2cab44fee83ab00f07fe"
+    },
+    {
+      "id": "4lu5",
+      "antigen_chain": "A",
+      "antibody_chains": [
+        "I",
+        "M"
+      ],
+      "antigen_residues": 87,
+      "antibody_residues": 429,
+      "antigen_directed_edges": 750,
+      "antibody_directed_edges": 4224,
+      "evaluation_residues": 70,
+      "positive_evaluation_residues": 14,
+      "antibody_copy_pairing": {
+        "historical": {
+          "chains": [
+            "I",
+            "M"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "I",
+              "second": "M",
+              "min_distance_A": 2.0320953239633313,
+              "contacting_atoms_each_side_min": 213
+            }
+          ]
+        },
+        "suggested_connected_copy": {
+          "chains": [
+            "I",
+            "M"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "I",
+              "second": "M",
+              "min_distance_A": 2.0320953239633313,
+              "contacting_atoms_each_side_min": 213
+            }
+          ],
+          "antigen_contact_residues_4A": 15
+        },
+        "contact_radius_A": 5.0,
+        "min_contacting_atoms_each_side": 10,
+        "selection_status": "diagnostic only; historical dataset is preserved",
+        "limitation": "geometric connectivity is a heuristic and does not establish biological assembly"
+      },
+      "raw_pdb_sha256": "b26e27991c117f64ffc8350ae0dc643390829a06147023737eae94acccfc1204"
+    },
+    {
+      "id": "4m5z",
+      "antigen_chain": "A",
+      "antibody_chains": [
+        "H",
+        "L"
+      ],
+      "antigen_residues": 210,
+      "antibody_residues": 432,
+      "antigen_directed_edges": 2076,
+      "antibody_directed_edges": 4284,
+      "evaluation_residues": 128,
+      "positive_evaluation_residues": 12,
+      "antibody_copy_pairing": {
+        "historical": {
+          "chains": [
+            "H",
+            "L"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "H",
+              "second": "L",
+              "min_distance_A": 2.3396086902187725,
+              "contacting_atoms_each_side_min": 218
+            }
+          ]
+        },
+        "suggested_connected_copy": {
+          "chains": [
+            "H",
+            "L"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "H",
+              "second": "L",
+              "min_distance_A": 2.3396086902187725,
+              "contacting_atoms_each_side_min": 218
+            }
+          ],
+          "antigen_contact_residues_4A": 16
+        },
+        "contact_radius_A": 5.0,
+        "min_contacting_atoms_each_side": 10,
+        "selection_status": "diagnostic only; historical dataset is preserved",
+        "limitation": "geometric connectivity is a heuristic and does not establish biological assembly"
+      },
+      "raw_pdb_sha256": "cd985c3fb6ca9054e1c21b95a865a2b54acb7f352cbc2ca495fc97e80ca464e7"
+    },
+    {
+      "id": "4o58",
+      "antigen_chain": "A",
+      "antibody_chains": [
+        "L",
+        "H"
+      ],
+      "antigen_residues": 317,
+      "antibody_residues": 436,
+      "antigen_directed_edges": 3088,
+      "antibody_directed_edges": 4308,
+      "evaluation_residues": 177,
+      "positive_evaluation_residues": 10,
+      "antibody_copy_pairing": {
+        "historical": {
+          "chains": [
+            "L",
+            "H"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "L",
+              "second": "H",
+              "min_distance_A": 2.6730767389055585,
+              "contacting_atoms_each_side_min": 191
+            }
+          ]
+        },
+        "suggested_connected_copy": {
+          "chains": [
+            "L",
+            "H"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "L",
+              "second": "H",
+              "min_distance_A": 2.6730767389055585,
+              "contacting_atoms_each_side_min": 191
+            }
+          ],
+          "antigen_contact_residues_4A": 17
+        },
+        "contact_radius_A": 5.0,
+        "min_contacting_atoms_each_side": 10,
+        "selection_status": "diagnostic only; historical dataset is preserved",
+        "limitation": "geometric connectivity is a heuristic and does not establish biological assembly"
+      },
+      "raw_pdb_sha256": "b376c2357ca49eb36a615f2d6bfb34b8dc607b98eb6172f41cb220092d5c74af"
+    },
+    {
+      "id": "4qci",
+      "antigen_chain": "C",
+      "antibody_chains": [
+        "L",
+        "H"
+      ],
+      "antigen_residues": 92,
+      "antibody_residues": 407,
+      "antigen_directed_edges": 814,
+      "antibody_directed_edges": 4114,
+      "evaluation_residues": 81,
+      "positive_evaluation_residues": 14,
+      "antibody_copy_pairing": {
+        "historical": {
+          "chains": [
+            "L",
+            "H"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "L",
+              "second": "H",
+              "min_distance_A": 2.7011858803077216,
+              "contacting_atoms_each_side_min": 202
+            }
+          ]
+        },
+        "suggested_connected_copy": {
+          "chains": [
+            "L",
+            "H"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "L",
+              "second": "H",
+              "min_distance_A": 2.7011858803077216,
+              "contacting_atoms_each_side_min": 202
+            }
+          ],
+          "antigen_contact_residues_4A": 15
+        },
+        "contact_radius_A": 5.0,
+        "min_contacting_atoms_each_side": 10,
+        "selection_status": "diagnostic only; historical dataset is preserved",
+        "limitation": "geometric connectivity is a heuristic and does not establish biological assembly"
+      },
+      "raw_pdb_sha256": "800d82e3229d8103dc3216a3950d6982b67f2584067655e5c7765fe3f7efbc5b"
+    },
+    {
+      "id": "4qnp",
+      "antigen_chain": "B",
+      "antibody_chains": [
+        "L",
+        "E"
+      ],
+      "antigen_residues": 386,
+      "antibody_residues": 435,
+      "antigen_directed_edges": 4240,
+      "antibody_directed_edges": 4070,
+      "evaluation_residues": 174,
+      "positive_evaluation_residues": 15,
+      "antibody_copy_pairing": {
+        "historical": {
+          "chains": [
+            "L",
+            "E"
+          ],
+          "connected": false,
+          "pairs": [
+            {
+              "first": "L",
+              "second": "E",
+              "min_distance_A": 27.40237311192441,
+              "contacting_atoms_each_side_min": 0
+            }
+          ]
+        },
+        "suggested_connected_copy": {
+          "chains": [
+            "L",
+            "H"
+          ],
+          "connected": true,
+          "pairs": [
+            {
+              "first": "L",
+              "second": "H",
+              "min_distance_A": 2.493699372156621,
+              "contacting_atoms_each_side_min": 226
+            }
+          ],
+          "antigen_contact_residues_4A": 14
+        },
+        "contact_radius_A": 5.0,
+        "min_contacting_atoms_each_side": 10,
+        "selection_status": "diagnostic only; historical dataset is preserved",
+        "limitation": "geometric connectivity is a heuristic and does not establish biological assembly"
+      },
+      "raw_pdb_sha256": "b82ed0ee52be4697dd19945913a89d1ea9148b0a971e3248465dccdcf1241083"
+    }
+  ]
+}

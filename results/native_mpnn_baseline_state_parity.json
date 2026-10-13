@@ -1,0 +1,48 @@
+{
+  "protocol": "Read-only checkpoint parity audit of independent1thread shared-baseline wrappers; no models fitted and no confirmation inputs/predictions accessed",
+  "scope": "Same initialization, data ordering, loss and1thread CPU training schedule. This establishes shared final baseline state parity for these three fits, not cross-thread equivalence.",
+  "results": [
+    {
+      "seed": 7,
+      "common_state_tensors": 61,
+      "all_common_tensors_bitwise_equal": true,
+      "max_common_state_abs_diff": 0.0,
+      "left_only_keys": [],
+      "right_only_keys": [
+        "capacity_projection"
+      ],
+      "native_surface_checkpoint": "results\\checkpoints\\native_surface_grouped_7\\baseline-7.pt",
+      "native_surface_checkpoint_sha256": "57abfc0e42d4cfcc88c2e81140977552af00d60a4510998ddc2d8171259d2e30",
+      "mpnn_surface_checkpoint": "results\\checkpoints\\mpnn_surface_controls_7\\baseline-7.pt",
+      "mpnn_surface_checkpoint_sha256": "2d1ce2a8c3a307f3ef4905f1ad9162210634a801a9f745bf468da3be155b8bab"
+    },
+    {
+      "seed": 17,
+      "common_state_tensors": 61,
+      "all_common_tensors_bitwise_equal": true,
+      "max_common_state_abs_diff": 0.0,
+      "left_only_keys": [],
+      "right_only_keys": [
+        "capacity_projection"
+      ],
+      "native_surface_checkpoint": "results\\checkpoints\\geometry_surface_1thread_17\\baseline-17.pt",
+      "native_surface_checkpoint_sha256": "3fd75cbcdbb35a17c29490fc9fe015137c6015e468a718cf92fe154bab96efdf",
+      "mpnn_surface_checkpoint": "results\\checkpoints\\mpnn_surface_controls_17_27\\baseline-17.pt",
+      "mpnn_surface_checkpoint_sha256": "300f073d7a402fdffadf4038903532027428acf235d89a9d62b456e9cbdc47cf"
+    },
+    {
+      "seed": 27,
+      "common_state_tensors": 61,
+      "all_common_tensors_bitwise_equal": true,
+      "max_common_state_abs_diff": 0.0,
+      "left_only_keys": [],
+      "right_only_keys": [
+        "capacity_projection"
+      ],
+      "native_surface_checkpoint": "results\\checkpoints\\geometry_surface_1thread_27\\baseline-27.pt",
+      "native_surface_checkpoint_sha256": "b28613c23af21281f572e890fe6a24e4ea149f642228bd953917d7a6705a7869",
+      "mpnn_surface_checkpoint": "results\\checkpoints\\mpnn_surface_controls_17_27\\baseline-27.pt",
+      "mpnn_surface_checkpoint_sha256": "6f129140ce09a9df4d08a9732e8cb5a88c6b69719094cd7d292ce02016f55312"
+    }
+  ]
+}

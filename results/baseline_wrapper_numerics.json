@@ -1,0 +1,97 @@
+{
+  "protocol": "Five repeated TRAIN-only optimizer steps with identical initialization, labels and batches; no task evaluation",
+  "ids": [
+    "3v6o_1P",
+    "7mzg_0P",
+    "6wh9_2P",
+    "6d0u_0P",
+    "2ltq_0P",
+    "6cw3_1P",
+    "6wmw_1P",
+    "3jwo_0P"
+  ],
+  "rows": [
+    {
+      "step": 1,
+      "comparisons": {
+        "link": {
+          "node_max_abs": 0.0,
+          "gradient_max_abs": 0.0,
+          "parameter_max_abs": 0.0
+        },
+        "propagation": {
+          "node_max_abs": 0.0,
+          "gradient_max_abs": 0.0,
+          "parameter_max_abs": 0.0
+        }
+      }
+    },
+    {
+      "step": 2,
+      "comparisons": {
+        "link": {
+          "node_max_abs": 0.0,
+          "gradient_max_abs": 0.0,
+          "parameter_max_abs": 0.0
+        },
+        "propagation": {
+          "node_max_abs": 0.0,
+          "gradient_max_abs": 0.0,
+          "parameter_max_abs": 0.0
+        }
+      }
+    },
+    {
+      "step": 3,
+      "comparisons": {
+        "link": {
+          "node_max_abs": 0.0,
+          "gradient_max_abs": 0.0,
+          "parameter_max_abs": 0.0
+        },
+        "propagation": {
+          "node_max_abs": 0.0,
+          "gradient_max_abs": 0.0,
+          "parameter_max_abs": 0.0
+        }
+      }
+    },
+    {
+      "step": 4,
+      "comparisons": {
+        "link": {
+          "node_max_abs": 0.0,
+          "gradient_max_abs": 0.0,
+          "parameter_max_abs": 0.0
+        },
+        "propagation": {
+          "node_max_abs": 0.0,
+          "gradient_max_abs": 0.0,
+          "parameter_max_abs": 0.0
+        }
+      }
+    },
+    {
+      "step": 5,
+      "comparisons": {
+        "link": {
+          "node_max_abs": 0.0,
+          "gradient_max_abs": 0.0,
+          "parameter_max_abs": 0.0
+        },
+        "propagation": {
+          "node_max_abs": 0.0,
+          "gradient_max_abs": 0.0,
+          "parameter_max_abs": 0.0
+        }
+      }
+    }
+  ],
+  "source_sha256": "6b5a90de54c86c050d4c237cd53be21be4daa8a8967c6b83eb6b90cb8f84c0b4",
+  "hashes": {
+    "geometry_surface.py": "f3fd911cb6bae9654c36452f46e5dc7a6448929a007d60d4f750843cf9545083",
+    "link_surface.py": "e0f64cb65e89e4be62d2677c0d7da8c471dbf3a609a670b3a8e0c0968fb9886d",
+    "propagation_surface.py": "4c960736ce7e9403aaa2b7f1e3b5bd17db24f6c15dfa9938184c2f75dcfe0017",
+    "asep_surface_batch.py": "3f8efdf3a66a6161425fbfa62c6e535e584eb3bc347760ec0f2c9d50c36639cd"
+  }
+}

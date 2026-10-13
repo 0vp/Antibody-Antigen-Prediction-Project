@@ -1,0 +1,8 @@
+{
+  "torch": "2.14.1+cpu",
+  "numpy": "2.5.4",
+  "python_threads_for_training": 1,
+  "OMP_NUM_THREADS": "1",
+  "MKL_NUM_THREADS": "1",
+  "purpose": "Runtime receipt for protocol 387b51abaa9906d35b85be615793020578c62d97a27fb3afe6c910b703dd1231; no source modifications or model evaluation"
+}

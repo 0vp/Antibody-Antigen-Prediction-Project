@@ -1,0 +1,30 @@
+{
+  "python": "3.12.12",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "device": "CPU",
+  "packages": {
+    "torch": "2.14.1+cpu",
+    "torch-geometric": "2.8.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "biopython": "1.88",
+    "matplotlib": "3.11.2",
+    "pytest": "9.1.1",
+    "requests": "2.34.2"
+  },
+  "source_sha256": {
+    "src/gnn_extensions/controlled.py": "097655c3d704271da6ccf285abf6c4a7914d7fb1090ce1cc40f7d235193d75b3",
+    "src/gnn_extensions/data.py": "1f105037ccd788dcade7227253f9b29fd60fac3878a0d3cefc14382a4f85de73",
+    "src/gnn_extensions/diagnostics.py": "c7a25bedc3123d812f2f7db903dd114ef46b8362c22229bd1272afad877f68d9",
+    "src/gnn_extensions/experiment.py": "540b8cde3f7bdb23642d12eb8407e1966e04bc8b808e407b9dc13bcfc73b63eb",
+    "src/gnn_extensions/integration.py": "e3563945a0655cb96865d2474289aeac04af9845adbdd734c731e432792f7a64",
+    "src/gnn_extensions/models.py": "f21ec31aea04c805b2141028a4d9bbcddf72d57f4fd9b396e090ac7ee594e071",
+    "src/gnn_extensions/summarize.py": "940753dbcf419ab3a52a8a20df4156803409b7c1b4282b44adf058604285af97",
+    "src/gnn_extensions/__init__.py": "da1f7d5a214ea86ccf510c7861b3d731177ff96ce80f35f54602f22df8d0c106",
+    "tests/test_gnn_extensions.py": "5fd2e575d99cf1e5254d86079ad83c350889d9ee5c1ad4884615b3128933a636"
+  },
+  "scope": "Final source supports both initial and gated-residual configurations; existing results record their flags.",
+  "test_result": "19 passed; results/smoke_tests.xml",
+  "upstream_commit": "feba362c7d4a19372ecbde445769f7ab4c3cebb0"
+}

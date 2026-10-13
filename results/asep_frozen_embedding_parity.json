@@ -1,0 +1,291 @@
+{
+  "protocol": "Frozen extraction parity on five training-only length-quantile complexes. No labels or task predictions accessed; not a task performance test.",
+  "provenance": {
+    "antigen": {
+      "model": "esm2_t12_35M_UR50D",
+      "layer": 12,
+      "dimension": 480,
+      "special_tokens": "exclude BOS and EOS",
+      "sequence_context": "full single antigen chain"
+    },
+    "antibody": {
+      "model": "AntiBERTy_md_smooth",
+      "layer": 8,
+      "dimension": 512,
+      "special_tokens": "exclude CLS and SEP per chain",
+      "sequence_context": "full H and L independently; concatenate H then L",
+      "igfold_equivalent_field": "bert_embs; no folding model or refinement required"
+    },
+    "packages": {
+      "torch": "2.14.1+cpu",
+      "fair-esm": "2.0.0",
+      "antiberty": "0.1.3",
+      "transformers": "4.40.2",
+      "tokenizers": "0.19.1"
+    },
+    "checkpoint_sha256": {
+      "antigen": "7f21e80e61d16a71735163ef555d3009afb0c98da74c48e29df08606973cc55e",
+      "antibody": "f1ae33eac8cc8784a7d4be5a600141d2fa7bc7d8d5b3f5324d64a6a63bd0f137"
+    },
+    "device": "cpu",
+    "autograd": "no_grad; normal tensors remain usable by trainable downstream layers",
+    "dropout": "disabled; eval mode",
+    "truncation": "none"
+  },
+  "torch_threads": 2,
+  "load_seconds": 1.0898646999994526,
+  "source_module_sha256": "3067959239dba8ab0108741532fd48b1f9ae514372f72ee3954fb5ad38e766c6",
+  "results": [
+    {
+      "id": "3pnw_1P",
+      "split": "train",
+      "full_lengths": {
+        "H": 133,
+        "L": 112,
+        "ag": 53
+      },
+      "inference_seconds": 1.65029130000039,
+      "antibody_full": {
+        "shape": [
+          245,
+          512
+        ],
+        "max_absolute_error": 4.656612873077393e-06,
+        "mean_absolute_error": 7.108728254934249e-07,
+        "relative_frobenius_error": 9.089448553822876e-07,
+        "allclose_atol_1e-4_rtol_1e-4": true
+      },
+      "antigen_full": {
+        "shape": [
+          53,
+          480
+        ],
+        "max_absolute_error": 7.867813110351562e-06,
+        "mean_absolute_error": 4.2116622012144944e-07,
+        "relative_frobenius_error": 1.5343384802690707e-06,
+        "allclose_atol_1e-4_rtol_1e-4": true
+      },
+      "antibody_masked": {
+        "shape": [
+          66,
+          512
+        ],
+        "max_absolute_error": 4.112720489501953e-06,
+        "mean_absolute_error": 7.39511335723364e-07,
+        "relative_frobenius_error": 9.395936899636581e-07,
+        "allclose_atol_1e-4_rtol_1e-4": true
+      },
+      "antigen_masked": {
+        "shape": [
+          48,
+          480
+        ],
+        "max_absolute_error": 7.867813110351562e-06,
+        "mean_absolute_error": 4.2199911831630743e-07,
+        "relative_frobenius_error": 1.5453290416189702e-06,
+        "allclose_atol_1e-4_rtol_1e-4": true
+      }
+    },
+    {
+      "id": "5eu7_1P",
+      "split": "train",
+      "full_lengths": {
+        "H": 137,
+        "L": 110,
+        "ag": 153
+      },
+      "inference_seconds": 0.1738416000007419,
+      "antibody_full": {
+        "shape": [
+          247,
+          512
+        ],
+        "max_absolute_error": 5.9604644775390625e-06,
+        "mean_absolute_error": 7.115272637747694e-07,
+        "relative_frobenius_error": 9.168869610221009e-07,
+        "allclose_atol_1e-4_rtol_1e-4": true
+      },
+      "antigen_full": {
+        "shape": [
+          153,
+          480
+        ],
+        "max_absolute_error": 8.106231689453125e-06,
+        "mean_absolute_error": 4.4797474174629315e-07,
+        "relative_frobenius_error": 1.5954951777530368e-06,
+        "allclose_atol_1e-4_rtol_1e-4": true
+      },
+      "antibody_masked": {
+        "shape": [
+          68,
+          512
+        ],
+        "max_absolute_error": 5.8710575103759766e-06,
+        "mean_absolute_error": 7.550275995527045e-07,
+        "relative_frobenius_error": 9.753563290360034e-07,
+        "allclose_atol_1e-4_rtol_1e-4": true
+      },
+      "antigen_masked": {
+        "shape": [
+          134,
+          480
+        ],
+        "max_absolute_error": 8.106231689453125e-06,
+        "mean_absolute_error": 4.43415018480664e-07,
+        "relative_frobenius_error": 1.5819667851246777e-06,
+        "allclose_atol_1e-4_rtol_1e-4": true
+      }
+    },
+    {
+      "id": "7swp_0P",
+      "split": "train",
+      "full_lengths": {
+        "H": 129,
+        "L": 112,
+        "ag": 195
+      },
+      "inference_seconds": 0.21443180000096618,
+      "antibody_full": {
+        "shape": [
+          241,
+          512
+        ],
+        "max_absolute_error": 3.814697265625e-06,
+        "mean_absolute_error": 6.326598054329224e-07,
+        "relative_frobenius_error": 8.077492452684965e-07,
+        "allclose_atol_1e-4_rtol_1e-4": true
+      },
+      "antigen_full": {
+        "shape": [
+          195,
+          480
+        ],
+        "max_absolute_error": 1.9073486328125e-06,
+        "mean_absolute_error": 1.7362782500640606e-07,
+        "relative_frobenius_error": 6.398587970579683e-07,
+        "allclose_atol_1e-4_rtol_1e-4": true
+      },
+      "antibody_masked": {
+        "shape": [
+          72,
+          512
+        ],
+        "max_absolute_error": 3.3974647521972656e-06,
+        "mean_absolute_error": 6.379540309353615e-07,
+        "relative_frobenius_error": 8.117188485812221e-07,
+        "allclose_atol_1e-4_rtol_1e-4": true
+      },
+      "antigen_masked": {
+        "shape": [
+          181,
+          480
+        ],
+        "max_absolute_error": 1.9073486328125e-06,
+        "mean_absolute_error": 1.7230192383976828e-07,
+        "relative_frobenius_error": 6.34341290606244e-07,
+        "allclose_atol_1e-4_rtol_1e-4": true
+      }
+    },
+    {
+      "id": "4ag4_0P",
+      "split": "train",
+      "full_lengths": {
+        "H": 116,
+        "L": 109,
+        "ag": 341
+      },
+      "inference_seconds": 0.28433180000138236,
+      "antibody_full": {
+        "shape": [
+          225,
+          512
+        ],
+        "max_absolute_error": 3.993511199951172e-06,
+        "mean_absolute_error": 6.265830734264455e-07,
+        "relative_frobenius_error": 8.049855750869028e-07,
+        "allclose_atol_1e-4_rtol_1e-4": true
+      },
+      "antigen_full": {
+        "shape": [
+          341,
+          480
+        ],
+        "max_absolute_error": 1.2874603271484375e-05,
+        "mean_absolute_error": 4.2665780597417324e-07,
+        "relative_frobenius_error": 1.5896239347057417e-06,
+        "allclose_atol_1e-4_rtol_1e-4": true
+      },
+      "antibody_masked": {
+        "shape": [
+          53,
+          512
+        ],
+        "max_absolute_error": 3.606081008911133e-06,
+        "mean_absolute_error": 6.477750957856188e-07,
+        "relative_frobenius_error": 8.311776014124916e-07,
+        "allclose_atol_1e-4_rtol_1e-4": true
+      },
+      "antigen_masked": {
+        "shape": [
+          294,
+          480
+        ],
+        "max_absolute_error": 1.2874603271484375e-05,
+        "mean_absolute_error": 4.2149099499511067e-07,
+        "relative_frobenius_error": 1.576364070388081e-06,
+        "allclose_atol_1e-4_rtol_1e-4": true
+      }
+    },
+    {
+      "id": "7chh_0P",
+      "split": "train",
+      "full_lengths": {
+        "H": 124,
+        "L": 112,
+        "ag": 1120
+      },
+      "inference_seconds": 1.37247010000101,
+      "antibody_full": {
+        "shape": [
+          236,
+          512
+        ],
+        "max_absolute_error": 3.7550926208496094e-06,
+        "mean_absolute_error": 5.737580295317457e-07,
+        "relative_frobenius_error": 7.321054340536648e-07,
+        "allclose_atol_1e-4_rtol_1e-4": true
+      },
+      "antigen_full": {
+        "shape": [
+          1120,
+          480
+        ],
+        "max_absolute_error": 9.059906005859375e-06,
+        "mean_absolute_error": 2.765112583347218e-07,
+        "relative_frobenius_error": 1.14432964437583e-06,
+        "allclose_atol_1e-4_rtol_1e-4": true
+      },
+      "antibody_masked": {
+        "shape": [
+          68,
+          512
+        ],
+        "max_absolute_error": 3.7550926208496094e-06,
+        "mean_absolute_error": 6.105393595134956e-07,
+        "relative_frobenius_error": 7.801592687428638e-07,
+        "allclose_atol_1e-4_rtol_1e-4": true
+      },
+      "antigen_masked": {
+        "shape": [
+          935,
+          480
+        ],
+        "max_absolute_error": 9.059906005859375e-06,
+        "mean_absolute_error": 2.794565432395757e-07,
+        "relative_frobenius_error": 1.1478185797386686e-06,
+        "allclose_atol_1e-4_rtol_1e-4": true
+      }
+    }
+  ],
+  "all_full_and_masked_pass": true
+}

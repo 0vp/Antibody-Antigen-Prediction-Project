@@ -1,0 +1,53 @@
+{
+  "protocol": "TRAIN-only common raw-input baseline architecture/init/one-batch gradient comparison; no evaluation AP or confirmation",
+  "rows": [
+    {
+      "seed": 7,
+      "state_tensors": 61,
+      "bitwise_equal_initial_state": true,
+      "max_node_coarse_abs_difference": 0.0,
+      "loss_abs_difference": 0.0,
+      "max_gradient_abs_difference": 0.0
+    },
+    {
+      "seed": 17,
+      "state_tensors": 61,
+      "bitwise_equal_initial_state": true,
+      "max_node_coarse_abs_difference": 0.0,
+      "loss_abs_difference": 0.0,
+      "max_gradient_abs_difference": 0.0
+    },
+    {
+      "seed": 27,
+      "state_tensors": 61,
+      "bitwise_equal_initial_state": true,
+      "max_node_coarse_abs_difference": 0.0,
+      "loss_abs_difference": 0.0,
+      "max_gradient_abs_difference": 0.0
+    }
+  ],
+  "train_batch_ids": [
+    "3v6o_1P",
+    "7mzg_0P",
+    "6wh9_2P",
+    "6d0u_0P",
+    "2ltq_0P",
+    "6cw3_1P",
+    "6wmw_1P",
+    "3jwo_0P"
+  ],
+  "features": "Exactly identical original x_g to both paths, not PST None replacements",
+  "provenance": {
+    "sources": {
+      "src/gnn_extensions/asep_surface_models.py": "d09424956cc79bd1dfda9bd111b009cdd5a941773a4f249545cc9d628f2c95ee",
+      "src/gnn_extensions/asep_surface_batch.py": "3f8efdf3a66a6161425fbfa62c6e535e584eb3bc347760ec0f2c9d50c36639cd",
+      "src/gnn_extensions/mpnn_surface.py": "79c2884dca0c45f85d2ed337d9ebb833a2104642268e37c5a00b224e373cb7cc",
+      "src/gnn_extensions/surface_objectives.py": "fdfea5cc4aadc13a5854a4739e9ee41047c3f1ca07b6da75e3d031ffbf47abfc"
+    },
+    "inner_split_sha256": "a26cc8d75e9990943be27c3b460542a78ec5e87c8aa171cf76d8347f53fdac3d"
+  },
+  "runtime": {
+    "torch_threads": 1,
+    "device": "cpu"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "decision": "Reject directALL-CDR attention as a demonstrated improvement; no replication or freshconfirmation evaluation justified by thisscreen",
+  "protocol": "Single-seed exploratory12epochCPU1thread inner validation selection then41externalDEV; untouched102confirmation not evaluated",
+  "result_sha256": "7a769e356831bd09a006159471881c5ea665a20b86abb3f8c330b4667f410861",
+  "metrics": {
+    "baseline": {
+      "validation_ap": 0.38299999557052095,
+      "development_ap": 0.4770664718823667,
+      "best_epoch": 12,
+      "params": 199723,
+      "learned_gate": null
+    },
+    "cdr_pool": {
+      "validation_ap": 0.3905828312515951,
+      "development_ap": 0.43546713156499633,
+      "best_epoch": 12,
+      "params": 228844,
+      "learned_gate": 0.068353570997715
+    },
+    "cdr_attention": {
+      "validation_ap": 0.38436911351131403,
+      "development_ap": 0.45355767607162134,
+      "best_epoch": 12,
+      "params": 228844,
+      "learned_gate": 0.10095527023077011
+    }
+  },
+  "differences": {
+    "val": {
+      "attention_minus_baseline": 0.0013691179407930854,
+      "attention_minus_pool": -0.006213717740281066,
+      "pool_minus_baseline": 0.0075828356810741515
+    },
+    "development": {
+      "attention_minus_baseline": -0.023508795810745386,
+      "attention_minus_pool": 0.018090544506625006,
+      "pool_minus_baseline": -0.04159934031737039
+    }
+  },
+  "comparability": {
+    "common_initialization_same": true,
+    "all12epoch_batch_schedules_same": true,
+    "attention_pool_count_same": true,
+    "attention_pool_initialization_same": true,
+    "functional_capacity": "Notidentical: pool hasnoquery/keyselection acrossdifferentvectors. Bothnewpaths activatepreviouslyunusedbaseAbresidueencoder."
+  },
+  "smoke_tests": {
+    "passed": 6,
+    "junit": "results/smoke_tests_cdr_surface.xml"
+  },
+  "interpretation": "Directattention addresses a realinputpathbottleneck, verifiedcausally, butdoesnotdemonstratepredictivebenefit: tinyinnergain vsbaseline, weakerthanpoolinner, andexternalDEVbelowbaseline. Individualattention beatspoolDEVbutfailsrequiredstrongbaseline.",
+  "limitations": "One exploratoryseed/12epochs; notuniversalmechanismfailure. No freshconfirmationaccess. No posthocrescaling orseedselection."
+}

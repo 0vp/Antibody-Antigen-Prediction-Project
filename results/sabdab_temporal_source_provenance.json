@@ -1,0 +1,955 @@
+{
+  "protocol": "Official primary-source metadata acquisition for a future independent temporal antibody-specific epitope benchmark; no model predictions or label-based selection",
+  "prepared_at_utc": "2026-10-13T02:17:45.001690+00:00",
+  "api_info": {
+    "title": "SAbDab",
+    "summary": "The Structural Antibody Database.",
+    "contact": {
+      "name": "Oxford Protein Informatics Group",
+      "url": "https://opig.stats.ox.ac.uk/",
+      "email": "opig@stats.ox.ac.uk"
+    },
+    "license": {
+      "name": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "version": "2.1.5"
+  },
+  "sources": [
+    {
+      "url": "https://sabdab.opig.stats.ox.ac.uk/api/download/all-summary",
+      "method": "GET",
+      "artifact": {
+        "path": "data\\raw\\sabdab_temporal\\sabdab2_all_summary.csv",
+        "bytes": 17423697,
+        "sha256": "8478113ce773f8e565e1ceab543b57a61c459d25c90d5497bd0b22aba2cde942"
+      }
+    },
+    {
+      "url": "https://sabdab.opig.stats.ox.ac.uk/api/openapi.json",
+      "method": "GET",
+      "artifact": {
+        "path": "data\\raw\\sabdab_temporal\\openapi.json",
+        "bytes": 94450,
+        "sha256": "b73b8870745d6a72fbfdf008543210f888138c7ff5601d00516a5967cd6c3b35"
+      }
+    },
+    {
+      "url": "https://sabdab.opig.stats.ox.ac.uk/api/antibody-instances",
+      "method": "GET",
+      "query": {
+        "antibody_type": "FAB",
+        "antigen_type": "PROTEIN",
+        "deposited_after": "2024-01-01",
+        "experimental_method": "X-ray diffraction",
+        "resolution": 3.5,
+        "limit": 500,
+        "offset": 0
+      },
+      "artifact": {
+        "path": "data\\raw\\sabdab_temporal\\fab_protein_xray_2024plus_api.json",
+        "bytes": 3497364,
+        "sha256": "6a4e885e0cae38d43d9da5b78ca139b2bd5224932a864fa3d6e26003058656f0"
+      }
+    },
+    {
+      "url": "https://sabdab.opig.stats.ox.ac.uk/api/antibody-instances",
+      "method": "GET",
+      "query": {
+        "antibody_type": "FAB",
+        "antigen_type": "PROTEIN",
+        "deposited_after": "2024-01-01",
+        "experimental_method": "X-ray diffraction",
+        "resolution": 3.5,
+        "limit": 500,
+        "offset": 500
+      },
+      "artifact": {
+        "path": "data\\raw\\sabdab_temporal\\fab_protein_xray_2024plus_api_page2.json",
+        "bytes": 152265,
+        "sha256": "dcd2a6c8139f36b0e9ba07dec1f9b8cd6b3089a0744cb64abcff4281e5019aad"
+      }
+    },
+    {
+      "url_pattern": "https://data.rcsb.org/rest/v1/core/entry/{pdb}",
+      "method": "GET",
+      "artifacts": [
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\11ha.json",
+          "bytes": 13046,
+          "sha256": "cf09f2e35a8c8f054b19ce766a487682aee5383848dc8520d83042d956d02caf"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\11hb.json",
+          "bytes": 13024,
+          "sha256": "9c9e792c78dd9c3bf821f95147cc657e0035bbcc899b2aa7b2a49f57ce97d61c"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\23vf.json",
+          "bytes": 13451,
+          "sha256": "dfb1ea6cac9c772e54baea3d479f6a1574ef4fd410037fe5414ed8a3a70fa019"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\35uh.json",
+          "bytes": 15781,
+          "sha256": "848c8e81adde3fb0e4776e8c17daacadf04056d6b00919a07a1fa45bb407c381"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\35ui.json",
+          "bytes": 17077,
+          "sha256": "070e558392abf41664aa294aa9c5dbfde01a06a1c565723ee25046cf520f757c"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\35uj.json",
+          "bytes": 16766,
+          "sha256": "7cdcc263f8df17d23d1d9db3bf39730a1b32d1d8f7715e619af0a69454ed23c3"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\45ic.json",
+          "bytes": 13401,
+          "sha256": "3971647e710c8179da33390428ad408be11a69ecdd23d5114cc1ab668315cfb3"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\8rmx.json",
+          "bytes": 21758,
+          "sha256": "e2a10eaac09841a30e7d22f1d4835868b304281fd9a804de0459d2a271703c49"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\8rmy.json",
+          "bytes": 21786,
+          "sha256": "6758c33999b003041f7dbebf9b8e2a48ab742309c49c8178161bf71491efbaa6"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\8rrn.json",
+          "bytes": 20711,
+          "sha256": "9b7739ffb2058ef616de132e7683a686ff880dfff7aa7dd1227d507ff1e3cbc9"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\8rz2.json",
+          "bytes": 18018,
+          "sha256": "46bcba8d1d9940b6b9fcc5533d970e41f235fa977c0af2f761c5b2fd5f2b3cdb"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\8vk1.json",
+          "bytes": 21931,
+          "sha256": "5732bd257fa73f79ce8ffc8a5b23ed5b7bf5e9593edcf3b45fdd5708adb04e62"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\8vkx.json",
+          "bytes": 15817,
+          "sha256": "1cfc2f7ca5362b0570ba756d0e0bd3bd38e13b6d71adf8d6e1b2cde693aed8c5"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\8vtd.json",
+          "bytes": 18659,
+          "sha256": "9de8292671d375202cc8b2c95deee98c3225a8b29aaf2cf3898e75ada0ae2718"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\8vte.json",
+          "bytes": 17243,
+          "sha256": "d8d507a4dd49933eb8fddfc7ab721d5ee9931ea365d17a43b3193b4fe2b4b491"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\8vvm.json",
+          "bytes": 16935,
+          "sha256": "eaba2c2c3ac625cf0b68eca0e1301f2543a004b8b35ecd745e30fb2c2a10d021"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\8vvo.json",
+          "bytes": 15814,
+          "sha256": "0e8c7cc885150cffab63669d8e2a1399c12a9d95a16e35eed6aa605e57e24d9b"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\8w0y.json",
+          "bytes": 18674,
+          "sha256": "5e419063e9c443eb69965b676d7f08d1498119a2e7929a31fb426a6d0006d3c7"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\8y31.json",
+          "bytes": 13213,
+          "sha256": "8e51e2a580f22515f92c8d63cff49c59b199e9470da71b50d0dcb8b59e43471f"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\8ykt.json",
+          "bytes": 12769,
+          "sha256": "2b619e1dc8c33cb3013e3eb47fcb12d51b68b6a1968e2528219db503343dd8d1"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\8yub.json",
+          "bytes": 13110,
+          "sha256": "a44732228765796a630415c55928f15abea0f0ad5c3124d3626e27a188a872ef"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\8ywq.json",
+          "bytes": 17345,
+          "sha256": "4b35aa71682e4927dded4d80c45795ff1d8da7279b35f52ef23ba4982569feba"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\8ywr.json",
+          "bytes": 16757,
+          "sha256": "1abdf6a9826f512634f368f549c5ab84f99c4428e7d74b5866ce3e0d315fcdaf"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\8yx1.json",
+          "bytes": 22226,
+          "sha256": "5b7afa09d10a7ebca57aee84ce8f43de7facc43af01903458ae33f8f9f007e9f"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\8yx9.json",
+          "bytes": 22785,
+          "sha256": "169e2370f853122ce101400af54f71c8304aed899c3c7133bf262904e99c5e4f"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\8z2e.json",
+          "bytes": 16500,
+          "sha256": "26eb171adf9d0375b13e9c1a0eea55b8c8ec076238da7cec4ecd92530be286ab"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\8zh7.json",
+          "bytes": 26703,
+          "sha256": "7b91c990d842c6bc171fc528b4d59923ae999057fcccc69fd1a6fc57c2d70f5d"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\8zpq.json",
+          "bytes": 12147,
+          "sha256": "500efc1f1a87d154d6c9361638d06827d4334b7c25238189de97ed215d536e98"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\8zu9.json",
+          "bytes": 11834,
+          "sha256": "b38e627420d7e0f5ebf51428b690d911c00a070dc3094104b709547a74114bce"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\8zua.json",
+          "bytes": 11707,
+          "sha256": "8b17cfe0b5636933406db38d2784bafba8f3024da89060e61edd2fd8c4f5736f"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\8zyf.json",
+          "bytes": 14128,
+          "sha256": "333a1a18f941587b3f9c90aa6c2566a293d97da52ff8f1e40d09d1ba3a6677eb"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9atm.json",
+          "bytes": 20219,
+          "sha256": "1ed92ac3d09eee2df669d9fea1d9b035df41c39ceecb251c6d508d871e89c51e"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9avo.json",
+          "bytes": 13125,
+          "sha256": "80168a19b7afcf514b22df035f3f8a77c2d698f8a40779e24c811b12e9495675"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9awe.json",
+          "bytes": 12779,
+          "sha256": "2cb9afda3daa83fbc3966b8c5a03c906ab509bf230e9dd3ecc19a33354ec9d1e"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9azr.json",
+          "bytes": 14317,
+          "sha256": "30e6510eca33f1621dacc603523738f13d5bc990661df6959297eb1b3fd386c3"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9azv.json",
+          "bytes": 14372,
+          "sha256": "e056931e20bfd1c373702222a5c7799aea2e12239f87061679a6aeaaefc66696"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9b82.json",
+          "bytes": 23907,
+          "sha256": "dbab4ef539be143ee201f24405d43195a98b90983c75636b330f9232403a0a04"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9bdh.json",
+          "bytes": 14960,
+          "sha256": "abe934f8a1c38e9e54dc54a6f2854b5bcccad082a5fef7fad8f2307dac29971b"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9bdi.json",
+          "bytes": 15040,
+          "sha256": "61edf6181b1679b20820818b0ae29cacfaff2420dc2bfbe3a25fc37f1e57f681"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9bjg.json",
+          "bytes": 15792,
+          "sha256": "500d4bc6b12f951cbb8fc9a23496297b3a0195f7c9d53a76bddfb5d6441364e1"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9bjh.json",
+          "bytes": 15950,
+          "sha256": "5e2e7c5ac0ac1dfddfe6ea16814c4058d390b8930834c6f5eee6c9a3dc8e4c1b"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9bt5.json",
+          "bytes": 13730,
+          "sha256": "4b313329234e60101799d64795d1eb05e1d5c3bdc16e08e624a170040d04a908"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9c6y.json",
+          "bytes": 18071,
+          "sha256": "a8797d335dea8393b5c7b4fa1a7dfeeaf8cb8c0705d7d35f4144b6c35c53ec11"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9cds.json",
+          "bytes": 21990,
+          "sha256": "caba60a0d8c30208873325d95c01232dff0bc829ab5d64b5d945cc68d8f65c92"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9cf6.json",
+          "bytes": 15539,
+          "sha256": "0fbffa4e158c31165734801f500fccf89bed05f8a35b7254d9efe03ee8c1fb6e"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9cmc.json",
+          "bytes": 16743,
+          "sha256": "398cda1c9e4bd9da7297b6de52ee6f529a946ffa004465c91e6d4816dd5b48b2"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9cpp.json",
+          "bytes": 24112,
+          "sha256": "5805aa72bf5e0b50e755f4ed2254bf273f10887ec6ba0aa30be1cec850732a02"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9cpr.json",
+          "bytes": 24115,
+          "sha256": "ca9f796be932e0431fcaec7671a5e5326df25cce7b646c12b8aaa260d9e5e5e9"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9cps.json",
+          "bytes": 24135,
+          "sha256": "bf6b220f2ece4724d48edc55ea0dd444c984dc6d27b74a2067abd624fb31a415"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9cpu.json",
+          "bytes": 23901,
+          "sha256": "e76265d1ae1895cc3bec20d42819bf9659ba19b1121da394430cb32151c4d965"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9cpv.json",
+          "bytes": 23838,
+          "sha256": "919d450bda3dcb0953d7910f975acfd02914b0c21df466c872eab93dc1c393a0"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9cpw.json",
+          "bytes": 23852,
+          "sha256": "8458fd05dcd1eb17241c7ca61b3d9432047790c33187d569099779ddffa9c3da"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9cpx.json",
+          "bytes": 23855,
+          "sha256": "631775d300a5b88e369d054a963e2d761509db2a03719e6d4f0eb0395c77b42b"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9cpy.json",
+          "bytes": 23844,
+          "sha256": "31bca064f88a4c3390da76cc5124647f4b1bd04f2c74f20719e38d4f9f22f6e7"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9d3j.json",
+          "bytes": 17708,
+          "sha256": "05a3f67bee536f970645bbd6a437b333acb1339c79d65c976375e3112b192809"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9dbo.json",
+          "bytes": 14612,
+          "sha256": "ec06fde4a0de9e7fdbcb4932d0e45f72a96effa1f09ce350f6fee56db7740bf4"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9dh2.json",
+          "bytes": 19080,
+          "sha256": "7fd7dae45b1395bb89988645a6d4fb34efebfe61a79994b156d7ca0b7e239248"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9dl0.json",
+          "bytes": 15330,
+          "sha256": "ec12388358009af07471f7df89dc165fee80b8458112b56bdd48ccad5faa700e"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9dq3.json",
+          "bytes": 12922,
+          "sha256": "7982b412cd638e144b8eadbe2bb8a4e4a3fffe8d0eea9cf8caeb0f990f62058d"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9dq5.json",
+          "bytes": 13102,
+          "sha256": "1e1ee6b3a71373170ca96b1fe82a7c210ce8c06b5b18c55d3e2260d37edb77bf"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9dx6.json",
+          "bytes": 19414,
+          "sha256": "7fbcafeb70ff37fe21031f9a1fd98623e5df267b383887e5a23a3ac3f333c816"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9eht.json",
+          "bytes": 11424,
+          "sha256": "207a5a040be5eb74a654c6edbae55b07ead96c86f5b503e01e9ec2ae07223948"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9eti.json",
+          "bytes": 15527,
+          "sha256": "2c690c19a9d9766d4fa387d39d5b7c551854073f9858a9f960166931b98b46ce"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9eze.json",
+          "bytes": 14005,
+          "sha256": "059f4a47aac2669e78312a4fb0500ef84b76b9081954c16858cec1a1ca32b4df"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9f90.json",
+          "bytes": 17025,
+          "sha256": "79eb834aa74d4d8c36dbbbb8b3ffdebc208c640346ee0d4438bfbc4a81c5472b"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9f91.json",
+          "bytes": 16735,
+          "sha256": "a3c757d605367eecc18e6d124c0afe61a49fcbf3830498228464ba962034d225"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9gwt.json",
+          "bytes": 15977,
+          "sha256": "1427bacddf84ab3302328ac3fa186d7df2dbd725163a2fc4730135b547c1f5db"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9hi4.json",
+          "bytes": 20309,
+          "sha256": "3ac90e7f50474047597f02abfeaf904a6bb68191bc5c83126712ae35119aa1a9"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9hk1.json",
+          "bytes": 20367,
+          "sha256": "9fc355c3c61a6dfb349d30e23dc5587679de055cb0e25ce4abb3a84ddc09d5d2"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9iw2.json",
+          "bytes": 15667,
+          "sha256": "c7ea9058f986780171d351f376df18f3648b689c6148f82635e17c30454c2cb9"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9iy2.json",
+          "bytes": 18319,
+          "sha256": "a3aa3f0a3bb009fd7d2b9d9df0c57bf7890bffe913e729be74961157fda7e947"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9jbq.json",
+          "bytes": 22932,
+          "sha256": "eba016066e84d08f44bc014725704c8912e4d814a38c6a16c19e8e95775e1e33"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9jno.json",
+          "bytes": 11759,
+          "sha256": "a3e0df35272e067e68889727cc500d308a8f8eb519205292a3dfea55da0c1797"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9jqv.json",
+          "bytes": 16963,
+          "sha256": "c9bba1531ab549640b53020340c8790229424a67689511b71cbafb6d1ece0bd3"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9k6j.json",
+          "bytes": 15599,
+          "sha256": "0d802fdf681d6bb4d250d20324b6524bcc7af455b8d2a23069c09ffcc414f8de"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9kef.json",
+          "bytes": 13684,
+          "sha256": "0f3281badeefb33da478f7178ddfb1ab3b26377596e469c436f1814f30ad4ecb"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9l9y.json",
+          "bytes": 19764,
+          "sha256": "42705d876cac22e37e153408b4f72c2d7dbd107feaa2e180d2b5e8c3381ebe1c"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9lf4.json",
+          "bytes": 11960,
+          "sha256": "9b6f3d1392e94f3aa635b6811395157965eb7201a05a48e9d8f4e335cb790a34"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9lf5.json",
+          "bytes": 11658,
+          "sha256": "3c9f57f74785eb636c34764579073cbfe8bf4403f8d8ff236c7ddf4e0dcb7d07"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9lf8.json",
+          "bytes": 14893,
+          "sha256": "2e8523aeadeaa260dfac10c6c9d2f2ab987aba06a707692d4d75412ded90a09d"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9lfp.json",
+          "bytes": 11846,
+          "sha256": "0b185bb5dc661483956a0cb694d94f02a2d80963f89be4e9f6d3299748ea8132"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9lrf.json",
+          "bytes": 13403,
+          "sha256": "3b83789d1c44156ee5c4c320efe60b2babe2436e31587ba39d281b7ddac50a67"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9mic.json",
+          "bytes": 21370,
+          "sha256": "e415b0b8e77388819b32e28d5aa229bc1c83034dea33518b1d63702d3fbce4ee"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9mif.json",
+          "bytes": 21496,
+          "sha256": "6fb7d07a07fdd5b44e2dcc04e506b8a3a703d1b3f7d07ca6e4b03f91b5507e43"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9mj3.json",
+          "bytes": 21706,
+          "sha256": "d53a1fbfb11ec0134cb9fcfe297b221f3b12ecadb54bcd5e10e4467fe5e03553"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9ml8.json",
+          "bytes": 14519,
+          "sha256": "da35e180ef216f40aba586cadd29cde30edfc3f474e101ff52e035a90384e0c2"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9mns.json",
+          "bytes": 16409,
+          "sha256": "50a5f9b2e7e907083863281abd488b494727d17b6bfe655f9db31a595f7b1134"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9mnu.json",
+          "bytes": 16487,
+          "sha256": "3dd5d713f42deb3616240f46947f187724c5ed254f940704893af48bbcef795d"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9myl.json",
+          "bytes": 12983,
+          "sha256": "7c1bc60f626ac6911136575b7d8341a9200d795e401f4b250a33962cfca05313"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9nhv.json",
+          "bytes": 19930,
+          "sha256": "a5cc0c4b9ba171b6a2b4777112029dc27f756841d1ee7985de83f5678a3366f4"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9niw.json",
+          "bytes": 12206,
+          "sha256": "a656defb5748bafddc333496c5e819710f03a7821e2676b4101a9316e99b6421"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9niy.json",
+          "bytes": 19993,
+          "sha256": "7fa205d638e5cc1d54caf5140fc68fbf6c00c5d8ceeffca55916c1657f5dba9d"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9npg.json",
+          "bytes": 20358,
+          "sha256": "a2a09f650820919f2fe4bbe61ba33d196971f45b2cb21a104b922d114c3caa20"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9o18.json",
+          "bytes": 20020,
+          "sha256": "b94007d4fc4c6a90b94dddc19e23eac715777bbac9e408075592414834e370f6"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9o8o.json",
+          "bytes": 12191,
+          "sha256": "bf9ef446bb3fd2821d9ecf0fe34420234c90e49d82c9c868bd3d7b7478494e34"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9oao.json",
+          "bytes": 13594,
+          "sha256": "0aa550f61762a14386241fc41220d87c3d895bc3b8269e6aa7ffdd94980eac9f"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9oap.json",
+          "bytes": 13541,
+          "sha256": "4c0c3febe0d6ed5e9e94905217006e21360002f54bce8ea5632b7159644ecf66"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9oar.json",
+          "bytes": 13703,
+          "sha256": "529c4988df3a947dfd58dde1ec2e92c3f7c9ffe0b7dbea8277c0a73787d5786f"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9oj4.json",
+          "bytes": 16674,
+          "sha256": "bcb8b313f852ff2ab17fddcffba146605536672edc3b8686cdea76d51c5865a9"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9osx.json",
+          "bytes": 14530,
+          "sha256": "f5c79ce99907564cb7623845660414ed84f93d8b1b6c40ac090204395fe74544"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9piu.json",
+          "bytes": 12146,
+          "sha256": "06630929605a1a54113836e5ded68e7134acdd76985f0aa9a66eed21878398ba"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9piw.json",
+          "bytes": 12147,
+          "sha256": "313c74b072a8bb6bc82ff14835f0b2e1b97284fc08b7b2366293944ce34f6ca5"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9pmt.json",
+          "bytes": 16683,
+          "sha256": "4f925494f1a800cfacab0944017dadf23aa14dda3938e07ffbf99418c6d6dee7"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9pru.json",
+          "bytes": 14354,
+          "sha256": "91c7b89f5c02f6fcd4e25ff867836fec8c5462dacac8eb50ae2ad5e728290cc8"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9pso.json",
+          "bytes": 24698,
+          "sha256": "7fbd451467041f936e636b5c380c747b156fa28737446def8ccdd3b8b16b4ddf"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9puo.json",
+          "bytes": 25258,
+          "sha256": "785c1f572c8b39b82fa4bf0beafb56c32b95d71dac470a04ad5fe7e8a8a35856"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9pzi.json",
+          "bytes": 17102,
+          "sha256": "e7f3e995e56c5234de59382c2533a58fcfe7af3545a4b52647e2c12a74fbbf57"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9q5t.json",
+          "bytes": 13285,
+          "sha256": "331559e44db6060317ef7e2fbf22518552f0fea7773aaf06a4d7605cc6d5b787"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9q68.json",
+          "bytes": 13352,
+          "sha256": "abf8bdf7516684df5fc636bbc19c64337c448caa7c0d0bedd8e8c010551be13e"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9qt3.json",
+          "bytes": 11835,
+          "sha256": "5a02feb3e2ef282d7c122518a0d0c2236e751fce69a8363e58e9f830d7241a40"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9rwi.json",
+          "bytes": 12725,
+          "sha256": "c385dddad9adf53eb385ee4a23a74d175ffe35e3dbf2a4fb0e43a23431bdc426"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9s8w.json",
+          "bytes": 18265,
+          "sha256": "d33fa0dbd5b37051f6f55102f4d2b3eed273016989234a85b5a3a18676221ed8"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9sat.json",
+          "bytes": 17037,
+          "sha256": "11bd5f454f66f8c5bc8e687ee37d06b35547a1df95259a7b77aade68d1f22082"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9sg2.json",
+          "bytes": 15258,
+          "sha256": "c29a1dad4ecb76f91c846c8b2611426a8d57e716a3464da39343c3acb189caa6"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9shd.json",
+          "bytes": 12042,
+          "sha256": "0a4771cb8ce6645e15fd85c0c4a9664b96536b172de4e1fc362dcded92011de4"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9ssm.json",
+          "bytes": 15281,
+          "sha256": "0ee67452ca71adbca509a31dbae38d7d98cc76d93c8c4c2934fc2cd6a344b4c2"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9tuw.json",
+          "bytes": 14232,
+          "sha256": "ee598890e23dbe567a7af62512dc51d4f25e68f99abacd782889a3a22ed96e63"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9tux.json",
+          "bytes": 11438,
+          "sha256": "6bc7244691f63461c933e0cc012d39ab4c9b4062fdd6132fc605fb0fb8deeed6"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9tvr.json",
+          "bytes": 12408,
+          "sha256": "67a84280509234d5128f5b3a82522a3be55d05ac8fea081b26e7cd5c06845b7e"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9tvt.json",
+          "bytes": 20468,
+          "sha256": "4b4c8c43af0107db62146616456d11a34d64245d3ef5dc51e73fb65b4943b077"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9tvz.json",
+          "bytes": 14663,
+          "sha256": "1cfd764f8c854a13b80137ff6030b49eb81b43e5240bfeab2a7500314fc06044"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9tw7.json",
+          "bytes": 14617,
+          "sha256": "bfccbc4505761b50cd6d3c4a65e9b63039febc3d0e7556e12edfd49d763f36b7"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9udq.json",
+          "bytes": 12182,
+          "sha256": "db71cb310732f0d1285cf6d41151bb6ce4c34ac20d363f43ab6ae0a65930f362"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9uk5.json",
+          "bytes": 14307,
+          "sha256": "cad91e1f12de3322105ab3e20968af00e5c1a1f574e2fa2d2ba21db55ee993e9"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9utf.json",
+          "bytes": 12684,
+          "sha256": "98324a3ebcf68b25744f6163f23fe069bed89d2f50f4f49c390606c9e95b5817"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9uza.json",
+          "bytes": 14691,
+          "sha256": "c65414d99a9bd4286194a5f8ced4ed58af4e0c1f77f7b3075b18fc12c1119544"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9uzb.json",
+          "bytes": 14559,
+          "sha256": "12e1da66fc9197973ab928c68d44553744e0c86b25856bdac10f9ad02ef5b68b"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9uzc.json",
+          "bytes": 14935,
+          "sha256": "868218c62cb1a23e2fecfbdff90a604e0dec64ddd639489aab428935298e7394"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9uzd.json",
+          "bytes": 14967,
+          "sha256": "7e13ea0ac23219b178882024a390b40dc555a39d49317f4db836888437a41ceb"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9uze.json",
+          "bytes": 14938,
+          "sha256": "9b61a26286413d4909bdbf85b1bf62b8b8bd6d4627bd54a6a3f20506afbcbd30"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9uzf.json",
+          "bytes": 14664,
+          "sha256": "9f010646b7dd8517de31fe57bee24f4e61fdec45a4232424b88e046f86526e89"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9uzg.json",
+          "bytes": 15053,
+          "sha256": "5613621af4a435adebb474388afcc3451818db4de56ed499e6c39c6b7be0b618"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9uzh.json",
+          "bytes": 14995,
+          "sha256": "e2c7f6d25f134f68b2a8ff649425d4319db00cfb62a918efa1608c1b65004ecf"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9uzi.json",
+          "bytes": 15048,
+          "sha256": "8bff7c91c6a8663af85a8fa33c2a53a878d2fb4acce7303ea75d4e98dc1f9627"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9vdy.json",
+          "bytes": 14827,
+          "sha256": "fb5e3853465d3cd22fb3470570b4929ea0c8f633225c7a7e58acebd25b0303f4"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9vdz.json",
+          "bytes": 15102,
+          "sha256": "91e633c54e2d2f4c0c432034b67b85a52dcebd7d4b3b52a566fb7f2b3fb2a3df"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9ve0.json",
+          "bytes": 15060,
+          "sha256": "347a43e5bbaaa0dc7856a0b8b3bc68f9958a985213af31cb650dd897d8f7bf38"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9vhz.json",
+          "bytes": 15156,
+          "sha256": "0a7ad755ce7941fde554e490351c11edbc24f38536783a77fb3891573e8a3f53"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9vl2.json",
+          "bytes": 14401,
+          "sha256": "9c1d05e100cdaac3a51cfff480a111a40708c2c012996d4584036abe0e342ad0"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9vnp.json",
+          "bytes": 23072,
+          "sha256": "aabd8bf1a3523e17cbe9c608340265d3442c3f32991cf626f9a602cc37b40e0c"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9vp0.json",
+          "bytes": 14394,
+          "sha256": "0e0517c0c233b71fe5c22bc05e192b7c149c08a75ae8ac9b42ea98f222b2284a"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9wfx.json",
+          "bytes": 12156,
+          "sha256": "4b30526f721eaa800c08fc19315d5ae08bf9b4191700d531458a3b76bb5db204"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9xar.json",
+          "bytes": 16351,
+          "sha256": "f4b650a72c91a0d7d90decebe58210cf5545d1b008c461250c1c48e713cffbf8"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9xaw.json",
+          "bytes": 16361,
+          "sha256": "988d2dab6b6092c87b3f13cb4a5c7b87b4cc0804bdb4dcc2de349719b6085b9e"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9xf9.json",
+          "bytes": 17303,
+          "sha256": "0dc479734c617dd03ccbeca64ce90464a0f557348529366081c765dc226a968f"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9xsx.json",
+          "bytes": 11902,
+          "sha256": "dc350e6904369261016bcda73f2266acd5ad59dfc5df96020bec52bd5639c6e0"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9xth.json",
+          "bytes": 11870,
+          "sha256": "e825747369696339992723df3cc1d1f4551cd6203db8919532d370831ef84677"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9xyb.json",
+          "bytes": 16988,
+          "sha256": "e57429bbba515af258439276aa2385a543542196fe4a6839d253cb04c1a1d447"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9y0e.json",
+          "bytes": 19174,
+          "sha256": "bdbf4f2119af1138bdcfa618361e0d7450e6a9c353d085b17097c5480a0ffb6c"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9y3x.json",
+          "bytes": 17066,
+          "sha256": "9cd0ee21789128f0e074b804f74b84eb41dc55d728c839c551c7e3560fbe883d"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9y41.json",
+          "bytes": 16440,
+          "sha256": "e77c700db23e636eb3d7cf46043a70baba77a976a615d7f36d178fe88e04c8da"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9ybg.json",
+          "bytes": 11965,
+          "sha256": "f0b2cbf9e4ee14ff2da406d9b5723fbdb331c21b577cd09c7de1577b9b451376"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9ybh.json",
+          "bytes": 13630,
+          "sha256": "db7ee6ab4a87bbe992538094d4a7df8596c55f3d4989dec2c3f642565871fba2"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9yxw.json",
+          "bytes": 14072,
+          "sha256": "bd488f4e58ea551dbcfed9c0c4fb4d088b51c649c9331e7e6c31e8d3126fb297"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9z9f.json",
+          "bytes": 15663,
+          "sha256": "c9d16b497eec9311898ab956238ce5ac15a558737b191f6ee1c9c91618c3561a"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9zbw.json",
+          "bytes": 21753,
+          "sha256": "e629506a372e9e49eb8ee98e4085ec177cbdb9708a133a5f42e01c5b2caddd2d"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9zbx.json",
+          "bytes": 21747,
+          "sha256": "063b06129c53f4f63de3bb6b9e8c542d98a633f8466a770afad4eba37c78592b"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9zby.json",
+          "bytes": 21679,
+          "sha256": "2e8e9018ddc7736cecbb9379ab7076d6a1dec0d28ea6ff1b1c603c8a4c2744bd"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9zdu.json",
+          "bytes": 18651,
+          "sha256": "1fc9a7406bf3bcfb1034d083c5754b4badb5b3cc5ce7ea4692f66db1d525dab6"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9zmq.json",
+          "bytes": 14086,
+          "sha256": "45db3f0f6b3c8ea2279f0fa8883cf778aad25e7f5b4f79a274bdd399b7c88bb6"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9zrm.json",
+          "bytes": 16957,
+          "sha256": "a3d7974b93a5ff95ab982564a1822a19c75608ae0340faf998353ec6d8758abf"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9zrn.json",
+          "bytes": 16796,
+          "sha256": "40dafb220b07a3801e0d9eb7efdf423d5b5d4ccdc083875e942a89c10000bdb5"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9zro.json",
+          "bytes": 16957,
+          "sha256": "7789d675b0dc92628d5a9ccabefe7cf6800233456f1f3798ea9b5c61977f3656"
+        },
+        {
+          "path": "data\\raw\\sabdab_temporal\\rcsb_entries\\9zrp.json",
+          "bytes": 16943,
+          "sha256": "6c2607344ab9df90bcbd39ac79c03e6845891febaad4d6b28a8e144fea4dc6ba"
+        }
+      ]
+    }
+  ],
+  "official_citations": [
+    {
+      "title": "SAbDab2: About, terminology and data downloads",
+      "url": "https://sabdab.opig.stats.ox.ac.uk/about"
+    },
+    {
+      "title": "SAbDab: the structural antibody database",
+      "doi": "10.1093/nar/gkt1043",
+      "url": "https://doi.org/10.1093/nar/gkt1043"
+    },
+    {
+      "title": "RCSB PDB Data API documentation",
+      "url": "https://data.rcsb.org/"
+    }
+  ],
+  "candidate_cohort": {
+    "path": "results\\sabdab_temporal_candidates.json",
+    "bytes": 354973,
+    "sha256": "48ea8f2f94e49ad0e312f0728351c9e7fb9d9d3b8c06756595b9e3d0c3e27b7a"
+  },
+  "candidate_counts": {
+    "all_summary_rows": 22550,
+    "summary_quality_eligible_rows": 277,
+    "official_all_cdr_resolved_rows": 259,
+    "official_all_cdr_resolved_unique_pdbs": 164,
+    "released_after_cutoff_rows": 228,
+    "one_per_pdb": 146,
+    "selected_complexes": 146
+  },
+  "numbering_findings": {
+    "current_official_numbering": "IMGT",
+    "current_official_structure_format": "mmCIF",
+    "antibody_residue_mapping": "auth_asym_id is the official logical chain ID; auth_seq_id and pdbx_PDB_ins_code give IMGT variable-domain residue keys; label_seq_id preserves polymer sequence order",
+    "pairing": "Use Hchain and Lchain from the same INSTANCE, verified against heavy_like_segment and light_like_segment sabdab_auth_asym_id. Never select chains independently by a COMPND description.",
+    "antigen": "Use the sole PROTEIN antigen_chain from the same INSTANCE, verified against antigen_bindings.",
+    "legacy_urls": "Legacy Chothia PDB endpoints redirect to the SAbDab2 frontend and do not return coordinate files."
+  },
+  "date_findings": {
+    "summary_date": "Initial PDB deposition date, as documented in the official About page",
+    "example_pdb": "8rmx",
+    "sabdab_deposition_date": "2024-01-09",
+    "sabdab_release_date": "2024-01-09",
+    "rcsb_deposition_date": "2024-01-09T00:00:00.000+00:00",
+    "rcsb_initial_release_date": "2025-03-12T00:00:00.000+00:00",
+    "policy": "All candidate temporal release dates use authoritative RCSB accession metadata; SAbDab release_date is not trusted."
+  },
+  "no_performance_selection": true,
+  "no_contact_or_epitope_count_selection": true,
+  "no_test_predictions": true,
+  "notes": [
+    "146 representatives from distinct PDB accessions survive the fixed metadata policy; they include 128 canonical antibodies. All are RCSB-released in 2025\u20132026 and absent from the 1637 PDB accessions in AsEP.",
+    "A raw structure crop and detailed instance/numbering metadata for 8rmx were checked without computing contact labels.",
+    "Final geometry/SASA/Martin-numbering eligibility remains to be frozen before downstream evaluation. The metadata cohort must not be revised using contact counts or model outcomes.",
+    "Fresh temporal PDB accessions can share antigens, antibody sequences or homologs with old data; this is not a novel antigen family benchmark."
+  ]
+}

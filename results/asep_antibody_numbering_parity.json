@@ -1,0 +1,3717 @@
+{
+  "protocol": "Fixed random seed713 selects100 TRAIN complexes; ANARCII2.0.8 accuracy mode Martin numbering followed by official AbM ranges. No binding labels, task predictions or test complexes accessed.",
+  "source": {
+    "module_sha256": "9e3c78a1077263567537e729357801b68a700627e893a3c8406739bfbe77ff6e",
+    "surface_manifest_sha256": "513f407f19ae828f5a219a9ddecf1744b64e7dd5e19e214548ce6c208a4da4ad"
+  },
+  "seconds": 11.683504799999355,
+  "torch_threads": 2,
+  "complexes": 100,
+  "exact_matches": 98,
+  "rows": [
+    {
+      "id": "7dfp_0P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 58,
+      "original_cdr_nodes": 58,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "7rfp_1P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 58,
+      "original_cdr_nodes": 58,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "5x8m_0P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 60,
+      "original_cdr_nodes": 60,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "6cvk_1P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 62,
+      "original_cdr_nodes": 62,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "7chs_0P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 54,
+      "original_cdr_nodes": 54,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "7str_0P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 61,
+      "original_cdr_nodes": 61,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "6cm3_0P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 68,
+      "original_cdr_nodes": 68,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "5uqy_2P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 63,
+      "original_cdr_nodes": 63,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "7k9k_0P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 58,
+      "original_cdr_nodes": 58,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "7su1_0P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 57,
+      "original_cdr_nodes": 57,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "7m3i_1P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 61,
+      "original_cdr_nodes": 61,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "4hcr_1P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 67,
+      "original_cdr_nodes": 67,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "7mzl_0P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 57,
+      "original_cdr_nodes": 57,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "7te1_1P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 57,
+      "original_cdr_nodes": 57,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "5grj_0P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 62,
+      "original_cdr_nodes": 62,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "7si0_0P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 63,
+      "original_cdr_nodes": 63,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "4k94_0P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 56,
+      "original_cdr_nodes": 56,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "7x1m_1P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 55,
+      "original_cdr_nodes": 55,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "7m42_0P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 65,
+      "original_cdr_nodes": 65,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "6xy2_0P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 63,
+      "original_cdr_nodes": 63,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "7lok_0P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 68,
+      "original_cdr_nodes": 68,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "7rxd_0P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 66,
+      "original_cdr_nodes": 66,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "1j1x_0P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 51,
+      "original_cdr_nodes": 51,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "5c0n_1P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 66,
+      "original_cdr_nodes": 66,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "5uem_0P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 69,
+      "original_cdr_nodes": 69,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "5uhy_1P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 54,
+      "original_cdr_nodes": 54,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "7lkh_0P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 58,
+      "original_cdr_nodes": 58,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "6h3u_0P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 60,
+      "original_cdr_nodes": 60,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "7nxa_1P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 57,
+      "original_cdr_nodes": 57,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "7qez_1P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 62,
+      "original_cdr_nodes": 62,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "6wtu_0P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 63,
+      "original_cdr_nodes": 63,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "5czx_1P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 57,
+      "original_cdr_nodes": 57,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "7a0w_0P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 58,
+      "original_cdr_nodes": 58,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "4ki5_1P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 60,
+      "original_cdr_nodes": 60,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "7e7y_1P",
+      "exact_match": false,
+      "predicted_cdr_nodes": 67,
+      "original_cdr_nodes": 66,
+      "mismatch_full_sequence_indices": [
+        104
+      ]
+    },
+    {
+      "id": "6h5n_0P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 59,
+      "original_cdr_nodes": 59,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "5sy8_0P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 72,
+      "original_cdr_nodes": 72,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "4rrp_4P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 57,
+      "original_cdr_nodes": 57,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "7qtj_0P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 63,
+      "original_cdr_nodes": 63,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "3fb8_0P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 56,
+      "original_cdr_nodes": 56,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "5w1k_3P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 65,
+      "original_cdr_nodes": 65,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "7q9j_0P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 62,
+      "original_cdr_nodes": 62,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "6ol6_0P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 60,
+      "original_cdr_nodes": 60,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "7fcp_1P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 58,
+      "original_cdr_nodes": 58,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "7a3u_0P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 70,
+      "original_cdr_nodes": 70,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "7kfy_0P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 58,
+      "original_cdr_nodes": 58,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "7b3o_0P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 55,
+      "original_cdr_nodes": 55,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "5uoe_3P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 57,
+      "original_cdr_nodes": 57,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "6ur5_1P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 73,
+      "original_cdr_nodes": 73,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "1xgr_0P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 51,
+      "original_cdr_nodes": 51,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "7bz5_0P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 54,
+      "original_cdr_nodes": 54,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "6iap_1P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 58,
+      "original_cdr_nodes": 58,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "6ktr_1P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 61,
+      "original_cdr_nodes": 61,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "3g6j_1P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 61,
+      "original_cdr_nodes": 61,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "6ddr_0P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 55,
+      "original_cdr_nodes": 55,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "7tp3_0P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 66,
+      "original_cdr_nodes": 66,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "6wzl_1P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 64,
+      "original_cdr_nodes": 64,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "3qwo_0P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 57,
+      "original_cdr_nodes": 57,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "2dqi_0P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 51,
+      "original_cdr_nodes": 51,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "6glx_0P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 64,
+      "original_cdr_nodes": 64,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "7tca_0P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 68,
+      "original_cdr_nodes": 68,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "3bsz_1P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 60,
+      "original_cdr_nodes": 60,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "7r6w_1P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 73,
+      "original_cdr_nodes": 73,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "2dqe_0P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 51,
+      "original_cdr_nodes": 51,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "7cwo_0P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 57,
+      "original_cdr_nodes": 57,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "7nd0_0P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 59,
+      "original_cdr_nodes": 59,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "7s5q_0P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 62,
+      "original_cdr_nodes": 62,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "7kf1_1P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 63,
+      "original_cdr_nodes": 63,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "4xnm_0P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 61,
+      "original_cdr_nodes": 61,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "3c09_1P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 58,
+      "original_cdr_nodes": 58,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "1nmc_0P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 60,
+      "original_cdr_nodes": 60,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "6xpr_1P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 65,
+      "original_cdr_nodes": 65,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "6ot0_0P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 66,
+      "original_cdr_nodes": 66,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "7keo_1P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 62,
+      "original_cdr_nodes": 62,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "5njd_3P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 58,
+      "original_cdr_nodes": 58,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "6uda_0P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 59,
+      "original_cdr_nodes": 59,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "7d0b_0P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 71,
+      "original_cdr_nodes": 71,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "5xhv_1P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 58,
+      "original_cdr_nodes": 58,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "6uig_1P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 62,
+      "original_cdr_nodes": 62,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "2dqg_0P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 51,
+      "original_cdr_nodes": 51,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "3lzf_0P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 70,
+      "original_cdr_nodes": 70,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "4lqf_0P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 61,
+      "original_cdr_nodes": 61,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "6ii9_2P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 64,
+      "original_cdr_nodes": 64,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "1e6j_0P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 56,
+      "original_cdr_nodes": 56,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "1ezv_0P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 60,
+      "original_cdr_nodes": 60,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "7s5q_1P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 67,
+      "original_cdr_nodes": 67,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "4lsu_0P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 53,
+      "original_cdr_nodes": 53,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "6q23_0P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 69,
+      "original_cdr_nodes": 69,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "4s1s_0P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 57,
+      "original_cdr_nodes": 57,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "6vyv_0P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 58,
+      "original_cdr_nodes": 58,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "4ffw_1P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 54,
+      "original_cdr_nodes": 54,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "4yjz_0P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 70,
+      "original_cdr_nodes": 70,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "6al1_0P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 56,
+      "original_cdr_nodes": 56,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "5mo9_0P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 59,
+      "original_cdr_nodes": 59,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "7jv2_0P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 62,
+      "original_cdr_nodes": 62,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "6hhc_0P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 58,
+      "original_cdr_nodes": 58,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "5dmi_0P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 60,
+      "original_cdr_nodes": 60,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "5dfv_0P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 62,
+      "original_cdr_nodes": 62,
+      "mismatch_full_sequence_indices": []
+    },
+    {
+      "id": "5th9_2P",
+      "exact_match": false,
+      "predicted_cdr_nodes": 52,
+      "original_cdr_nodes": 53,
+      "mismatch_full_sequence_indices": [
+        103
+      ]
+    },
+    {
+      "id": "7lfb_0P",
+      "exact_match": true,
+      "predicted_cdr_nodes": 59,
+      "original_cdr_nodes": 59,
+      "mismatch_full_sequence_indices": []
+    }
+  ],
+  "authoritative_imgt_example_conversion": {
+    "heavy": [
+      {
+        "domain_sequence_index": 0,
+        "imgt_key": [
+          1,
+          ""
+        ],
+        "martin_key": [
+          1,
+          ""
+        ],
+        "amino_acid": "Q",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 1,
+        "imgt_key": [
+          2,
+          ""
+        ],
+        "martin_key": [
+          2,
+          ""
+        ],
+        "amino_acid": "I",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 2,
+        "imgt_key": [
+          3,
+          ""
+        ],
+        "martin_key": [
+          3,
+          ""
+        ],
+        "amino_acid": "T",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 3,
+        "imgt_key": [
+          4,
+          ""
+        ],
+        "martin_key": [
+          4,
+          ""
+        ],
+        "amino_acid": "L",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 4,
+        "imgt_key": [
+          5,
+          ""
+        ],
+        "martin_key": [
+          5,
+          ""
+        ],
+        "amino_acid": "K",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 5,
+        "imgt_key": [
+          6,
+          ""
+        ],
+        "martin_key": [
+          6,
+          ""
+        ],
+        "amino_acid": "E",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 6,
+        "imgt_key": [
+          7,
+          ""
+        ],
+        "martin_key": [
+          7,
+          ""
+        ],
+        "amino_acid": "S",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 7,
+        "imgt_key": [
+          8,
+          ""
+        ],
+        "martin_key": [
+          8,
+          ""
+        ],
+        "amino_acid": "G",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 8,
+        "imgt_key": [
+          9,
+          ""
+        ],
+        "martin_key": [
+          9,
+          ""
+        ],
+        "amino_acid": "P",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 9,
+        "imgt_key": [
+          11,
+          ""
+        ],
+        "martin_key": [
+          10,
+          ""
+        ],
+        "amino_acid": "T",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 10,
+        "imgt_key": [
+          12,
+          ""
+        ],
+        "martin_key": [
+          11,
+          ""
+        ],
+        "amino_acid": "L",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 11,
+        "imgt_key": [
+          13,
+          ""
+        ],
+        "martin_key": [
+          12,
+          ""
+        ],
+        "amino_acid": "V",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 12,
+        "imgt_key": [
+          14,
+          ""
+        ],
+        "martin_key": [
+          13,
+          ""
+        ],
+        "amino_acid": "K",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 13,
+        "imgt_key": [
+          15,
+          ""
+        ],
+        "martin_key": [
+          14,
+          ""
+        ],
+        "amino_acid": "P",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 14,
+        "imgt_key": [
+          16,
+          ""
+        ],
+        "martin_key": [
+          15,
+          ""
+        ],
+        "amino_acid": "T",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 15,
+        "imgt_key": [
+          17,
+          ""
+        ],
+        "martin_key": [
+          16,
+          ""
+        ],
+        "amino_acid": "Q",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 16,
+        "imgt_key": [
+          18,
+          ""
+        ],
+        "martin_key": [
+          17,
+          ""
+        ],
+        "amino_acid": "T",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 17,
+        "imgt_key": [
+          19,
+          ""
+        ],
+        "martin_key": [
+          18,
+          ""
+        ],
+        "amino_acid": "L",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 18,
+        "imgt_key": [
+          20,
+          ""
+        ],
+        "martin_key": [
+          19,
+          ""
+        ],
+        "amino_acid": "T",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 19,
+        "imgt_key": [
+          21,
+          ""
+        ],
+        "martin_key": [
+          20,
+          ""
+        ],
+        "amino_acid": "L",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 20,
+        "imgt_key": [
+          22,
+          ""
+        ],
+        "martin_key": [
+          21,
+          ""
+        ],
+        "amino_acid": "T",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 21,
+        "imgt_key": [
+          23,
+          ""
+        ],
+        "martin_key": [
+          22,
+          ""
+        ],
+        "amino_acid": "C",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 22,
+        "imgt_key": [
+          24,
+          ""
+        ],
+        "martin_key": [
+          23,
+          ""
+        ],
+        "amino_acid": "T",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 23,
+        "imgt_key": [
+          25,
+          ""
+        ],
+        "martin_key": [
+          24,
+          ""
+        ],
+        "amino_acid": "F",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 24,
+        "imgt_key": [
+          26,
+          ""
+        ],
+        "martin_key": [
+          25,
+          ""
+        ],
+        "amino_acid": "S",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 25,
+        "imgt_key": [
+          27,
+          ""
+        ],
+        "martin_key": [
+          26,
+          ""
+        ],
+        "amino_acid": "G",
+        "is_abm_cdr": true
+      },
+      {
+        "domain_sequence_index": 26,
+        "imgt_key": [
+          28,
+          ""
+        ],
+        "martin_key": [
+          27,
+          ""
+        ],
+        "amino_acid": "F",
+        "is_abm_cdr": true
+      },
+      {
+        "domain_sequence_index": 27,
+        "imgt_key": [
+          29,
+          ""
+        ],
+        "martin_key": [
+          28,
+          ""
+        ],
+        "amino_acid": "S",
+        "is_abm_cdr": true
+      },
+      {
+        "domain_sequence_index": 28,
+        "imgt_key": [
+          30,
+          ""
+        ],
+        "martin_key": [
+          29,
+          ""
+        ],
+        "amino_acid": "L",
+        "is_abm_cdr": true
+      },
+      {
+        "domain_sequence_index": 29,
+        "imgt_key": [
+          31,
+          ""
+        ],
+        "martin_key": [
+          30,
+          ""
+        ],
+        "amino_acid": "D",
+        "is_abm_cdr": true
+      },
+      {
+        "domain_sequence_index": 30,
+        "imgt_key": [
+          34,
+          ""
+        ],
+        "martin_key": [
+          31,
+          ""
+        ],
+        "amino_acid": "T",
+        "is_abm_cdr": true
+      },
+      {
+        "domain_sequence_index": 31,
+        "imgt_key": [
+          35,
+          ""
+        ],
+        "martin_key": [
+          31,
+          "A"
+        ],
+        "amino_acid": "S",
+        "is_abm_cdr": true
+      },
+      {
+        "domain_sequence_index": 32,
+        "imgt_key": [
+          36,
+          ""
+        ],
+        "martin_key": [
+          31,
+          "B"
+        ],
+        "amino_acid": "G",
+        "is_abm_cdr": true
+      },
+      {
+        "domain_sequence_index": 33,
+        "imgt_key": [
+          37,
+          ""
+        ],
+        "martin_key": [
+          32,
+          ""
+        ],
+        "amino_acid": "V",
+        "is_abm_cdr": true
+      },
+      {
+        "domain_sequence_index": 34,
+        "imgt_key": [
+          38,
+          ""
+        ],
+        "martin_key": [
+          33,
+          ""
+        ],
+        "amino_acid": "S",
+        "is_abm_cdr": true
+      },
+      {
+        "domain_sequence_index": 35,
+        "imgt_key": [
+          39,
+          ""
+        ],
+        "martin_key": [
+          34,
+          ""
+        ],
+        "amino_acid": "V",
+        "is_abm_cdr": true
+      },
+      {
+        "domain_sequence_index": 36,
+        "imgt_key": [
+          40,
+          ""
+        ],
+        "martin_key": [
+          35,
+          ""
+        ],
+        "amino_acid": "G",
+        "is_abm_cdr": true
+      },
+      {
+        "domain_sequence_index": 37,
+        "imgt_key": [
+          41,
+          ""
+        ],
+        "martin_key": [
+          36,
+          ""
+        ],
+        "amino_acid": "W",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 38,
+        "imgt_key": [
+          42,
+          ""
+        ],
+        "martin_key": [
+          37,
+          ""
+        ],
+        "amino_acid": "I",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 39,
+        "imgt_key": [
+          43,
+          ""
+        ],
+        "martin_key": [
+          38,
+          ""
+        ],
+        "amino_acid": "R",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 40,
+        "imgt_key": [
+          44,
+          ""
+        ],
+        "martin_key": [
+          39,
+          ""
+        ],
+        "amino_acid": "Q",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 41,
+        "imgt_key": [
+          45,
+          ""
+        ],
+        "martin_key": [
+          40,
+          ""
+        ],
+        "amino_acid": "P",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 42,
+        "imgt_key": [
+          46,
+          ""
+        ],
+        "martin_key": [
+          41,
+          ""
+        ],
+        "amino_acid": "P",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 43,
+        "imgt_key": [
+          47,
+          ""
+        ],
+        "martin_key": [
+          42,
+          ""
+        ],
+        "amino_acid": "G",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 44,
+        "imgt_key": [
+          48,
+          ""
+        ],
+        "martin_key": [
+          43,
+          ""
+        ],
+        "amino_acid": "K",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 45,
+        "imgt_key": [
+          49,
+          ""
+        ],
+        "martin_key": [
+          44,
+          ""
+        ],
+        "amino_acid": "A",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 46,
+        "imgt_key": [
+          50,
+          ""
+        ],
+        "martin_key": [
+          45,
+          ""
+        ],
+        "amino_acid": "L",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 47,
+        "imgt_key": [
+          51,
+          ""
+        ],
+        "martin_key": [
+          46,
+          ""
+        ],
+        "amino_acid": "E",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 48,
+        "imgt_key": [
+          52,
+          ""
+        ],
+        "martin_key": [
+          47,
+          ""
+        ],
+        "amino_acid": "W",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 49,
+        "imgt_key": [
+          53,
+          ""
+        ],
+        "martin_key": [
+          48,
+          ""
+        ],
+        "amino_acid": "L",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 50,
+        "imgt_key": [
+          54,
+          ""
+        ],
+        "martin_key": [
+          49,
+          ""
+        ],
+        "amino_acid": "A",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 51,
+        "imgt_key": [
+          55,
+          ""
+        ],
+        "martin_key": [
+          50,
+          ""
+        ],
+        "amino_acid": "L",
+        "is_abm_cdr": true
+      },
+      {
+        "domain_sequence_index": 52,
+        "imgt_key": [
+          56,
+          ""
+        ],
+        "martin_key": [
+          51,
+          ""
+        ],
+        "amino_acid": "I",
+        "is_abm_cdr": true
+      },
+      {
+        "domain_sequence_index": 53,
+        "imgt_key": [
+          57,
+          ""
+        ],
+        "martin_key": [
+          52,
+          ""
+        ],
+        "amino_acid": "F",
+        "is_abm_cdr": true
+      },
+      {
+        "domain_sequence_index": 54,
+        "imgt_key": [
+          58,
+          ""
+        ],
+        "martin_key": [
+          53,
+          ""
+        ],
+        "amino_acid": "W",
+        "is_abm_cdr": true
+      },
+      {
+        "domain_sequence_index": 55,
+        "imgt_key": [
+          59,
+          ""
+        ],
+        "martin_key": [
+          54,
+          ""
+        ],
+        "amino_acid": "D",
+        "is_abm_cdr": true
+      },
+      {
+        "domain_sequence_index": 56,
+        "imgt_key": [
+          63,
+          ""
+        ],
+        "martin_key": [
+          55,
+          ""
+        ],
+        "amino_acid": "D",
+        "is_abm_cdr": true
+      },
+      {
+        "domain_sequence_index": 57,
+        "imgt_key": [
+          64,
+          ""
+        ],
+        "martin_key": [
+          56,
+          ""
+        ],
+        "amino_acid": "D",
+        "is_abm_cdr": true
+      },
+      {
+        "domain_sequence_index": 58,
+        "imgt_key": [
+          65,
+          ""
+        ],
+        "martin_key": [
+          57,
+          ""
+        ],
+        "amino_acid": "K",
+        "is_abm_cdr": true
+      },
+      {
+        "domain_sequence_index": 59,
+        "imgt_key": [
+          66,
+          ""
+        ],
+        "martin_key": [
+          58,
+          ""
+        ],
+        "amino_acid": "R",
+        "is_abm_cdr": true
+      },
+      {
+        "domain_sequence_index": 60,
+        "imgt_key": [
+          67,
+          ""
+        ],
+        "martin_key": [
+          59,
+          ""
+        ],
+        "amino_acid": "Y",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 61,
+        "imgt_key": [
+          68,
+          ""
+        ],
+        "martin_key": [
+          60,
+          ""
+        ],
+        "amino_acid": "S",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 62,
+        "imgt_key": [
+          69,
+          ""
+        ],
+        "martin_key": [
+          61,
+          ""
+        ],
+        "amino_acid": "P",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 63,
+        "imgt_key": [
+          70,
+          ""
+        ],
+        "martin_key": [
+          62,
+          ""
+        ],
+        "amino_acid": "S",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 64,
+        "imgt_key": [
+          71,
+          ""
+        ],
+        "martin_key": [
+          63,
+          ""
+        ],
+        "amino_acid": "L",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 65,
+        "imgt_key": [
+          72,
+          ""
+        ],
+        "martin_key": [
+          64,
+          ""
+        ],
+        "amino_acid": "K",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 66,
+        "imgt_key": [
+          74,
+          ""
+        ],
+        "martin_key": [
+          65,
+          ""
+        ],
+        "amino_acid": "S",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 67,
+        "imgt_key": [
+          75,
+          ""
+        ],
+        "martin_key": [
+          66,
+          ""
+        ],
+        "amino_acid": "R",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 68,
+        "imgt_key": [
+          76,
+          ""
+        ],
+        "martin_key": [
+          67,
+          ""
+        ],
+        "amino_acid": "L",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 69,
+        "imgt_key": [
+          77,
+          ""
+        ],
+        "martin_key": [
+          68,
+          ""
+        ],
+        "amino_acid": "T",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 70,
+        "imgt_key": [
+          78,
+          ""
+        ],
+        "martin_key": [
+          69,
+          ""
+        ],
+        "amino_acid": "I",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 71,
+        "imgt_key": [
+          79,
+          ""
+        ],
+        "martin_key": [
+          70,
+          ""
+        ],
+        "amino_acid": "T",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 72,
+        "imgt_key": [
+          80,
+          ""
+        ],
+        "martin_key": [
+          71,
+          ""
+        ],
+        "amino_acid": "K",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 73,
+        "imgt_key": [
+          81,
+          ""
+        ],
+        "martin_key": [
+          72,
+          ""
+        ],
+        "amino_acid": "D",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 74,
+        "imgt_key": [
+          82,
+          ""
+        ],
+        "martin_key": [
+          72,
+          "A"
+        ],
+        "amino_acid": "T",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 75,
+        "imgt_key": [
+          83,
+          ""
+        ],
+        "martin_key": [
+          72,
+          "B"
+        ],
+        "amino_acid": "S",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 76,
+        "imgt_key": [
+          84,
+          ""
+        ],
+        "martin_key": [
+          72,
+          "C"
+        ],
+        "amino_acid": "K",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 77,
+        "imgt_key": [
+          85,
+          ""
+        ],
+        "martin_key": [
+          73,
+          ""
+        ],
+        "amino_acid": "N",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 78,
+        "imgt_key": [
+          86,
+          ""
+        ],
+        "martin_key": [
+          74,
+          ""
+        ],
+        "amino_acid": "Q",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 79,
+        "imgt_key": [
+          87,
+          ""
+        ],
+        "martin_key": [
+          75,
+          ""
+        ],
+        "amino_acid": "V",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 80,
+        "imgt_key": [
+          88,
+          ""
+        ],
+        "martin_key": [
+          76,
+          ""
+        ],
+        "amino_acid": "V",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 81,
+        "imgt_key": [
+          89,
+          ""
+        ],
+        "martin_key": [
+          77,
+          ""
+        ],
+        "amino_acid": "L",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 82,
+        "imgt_key": [
+          90,
+          ""
+        ],
+        "martin_key": [
+          78,
+          ""
+        ],
+        "amino_acid": "T",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 83,
+        "imgt_key": [
+          91,
+          ""
+        ],
+        "martin_key": [
+          79,
+          ""
+        ],
+        "amino_acid": "M",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 84,
+        "imgt_key": [
+          92,
+          ""
+        ],
+        "martin_key": [
+          80,
+          ""
+        ],
+        "amino_acid": "T",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 85,
+        "imgt_key": [
+          93,
+          ""
+        ],
+        "martin_key": [
+          81,
+          ""
+        ],
+        "amino_acid": "N",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 86,
+        "imgt_key": [
+          94,
+          ""
+        ],
+        "martin_key": [
+          82,
+          ""
+        ],
+        "amino_acid": "M",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 87,
+        "imgt_key": [
+          95,
+          ""
+        ],
+        "martin_key": [
+          83,
+          ""
+        ],
+        "amino_acid": "E",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 88,
+        "imgt_key": [
+          96,
+          ""
+        ],
+        "martin_key": [
+          84,
+          ""
+        ],
+        "amino_acid": "P",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 89,
+        "imgt_key": [
+          97,
+          ""
+        ],
+        "martin_key": [
+          85,
+          ""
+        ],
+        "amino_acid": "V",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 90,
+        "imgt_key": [
+          98,
+          ""
+        ],
+        "martin_key": [
+          86,
+          ""
+        ],
+        "amino_acid": "D",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 91,
+        "imgt_key": [
+          99,
+          ""
+        ],
+        "martin_key": [
+          87,
+          ""
+        ],
+        "amino_acid": "T",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 92,
+        "imgt_key": [
+          100,
+          ""
+        ],
+        "martin_key": [
+          88,
+          ""
+        ],
+        "amino_acid": "A",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 93,
+        "imgt_key": [
+          101,
+          ""
+        ],
+        "martin_key": [
+          89,
+          ""
+        ],
+        "amino_acid": "T",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 94,
+        "imgt_key": [
+          102,
+          ""
+        ],
+        "martin_key": [
+          90,
+          ""
+        ],
+        "amino_acid": "Y",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 95,
+        "imgt_key": [
+          103,
+          ""
+        ],
+        "martin_key": [
+          91,
+          ""
+        ],
+        "amino_acid": "Y",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 96,
+        "imgt_key": [
+          104,
+          ""
+        ],
+        "martin_key": [
+          92,
+          ""
+        ],
+        "amino_acid": "C",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 97,
+        "imgt_key": [
+          105,
+          ""
+        ],
+        "martin_key": [
+          93,
+          ""
+        ],
+        "amino_acid": "A",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 98,
+        "imgt_key": [
+          106,
+          ""
+        ],
+        "martin_key": [
+          94,
+          ""
+        ],
+        "amino_acid": "H",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 99,
+        "imgt_key": [
+          107,
+          ""
+        ],
+        "martin_key": [
+          95,
+          ""
+        ],
+        "amino_acid": "R",
+        "is_abm_cdr": true
+      },
+      {
+        "domain_sequence_index": 100,
+        "imgt_key": [
+          108,
+          ""
+        ],
+        "martin_key": [
+          96,
+          ""
+        ],
+        "amino_acid": "F",
+        "is_abm_cdr": true
+      },
+      {
+        "domain_sequence_index": 101,
+        "imgt_key": [
+          109,
+          ""
+        ],
+        "martin_key": [
+          97,
+          ""
+        ],
+        "amino_acid": "V",
+        "is_abm_cdr": true
+      },
+      {
+        "domain_sequence_index": 102,
+        "imgt_key": [
+          113,
+          ""
+        ],
+        "martin_key": [
+          98,
+          ""
+        ],
+        "amino_acid": "G",
+        "is_abm_cdr": true
+      },
+      {
+        "domain_sequence_index": 103,
+        "imgt_key": [
+          114,
+          ""
+        ],
+        "martin_key": [
+          99,
+          ""
+        ],
+        "amino_acid": "T",
+        "is_abm_cdr": true
+      },
+      {
+        "domain_sequence_index": 104,
+        "imgt_key": [
+          115,
+          ""
+        ],
+        "martin_key": [
+          100,
+          ""
+        ],
+        "amino_acid": "L",
+        "is_abm_cdr": true
+      },
+      {
+        "domain_sequence_index": 105,
+        "imgt_key": [
+          116,
+          ""
+        ],
+        "martin_key": [
+          101,
+          ""
+        ],
+        "amino_acid": "D",
+        "is_abm_cdr": true
+      },
+      {
+        "domain_sequence_index": 106,
+        "imgt_key": [
+          117,
+          ""
+        ],
+        "martin_key": [
+          102,
+          ""
+        ],
+        "amino_acid": "V",
+        "is_abm_cdr": true
+      },
+      {
+        "domain_sequence_index": 107,
+        "imgt_key": [
+          118,
+          ""
+        ],
+        "martin_key": [
+          103,
+          ""
+        ],
+        "amino_acid": "W",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 108,
+        "imgt_key": [
+          119,
+          ""
+        ],
+        "martin_key": [
+          104,
+          ""
+        ],
+        "amino_acid": "G",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 109,
+        "imgt_key": [
+          120,
+          ""
+        ],
+        "martin_key": [
+          105,
+          ""
+        ],
+        "amino_acid": "Q",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 110,
+        "imgt_key": [
+          121,
+          ""
+        ],
+        "martin_key": [
+          106,
+          ""
+        ],
+        "amino_acid": "G",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 111,
+        "imgt_key": [
+          122,
+          ""
+        ],
+        "martin_key": [
+          107,
+          ""
+        ],
+        "amino_acid": "T",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 112,
+        "imgt_key": [
+          123,
+          ""
+        ],
+        "martin_key": [
+          108,
+          ""
+        ],
+        "amino_acid": "T",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 113,
+        "imgt_key": [
+          124,
+          ""
+        ],
+        "martin_key": [
+          109,
+          ""
+        ],
+        "amino_acid": "V",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 114,
+        "imgt_key": [
+          125,
+          ""
+        ],
+        "martin_key": [
+          110,
+          ""
+        ],
+        "amino_acid": "T",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 115,
+        "imgt_key": [
+          126,
+          ""
+        ],
+        "martin_key": [
+          111,
+          ""
+        ],
+        "amino_acid": "V",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 116,
+        "imgt_key": [
+          127,
+          ""
+        ],
+        "martin_key": [
+          112,
+          ""
+        ],
+        "amino_acid": "S",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 117,
+        "imgt_key": [
+          128,
+          ""
+        ],
+        "martin_key": [
+          113,
+          ""
+        ],
+        "amino_acid": "S",
+        "is_abm_cdr": false
+      }
+    ],
+    "light": [
+      {
+        "domain_sequence_index": 0,
+        "imgt_key": [
+          1,
+          ""
+        ],
+        "martin_key": [
+          1,
+          ""
+        ],
+        "amino_acid": "D",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 1,
+        "imgt_key": [
+          2,
+          ""
+        ],
+        "martin_key": [
+          2,
+          ""
+        ],
+        "amino_acid": "I",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 2,
+        "imgt_key": [
+          3,
+          ""
+        ],
+        "martin_key": [
+          3,
+          ""
+        ],
+        "amino_acid": "V",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 3,
+        "imgt_key": [
+          4,
+          ""
+        ],
+        "martin_key": [
+          4,
+          ""
+        ],
+        "amino_acid": "M",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 4,
+        "imgt_key": [
+          5,
+          ""
+        ],
+        "martin_key": [
+          5,
+          ""
+        ],
+        "amino_acid": "T",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 5,
+        "imgt_key": [
+          6,
+          ""
+        ],
+        "martin_key": [
+          6,
+          ""
+        ],
+        "amino_acid": "Q",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 6,
+        "imgt_key": [
+          7,
+          ""
+        ],
+        "martin_key": [
+          7,
+          ""
+        ],
+        "amino_acid": "S",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 7,
+        "imgt_key": [
+          8,
+          ""
+        ],
+        "martin_key": [
+          8,
+          ""
+        ],
+        "amino_acid": "P",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 8,
+        "imgt_key": [
+          9,
+          ""
+        ],
+        "martin_key": [
+          9,
+          ""
+        ],
+        "amino_acid": "D",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 9,
+        "imgt_key": [
+          10,
+          ""
+        ],
+        "martin_key": [
+          10,
+          ""
+        ],
+        "amino_acid": "S",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 10,
+        "imgt_key": [
+          11,
+          ""
+        ],
+        "martin_key": [
+          11,
+          ""
+        ],
+        "amino_acid": "L",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 11,
+        "imgt_key": [
+          12,
+          ""
+        ],
+        "martin_key": [
+          12,
+          ""
+        ],
+        "amino_acid": "A",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 12,
+        "imgt_key": [
+          13,
+          ""
+        ],
+        "martin_key": [
+          13,
+          ""
+        ],
+        "amino_acid": "V",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 13,
+        "imgt_key": [
+          14,
+          ""
+        ],
+        "martin_key": [
+          14,
+          ""
+        ],
+        "amino_acid": "S",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 14,
+        "imgt_key": [
+          15,
+          ""
+        ],
+        "martin_key": [
+          15,
+          ""
+        ],
+        "amino_acid": "L",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 15,
+        "imgt_key": [
+          16,
+          ""
+        ],
+        "martin_key": [
+          16,
+          ""
+        ],
+        "amino_acid": "G",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 16,
+        "imgt_key": [
+          17,
+          ""
+        ],
+        "martin_key": [
+          17,
+          ""
+        ],
+        "amino_acid": "E",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 17,
+        "imgt_key": [
+          18,
+          ""
+        ],
+        "martin_key": [
+          18,
+          ""
+        ],
+        "amino_acid": "R",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 18,
+        "imgt_key": [
+          19,
+          ""
+        ],
+        "martin_key": [
+          19,
+          ""
+        ],
+        "amino_acid": "A",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 19,
+        "imgt_key": [
+          20,
+          ""
+        ],
+        "martin_key": [
+          20,
+          ""
+        ],
+        "amino_acid": "T",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 20,
+        "imgt_key": [
+          21,
+          ""
+        ],
+        "martin_key": [
+          21,
+          ""
+        ],
+        "amino_acid": "I",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 21,
+        "imgt_key": [
+          22,
+          ""
+        ],
+        "martin_key": [
+          22,
+          ""
+        ],
+        "amino_acid": "N",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 22,
+        "imgt_key": [
+          23,
+          ""
+        ],
+        "martin_key": [
+          23,
+          ""
+        ],
+        "amino_acid": "C",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 23,
+        "imgt_key": [
+          24,
+          ""
+        ],
+        "martin_key": [
+          24,
+          ""
+        ],
+        "amino_acid": "K",
+        "is_abm_cdr": true
+      },
+      {
+        "domain_sequence_index": 24,
+        "imgt_key": [
+          25,
+          ""
+        ],
+        "martin_key": [
+          25,
+          ""
+        ],
+        "amino_acid": "S",
+        "is_abm_cdr": true
+      },
+      {
+        "domain_sequence_index": 25,
+        "imgt_key": [
+          26,
+          ""
+        ],
+        "martin_key": [
+          26,
+          ""
+        ],
+        "amino_acid": "S",
+        "is_abm_cdr": true
+      },
+      {
+        "domain_sequence_index": 26,
+        "imgt_key": [
+          27,
+          ""
+        ],
+        "martin_key": [
+          27,
+          ""
+        ],
+        "amino_acid": "Q",
+        "is_abm_cdr": true
+      },
+      {
+        "domain_sequence_index": 27,
+        "imgt_key": [
+          28,
+          ""
+        ],
+        "martin_key": [
+          28,
+          ""
+        ],
+        "amino_acid": "S",
+        "is_abm_cdr": true
+      },
+      {
+        "domain_sequence_index": 28,
+        "imgt_key": [
+          29,
+          ""
+        ],
+        "martin_key": [
+          29,
+          ""
+        ],
+        "amino_acid": "V",
+        "is_abm_cdr": true
+      },
+      {
+        "domain_sequence_index": 29,
+        "imgt_key": [
+          30,
+          ""
+        ],
+        "martin_key": [
+          30,
+          ""
+        ],
+        "amino_acid": "L",
+        "is_abm_cdr": true
+      },
+      {
+        "domain_sequence_index": 30,
+        "imgt_key": [
+          31,
+          ""
+        ],
+        "martin_key": [
+          30,
+          "A"
+        ],
+        "amino_acid": "Y",
+        "is_abm_cdr": true
+      },
+      {
+        "domain_sequence_index": 31,
+        "imgt_key": [
+          32,
+          ""
+        ],
+        "martin_key": [
+          30,
+          "B"
+        ],
+        "amino_acid": "S",
+        "is_abm_cdr": true
+      },
+      {
+        "domain_sequence_index": 32,
+        "imgt_key": [
+          33,
+          ""
+        ],
+        "martin_key": [
+          30,
+          "C"
+        ],
+        "amino_acid": "S",
+        "is_abm_cdr": true
+      },
+      {
+        "domain_sequence_index": 33,
+        "imgt_key": [
+          34,
+          ""
+        ],
+        "martin_key": [
+          30,
+          "D"
+        ],
+        "amino_acid": "N",
+        "is_abm_cdr": true
+      },
+      {
+        "domain_sequence_index": 34,
+        "imgt_key": [
+          35,
+          ""
+        ],
+        "martin_key": [
+          30,
+          "E"
+        ],
+        "amino_acid": "N",
+        "is_abm_cdr": true
+      },
+      {
+        "domain_sequence_index": 35,
+        "imgt_key": [
+          36,
+          ""
+        ],
+        "martin_key": [
+          30,
+          "F"
+        ],
+        "amino_acid": "K",
+        "is_abm_cdr": true
+      },
+      {
+        "domain_sequence_index": 36,
+        "imgt_key": [
+          37,
+          ""
+        ],
+        "martin_key": [
+          31,
+          ""
+        ],
+        "amino_acid": "N",
+        "is_abm_cdr": true
+      },
+      {
+        "domain_sequence_index": 37,
+        "imgt_key": [
+          38,
+          ""
+        ],
+        "martin_key": [
+          32,
+          ""
+        ],
+        "amino_acid": "Y",
+        "is_abm_cdr": true
+      },
+      {
+        "domain_sequence_index": 38,
+        "imgt_key": [
+          39,
+          ""
+        ],
+        "martin_key": [
+          33,
+          ""
+        ],
+        "amino_acid": "L",
+        "is_abm_cdr": true
+      },
+      {
+        "domain_sequence_index": 39,
+        "imgt_key": [
+          40,
+          ""
+        ],
+        "martin_key": [
+          34,
+          ""
+        ],
+        "amino_acid": "A",
+        "is_abm_cdr": true
+      },
+      {
+        "domain_sequence_index": 40,
+        "imgt_key": [
+          41,
+          ""
+        ],
+        "martin_key": [
+          35,
+          ""
+        ],
+        "amino_acid": "W",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 41,
+        "imgt_key": [
+          42,
+          ""
+        ],
+        "martin_key": [
+          36,
+          ""
+        ],
+        "amino_acid": "Y",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 42,
+        "imgt_key": [
+          43,
+          ""
+        ],
+        "martin_key": [
+          37,
+          ""
+        ],
+        "amino_acid": "Q",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 43,
+        "imgt_key": [
+          44,
+          ""
+        ],
+        "martin_key": [
+          38,
+          ""
+        ],
+        "amino_acid": "Q",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 44,
+        "imgt_key": [
+          45,
+          ""
+        ],
+        "martin_key": [
+          39,
+          ""
+        ],
+        "amino_acid": "K",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 45,
+        "imgt_key": [
+          46,
+          ""
+        ],
+        "martin_key": [
+          40,
+          ""
+        ],
+        "amino_acid": "P",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 46,
+        "imgt_key": [
+          47,
+          ""
+        ],
+        "martin_key": [
+          41,
+          ""
+        ],
+        "amino_acid": "G",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 47,
+        "imgt_key": [
+          48,
+          ""
+        ],
+        "martin_key": [
+          42,
+          ""
+        ],
+        "amino_acid": "Q",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 48,
+        "imgt_key": [
+          49,
+          ""
+        ],
+        "martin_key": [
+          43,
+          ""
+        ],
+        "amino_acid": "P",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 49,
+        "imgt_key": [
+          50,
+          ""
+        ],
+        "martin_key": [
+          44,
+          ""
+        ],
+        "amino_acid": "P",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 50,
+        "imgt_key": [
+          51,
+          ""
+        ],
+        "martin_key": [
+          45,
+          ""
+        ],
+        "amino_acid": "K",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 51,
+        "imgt_key": [
+          52,
+          ""
+        ],
+        "martin_key": [
+          46,
+          ""
+        ],
+        "amino_acid": "L",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 52,
+        "imgt_key": [
+          53,
+          ""
+        ],
+        "martin_key": [
+          47,
+          ""
+        ],
+        "amino_acid": "L",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 53,
+        "imgt_key": [
+          54,
+          ""
+        ],
+        "martin_key": [
+          48,
+          ""
+        ],
+        "amino_acid": "I",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 54,
+        "imgt_key": [
+          55,
+          ""
+        ],
+        "martin_key": [
+          49,
+          ""
+        ],
+        "amino_acid": "S",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 55,
+        "imgt_key": [
+          56,
+          ""
+        ],
+        "martin_key": [
+          50,
+          ""
+        ],
+        "amino_acid": "W",
+        "is_abm_cdr": true
+      },
+      {
+        "domain_sequence_index": 56,
+        "imgt_key": [
+          57,
+          ""
+        ],
+        "martin_key": [
+          51,
+          ""
+        ],
+        "amino_acid": "A",
+        "is_abm_cdr": true
+      },
+      {
+        "domain_sequence_index": 57,
+        "imgt_key": [
+          65,
+          ""
+        ],
+        "martin_key": [
+          52,
+          ""
+        ],
+        "amino_acid": "S",
+        "is_abm_cdr": true
+      },
+      {
+        "domain_sequence_index": 58,
+        "imgt_key": [
+          66,
+          ""
+        ],
+        "martin_key": [
+          53,
+          ""
+        ],
+        "amino_acid": "T",
+        "is_abm_cdr": true
+      },
+      {
+        "domain_sequence_index": 59,
+        "imgt_key": [
+          67,
+          ""
+        ],
+        "martin_key": [
+          54,
+          ""
+        ],
+        "amino_acid": "R",
+        "is_abm_cdr": true
+      },
+      {
+        "domain_sequence_index": 60,
+        "imgt_key": [
+          68,
+          ""
+        ],
+        "martin_key": [
+          55,
+          ""
+        ],
+        "amino_acid": "E",
+        "is_abm_cdr": true
+      },
+      {
+        "domain_sequence_index": 61,
+        "imgt_key": [
+          69,
+          ""
+        ],
+        "martin_key": [
+          56,
+          ""
+        ],
+        "amino_acid": "S",
+        "is_abm_cdr": true
+      },
+      {
+        "domain_sequence_index": 62,
+        "imgt_key": [
+          70,
+          ""
+        ],
+        "martin_key": [
+          57,
+          ""
+        ],
+        "amino_acid": "G",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 63,
+        "imgt_key": [
+          71,
+          ""
+        ],
+        "martin_key": [
+          58,
+          ""
+        ],
+        "amino_acid": "V",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 64,
+        "imgt_key": [
+          72,
+          ""
+        ],
+        "martin_key": [
+          59,
+          ""
+        ],
+        "amino_acid": "P",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 65,
+        "imgt_key": [
+          74,
+          ""
+        ],
+        "martin_key": [
+          60,
+          ""
+        ],
+        "amino_acid": "D",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 66,
+        "imgt_key": [
+          75,
+          ""
+        ],
+        "martin_key": [
+          61,
+          ""
+        ],
+        "amino_acid": "R",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 67,
+        "imgt_key": [
+          76,
+          ""
+        ],
+        "martin_key": [
+          62,
+          ""
+        ],
+        "amino_acid": "F",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 68,
+        "imgt_key": [
+          77,
+          ""
+        ],
+        "martin_key": [
+          63,
+          ""
+        ],
+        "amino_acid": "S",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 69,
+        "imgt_key": [
+          78,
+          ""
+        ],
+        "martin_key": [
+          64,
+          ""
+        ],
+        "amino_acid": "G",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 70,
+        "imgt_key": [
+          79,
+          ""
+        ],
+        "martin_key": [
+          65,
+          ""
+        ],
+        "amino_acid": "S",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 71,
+        "imgt_key": [
+          80,
+          ""
+        ],
+        "martin_key": [
+          66,
+          ""
+        ],
+        "amino_acid": "G",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 72,
+        "imgt_key": [
+          83,
+          ""
+        ],
+        "martin_key": [
+          67,
+          ""
+        ],
+        "amino_acid": "S",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 73,
+        "imgt_key": [
+          84,
+          ""
+        ],
+        "martin_key": [
+          68,
+          ""
+        ],
+        "amino_acid": "G",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 74,
+        "imgt_key": [
+          85,
+          ""
+        ],
+        "martin_key": [
+          69,
+          ""
+        ],
+        "amino_acid": "T",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 75,
+        "imgt_key": [
+          86,
+          ""
+        ],
+        "martin_key": [
+          70,
+          ""
+        ],
+        "amino_acid": "D",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 76,
+        "imgt_key": [
+          87,
+          ""
+        ],
+        "martin_key": [
+          71,
+          ""
+        ],
+        "amino_acid": "F",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 77,
+        "imgt_key": [
+          88,
+          ""
+        ],
+        "martin_key": [
+          72,
+          ""
+        ],
+        "amino_acid": "T",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 78,
+        "imgt_key": [
+          89,
+          ""
+        ],
+        "martin_key": [
+          73,
+          ""
+        ],
+        "amino_acid": "L",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 79,
+        "imgt_key": [
+          90,
+          ""
+        ],
+        "martin_key": [
+          74,
+          ""
+        ],
+        "amino_acid": "T",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 80,
+        "imgt_key": [
+          91,
+          ""
+        ],
+        "martin_key": [
+          75,
+          ""
+        ],
+        "amino_acid": "I",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 81,
+        "imgt_key": [
+          92,
+          ""
+        ],
+        "martin_key": [
+          76,
+          ""
+        ],
+        "amino_acid": "S",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 82,
+        "imgt_key": [
+          93,
+          ""
+        ],
+        "martin_key": [
+          77,
+          ""
+        ],
+        "amino_acid": "S",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 83,
+        "imgt_key": [
+          94,
+          ""
+        ],
+        "martin_key": [
+          78,
+          ""
+        ],
+        "amino_acid": "L",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 84,
+        "imgt_key": [
+          95,
+          ""
+        ],
+        "martin_key": [
+          79,
+          ""
+        ],
+        "amino_acid": "Q",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 85,
+        "imgt_key": [
+          96,
+          ""
+        ],
+        "martin_key": [
+          80,
+          ""
+        ],
+        "amino_acid": "A",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 86,
+        "imgt_key": [
+          97,
+          ""
+        ],
+        "martin_key": [
+          81,
+          ""
+        ],
+        "amino_acid": "E",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 87,
+        "imgt_key": [
+          98,
+          ""
+        ],
+        "martin_key": [
+          82,
+          ""
+        ],
+        "amino_acid": "D",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 88,
+        "imgt_key": [
+          99,
+          ""
+        ],
+        "martin_key": [
+          83,
+          ""
+        ],
+        "amino_acid": "V",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 89,
+        "imgt_key": [
+          100,
+          ""
+        ],
+        "martin_key": [
+          84,
+          ""
+        ],
+        "amino_acid": "A",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 90,
+        "imgt_key": [
+          101,
+          ""
+        ],
+        "martin_key": [
+          85,
+          ""
+        ],
+        "amino_acid": "V",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 91,
+        "imgt_key": [
+          102,
+          ""
+        ],
+        "martin_key": [
+          86,
+          ""
+        ],
+        "amino_acid": "Y",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 92,
+        "imgt_key": [
+          103,
+          ""
+        ],
+        "martin_key": [
+          87,
+          ""
+        ],
+        "amino_acid": "Y",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 93,
+        "imgt_key": [
+          104,
+          ""
+        ],
+        "martin_key": [
+          88,
+          ""
+        ],
+        "amino_acid": "C",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 94,
+        "imgt_key": [
+          105,
+          ""
+        ],
+        "martin_key": [
+          89,
+          ""
+        ],
+        "amino_acid": "Q",
+        "is_abm_cdr": true
+      },
+      {
+        "domain_sequence_index": 95,
+        "imgt_key": [
+          106,
+          ""
+        ],
+        "martin_key": [
+          90,
+          ""
+        ],
+        "amino_acid": "Q",
+        "is_abm_cdr": true
+      },
+      {
+        "domain_sequence_index": 96,
+        "imgt_key": [
+          107,
+          ""
+        ],
+        "martin_key": [
+          91,
+          ""
+        ],
+        "amino_acid": "Y",
+        "is_abm_cdr": true
+      },
+      {
+        "domain_sequence_index": 97,
+        "imgt_key": [
+          108,
+          ""
+        ],
+        "martin_key": [
+          92,
+          ""
+        ],
+        "amino_acid": "Y",
+        "is_abm_cdr": true
+      },
+      {
+        "domain_sequence_index": 98,
+        "imgt_key": [
+          114,
+          ""
+        ],
+        "martin_key": [
+          93,
+          ""
+        ],
+        "amino_acid": "S",
+        "is_abm_cdr": true
+      },
+      {
+        "domain_sequence_index": 99,
+        "imgt_key": [
+          115,
+          ""
+        ],
+        "martin_key": [
+          94,
+          ""
+        ],
+        "amino_acid": "L",
+        "is_abm_cdr": true
+      },
+      {
+        "domain_sequence_index": 100,
+        "imgt_key": [
+          116,
+          ""
+        ],
+        "martin_key": [
+          96,
+          ""
+        ],
+        "amino_acid": "W",
+        "is_abm_cdr": true
+      },
+      {
+        "domain_sequence_index": 101,
+        "imgt_key": [
+          117,
+          ""
+        ],
+        "martin_key": [
+          97,
+          ""
+        ],
+        "amino_acid": "T",
+        "is_abm_cdr": true
+      },
+      {
+        "domain_sequence_index": 102,
+        "imgt_key": [
+          118,
+          ""
+        ],
+        "martin_key": [
+          98,
+          ""
+        ],
+        "amino_acid": "F",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 103,
+        "imgt_key": [
+          119,
+          ""
+        ],
+        "martin_key": [
+          99,
+          ""
+        ],
+        "amino_acid": "G",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 104,
+        "imgt_key": [
+          120,
+          ""
+        ],
+        "martin_key": [
+          100,
+          ""
+        ],
+        "amino_acid": "Q",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 105,
+        "imgt_key": [
+          121,
+          ""
+        ],
+        "martin_key": [
+          101,
+          ""
+        ],
+        "amino_acid": "G",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 106,
+        "imgt_key": [
+          122,
+          ""
+        ],
+        "martin_key": [
+          102,
+          ""
+        ],
+        "amino_acid": "T",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 107,
+        "imgt_key": [
+          123,
+          ""
+        ],
+        "martin_key": [
+          103,
+          ""
+        ],
+        "amino_acid": "K",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 108,
+        "imgt_key": [
+          124,
+          ""
+        ],
+        "martin_key": [
+          104,
+          ""
+        ],
+        "amino_acid": "V",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 109,
+        "imgt_key": [
+          125,
+          ""
+        ],
+        "martin_key": [
+          105,
+          ""
+        ],
+        "amino_acid": "E",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 110,
+        "imgt_key": [
+          126,
+          ""
+        ],
+        "martin_key": [
+          106,
+          ""
+        ],
+        "amino_acid": "I",
+        "is_abm_cdr": false
+      },
+      {
+        "domain_sequence_index": 111,
+        "imgt_key": [
+          127,
+          ""
+        ],
+        "martin_key": [
+          107,
+          ""
+        ],
+        "amino_acid": "K",
+        "is_abm_cdr": false
+      }
+    ]
+  },
+  "limitations": [
+    "ANARCII prediction and legacy AbDb numbering can disagree; use authoritative IMGT numbering for new SAbDab2 structures and preserve deterministic sequence correspondence.",
+    "No structure mapping or contact label parity is established by this CDR mask audit alone."
+  ]
+}

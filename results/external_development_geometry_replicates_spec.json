@@ -1,0 +1,4 @@
+[
+  {"family": "geometry", "run_file": "results/geometry_grouped_validation_17.json"},
+  {"family": "geometry", "run_file": "results/geometry_grouped_validation_27.json"}
+]

@@ -1,0 +1,1576 @@
+{
+  "protocol": "Full first epoch INNER TRAIN ONLY; no validation/test task model calls or metrics",
+  "threads": 2,
+  "deterministic_algorithms": false,
+  "initialization_sha256": {
+    "geometry": "5b332e93315de8883947a2321ad90a0be299aad18fed24dbc9b632952778577e",
+    "link": "5b332e93315de8883947a2321ad90a0be299aad18fed24dbc9b632952778577e",
+    "propagation": "5b332e93315de8883947a2321ad90a0be299aad18fed24dbc9b632952778577e",
+    "link_repeat_a": "5b332e93315de8883947a2321ad90a0be299aad18fed24dbc9b632952778577e",
+    "link_repeat_b": "5b332e93315de8883947a2321ad90a0be299aad18fed24dbc9b632952778577e"
+  },
+  "initial_rng_sha256": {
+    "geometry": "4379ecce5a0cad31d286faf78b098f61a678b22cb209e34a58ff88cb92a1d0f7",
+    "link": "4379ecce5a0cad31d286faf78b098f61a678b22cb209e34a58ff88cb92a1d0f7",
+    "propagation": "4379ecce5a0cad31d286faf78b098f61a678b22cb209e34a58ff88cb92a1d0f7",
+    "link_repeat_a": "4379ecce5a0cad31d286faf78b098f61a678b22cb209e34a58ff88cb92a1d0f7",
+    "link_repeat_b": "4379ecce5a0cad31d286faf78b098f61a678b22cb209e34a58ff88cb92a1d0f7"
+  },
+  "batches": [
+    [
+      "6ukj_0P",
+      "6pzy_0P",
+      "6pwc_0P",
+      "7a3t_0P",
+      "7lok_0P",
+      "6cmi_0P",
+      "6ko5_0P",
+      "6cse_0P"
+    ],
+    [
+      "5zs0_0P",
+      "7kmg_1P",
+      "7cjf_0P",
+      "7x7v_0P",
+      "7qf1_1P",
+      "7sbu_0P",
+      "7kn3_0P",
+      "7bz5_0P"
+    ],
+    [
+      "3wkm_0P",
+      "3c09_1P",
+      "7tas_0P",
+      "7e86_0P",
+      "4xnm_0P",
+      "7c01_1P",
+      "7zfc_2P",
+      "2ghw_0P"
+    ],
+    [
+      "7e7y_1P",
+      "8dcc_0P",
+      "7l7e_3P",
+      "6yor_0P",
+      "7lq7_0P",
+      "6oel_0P",
+      "6xkp_1P",
+      "7cwo_0P"
+    ],
+    [
+      "7unb_0P",
+      "6fxn_0P",
+      "2qqn_0P",
+      "5en2_0P",
+      "4m8q_1P",
+      "1iqd_0P",
+      "1afv_1P",
+      "4hjj_1P"
+    ],
+    [
+      "1ahw_1P",
+      "7shz_2P",
+      "6vx4_0P",
+      "7ahu_1P",
+      "2xwt_0P",
+      "3k2u_0P",
+      "3mj9_0P",
+      "7duo_0P"
+    ],
+    [
+      "4g6m_0P",
+      "5yoy_3P",
+      "5bo1_1P",
+      "7q6c_0P",
+      "6wf0_0P",
+      "5h35_0P",
+      "7ru8_0P",
+      "4q6i_0P"
+    ],
+    [
+      "5w1k_3P",
+      "4ki5_1P",
+      "5ucb_0P",
+      "6ayz_1P",
+      "4ypg_0P",
+      "4dke_0P",
+      "2kh2_0P",
+      "2r56_1P"
+    ],
+    [
+      "6wmw_1P",
+      "7whz_2P",
+      "7e3c_0P",
+      "7swp_0P",
+      "6l62_0P",
+      "7swo_0P",
+      "7n4m_0P",
+      "7n4j_0P"
+    ],
+    [
+      "6k65_0P",
+      "4dtg_0P",
+      "5dhx_0P",
+      "4rau_0P",
+      "4lqf_0P",
+      "7daa_0P",
+      "5dfv_0P",
+      "7lfb_0P"
+    ],
+    [
+      "5i9q_0P",
+      "7tpj_0P",
+      "6bdz_0P",
+      "7mjs_0P",
+      "7oh0_0P",
+      "4yzf_0P",
+      "6sni_0P",
+      "5tpn_0P"
+    ],
+    [
+      "7v24_0P",
+      "7kqh_1P",
+      "6z3q_0P",
+      "6wdt_0P",
+      "4cad_1P",
+      "3ru8_0P",
+      "6xq2_1P",
+      "6xpr_1P"
+    ],
+    [
+      "7e8c_2P",
+      "7dk4_0P",
+      "7wly_0P",
+      "8dzi_2P",
+      "7wo4_0P",
+      "7lqv_1P",
+      "7we9_0P",
+      "7dzy_0P"
+    ],
+    [
+      "7s5r_1P",
+      "7qez_1P",
+      "7x7u_2P",
+      "7dx4_0P",
+      "5cws_0P",
+      "7xxl_0P",
+      "7m42_1P",
+      "7k9i_0P"
+    ],
+    [
+      "6ztr_0P",
+      "7wee_0P",
+      "7f63_0P",
+      "5lsp_1P",
+      "6cxy_0P",
+      "7si0_0P",
+      "6r8x_0P",
+      "2zch_0P"
+    ],
+    [
+      "7e9p_0P",
+      "6xdg_0P",
+      "4zfg_0P",
+      "7mlz_0P",
+      "6x4t_0P",
+      "7f62_0P",
+      "7ws2_0P",
+      "6ol6_1P"
+    ],
+    [
+      "7so7_1P",
+      "7mn8_0P",
+      "7usl_0P",
+      "7ktx_0P",
+      "5ogi_0P",
+      "7wpd_0P",
+      "7mw5_2P",
+      "7mw5_0P"
+    ],
+    [
+      "6al1_0P",
+      "4yue_0P",
+      "7lfa_0P",
+      "4od2_0P",
+      "3ogc_0P",
+      "2r69_0P",
+      "3s37_0P",
+      "5d71_0P"
+    ],
+    [
+      "7kfv_0P",
+      "6p3s_0P",
+      "7ejy_0P",
+      "7x1m_2P",
+      "7ps7_1P",
+      "7s0b_0P",
+      "7whz_0P",
+      "7whz_1P"
+    ],
+    [
+      "4py8_0P",
+      "7jn5_0P",
+      "7ps0_1P",
+      "7chc_1P",
+      "2ghw_1P",
+      "7si2_0P",
+      "7chp_0P",
+      "3mac_0P"
+    ],
+    [
+      "7n0a_0P",
+      "7zfe_1P",
+      "6iap_1P",
+      "3bgf_0P",
+      "4nm8_1P",
+      "4fqy_0P",
+      "6wgl_0P",
+      "7fcp_1P"
+    ],
+    [
+      "6s3d_0P",
+      "4f3f_0P",
+      "4uu9_0P",
+      "5wk3_3P",
+      "6wzm_0P",
+      "3dvn_1P",
+      "5x0t_1P",
+      "5nhr_0P"
+    ],
+    [
+      "5vyf_1P",
+      "7kr5_1P",
+      "5d1z_2P",
+      "5wux_0P",
+      "6qd7_0P",
+      "4dkf_1P",
+      "2uzi_0P",
+      "5uek_0P"
+    ],
+    [
+      "5anm_1P",
+      "6hhc_0P",
+      "4xak_1P",
+      "4zpv_1P",
+      "5do2_1P",
+      "6m3b_0P",
+      "7qtj_0P",
+      "4lvh_1P"
+    ],
+    [
+      "4lmq_1P",
+      "4v1d_0P",
+      "6b0s_0P",
+      "7bsd_0P",
+      "7wk8_0P",
+      "5tlk_3P",
+      "3uyp_0P",
+      "5xxy_0P"
+    ],
+    [
+      "7deu_0P",
+      "7cyv_0P",
+      "7x1m_1P",
+      "7neh_0P",
+      "7tp3_0P",
+      "7mzh_0P",
+      "7b0b_0P",
+      "7s8h_1P"
+    ],
+    [
+      "5dmi_0P",
+      "1egj_0P",
+      "2xqb_0P",
+      "6dkj_0P",
+      "7vyt_1P",
+      "7f9w_0P",
+      "7wvm_1P",
+      "6nmu_1P"
+    ],
+    [
+      "4qnp_1P",
+      "4xny_0P",
+      "6q20_0P",
+      "4jkp_0P",
+      "3ngb_0P",
+      "3jwo_0P",
+      "4ydi_0P",
+      "1nmc_0P"
+    ],
+    [
+      "7cho_1P",
+      "7kfw_0P",
+      "7kmi_0P",
+      "7dpm_1P",
+      "7t7b_0P",
+      "7jmo_0P",
+      "7bel_0P",
+      "7wi0_1P"
+    ],
+    [
+      "4ogx_0P",
+      "7ws6_0P",
+      "6h2y_0P",
+      "6al5_0P",
+      "7yrf_0P",
+      "4u6v_1P",
+      "7lex_0P",
+      "6n4r_0P"
+    ],
+    [
+      "7te1_1P",
+      "5jw4_0P",
+      "7xh8_0P",
+      "7ps6_1P",
+      "7sco_0P",
+      "7zfd_0P",
+      "7ey5_0P",
+      "7eya_0P"
+    ],
+    [
+      "6jhq_0P",
+      "5w08_0P",
+      "7bh8_1P",
+      "6r2s_0P",
+      "3v7a_0P",
+      "4i2x_1P",
+      "7mem_0P",
+      "4hg4_8P"
+    ],
+    [
+      "6sxi_0P",
+      "6bit_1P",
+      "7sts_1P",
+      "3eo1_0P",
+      "5d70_0P",
+      "6nmr_1P",
+      "2iff_0P",
+      "6gku_0P"
+    ],
+    [
+      "4lsu_0P",
+      "5gs2_0P",
+      "7jtr_1P",
+      "4yfl_0P",
+      "6vyv_0P",
+      "3ejy_1P",
+      "5xjm_0P",
+      "3vi3_1P"
+    ],
+    [
+      "7fbi_0P",
+      "7d5z_0P",
+      "5vta_0P",
+      "3g6j_1P",
+      "5uoe_3P",
+      "5uoe_0P",
+      "7l3n_0P",
+      "7chh_0P"
+    ],
+    [
+      "6id4_1P",
+      "7n62_0P",
+      "7dm1_1P",
+      "6woz_0P",
+      "4lvo_0P",
+      "6iea_0P",
+      "6bpa_1P",
+      "6iec_0P"
+    ],
+    [
+      "5czx_1P",
+      "2a0l_1P",
+      "7zwm_3P",
+      "2r0l_0P",
+      "5xs7_0P",
+      "5wth_0P",
+      "7cmk_0P",
+      "6z3p_0P"
+    ],
+    [
+      "2ltq_0P",
+      "7mxl_2P",
+      "2adf_0P",
+      "7ben_1P",
+      "7x6o_0P",
+      "6p8n_0P",
+      "1mhp_1P",
+      "1z3g_1P"
+    ],
+    [
+      "1qfu_0P",
+      "4gms_2P",
+      "4gms_1P",
+      "5tih_0P",
+      "6mui_0P",
+      "4xvt_0P",
+      "4olv_0P",
+      "6v4p_0P"
+    ],
+    [
+      "5lqb_0P",
+      "5vjo_0P",
+      "5vjq_2P",
+      "7zwi_1P",
+      "6glx_0P",
+      "1v7n_1P",
+      "7n3c_0P",
+      "3mxw_0P"
+    ],
+    [
+      "7f0x_0P",
+      "6phf_1P",
+      "7ezv_1P",
+      "7chc_0P",
+      "6xc2_0P",
+      "7x7t_1P",
+      "7chs_0P",
+      "7det_0P"
+    ],
+    [
+      "6wno_0P",
+      "6mlm_0P",
+      "5w42_0P",
+      "2i60_0P",
+      "7rah_0P",
+      "6tko_0P",
+      "3ldb_0P",
+      "5te6_0P"
+    ],
+    [
+      "7kqg_0P",
+      "6m3c_0P",
+      "2r0k_0P",
+      "7t10_0P",
+      "4k2u_0P",
+      "4kuc_1P",
+      "1ar1_0P",
+      "6d0u_0P"
+    ],
+    [
+      "6osh_0P",
+      "2jel_0P",
+      "3j42_2P",
+      "6a77_0P",
+      "7kyl_1P",
+      "3ks0_1P",
+      "3uzq_0P",
+      "7s11_2P"
+    ],
+    [
+      "3j8w_3P",
+      "5uhy_1P",
+      "1hys_0P",
+      "7ura_0P",
+      "6wh9_2P",
+      "6vc9_0P",
+      "6chb_0P",
+      "4m48_0P"
+    ],
+    [
+      "1jhl_0P",
+      "7phq_0P",
+      "6oy4_0P",
+      "7pg8_1P",
+      "6ktr_1P",
+      "5t6l_0P",
+      "1i9r_0P",
+      "7chz_0P"
+    ],
+    [
+      "7urf_0P",
+      "7e7e_0P",
+      "7q9p_0P",
+      "7ndc_0P",
+      "7r40_0P",
+      "7dcc_0P",
+      "7we7_0P",
+      "7x6a_0P"
+    ],
+    [
+      "7kf0_0P",
+      "2qr0_1P",
+      "4ffz_0P",
+      "5e94_1P",
+      "5t1d_0P",
+      "6fax_0P",
+      "5fcu_0P",
+      "4f37_1P"
+    ],
+    [
+      "3klh_0P",
+      "5k9o_0P",
+      "4k3j_0P",
+      "5w9k_2P",
+      "6pdx_0P",
+      "3p11_0P",
+      "6att_0P",
+      "6qig_0P"
+    ],
+    [
+      "1bgx_0P",
+      "5uoe_4P",
+      "7e5r_6P",
+      "7t3m_0P",
+      "7rw2_0P",
+      "7l2d_0P",
+      "7ydy_0P",
+      "7wea_0P"
+    ],
+    [
+      "7ecy_0P",
+      "7kyo_0P",
+      "7m8j_0P",
+      "8dls_0P",
+      "5kem_1P",
+      "8dlr_0P",
+      "6ocb_0P",
+      "4wfh_1P"
+    ],
+    [
+      "7f15_0P",
+      "5y2m_1P",
+      "7qny_0P",
+      "7k8m_0P",
+      "7fcp_0P",
+      "4i3s_0P",
+      "7ey5_1P",
+      "7nx6_1P"
+    ],
+    [
+      "6plk_1P",
+      "6txz_0P",
+      "6xxv_0P",
+      "6k0y_0P",
+      "1uac_0P",
+      "5ken_3P",
+      "7sbg_0P",
+      "7php_0P"
+    ],
+    [
+      "5uea_1P",
+      "6cwd_3P",
+      "6yio_0P",
+      "6qd7_1P",
+      "5t5b_1P",
+      "5uqy_2P",
+      "5eu7_1P",
+      "5tfw_0P"
+    ],
+    [
+      "3v6o_1P",
+      "6s8d_0P",
+      "7x7t_0P",
+      "7nxa_0P",
+      "7e3o_0P",
+      "7nxa_1P",
+      "7pqz_1P",
+      "7x7v_1P"
+    ],
+    [
+      "6bfs_0P",
+      "6jbt_0P",
+      "6rp8_0P",
+      "3uc0_0P",
+      "6otc_0P",
+      "6xkr_0P",
+      "1h0d_0P",
+      "5c7x_1P"
+    ],
+    [
+      "7x7o_0P",
+      "4o9h_0P",
+      "6azz_1P",
+      "6ohg_0P",
+      "7tzh_0P",
+      "6elu_1P",
+      "7l5b_0P",
+      "3h3b_1P"
+    ],
+    [
+      "7nwl_0P",
+      "3tt1_1P",
+      "7dkj_0P",
+      "5vqm_1P",
+      "2qqk_0P",
+      "7r89_0P",
+      "7bua_2P",
+      "7mnl_1P"
+    ],
+    [
+      "6wzj_1P",
+      "5cba_0P",
+      "7rxl_0P",
+      "7lr3_1P",
+      "6ddm_0P",
+      "6j5d_0P",
+      "6bft_1P",
+      "7kez_0P"
+    ],
+    [
+      "7jhg_0P",
+      "7u9g_0P",
+      "4ybq_1P",
+      "6jmr_0P",
+      "3j5m_0P",
+      "3jcb_0P",
+      "6nn3_0P",
+      "7so5_0P"
+    ],
+    [
+      "7k9z_0P",
+      "7zfc_0P",
+      "7mzk_0P",
+      "7tp4_0P",
+      "7mzg_0P",
+      "7wi0_2P",
+      "7u2e_0P",
+      "7l7d_0P"
+    ],
+    [
+      "7d6i_0P",
+      "7cdj_0P",
+      "7n4l_0P",
+      "7ps2_0P",
+      "7mkm_0P",
+      "7rfc_0P",
+      "7swn_0P",
+      "6xdg_1P"
+    ],
+    [
+      "3ulu_2P",
+      "7s0e_0P",
+      "7e8c_0P",
+      "7ws4_0P",
+      "7l2f_0P",
+      "7rq6_0P",
+      "7qti_0P",
+      "5i5k_1P"
+    ],
+    [
+      "7n8i_0P",
+      "6p67_1P",
+      "4nik_0P",
+      "7wef_0P",
+      "7lcv_0P",
+      "5xmh_1P",
+      "5th9_2P",
+      "7jln_0P"
+    ],
+    [
+      "6n5e_0P",
+      "5k59_1P",
+      "7jie_1P",
+      "6bpc_1P",
+      "7jti_0P",
+      "6wtv_1P",
+      "7uaq_0P",
+      "4mhj_4P"
+    ],
+    [
+      "7bua_0P",
+      "6dzy_1P",
+      "6m58_1P",
+      "5kqv_0P",
+      "4ffw_1P",
+      "5wob_1P",
+      "7m6g_1P",
+      "7fae_0P"
+    ],
+    [
+      "5xhv_1P",
+      "7dm2_0P",
+      "5njd_3P",
+      "5ezo_0P",
+      "6wty_3P",
+      "7rah_1P",
+      "5tpw_0P",
+      "4ydl_1P"
+    ],
+    [
+      "7bub_0P",
+      "3j1s_0P",
+      "7c2t_0P",
+      "3jcx_0P",
+      "4leo_0P",
+      "6j71_0P",
+      "5w0k_1P",
+      "7v61_1P"
+    ],
+    [
+      "7zwm_2P",
+      "7amr_0P",
+      "6aj9_2P",
+      "7zr8_0P",
+      "7ley_0P",
+      "4qti_0P",
+      "2vis_0P",
+      "6xpz_1P"
+    ],
+    [
+      "5f9w_0P",
+      "6q1z_1P",
+      "6lxj_0P",
+      "5ljy_0P",
+      "5tud_1P",
+      "7tuy_0P",
+      "6iw0_0P",
+      "6w52_0P"
+    ],
+    [
+      "6ba5_2P",
+      "6okn_1P",
+      "5ikc_0P",
+      "7mjt_0P",
+      "7w71_1P",
+      "4qci_1P",
+      "1bj1_1P",
+      "7kf1_1P"
+    ],
+    [
+      "4oly_0P",
+      "7lo7_0P",
+      "6n6b_0P",
+      "5bk2_1P",
+      "6c08_0P",
+      "4jre_0P",
+      "3b2v_0P",
+      "7b09_0P"
+    ],
+    [
+      "6hjp_0P",
+      "7qf0_0P",
+      "7r6w_0P",
+      "7bnv_0P",
+      "8dce_0P",
+      "7n3i_0P",
+      "7s4s_0P",
+      "7l7e_1P"
+    ],
+    [
+      "7cah_0P",
+      "7kfx_0P",
+      "7cdi_0P",
+      "7msq_1P",
+      "4i18_0P",
+      "7cm4_0P",
+      "7deo_1P",
+      "7k45_0P"
+    ],
+    [
+      "6xq0_1P",
+      "7tc9_0P",
+      "5t5f_0P",
+      "6vvu_0P",
+      "7wlc_0P",
+      "4f9p_1P",
+      "7eo0_0P",
+      "6h3u_0P"
+    ],
+    [
+      "1ncc_0P",
+      "5cd5_0P",
+      "2b4c_0P",
+      "3v4p_0P",
+      "7klc_1P",
+      "6ot0_0P",
+      "7bpk_0P",
+      "2vc2_0P"
+    ],
+    [
+      "7klg_1P",
+      "7u2d_0P",
+      "7mzk_3P",
+      "6s8j_0P",
+      "7ps1_0P",
+      "7mzl_0P",
+      "7dk0_0P",
+      "7wm0_0P"
+    ],
+    [
+      "7q9j_0P",
+      "7w9e_0P",
+      "7sg4_0P",
+      "7woa_0P",
+      "7v26_0P",
+      "7wk9_0P",
+      "7ntc_0P",
+      "7jgj_0P"
+    ],
+    [
+      "3eoa_0P",
+      "1sy6_0P",
+      "6vja_0P",
+      "6wez_0P",
+      "3qa3_3P",
+      "6ion_0P",
+      "7won_0P",
+      "7qny_1P"
+    ],
+    [
+      "7jmw_0P",
+      "7cyh_0P",
+      "7jx3_1P",
+      "7mzf_0P",
+      "7wrv_0P",
+      "7mzj_3P",
+      "7wk0_0P",
+      "7pr0_0P"
+    ],
+    [
+      "5ush_0P",
+      "6vel_0P",
+      "5zxv_1P",
+      "7rk1_1P",
+      "7m3i_1P",
+      "7qtj_1P",
+      "6hjq_0P",
+      "5jo4_1P"
+    ],
+    [
+      "7ahv_0P",
+      "4ij3_0P",
+      "6xzw_0P",
+      "7kfh_0P",
+      "6mlk_0P",
+      "5gs2_1P",
+      "1ynt_1P",
+      "5f72_0P"
+    ],
+    [
+      "5ugy_0P",
+      "7te6_1P",
+      "6oz3_0P",
+      "5fec_0P",
+      "7dfp_0P",
+      "5kte_0P",
+      "5f9o_0P",
+      "6gv1_0P"
+    ],
+    [
+      "7m42_0P",
+      "4hcr_1P",
+      "7phg_0P",
+      "4rgn_1P",
+      "7tbf_1P",
+      "4yjz_0P",
+      "5hys_2P",
+      "5czv_0P"
+    ],
+    [
+      "6t3j_2P",
+      "5tzt_1P",
+      "6ol6_0P",
+      "7str_0P",
+      "7dce_0P",
+      "4mxv_0P",
+      "1nsn_0P",
+      "4g7y_0P"
+    ],
+    [
+      "7zfa_0P",
+      "7wbz_0P",
+      "7woc_0P",
+      "7kfy_0P",
+      "7ean_0P",
+      "7k9z_1P",
+      "7djz_0P",
+      "7r8l_0P"
+    ],
+    [
+      "7mdp_0P",
+      "5w5x_0P",
+      "6b0g_0P",
+      "7seg_1P",
+      "5gjt_0P",
+      "3p0y_0P",
+      "7k9k_0P",
+      "7wro_0P"
+    ],
+    [
+      "7jix_0P",
+      "4olz_0P",
+      "5wb9_0P",
+      "4olw_0P",
+      "4om1_0P",
+      "5o4o_0P",
+      "7lo8_0P",
+      "6q23_0P"
+    ],
+    [
+      "4s1s_0P",
+      "1a14_0P",
+      "5bk1_1P",
+      "5f6j_1P",
+      "2zjs_0P",
+      "6xob_0P",
+      "7ucg_2P",
+      "7mdu_0P"
+    ],
+    [
+      "3pnw_1P",
+      "7rfb_1P"
+    ],
+    [
+      "6fgb_0P",
+      "5ywy_0P",
+      "6ieb_1P",
+      "6wtu_0P",
+      "6ii4_1P",
+      "4uao_0P",
+      "6nyq_0P",
+      "5w6g_0P"
+    ],
+    [
+      "3sob_0P",
+      "4np4_1P",
+      "3kj4_0P",
+      "6oor_0P",
+      "2q8a_0P",
+      "5mi0_0P",
+      "5vl3_0P",
+      "6ii9_2P"
+    ],
+    [
+      "3u30_1P",
+      "4m62_1P",
+      "5sy8_0P",
+      "6kz0_1P",
+      "6mhr_0P",
+      "4ki5_0P",
+      "4jpk_0P",
+      "7vmu_0P"
+    ],
+    [
+      "1ztx_0P",
+      "2fjh_1P",
+      "6dfi_0P",
+      "6ute_0P",
+      "4qhu_1P",
+      "5x8m_0P",
+      "7c88_1P",
+      "5wt9_0P"
+    ],
+    [
+      "5w06_0P",
+      "7e3b_0P",
+      "4hkx_0P",
+      "7w9f_0P",
+      "6q0h_0P",
+      "6b9j_1P",
+      "6pi7_1P",
+      "6oc3_0P"
+    ],
+    [
+      "3qwo_0P",
+      "4aei_0P",
+      "4v1d_1P",
+      "7rxj_1P",
+      "7s0x_1P",
+      "6wzl_1P",
+      "3x3f_0P",
+      "6rlo_0P"
+    ],
+    [
+      "4jhw_0P",
+      "4oqt_0P",
+      "3tt3_0P",
+      "6uda_0P",
+      "4irz_0P",
+      "6dzw_1P",
+      "4uv7_0P",
+      "4kro_1P"
+    ],
+    [
+      "4rqs_0P",
+      "5jq6_0P",
+      "4gxu_1P",
+      "7n8q_1P",
+      "5kjr_0P",
+      "5f96_0P",
+      "4om0_0P",
+      "6pzf_0P"
+    ],
+    [
+      "7pi3_11P",
+      "7pi2_0P",
+      "5a3i_1P",
+      "5y11_0P",
+      "6jod_0P",
+      "4ag4_0P",
+      "8dke_0P",
+      "4s1r_0P"
+    ],
+    [
+      "3fb8_0P",
+      "6o9h_0P",
+      "6wir_0P",
+      "1jrh_0P",
+      "6j14_0P",
+      "4bz1_0P",
+      "5fhc_0P",
+      "2arj_0P"
+    ],
+    [
+      "6jht_0P",
+      "6jhs_0P",
+      "5whk_0P",
+      "6e4x_0P",
+      "7zyi_0P",
+      "7lkh_0P",
+      "6umx_1P",
+      "7rbu_0P"
+    ],
+    [
+      "7r6w_1P",
+      "7vyr_1P",
+      "7pry_0P",
+      "7pry_1P",
+      "7sd5_0P",
+      "7zfa_6P",
+      "7ps4_0P",
+      "7lop_0P"
+    ],
+    [
+      "4g80_0P",
+      "5mes_0P",
+      "3etb_1P",
+      "3rkd_1P",
+      "5mvz_1P",
+      "6mto_0P",
+      "4rrp_4P",
+      "4u6h_0P"
+    ],
+    [
+      "7keo_1P",
+      "7m30_1P",
+      "2vxq_0P",
+      "6ddr_0P",
+      "5b71_1P",
+      "4wv1_1P",
+      "2w9e_0P",
+      "4l5f_0P"
+    ],
+    [
+      "1za3_1P",
+      "6uta_1P",
+      "1tzi_0P",
+      "5mo9_0P",
+      "6j15_1P",
+      "7n3d_0P",
+      "5utz_2P",
+      "7vux_0P"
+    ],
+    [
+      "7e39_0P",
+      "7wo7_0P",
+      "7ydi_0P",
+      "7f3q_0P",
+      "4rgn_0P",
+      "7t01_0P",
+      "7v27_0P",
+      "4hc1_0P"
+    ],
+    [
+      "7r6x_0P",
+      "7bep_0P",
+      "7mjl_0P",
+      "7jx3_2P",
+      "7ttx_0P",
+      "7eng_0P",
+      "7rr0_0P",
+      "7z0y_0P"
+    ],
+    [
+      "7lop_2P",
+      "7the_0P",
+      "7kmh_0P",
+      "7dk2_2P",
+      "7bei_0P",
+      "7klh_1P",
+      "7z0x_0P",
+      "7wi0_0P"
+    ],
+    [
+      "7wph_1P",
+      "6cw3_1P",
+      "6u6u_0P",
+      "6xe1_0P",
+      "6xoc_0P",
+      "7wed_0P",
+      "4etq_0P",
+      "1pg7_0P"
+    ],
+    [
+      "3b9k_1P",
+      "6nms_0P",
+      "7rxd_0P",
+      "6o3b_1P",
+      "3ux9_1P",
+      "5d1q_0P",
+      "1dzb_1P",
+      "6h5n_0P"
+    ],
+    [
+      "1pkq_1P",
+      "1fbi_1P",
+      "1ndg_0P",
+      "5d1z_3P",
+      "6mtq_0P",
+      "3pjs_0P",
+      "4plj_1P",
+      "5eii_1P"
+    ],
+    [
+      "6k7o_0P",
+      "4lf3_1P",
+      "4dgi_0P",
+      "4al8_0P",
+      "6fla_0P",
+      "3bdy_0P",
+      "6dfj_0P",
+      "6j6y_1P"
+    ],
+    [
+      "6vn1_0P",
+      "7ldd_0P",
+      "6b70_0P",
+      "7n5h_0P",
+      "7kqe_0P",
+      "7uap_0P",
+      "7we8_0P",
+      "7niu_0P"
+    ]
+  ],
+  "events": [
+    {
+      "step": 90,
+      "pair": "geometry__link",
+      "forward_max_abs": 0.0,
+      "gradient_max_abs": 9.313225746154785e-10,
+      "parameter_max_abs": 4.470348358154297e-08,
+      "loss_abs": 0.0
+    },
+    {
+      "step": 90,
+      "pair": "geometry__propagation",
+      "forward_max_abs": 0.0,
+      "gradient_max_abs": 1.862645149230957e-09,
+      "parameter_max_abs": 1.862645149230957e-07,
+      "loss_abs": 0.0
+    },
+    {
+      "step": 91,
+      "pair": "geometry__link",
+      "forward_max_abs": 4.76837158203125e-07,
+      "gradient_max_abs": 7.450580596923828e-09,
+      "parameter_max_abs": 1.564621925354004e-07,
+      "loss_abs": 5.960464477539063e-08
+    },
+    {
+      "step": 91,
+      "pair": "geometry__propagation",
+      "forward_max_abs": 4.76837158203125e-07,
+      "gradient_max_abs": 2.2351741790771484e-08,
+      "parameter_max_abs": 3.725290298461914e-07,
+      "loss_abs": 5.960464477539063e-08
+    },
+    {
+      "step": 92,
+      "pair": "geometry__link",
+      "forward_max_abs": 4.76837158203125e-07,
+      "gradient_max_abs": 1.4901161193847656e-08,
+      "parameter_max_abs": 4.023313522338867e-07,
+      "loss_abs": 0.0
+    },
+    {
+      "step": 92,
+      "pair": "geometry__propagation",
+      "forward_max_abs": 4.76837158203125e-07,
+      "gradient_max_abs": 9.313225746154785e-09,
+      "parameter_max_abs": 5.066394805908203e-07,
+      "loss_abs": 0.0
+    },
+    {
+      "step": 93,
+      "pair": "geometry__link",
+      "forward_max_abs": 4.76837158203125e-07,
+      "gradient_max_abs": 1.4901161193847656e-08,
+      "parameter_max_abs": 5.960464477539062e-07,
+      "loss_abs": 0.0
+    },
+    {
+      "step": 93,
+      "pair": "geometry__propagation",
+      "forward_max_abs": 4.76837158203125e-07,
+      "gradient_max_abs": 1.4901161193847656e-08,
+      "parameter_max_abs": 6.034970283508301e-07,
+      "loss_abs": 0.0
+    },
+    {
+      "step": 94,
+      "pair": "geometry__link",
+      "forward_max_abs": 4.76837158203125e-07,
+      "gradient_max_abs": 2.2351741790771484e-08,
+      "parameter_max_abs": 1.0132789611816406e-06,
+      "loss_abs": 0.0
+    },
+    {
+      "step": 94,
+      "pair": "geometry__propagation",
+      "forward_max_abs": 4.76837158203125e-07,
+      "gradient_max_abs": 3.725290298461914e-08,
+      "parameter_max_abs": 5.364418029785156e-07,
+      "loss_abs": 0.0
+    },
+    {
+      "step": 95,
+      "pair": "geometry__link",
+      "forward_max_abs": 4.76837158203125e-07,
+      "gradient_max_abs": 9.313225746154785e-09,
+      "parameter_max_abs": 1.6391277313232422e-06,
+      "loss_abs": 1.1920928955078125e-07
+    },
+    {
+      "step": 95,
+      "pair": "geometry__propagation",
+      "forward_max_abs": 4.76837158203125e-07,
+      "gradient_max_abs": 7.450580596923828e-09,
+      "parameter_max_abs": 4.76837158203125e-07,
+      "loss_abs": 0.0
+    },
+    {
+      "step": 96,
+      "pair": "geometry__link",
+      "forward_max_abs": 4.76837158203125e-07,
+      "gradient_max_abs": 5.960464477539063e-08,
+      "parameter_max_abs": 2.8386712074279785e-06,
+      "loss_abs": 0.0
+    },
+    {
+      "step": 96,
+      "pair": "geometry__propagation",
+      "forward_max_abs": 4.76837158203125e-07,
+      "gradient_max_abs": 2.9802322387695312e-08,
+      "parameter_max_abs": 1.2069940567016602e-06,
+      "loss_abs": 0.0
+    },
+    {
+      "step": 97,
+      "pair": "geometry__link",
+      "forward_max_abs": 4.76837158203125e-07,
+      "gradient_max_abs": 1.4901161193847656e-08,
+      "parameter_max_abs": 3.6135315895080566e-06,
+      "loss_abs": 0.0
+    },
+    {
+      "step": 97,
+      "pair": "geometry__propagation",
+      "forward_max_abs": 7.152557373046875e-07,
+      "gradient_max_abs": 1.4901161193847656e-08,
+      "parameter_max_abs": 2.3618340492248535e-06,
+      "loss_abs": 0.0
+    },
+    {
+      "step": 98,
+      "pair": "geometry__link",
+      "forward_max_abs": 4.76837158203125e-07,
+      "gradient_max_abs": 3.81041900254786e-08,
+      "parameter_max_abs": 4.217028617858887e-06,
+      "loss_abs": 0.0
+    },
+    {
+      "step": 98,
+      "pair": "geometry__propagation",
+      "forward_max_abs": 4.76837158203125e-07,
+      "gradient_max_abs": 3.811874194070697e-08,
+      "parameter_max_abs": 3.5241246223449707e-06,
+      "loss_abs": 5.960464477539063e-08
+    },
+    {
+      "step": 99,
+      "pair": "geometry__link",
+      "forward_max_abs": 4.76837158203125e-07,
+      "gradient_max_abs": 1.4901161193847656e-08,
+      "parameter_max_abs": 4.7907233238220215e-06,
+      "loss_abs": 0.0
+    },
+    {
+      "step": 99,
+      "pair": "geometry__propagation",
+      "forward_max_abs": 4.76837158203125e-07,
+      "gradient_max_abs": 1.4901161193847656e-08,
+      "parameter_max_abs": 4.820525646209717e-06,
+      "loss_abs": 0.0
+    },
+    {
+      "step": 100,
+      "pair": "geometry__link",
+      "forward_max_abs": 4.76837158203125e-07,
+      "gradient_max_abs": 1.862645149230957e-08,
+      "parameter_max_abs": 4.827976226806641e-06,
+      "loss_abs": 0.0
+    },
+    {
+      "step": 100,
+      "pair": "geometry__propagation",
+      "forward_max_abs": 5.960464477539062e-07,
+      "gradient_max_abs": 1.862645149230957e-08,
+      "parameter_max_abs": 5.170702934265137e-06,
+      "loss_abs": 0.0
+    },
+    {
+      "step": 101,
+      "pair": "geometry__link",
+      "forward_max_abs": 4.76837158203125e-07,
+      "gradient_max_abs": 1.4901161193847656e-08,
+      "parameter_max_abs": 4.775822162628174e-06,
+      "loss_abs": 0.0
+    },
+    {
+      "step": 101,
+      "pair": "geometry__propagation",
+      "forward_max_abs": 4.76837158203125e-07,
+      "gradient_max_abs": 1.4901161193847656e-08,
+      "parameter_max_abs": 4.954636096954346e-06,
+      "loss_abs": 1.1920928955078125e-07
+    },
+    {
+      "step": 102,
+      "pair": "geometry__link",
+      "forward_max_abs": 4.76837158203125e-07,
+      "gradient_max_abs": 1.1175870895385742e-08,
+      "parameter_max_abs": 5.036592483520508e-06,
+      "loss_abs": 0.0
+    },
+    {
+      "step": 102,
+      "pair": "geometry__propagation",
+      "forward_max_abs": 4.76837158203125e-07,
+      "gradient_max_abs": 1.1175870895385742e-08,
+      "parameter_max_abs": 4.626810550689697e-06,
+      "loss_abs": 0.0
+    },
+    {
+      "step": 103,
+      "pair": "geometry__link",
+      "forward_max_abs": 4.76837158203125e-07,
+      "gradient_max_abs": 1.1175870895385742e-08,
+      "parameter_max_abs": 5.342066287994385e-06,
+      "loss_abs": 0.0
+    },
+    {
+      "step": 103,
+      "pair": "geometry__propagation",
+      "forward_max_abs": 4.76837158203125e-07,
+      "gradient_max_abs": 7.450580596923828e-09,
+      "parameter_max_abs": 4.6193599700927734e-06,
+      "loss_abs": 0.0
+    },
+    {
+      "step": 104,
+      "pair": "geometry__link",
+      "forward_max_abs": 4.76837158203125e-07,
+      "gradient_max_abs": 1.4901161193847656e-08,
+      "parameter_max_abs": 5.349516868591309e-06,
+      "loss_abs": 0.0
+    },
+    {
+      "step": 104,
+      "pair": "geometry__propagation",
+      "forward_max_abs": 4.76837158203125e-07,
+      "gradient_max_abs": 1.803855411708355e-07,
+      "parameter_max_abs": 4.038214683532715e-06,
+      "loss_abs": 0.0
+    },
+    {
+      "step": 105,
+      "pair": "geometry__link",
+      "forward_max_abs": 4.76837158203125e-07,
+      "gradient_max_abs": 1.4901161193847656e-08,
+      "parameter_max_abs": 5.140900611877441e-06,
+      "loss_abs": 0.0
+    },
+    {
+      "step": 105,
+      "pair": "geometry__propagation",
+      "forward_max_abs": 4.76837158203125e-07,
+      "gradient_max_abs": 1.4901161193847656e-08,
+      "parameter_max_abs": 3.2708048820495605e-06,
+      "loss_abs": 0.0
+    },
+    {
+      "step": 106,
+      "pair": "geometry__link",
+      "forward_max_abs": 4.76837158203125e-07,
+      "gradient_max_abs": 1.1175870895385742e-08,
+      "parameter_max_abs": 5.044043064117432e-06,
+      "loss_abs": 0.0
+    },
+    {
+      "step": 106,
+      "pair": "geometry__propagation",
+      "forward_max_abs": 4.76837158203125e-07,
+      "gradient_max_abs": 1.4901161193847656e-08,
+      "parameter_max_abs": 2.250075340270996e-06,
+      "loss_abs": 0.0
+    },
+    {
+      "step": 107,
+      "pair": "geometry__link",
+      "forward_max_abs": 4.76837158203125e-07,
+      "gradient_max_abs": 7.450580596923828e-09,
+      "parameter_max_abs": 5.3122639656066895e-06,
+      "loss_abs": 0.0
+    },
+    {
+      "step": 107,
+      "pair": "geometry__propagation",
+      "forward_max_abs": 4.76837158203125e-07,
+      "gradient_max_abs": 1.1175870895385742e-08,
+      "parameter_max_abs": 2.4437904357910156e-06,
+      "loss_abs": 0.0
+    },
+    {
+      "step": 108,
+      "pair": "geometry__link",
+      "forward_max_abs": 4.76837158203125e-07,
+      "gradient_max_abs": 7.450580596923828e-09,
+      "parameter_max_abs": 5.5730342864990234e-06,
+      "loss_abs": 0.0
+    },
+    {
+      "step": 108,
+      "pair": "geometry__propagation",
+      "forward_max_abs": 4.76837158203125e-07,
+      "gradient_max_abs": 7.450580596923828e-09,
+      "parameter_max_abs": 2.6747584342956543e-06,
+      "loss_abs": 0.0
+    },
+    {
+      "step": 109,
+      "pair": "geometry__link",
+      "forward_max_abs": 4.76837158203125e-07,
+      "gradient_max_abs": 1.1175870895385742e-08,
+      "parameter_max_abs": 5.97536563873291e-06,
+      "loss_abs": 0.0
+    },
+    {
+      "step": 109,
+      "pair": "geometry__propagation",
+      "forward_max_abs": 4.76837158203125e-07,
+      "gradient_max_abs": 1.1175870895385742e-08,
+      "parameter_max_abs": 2.9653310775756836e-06,
+      "loss_abs": 5.960464477539063e-08
+    },
+    {
+      "step": 110,
+      "pair": "geometry__link",
+      "forward_max_abs": 4.76837158203125e-07,
+      "gradient_max_abs": 1.862645149230957e-08,
+      "parameter_max_abs": 6.511807441711426e-06,
+      "loss_abs": 0.0
+    },
+    {
+      "step": 110,
+      "pair": "geometry__propagation",
+      "forward_max_abs": 4.76837158203125e-07,
+      "gradient_max_abs": 2.2351741790771484e-08,
+      "parameter_max_abs": 3.21120023727417e-06,
+      "loss_abs": 0.0
+    },
+    {
+      "step": 111,
+      "pair": "geometry__link",
+      "forward_max_abs": 4.76837158203125e-07,
+      "gradient_max_abs": 1.7695128917694092e-08,
+      "parameter_max_abs": 7.674098014831543e-06,
+      "loss_abs": 0.0
+    },
+    {
+      "step": 111,
+      "pair": "geometry__propagation",
+      "forward_max_abs": 4.76837158203125e-07,
+      "gradient_max_abs": 1.7695128917694092e-08,
+      "parameter_max_abs": 3.5762786865234375e-06,
+      "loss_abs": 0.0
+    },
+    {
+      "step": 112,
+      "pair": "geometry__link",
+      "forward_max_abs": 4.76837158203125e-07,
+      "gradient_max_abs": 2.2351741790771484e-08,
+      "parameter_max_abs": 8.799135684967041e-06,
+      "loss_abs": 0.0
+    },
+    {
+      "step": 112,
+      "pair": "geometry__propagation",
+      "forward_max_abs": 4.76837158203125e-07,
+      "gradient_max_abs": 1.4901161193847656e-08,
+      "parameter_max_abs": 4.5746564865112305e-06,
+      "loss_abs": 5.960464477539063e-08
+    },
+    {
+      "step": 113,
+      "pair": "geometry__link",
+      "forward_max_abs": 4.76837158203125e-07,
+      "gradient_max_abs": 2.9802322387695312e-08,
+      "parameter_max_abs": 9.834766387939453e-06,
+      "loss_abs": 0.0
+    },
+    {
+      "step": 113,
+      "pair": "geometry__propagation",
+      "forward_max_abs": 7.152557373046875e-07,
+      "gradient_max_abs": 2.9802322387695312e-08,
+      "parameter_max_abs": 5.37186861038208e-06,
+      "loss_abs": 0.0
+    }
+  ],
+  "epoch_mean_training_loss": {
+    "geometry": 0.7417281954684077,
+    "link": 0.7417281952029081,
+    "propagation": 0.7417281952029081
+  },
+  "final_state_sha256": {
+    "geometry": "b792b8ac864ed32f568ca695df4fd6ff7a447eddace1edd449b256153690a968",
+    "link": "5949642df2917a3eb78d2b0d5477fddeed9a5b537f88624d969bd601c1fe4ad9",
+    "propagation": "6f5018bced4a7429f9db7e7867bffcee57feac876bea1367e4564fb33f0bc0ba"
+  },
+  "seconds": 12.724324999999226,
+  "interop_threads": 8,
+  "sequential_link_repeat": {
+    "epoch_mean_training_loss": 0.741728194970596,
+    "final_state_sha256": "bbb647a1bc200fabd76dcb6021d4e760bad80f5e5af19142bf80060f5e01f28e",
+    "same_as_simultaneous_link": false,
+    "final_parameter_difference_vs_simultaneous_link": {
+      "max_abs": 1.3813376426696777e-05,
+      "mean_abs": 1.4365623620271325e-09,
+      "l2": 2.2640902717538212e-05,
+      "grad_none_mismatches": [],
+      "largest_parameters": [
+        [
+          "base.patch_encoder.0.cross_attn.W_k.bias",
+          1.3813376426696777e-05
+        ],
+        [
+          "base.patch_encoder.0.self_attn.W_rpe.2.bias",
+          4.32133674621582e-06
+        ],
+        [
+          "base.patch_encoder.0.self_attn.W_k.bias",
+          1.5422701835632324e-06
+        ],
+        [
+          "base.patch_encoder.0.self_attn.W_rpe.0.bias",
+          6.109476089477539e-07
+        ],
+        [
+          "base.patch_encoder.0.self_attn.W_q.weight",
+          8.568167686462402e-08
+        ]
+      ]
+    }
+  }
+}

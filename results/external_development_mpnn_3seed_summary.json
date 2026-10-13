@@ -1,0 +1,137 @@
+{
+  "protocol": "Exploratory external-development summary after model selection; not untouched confirmation",
+  "family": "mpnn",
+  "variants": [
+    "baseline",
+    "capacity",
+    "random",
+    "pretrained"
+  ],
+  "seeds": [
+    7,
+    17,
+    27
+  ],
+  "baseline": "baseline",
+  "development_complexes": 41,
+  "evaluable_complexes": 41,
+  "exact_antigen_sequence_clusters": 30,
+  "external_confirmation_evaluated": false,
+  "mean_ap": {
+    "baseline": 0.4347331732656759,
+    "capacity": 0.4216966758923823,
+    "random": 0.4532120323000784,
+    "pretrained": 0.4625336732934308
+  },
+  "per_seed_ap": {
+    "baseline": {
+      "7": 0.4770664718823667,
+      "17": 0.39414758069851147,
+      "27": 0.43298546721614944
+    },
+    "capacity": {
+      "7": 0.4367227122073306,
+      "17": 0.4003848461106501,
+      "27": 0.42798246935916634
+    },
+    "random": {
+      "7": 0.4793160488091615,
+      "17": 0.42548818539323136,
+      "27": 0.45483186269784226
+    },
+    "pretrained": {
+      "7": 0.4992853127064566,
+      "17": 0.4289167450760257,
+      "27": 0.45939896209781
+    }
+  },
+  "paired_comparisons": {
+    "capacity_minus_baseline": {
+      "delta": -0.01303649737329357,
+      "ci95": [
+        -0.04447541673733694,
+        0.02007341867694278
+      ],
+      "seed_deltas": {
+        "7": -0.04034375967503612,
+        "17": 0.006237265412138648,
+        "27": -0.005002997856983105
+      }
+    },
+    "random_minus_baseline": {
+      "delta": 0.01847885903440244,
+      "ci95": [
+        -0.010693313770895484,
+        0.046182220498626185
+      ],
+      "seed_deltas": {
+        "7": 0.002249576926794783,
+        "17": 0.03134060469471989,
+        "27": 0.021846395481692815
+      }
+    },
+    "pretrained_minus_baseline": {
+      "delta": 0.02780050002775487,
+      "ci95": [
+        -0.004549309253527016,
+        0.055657392059065544
+      ],
+      "seed_deltas": {
+        "7": 0.02221884082408987,
+        "17": 0.034769164377514206,
+        "27": 0.02641349488166056
+      }
+    },
+    "pretrained_minus_capacity": {
+      "delta": 0.04083699740104845,
+      "ci95": [
+        0.001403522164661598,
+        0.07863892193892236
+      ],
+      "seed_deltas": {
+        "7": 0.06256260049912599,
+        "17": 0.028531898965375557,
+        "27": 0.031416492738643664
+      }
+    },
+    "pretrained_minus_random": {
+      "delta": 0.009321640993352436,
+      "ci95": [
+        -0.015172194949145141,
+        0.029417287897611555
+      ],
+      "seed_deltas": {
+        "7": 0.019969263897295086,
+        "17": 0.0034285596827943188,
+        "27": 0.0045670993999677445
+      }
+    }
+  },
+  "method": "Average seed AP within each complex; paired differences; resample explicit exact-full-antigen sequence clusters with replacement10000times(seed1904), retaining member complexes and macro-complex weighting",
+  "bootstrap_draws": 10000,
+  "limitations": [
+    "Development results informed subsequent selection and are optimistic estimates.",
+    "Intervals resample antigen groups after averaging seeds; they do not include seed estimation uncertainty.",
+    "Exact identity groups do not establish homology independence.",
+    "No adaptive-search or multiple-comparison correction is claimed."
+  ],
+  "parameter_counts": {
+    "baseline": 199723,
+    "capacity": 220654,
+    "random": 220654,
+    "pretrained": 220654
+  },
+  "provenance": {
+    "input_artifact_sha256": {
+      "C:\\Users\\Qasim\\Desktop\\Projects\\Antibody-Antigen-Prediction-Project\\results\\mpnn_surface_controls_7.json": "bb2a5bdde17e51bcdcafbcf27502b0df2d96924d7643282c1e820b8f0d3a7959",
+      "C:\\Users\\Qasim\\Desktop\\Projects\\Antibody-Antigen-Prediction-Project\\results\\mpnn_surface_controls_17_27.json": "0e3ed281e0a2f416172d80b9ce08b56907383ac21d73372758deb3f54c654ddb",
+      "C:\\Users\\Qasim\\Desktop\\Projects\\Antibody-Antigen-Prediction-Project\\results\\mpnn_surface_transfer_7.json": "cde78081e919e018963d23f3cea9d105ede3c5170162e224032f15944567c2dc",
+      "C:\\Users\\Qasim\\Desktop\\Projects\\Antibody-Antigen-Prediction-Project\\results\\mpnn_surface_transfer_17.json": "0c443fe8144bf056d5750b233eade3ac3fc952878017f48a9e233db5aca20e14",
+      "C:\\Users\\Qasim\\Desktop\\Projects\\Antibody-Antigen-Prediction-Project\\results\\mpnn_surface_transfer_27.json": "133805de9f2ebaee35f9d7ae06bdc86bf1a0e1e992c855afcc800bc3e09ae06a"
+    },
+    "groups_sha256": "847c930badfa6ed1b1d3c80042c6eebfdc5505651a4facca9f27baddc39bcfe5",
+    "split_sha256": "08c657d25b61c3e3fa85a0cc8ac1abd344a7127a25aba85e99cadabf5ce524f9",
+    "normalizer_sha256": "17bed6fffccd2cc8a4eb7ff14615aecb121f50c22d08200a90292cd6b2fc8ffd",
+    "feature_cache_sha256": "016a27e1013270d17f038e64f0c9a57f778ceaeec1540275763b446316c5b138"
+  }
+}

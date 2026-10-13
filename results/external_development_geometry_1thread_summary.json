@@ -1,0 +1,64 @@
+{
+  "protocol": "Exploratory external-development summary after model selection; not untouched confirmation",
+  "family": "geometry_1thread",
+  "variants": [
+    "baseline",
+    "geometry_control"
+  ],
+  "seeds": [
+    7,
+    17,
+    27
+  ],
+  "baseline": "baseline",
+  "development_complexes": 41,
+  "evaluable_complexes": 41,
+  "exact_antigen_sequence_clusters": 30,
+  "external_confirmation_evaluated": false,
+  "mean_ap": {
+    "baseline": 0.4347331732656759,
+    "geometry_control": 0.4383845996180229
+  },
+  "per_seed_ap": {
+    "baseline": {
+      "7": 0.4770664718823667,
+      "17": 0.39414758069851147,
+      "27": 0.43298546721614944
+    },
+    "geometry_control": {
+      "7": 0.4970239470463769,
+      "17": 0.3998654231223136,
+      "27": 0.41826442868537844
+    }
+  },
+  "paired_comparisons": {
+    "geometry_control_minus_baseline": {
+      "delta": 0.0036514263523470415,
+      "ci95": [
+        -0.021629568083631923,
+        0.0277636509948494
+      ],
+      "seed_deltas": {
+        "7": 0.019957475164010197,
+        "17": 0.005717842423802133,
+        "27": -0.014721038530771002
+      }
+    }
+  },
+  "method": "Average seed AP within each complex; paired differences; resample explicit exact-full-antigen sequence clusters with replacement10000times(seed1904), retaining member complexes and macro-complex weighting",
+  "bootstrap_draws": 10000,
+  "limitations": [
+    "Development results informed subsequent selection and are optimistic estimates.",
+    "Intervals resample antigen groups after averaging seeds; they do not include seed estimation uncertainty.",
+    "Exact identity groups do not establish homology independence.",
+    "No adaptive-search or multiple-comparison correction is claimed."
+  ],
+  "provenance": {
+    "artifact_sha256": {
+      "results\\external_development_geometry_1thread.json": "27f4300572359b755fa2572638727a6b5f5fea4171c13deb177c30ee402f5fc0"
+    },
+    "split_sha256": "08c657d25b61c3e3fa85a0cc8ac1abd344a7127a25aba85e99cadabf5ce524f9",
+    "groups_sha256": "847c930badfa6ed1b1d3c80042c6eebfdc5505651a4facca9f27baddc39bcfe5",
+    "script_sha256": "081f62d79319ab900347cb0e81a02e36d928a4fb96ec2c0b5dfc5be45427540e"
+  }
+}

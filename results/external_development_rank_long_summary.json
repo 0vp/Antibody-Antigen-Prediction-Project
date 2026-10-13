@@ -1,0 +1,102 @@
+{
+  "protocol": "Exploratory external-development summary after model selection; not untouched confirmation",
+  "family": "rank",
+  "variants": [
+    "baseline_bce",
+    "baseline_rank",
+    "geometry_graph_bce",
+    "geometry_graph_rank"
+  ],
+  "seeds": [
+    7,
+    17,
+    27
+  ],
+  "baseline": "baseline_bce",
+  "development_complexes": 41,
+  "evaluable_complexes": 41,
+  "exact_antigen_sequence_clusters": 30,
+  "external_confirmation_evaluated": false,
+  "mean_ap": {
+    "baseline_bce": 0.4276441511131264,
+    "baseline_rank": 0.3877806428562216,
+    "geometry_graph_bce": 0.4062946997558898,
+    "geometry_graph_rank": 0.39878985470813727
+  },
+  "per_seed_ap": {
+    "baseline_bce": {
+      "7": 0.4653021437033521,
+      "17": 0.3759869012516995,
+      "27": 0.4416434083843279
+    },
+    "baseline_rank": {
+      "7": 0.4068863497507708,
+      "17": 0.40269893851513133,
+      "27": 0.35375664030276266
+    },
+    "geometry_graph_bce": {
+      "7": 0.3920067456148475,
+      "17": 0.394769519221738,
+      "27": 0.4321078344310841
+    },
+    "geometry_graph_rank": {
+      "7": 0.39754794665756205,
+      "17": 0.4275087149420333,
+      "27": 0.3713129025248166
+    }
+  },
+  "paired_comparisons": {
+    "baseline_rank_minus_baseline_bce": {
+      "delta": -0.03986350825690489,
+      "ci95": [
+        -0.10600741567342598,
+        0.017458767188931773
+      ],
+      "seed_deltas": {
+        "7": -0.058415793952581285,
+        "17": 0.026712037263431854,
+        "27": -0.08788676808156526
+      }
+    },
+    "geometry_graph_bce_minus_baseline_bce": {
+      "delta": -0.02134945135723664,
+      "ci95": [
+        -0.05386368522150114,
+        0.010327654060104755
+      ],
+      "seed_deltas": {
+        "7": -0.0732953980885046,
+        "17": 0.018782617970038495,
+        "27": -0.009535573953243837
+      }
+    },
+    "geometry_graph_rank_minus_baseline_bce": {
+      "delta": -0.028854296404989155,
+      "ci95": [
+        -0.08559467839219984,
+        0.025770175030667853
+      ],
+      "seed_deltas": {
+        "7": -0.06775419704579005,
+        "17": 0.05152181369033382,
+        "27": -0.07033050585951134
+      }
+    }
+  },
+  "method": "Average seed AP within each complex; paired differences; resample explicit exact-full-antigen sequence clusters with replacement10000times(seed1904), retaining member complexes and macro-complex weighting",
+  "bootstrap_draws": 10000,
+  "limitations": [
+    "Development results informed subsequent selection and are optimistic estimates.",
+    "Intervals resample antigen groups after averaging seeds; they do not include seed estimation uncertainty.",
+    "Exact identity groups do not establish homology independence.",
+    "No adaptive-search or multiple-comparison correction is claimed."
+  ],
+  "provenance": {
+    "artifact_sha256": {
+      "results\\external_development_long.json": "91c0c39767deabe8158aa6039f61202e9bcf30af4948694a1051fb17f865c18f"
+    },
+    "split_sha256": "08c657d25b61c3e3fa85a0cc8ac1abd344a7127a25aba85e99cadabf5ce524f9",
+    "groups_sha256": "847c930badfa6ed1b1d3c80042c6eebfdc5505651a4facca9f27baddc39bcfe5",
+    "script_sha256": "081f62d79319ab900347cb0e81a02e36d928a4fb96ec2c0b5dfc5be45427540e"
+  }
+}

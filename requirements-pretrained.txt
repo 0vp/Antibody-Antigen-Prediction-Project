@@ -1,0 +1,7 @@
+# Optional feature extraction dependencies; common model/training versions.
+-r requirements-smoke.txt
+fair-esm==2.0.0
+einops==0.8.2
+omegaconf==2.4.0
+antlr4-python3-runtime==4.9.3
+PyYAML==6.0.3

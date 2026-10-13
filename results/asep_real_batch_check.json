@@ -1,0 +1,282 @@
+{
+  "protocol": "Single-versus-batched inference integration check on actual training-cache geometry; no fitting or held-out evaluation",
+  "recorded_from_completed_check": true,
+  "samples": [
+    {
+      "id": "3pnw_1P",
+      "antigen_nodes": 48,
+      "antibody_nodes": 66
+    },
+    {
+      "id": "5d70_0P",
+      "antigen_nodes": 110,
+      "antibody_nodes": 46
+    },
+    {
+      "id": "6phc_1P",
+      "antigen_nodes": 151,
+      "antibody_nodes": 66
+    },
+    {
+      "id": "7mzg_0P",
+      "antigen_nodes": 178,
+      "antibody_nodes": 57
+    },
+    {
+      "id": "6x4t_0P",
+      "antigen_nodes": 192,
+      "antibody_nodes": 59
+    },
+    {
+      "id": "6iea_0P",
+      "antigen_nodes": 270,
+      "antibody_nodes": 70
+    },
+    {
+      "id": "4ybq_1P",
+      "antigen_nodes": 383,
+      "antibody_nodes": 62
+    },
+    {
+      "id": "5i5k_1P",
+      "antigen_nodes": 1544,
+      "antibody_nodes": 60
+    }
+  ],
+  "selection": {
+    "cohort": "train",
+    "available_training_complexes": 1151,
+    "rule": "Sort training IDs by antigen graph node count; select rounded indices (N-1)*q/7 for q=0,...,7",
+    "antigen_node_range": [
+      48,
+      1544
+    ]
+  },
+  "model": {
+    "initialization": "untrained fresh model for each variant, no checkpoint loaded",
+    "torch_seed_per_variant": 173,
+    "dim": 64,
+    "heads": 4,
+    "patch_layers": 1,
+    "points_per_patch": 12,
+    "mode": "eval",
+    "torch_no_grad": true,
+    "fusion_gate_initial_value": 0.5,
+    "fusion_aggregation": "max",
+    "coupled_aggregation": "mean"
+  },
+  "runtime": {
+    "device": "cpu",
+    "torch_threads": 2,
+    "environment_artifact": "results/asep_environment.json"
+  },
+  "comparison": {
+    "reference": "Eight separate single-sample forward calls",
+    "candidate": "One forward_surface_batch call on the same ordered samples",
+    "atol": 3e-06,
+    "rtol": 3e-06,
+    "node_reduction": "Absolute logit differences concatenated across all antigen nodes of the eight samples",
+    "coarse_reduction": "Absolute logit differences concatenated across all antigen patches of the eight samples"
+  },
+  "geometry": {
+    "ag_surface": {
+      "patches_per_sample": 16,
+      "total_patches": 128,
+      "neighbors_per_patch": 12,
+      "different_patch_neighbor_sets": 0,
+      "max_abs_cdist_difference": 0.0,
+      "cdist_numerically_exact_match": true,
+      "per_sample": [
+        {
+          "id": "3pnw_1P",
+          "different_patch_neighbor_sets": 0,
+          "max_abs_cdist_difference": 0.0
+        },
+        {
+          "id": "5d70_0P",
+          "different_patch_neighbor_sets": 0,
+          "max_abs_cdist_difference": 0.0
+        },
+        {
+          "id": "6phc_1P",
+          "different_patch_neighbor_sets": 0,
+          "max_abs_cdist_difference": 0.0
+        },
+        {
+          "id": "7mzg_0P",
+          "different_patch_neighbor_sets": 0,
+          "max_abs_cdist_difference": 0.0
+        },
+        {
+          "id": "6x4t_0P",
+          "different_patch_neighbor_sets": 0,
+          "max_abs_cdist_difference": 0.0
+        },
+        {
+          "id": "6iea_0P",
+          "different_patch_neighbor_sets": 0,
+          "max_abs_cdist_difference": 0.0
+        },
+        {
+          "id": "4ybq_1P",
+          "different_patch_neighbor_sets": 0,
+          "max_abs_cdist_difference": 0.0
+        },
+        {
+          "id": "5i5k_1P",
+          "different_patch_neighbor_sets": 0,
+          "max_abs_cdist_difference": 0.0
+        }
+      ]
+    },
+    "ab_surface": {
+      "patches_per_sample": 8,
+      "total_patches": 64,
+      "neighbors_per_patch": 12,
+      "different_patch_neighbor_sets": 0,
+      "max_abs_cdist_difference": 0.0,
+      "cdist_numerically_exact_match": true,
+      "per_sample": [
+        {
+          "id": "3pnw_1P",
+          "different_patch_neighbor_sets": 0,
+          "max_abs_cdist_difference": 0.0
+        },
+        {
+          "id": "5d70_0P",
+          "different_patch_neighbor_sets": 0,
+          "max_abs_cdist_difference": 0.0
+        },
+        {
+          "id": "6phc_1P",
+          "different_patch_neighbor_sets": 0,
+          "max_abs_cdist_difference": 0.0
+        },
+        {
+          "id": "7mzg_0P",
+          "different_patch_neighbor_sets": 0,
+          "max_abs_cdist_difference": 0.0
+        },
+        {
+          "id": "6x4t_0P",
+          "different_patch_neighbor_sets": 0,
+          "max_abs_cdist_difference": 0.0
+        },
+        {
+          "id": "6iea_0P",
+          "different_patch_neighbor_sets": 0,
+          "max_abs_cdist_difference": 0.0
+        },
+        {
+          "id": "4ybq_1P",
+          "different_patch_neighbor_sets": 0,
+          "max_abs_cdist_difference": 0.0
+        },
+        {
+          "id": "5i5k_1P",
+          "different_patch_neighbor_sets": 0,
+          "max_abs_cdist_difference": 0.0
+        }
+      ]
+    }
+  },
+  "variants": {
+    "baseline": {
+      "node": {
+        "max_abs_difference": 9.685754776000977e-08,
+        "mean_abs_difference": 1.9755308500180035e-08,
+        "all_close": true
+      },
+      "coarse": {
+        "max_abs_difference": 8.940696716308594e-08,
+        "mean_abs_difference": 2.561137080192566e-08,
+        "all_close": true
+      },
+      "returned_antigen_neighbor_sets_different_patches": 0
+    },
+    "graph_fusion": {
+      "node": {
+        "max_abs_difference": 9.499490261077881e-08,
+        "mean_abs_difference": 1.9332391687498784e-08,
+        "all_close": true
+      },
+      "coarse": {
+        "max_abs_difference": 8.940696716308594e-08,
+        "mean_abs_difference": 2.0227162167429924e-08,
+        "all_close": true
+      },
+      "returned_antigen_neighbor_sets_different_patches": 0
+    },
+    "fusion_mlp": {
+      "node": {
+        "max_abs_difference": 1.1920928955078125e-07,
+        "mean_abs_difference": 1.8412888991292675e-08,
+        "all_close": true
+      },
+      "coarse": {
+        "max_abs_difference": 1.1920928955078125e-07,
+        "mean_abs_difference": 2.578599378466606e-08,
+        "all_close": true
+      },
+      "returned_antigen_neighbor_sets_different_patches": 0
+    },
+    "coupled_graph": {
+      "node": {
+        "max_abs_difference": 1.9371509552001953e-07,
+        "mean_abs_difference": 3.828785111181787e-08,
+        "all_close": true
+      },
+      "coarse": {
+        "max_abs_difference": 8.940696716308594e-08,
+        "mean_abs_difference": 2.561137080192566e-08,
+        "all_close": true
+      },
+      "returned_antigen_neighbor_sets_different_patches": 0
+    },
+    "coupled_capacity": {
+      "node": {
+        "max_abs_difference": 2.0116567611694336e-07,
+        "mean_abs_difference": 4.047431900744414e-08,
+        "all_close": true
+      },
+      "coarse": {
+        "max_abs_difference": 8.940696716308594e-08,
+        "mean_abs_difference": 2.561137080192566e-08,
+        "all_close": true
+      },
+      "returned_antigen_neighbor_sets_different_patches": 0
+    }
+  },
+  "policy": {
+    "training_ids_only": true,
+    "test_samples_used": false,
+    "nested_labels_removed_before_every_forward": true,
+    "label_values_used": false,
+    "fitting_or_checkpoint_loading": false,
+    "frozen_sources_modified": false,
+    "models_called_only_on_training_inputs": true
+  },
+  "provenance": {
+    "cache_path": "data/processed/asep_surface.pt",
+    "cache_sha256": "576d4e9040a4f0a092785bcd065cf40581225b823d63a412f1f45e73726f5bf0",
+    "source_sha256": {
+      "src/gnn_extensions/asep_surface_models.py": "d09424956cc79bd1dfda9bd111b009cdd5a941773a4f249545cc9d628f2c95ee",
+      "src/gnn_extensions/asep_surface_batch.py": "3f8efdf3a66a6161425fbfa62c6e535e584eb3bc347760ec0f2c9d50c36639cd",
+      "src/gnn_extensions/asep_batch.py": "07e3ab0fc66571932932f72ebc8b07998556f5c1319af54a3525297962ffbb41",
+      "src/gnn_extensions/asep_models.py": "fb66bc39a86a097d7e705eca9b59abcd9cea0c238d06e44f4987b2a8e909e0f0",
+      "src/gnn_extensions/residue_fusion.py": "35f6d5dafdddc624e07f2b1bfc5abec3da797c80e685917b6c56e6e6c5528e8e",
+      "src/gnn_extensions/models.py": "f21ec31aea04c805b2141028a4d9bbcddf72d57f4fd9b396e090ac7ee594e071",
+      "tmp/reference-vqmae/src/models/surfformer_v1.py": "89e8067b6789a578faf7322798dd825918d867db4516b692c532b999fcc7506b"
+    },
+    "frozen_protocol_path": "results/asep_surface_frozen_protocol.json",
+    "frozen_protocol_sha256": "dcdcf5b7e878ef003cd8eaa3cf88ffc2901e24c2c111227ccaf1dfdcaf5921d7",
+    "all_checked_sources_and_cache_match_freeze": true,
+    "data_manifest_sha256": "513f407f19ae828f5a219a9ddecf1744b64e7dd5e19e214548ce6c208a4da4ad",
+    "environment_sha256": "d8c9010e7f7c7efc544e26f41dff4cdf61fa5ac72e55300a3c9592376bfa7801"
+  },
+  "limits": [
+    "One actual training batch at initialization, not exhaustive equality across all complexes, learned weights, devices or optimizer trajectories.",
+    "Comparison covers node/coarse logits and patch neighbor/cdist equality; it does not test predictive accuracy.",
+    "Surface normal vectors and native features are shared between the two forward paths; no surface regeneration is performed."
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "master_protocol_sha256": "c6db834b632de18f7cbf0c3ebf8bd82dfbfdd5aa55c73204a4d7df1ab2a65682",
+  "feature_manifest_sha256": "4c5cb9bd45b238944ff3e9daba04e34ea0f617753d7d0379c50aea21b52ae091",
+  "config": {
+    "master": "C:\\Users\\Qasim\\Desktop\\Projects\\Antibody-Antigen-Prediction-Project\\results\\pst_surface_24_master_protocol.json",
+    "prepare_master": false,
+    "seed_shard": 17,
+    "output": "results\\pst_surface_24_17.json",
+    "checkpoint_dir": "results\\checkpoints\\pst_surface_24_17",
+    "variants": [
+      "none",
+      "empty",
+      "graph"
+    ],
+    "seeds": [
+      17
+    ],
+    "epochs": 24,
+    "dim": 64,
+    "lr": 0.001,
+    "weight_decay": 0.001,
+    "batch_size": 8,
+    "eval_every": 2
+  },
+  "hashes": {
+    "src/gnn_extensions/pst_features.py": "e3998f37180a366ada6495176c6f317de45aa2fe95d91de8e05c563bf9ffae8d",
+    "src/gnn_extensions/pst_surface_experiment.py": "7274b7c91f33052de3e49f0527755ae762c6c109f9b9836019053be38c1f477a",
+    "tmp/pst_benchmark.py": "8404641edba5cc20050599e1aa4ce1d45b1482d01173a841b06009d9f6b20615",
+    "tmp/reference-pst/pst/__init__.py": "e2738154b372218a218d7cd9ba9f65d9b49677111667591c910e5cb7b54a709e",
+    "tmp/reference-pst/pst/dataset.py": "a8b8b29e3a6048e23d0784e3c39c05ccf63fd3cbf9fdccf480011c0a4300be01",
+    "tmp/reference-pst/pst/esm2.py": "d003ef5642c97264940f6fe00f665cbd46f9837d86897705b79ee2c5d823df11",
+    "tmp/reference-pst/pst/gnn_layers.py": "04dbacbf959f800b886502c4219cd37c1b6156621ef1f32e8854e100a39a7af1",
+    "tmp/reference-pst/pst/modules.py": "8067ff637881874dd15c049921fe9b719ff7a3304285248932a8227b2666d6b8",
+    "tmp/reference-pst/pst/rotary_embedding.py": "d6a5d2dd9d846f7014b1e785cbe906b07b5952b9d1b0a9088b612e8e3ad42faf",
+    "tmp/reference-pst/pst/trainer.py": "cbe992f9f4d4f62cadea15d200feb5eb356f3b1c764ab5b8bc0d90caaf89828c",
+    "tmp/reference-pst/pst/transforms.py": "0ee11390887df842e1f1c496c1df0bb3b55be77d2f7f9898ef14c7f562aa79e2",
+    "tmp/reference-pst/pst/utils.py": "8f8abfc921ef5bfc3f488787b1b014379d1f9cdc054f9ff63252e66db840ba55",
+    "results/asep_inner_antigen_split.json": "a26cc8d75e9990943be27c3b460542a78ec5e87c8aa171cf76d8347f53fdac3d",
+    "results/sabdab_temporal_split.json": "08c657d25b61c3e3fa85a0cc8ac1abd344a7127a25aba85e99cadabf5ce524f9",
+    "results/protein_backbone_inner_development_manifest.json": "3b9b2a9f6776c0d219059bc0d07c8597dd74cb3b09554de022888aba54c2d86f",
+    "results/pst_cpu_benchmark.json": "b9f29cbee074a47584de218d01e5329d343807d8fc000bb23a660fba2b0e790b",
+    "src/gnn_extensions/asep_surface_models.py": "d09424956cc79bd1dfda9bd111b009cdd5a941773a4f249545cc9d628f2c95ee",
+    "src/gnn_extensions/asep_surface_batch.py": "3f8efdf3a66a6161425fbfa62c6e535e584eb3bc347760ec0f2c9d50c36639cd",
+    "src/gnn_extensions/asep_batch.py": "07e3ab0fc66571932932f72ebc8b07998556f5c1319af54a3525297962ffbb41",
+    "src/gnn_extensions/residue_fusion.py": "35f6d5dafdddc624e07f2b1bfc5abec3da797c80e685917b6c56e6e6c5528e8e",
+    "src/gnn_extensions/models.py": "f21ec31aea04c805b2141028a4d9bbcddf72d57f4fd9b396e090ac7ee594e071",
+    "src/gnn_extensions/asep_experiment.py": "fb47492bb87186eb4f73752bc55dcb45047d62ce973921b5727922400c7d798a",
+    "src/gnn_extensions/inner_split.py": "ea55ecab317a37872a2435528374ac626c458294ab15cc9ab6111a2e6242e930",
+    "src/gnn_extensions/surface_objectives.py": "fdfea5cc4aadc13a5854a4739e9ee41047c3f1ca07b6da75e3d031ffbf47abfc",
+    "src/gnn_extensions/ranking.py": "606bf22f69add7d8d6bac9896323b8b7f2567f1d584653686a425cfb008ecc21",
+    "src/gnn_extensions/external_development.py": "90d15ee2b0dca266741de64b73742c80b283153bb5da681cd10ed7f0fc28660a",
+    "tmp/reference-vqmae/src/models/surfformer_v1.py": "89e8067b6789a578faf7322798dd825918d867db4516b692c532b999fcc7506b",
+    "src/gnn_extensions/pst_surface_long_experiment.py": "9a517ed86dde6449bb9f8e446a8797e632c605927c1cd7f8c895b0537f14c2ad"
+  },
+  "external_confirmation_evaluated": false
+}

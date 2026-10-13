@@ -1,0 +1,162 @@
+{
+  "complete": true,
+  "audit": "Independent saved-file audit: no model construction, fitting, or inference",
+  "protocol_sha256": "79329d5db0f0384f71a2abafd0ef2d27b5030cf16efbc5e6983cf4a131682d4d",
+  "source_sha256": "680de3dfbefb41fc68109c8b699982cbd53b4ddbac76ecaccf297a133a809f2e",
+  "evidence_sha256": {
+    "results/structure_transfer_frozen_protocol.json": "79329d5db0f0384f71a2abafd0ef2d27b5030cf16efbc5e6983cf4a131682d4d",
+    "results/structure_transfer_confirmation_predictions.json": "9e1f07b5003105f5b0c431f941b1cdad5ccc6069ed444f56076c5ac761965220",
+    "results/structure_transfer_confirmation_summary.json": "89ee8efc62fb2052397d84f8e2972653cbf369abf8e7acad5a424397a0665f0e",
+    "results/structure_transfer_confirmation_attempt.json": "7d93db5fb1674a317d5af96acb317b060faa8bade00ba0741e0e54dc7452be7a"
+  },
+  "frozen_files_verified": 70,
+  "variants": 7,
+  "seeds": [
+    7,
+    17,
+    27
+  ],
+  "checkpoints": 21,
+  "complexes_per_run": 102,
+  "prediction_rows": 2142,
+  "total_saved_node_predictions": 371511,
+  "antigen_clusters": 69,
+  "development_ids_in_predictions": 0,
+  "all_saved_labels_positive_support": true,
+  "max_metric_recomputation_error": 0.0,
+  "max_interval_recomputation_error": 2.7755575615628914e-17,
+  "family_contrasts": 6,
+  "marginal_family_confidence": 0.9916666666666667,
+  "practical_delta": 0.02,
+  "contrasts": {
+    "mpnn_pretrained_minus_mpnn_baseline": {
+      "delta": 0.029157367040011494,
+      "ci95": [
+        0.0077682285881038385,
+        0.05031094602927201
+      ],
+      "ci_family6": [
+        -0.0007998665542658735,
+        0.057652054516595254
+      ],
+      "per_seed_delta": {
+        "7": 0.04903520013813678,
+        "17": 0.024206512096921318,
+        "27": 0.014230388884976297
+      },
+      "point_delta_at_least_practical_reference": true,
+      "nominal_interval_above_zero": true,
+      "family_interval_above_zero": false,
+      "family_interval_above_practical_reference": false
+    },
+    "mpnn_pretrained_minus_mpnn_capacity": {
+      "delta": 0.014760936156814484,
+      "ci95": [
+        -0.0025315429312432153,
+        0.034458756734003684
+      ],
+      "ci_family6": [
+        -0.007706797968196902,
+        0.0428305046495158
+      ],
+      "per_seed_delta": {
+        "7": 0.02313614780756773,
+        "17": 0.0034039242311636464,
+        "27": 0.017742736431711925
+      },
+      "point_delta_at_least_practical_reference": false,
+      "nominal_interval_above_zero": false,
+      "family_interval_above_zero": false,
+      "family_interval_above_practical_reference": false
+    },
+    "mpnn_pretrained_minus_mpnn_random": {
+      "delta": 0.014123999795096896,
+      "ci95": [
+        -0.004219965416711268,
+        0.03569441304529983
+      ],
+      "ci_family6": [
+        -0.010349156570085224,
+        0.045089446772671
+      ],
+      "per_seed_delta": {
+        "7": 0.03574113557861541,
+        "17": 0.011127209751109257,
+        "27": -0.004496345944434099
+      },
+      "point_delta_at_least_practical_reference": false,
+      "nominal_interval_above_zero": false,
+      "family_interval_above_zero": false,
+      "family_interval_above_practical_reference": false
+    },
+    "pst_graph_minus_mpnn_baseline": {
+      "delta": 0.02895748069529629,
+      "ci95": [
+        0.004134433682076706,
+        0.05444130301581447
+      ],
+      "ci_family6": [
+        -0.0029080699676618457,
+        0.06524854862506448
+      ],
+      "per_seed_delta": {
+        "7": 0.004580632202490831,
+        "17": 0.051895532856050586,
+        "27": 0.03039627702734743
+      },
+      "point_delta_at_least_practical_reference": true,
+      "nominal_interval_above_zero": true,
+      "family_interval_above_zero": false,
+      "family_interval_above_practical_reference": false
+    },
+    "pst_graph_minus_pst_none": {
+      "delta": 0.024692617150026547,
+      "ci95": [
+        0.0017216783829663148,
+        0.04939009835935333
+      ],
+      "ci_family6": [
+        -0.00577561850275814,
+        0.058330982753481406
+      ],
+      "per_seed_delta": {
+        "7": -0.0061023298384373925,
+        "17": 0.05638687658717234,
+        "27": 0.023793304701344775
+      },
+      "point_delta_at_least_practical_reference": true,
+      "nominal_interval_above_zero": true,
+      "family_interval_above_zero": false,
+      "family_interval_above_practical_reference": false
+    },
+    "pst_graph_minus_pst_empty": {
+      "delta": 0.05818097309254813,
+      "ci95": [
+        0.022801249675440328,
+        0.09128191748284574
+      ],
+      "ci_family6": [
+        0.009965387701058717,
+        0.1029950515303929
+      ],
+      "per_seed_delta": {
+        "7": 0.02873883470928995,
+        "17": 0.06738066430818973,
+        "27": 0.07842342026016474
+      },
+      "point_delta_at_least_practical_reference": true,
+      "nominal_interval_above_zero": true,
+      "family_interval_above_zero": true,
+      "family_interval_above_practical_reference": false
+    }
+  },
+  "interpretation": [
+    "ProteinMPNN and PST graph each have observed approximately+.029 AP over the strong baseline, positive in all three seeds.",
+    "Both baseline contrasts have nominal95% intervals above zero, but their six-contrast Bonferroni intervals include zero.",
+    "Neither candidate establishes a gain above+.02 AP throughout its interval; the practical reference is met by point estimates only.",
+    "ProteinMPNN superiority over matched capacity and random-encoder controls is unresolved.",
+    "PST graph beats its empty-graph control after family correction, but that control itself underperforms the strong baseline.",
+    "These are promising observed improvements, not two conclusive family-corrected GNN gains or a full SurfBind reproduction.",
+    "Cluster intervals do not include uncertainty from retraining or adaptive development; exact-antigen grouping does not remove homologs."
+  ]
+}

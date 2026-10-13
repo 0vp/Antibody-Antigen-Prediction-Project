@@ -1,0 +1,190 @@
+{
+  "evaluation": "diagnostics on fixed pilot test set; not independent validation",
+  "decoder_information_loss": [
+    {
+      "id": "1n8z",
+      "mixed_patch_fraction": 0.09375,
+      "oracle_nearest_patch_ap": 0.8455988455988456,
+      "prevalence": 0.04782608523964882
+    },
+    {
+      "id": "1egj",
+      "mixed_patch_fraction": 0.1875,
+      "oracle_nearest_patch_ap": 0.4613293210854187,
+      "prevalence": 0.13414634764194489
+    },
+    {
+      "id": "1nca",
+      "mixed_patch_fraction": 0.15625,
+      "oracle_nearest_patch_ap": 0.7073099415204678,
+      "prevalence": 0.08771929889917374
+    },
+    {
+      "id": "3h42",
+      "mixed_patch_fraction": 0.15625,
+      "oracle_nearest_patch_ap": 0.736191457451099,
+      "prevalence": 0.08040200918912888
+    },
+    {
+      "id": "3n85",
+      "mixed_patch_fraction": 0.125,
+      "oracle_nearest_patch_ap": 0.7765251989389921,
+      "prevalence": 0.051948051899671555
+    },
+    {
+      "id": "3nps",
+      "mixed_patch_fraction": 0.25,
+      "oracle_nearest_patch_ap": 0.5842554389255727,
+      "prevalence": 0.12230215966701508
+    },
+    {
+      "id": "4d9q",
+      "mixed_patch_fraction": 0.1875,
+      "oracle_nearest_patch_ap": 0.701844980416409,
+      "prevalence": 0.11290322244167328
+    },
+    {
+      "id": "4k24",
+      "mixed_patch_fraction": 0.1875,
+      "oracle_nearest_patch_ap": 0.7135429929547576,
+      "prevalence": 0.05590062215924263
+    },
+    {
+      "id": "4qnp",
+      "mixed_patch_fraction": 0.15625,
+      "oracle_nearest_patch_ap": 0.6267517427355156,
+      "prevalence": 0.08620689809322357
+    }
+  ],
+  "model_checks": [
+    {
+      "variant": "baseline",
+      "seed": 7,
+      "max_rigid_transform_error": 5.21540641784668e-08,
+      "max_permutation_error": 0.0,
+      "mean_antibody_swap_change": 8.546191707460416e-05
+    },
+    {
+      "variant": "capacity",
+      "seed": 7,
+      "max_rigid_transform_error": 1.1920928955078125e-07,
+      "max_permutation_error": 0.0,
+      "mean_antibody_swap_change": 0.016399484072786033
+    },
+    {
+      "variant": "graph_patch",
+      "seed": 7,
+      "max_rigid_transform_error": 1.043081283569336e-07,
+      "max_permutation_error": 0.0,
+      "mean_antibody_swap_change": 9.545837787704336e-05
+    },
+    {
+      "variant": "dense_mlp",
+      "seed": 7,
+      "max_rigid_transform_error": 7.450580596923828e-08,
+      "max_permutation_error": 0.0,
+      "mean_antibody_swap_change": 8.232742806689607e-05
+    },
+    {
+      "variant": "graph_decoder",
+      "seed": 7,
+      "max_rigid_transform_error": 5.513429641723633e-07,
+      "max_permutation_error": 0.0,
+      "mean_antibody_swap_change": 9.045096683419413e-05
+    },
+    {
+      "variant": "combined",
+      "seed": 7,
+      "max_rigid_transform_error": 1.341104507446289e-07,
+      "max_permutation_error": 0.0,
+      "mean_antibody_swap_change": 6.949486366162698e-05
+    },
+    {
+      "variant": "baseline",
+      "seed": 17,
+      "max_rigid_transform_error": 8.940696716308594e-07,
+      "max_permutation_error": 0.0,
+      "mean_antibody_swap_change": 0.00029119370608694025
+    },
+    {
+      "variant": "capacity",
+      "seed": 17,
+      "max_rigid_transform_error": 5.960464477539063e-08,
+      "max_permutation_error": 0.0,
+      "mean_antibody_swap_change": 2.8078521912296612e-05
+    },
+    {
+      "variant": "graph_patch",
+      "seed": 17,
+      "max_rigid_transform_error": 5.960464477539063e-08,
+      "max_permutation_error": 0.0,
+      "mean_antibody_swap_change": 8.300386576188936e-06
+    },
+    {
+      "variant": "dense_mlp",
+      "seed": 17,
+      "max_rigid_transform_error": 4.827976226806641e-06,
+      "max_permutation_error": 0.0,
+      "mean_antibody_swap_change": 0.00018052094997579439
+    },
+    {
+      "variant": "graph_decoder",
+      "seed": 17,
+      "max_rigid_transform_error": 3.56137752532959e-06,
+      "max_permutation_error": 0.0,
+      "mean_antibody_swap_change": 0.00013921496186715862
+    },
+    {
+      "variant": "combined",
+      "seed": 17,
+      "max_rigid_transform_error": 1.519918441772461e-06,
+      "max_permutation_error": 0.0,
+      "mean_antibody_swap_change": 0.00013008803620727526
+    },
+    {
+      "variant": "baseline",
+      "seed": 27,
+      "max_rigid_transform_error": 1.6391277313232422e-07,
+      "max_permutation_error": 0.0,
+      "mean_antibody_swap_change": 4.1227341474344335e-05
+    },
+    {
+      "variant": "capacity",
+      "seed": 27,
+      "max_rigid_transform_error": 1.9371509552001953e-07,
+      "max_permutation_error": 0.0,
+      "mean_antibody_swap_change": 6.334343925118446e-05
+    },
+    {
+      "variant": "graph_patch",
+      "seed": 27,
+      "max_rigid_transform_error": 2.8312206268310547e-07,
+      "max_permutation_error": 0.0,
+      "mean_antibody_swap_change": 8.778636240296894e-05
+    },
+    {
+      "variant": "dense_mlp",
+      "seed": 27,
+      "max_rigid_transform_error": 6.258487701416016e-07,
+      "max_permutation_error": 0.0,
+      "mean_antibody_swap_change": 0.0001030118696184622
+    },
+    {
+      "variant": "graph_decoder",
+      "seed": 27,
+      "max_rigid_transform_error": 3.5762786865234375e-07,
+      "max_permutation_error": 0.0,
+      "mean_antibody_swap_change": 2.6102164863712256e-05
+    },
+    {
+      "variant": "combined",
+      "seed": 27,
+      "max_rigid_transform_error": 3.5762786865234375e-07,
+      "max_permutation_error": 0.0,
+      "mean_antibody_swap_change": 5.750250097157227e-05
+    }
+  ],
+  "constant_score_ap": 0.08659496903419495,
+  "random_ranking_ap_mean": 0.1147307568032512,
+  "random_ranking_ap_std": 0.013747795316629055
+}

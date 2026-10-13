@@ -1,0 +1,15 @@
+{
+  "audit_sha256": "01482f1da770c5c9edea7853ca2948f276a778ca83bd10fada17e3f063e9768b",
+  "primary_code_nuances": [
+    "Official scripts/example_dataset.py uses PyG radius_graph defaults, including cap32. Official pst/utils.py:get_graph_from_ps_protein_worker instead uses sklearn radius_neighbors_graph without a neighbor cap. The new uncapped graph differs from the example helper, not necessarily author pretraining.",
+    "All898training antigens have maximum radius8CAdegree<=23, so cap32would remove zero edges in this training cohort. Uncapping is not an active explanatory intervention here.",
+    "Empty-edge control evaluates graph-trained unary GIN/BatchNorm/projections without their training-neighborhood distribution. It is a valid conditional neighbor-removal ablation, not an independently optimized sequence-only adapter.",
+    "No rewired-graph control is included, so graph-minus-empty alone cannot distinguish useful spatial topology from any benefit of generic neighbor aggregation. Do not claim topology-specific causal evidence without an appropriate topology control."
+  ],
+  "audit_scope": "No feature vectors or task predictions inspected; frozen sources and dependencies unchanged.",
+  "source_sha256": {
+    "tmp/reference-pst/scripts/example_dataset.py": "402b625c4a26e1c4f7139f969bc46d59d651f7f2e2cf62021d8dcc7c0f35b832",
+    "tmp/reference-pst/pst/utils.py": "8f8abfc921ef5bfc3f488787b1b014379d1f9cdc054f9ff63252e66db840ba55",
+    "tmp/reference-pst/train_pst.py": "a9fa946c5614661635a1c83b474b8eda15a430910db28b5988eaecca21e11a46"
+  }
+}

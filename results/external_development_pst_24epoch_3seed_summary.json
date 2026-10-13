@@ -1,0 +1,90 @@
+{
+  "protocol": "Exploratory PST24 DEV analysis of all three predeclared contrasts; no untouched confirmation",
+  "external_confirmation_evaluated": false,
+  "mean_ap": {
+    "none": 0.40326396662863495,
+    "empty": 0.3320452749259882,
+    "graph": 0.4501241121502385,
+    "strong_baseline": 0.4275773123737794
+  },
+  "paired_comparisons": {
+    "graph_minus_none": {
+      "delta": 0.04686014552160366,
+      "ci95": [
+        -0.026939423102671594,
+        0.10692147861831329
+      ],
+      "seed_deltas": {
+        "7": 0.038767879337371136,
+        "17": 0.02224690435905141,
+        "27": 0.0795656528683884
+      }
+    },
+    "graph_minus_empty": {
+      "delta": 0.11807883722425037,
+      "ci95": [
+        0.01055289961682674,
+        0.21688537641766356
+      ],
+      "seed_deltas": {
+        "7": 0.11871994963629362,
+        "17": 0.09293970743391977,
+        "27": 0.14257685460253772
+      }
+    },
+    "graph_minus_strong_baseline": {
+      "delta": 0.022546799776459105,
+      "ci95": [
+        -0.039501832572132814,
+        0.083165973691049
+      ],
+      "seed_deltas": {
+        "7": 0.0008196372078038694,
+        "17": 0.03673157353387191,
+        "27": 0.030089188587701543
+      }
+    }
+  },
+  "per_seed_ap": {
+    "none": {
+      "7": 0.4268138418914489,
+      "17": 0.4075472543683355,
+      "27": 0.37543080362612036
+    },
+    "empty": {
+      "7": 0.3468617715925264,
+      "17": 0.33685445129346714,
+      "27": 0.31241960189197104
+    },
+    "graph": {
+      "7": 0.46558172122882,
+      "17": 0.4297941587273869,
+      "27": 0.45499645649450876
+    },
+    "strong_baseline": {
+      "7": 0.46476208402101615,
+      "17": 0.393062585193515,
+      "27": 0.4249072679068072
+    }
+  },
+  "exact_antigen_sequence_clusters": 30,
+  "development_complexes": 41,
+  "method": "Average seed AP within each complex; paired differences; resample explicit exact-full-antigen sequence clusters with replacement10000times(seed1904), retaining member complexes and macro-complex weighting",
+  "limitations": [
+    "Development results informed subsequent selection and are optimistic estimates.",
+    "Intervals resample antigen groups after averaging seeds; they do not include seed estimation uncertainty.",
+    "Exact identity groups do not establish homology independence.",
+    "No adaptive-search or multiple-comparison correction is claimed."
+  ],
+  "provenance": {
+    "sources": {
+      "results\\pst_surface_24_v2_7.json": "65f7a7e2fb32196790a9bec079e253251d3db69e06298e8e6b225dc8e975ac02",
+      "results\\pst_surface_24_v2_17.json": "06ed52790556fd174691150c2710c9c075ad8a3d5df92d353061a1dd914a4e5d",
+      "results\\pst_surface_24_v2_27.json": "816304bc487d0bf0c875430a0be53b146a78d271245c0912b5690765817b51a2",
+      "C:\\Users\\Qasim\\Desktop\\Projects\\Antibody-Antigen-Prediction-Project\\results\\external_development_mpnn_24epoch_3seed.json": "fbcdfb4f805f0cd15165bb0ae893590610004871316c051e99a5604baf709355",
+      "C:\\Users\\Qasim\\Desktop\\Projects\\Antibody-Antigen-Prediction-Project\\results\\pst_surface_24_v2_master_protocol.json": "09d71f81941c2e025caa1be2fcbde9fa4ea38e8f1ce4a6f78e30210287a1880f"
+    },
+    "groups_sha256": "847c930badfa6ed1b1d3c80042c6eebfdc5505651a4facca9f27baddc39bcfe5",
+    "script_sha256": "6cd9af0436c146e467ac32841ee86bc4036192f0aafa30faa266641586b4e1d5"
+  }
+}

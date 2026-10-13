@@ -1,0 +1,84 @@
+{
+  "protocol": "Exploratory external-development summary after model selection; not untouched confirmation",
+  "family": "geometry",
+  "variants": [
+    "baseline",
+    "geometry_control",
+    "geometry_graph"
+  ],
+  "seeds": [
+    7,
+    17,
+    27
+  ],
+  "baseline": "baseline",
+  "development_complexes": 41,
+  "evaluable_complexes": 41,
+  "exact_antigen_sequence_clusters": 30,
+  "external_confirmation_evaluated": false,
+  "mean_ap": {
+    "baseline": 0.4143313033733586,
+    "geometry_control": 0.4417059579587986,
+    "geometry_graph": 0.4217349123199401
+  },
+  "per_seed_ap": {
+    "baseline": {
+      "7": 0.42164221170145183,
+      "17": 0.42416195895383757,
+      "27": 0.3971897394647865
+    },
+    "geometry_control": {
+      "7": 0.4699371758762412,
+      "17": 0.4427184908523788,
+      "27": 0.41246220714777565
+    },
+    "geometry_graph": {
+      "7": 0.4915260004835706,
+      "17": 0.39987501982174595,
+      "27": 0.3738037166545037
+    }
+  },
+  "paired_comparisons": {
+    "geometry_control_minus_baseline": {
+      "delta": 0.027374654585439927,
+      "ci95": [
+        0.0047989215795993835,
+        0.04933313397080512
+      ],
+      "seed_deltas": {
+        "7": 0.048294964174789345,
+        "17": 0.01855653189854123,
+        "27": 0.015272467682989177
+      }
+    },
+    "geometry_graph_minus_baseline": {
+      "delta": 0.007403608946581501,
+      "ci95": [
+        -0.01233791587824659,
+        0.028344597554374497
+      ],
+      "seed_deltas": {
+        "7": 0.06988378878211876,
+        "17": -0.024286939132091623,
+        "27": -0.02338602281028279
+      }
+    }
+  },
+  "method": "Average seed AP within each complex; paired differences; resample explicit exact-full-antigen sequence clusters with replacement10000times(seed1904), retaining member complexes and macro-complex weighting",
+  "bootstrap_draws": 10000,
+  "limitations": [
+    "Development results informed subsequent selection and are optimistic estimates.",
+    "Intervals resample antigen groups after averaging seeds; they do not include seed estimation uncertainty.",
+    "Exact identity groups do not establish homology independence.",
+    "No adaptive-search or multiple-comparison correction is claimed."
+  ],
+  "provenance": {
+    "artifact_sha256": {
+      "results\\external_development_initial.json": "4daaaa07104c6a54d93d93bd94d0d4468029f71026e15a6eb24083802a1784ad",
+      "results\\external_development_geometry_replicates.json": "bf1ba093d353efb358ec943ee9a9823cb8aec7045e5f89648417c38a3b3a578f"
+    },
+    "split_sha256": "08c657d25b61c3e3fa85a0cc8ac1abd344a7127a25aba85e99cadabf5ce524f9",
+    "groups_sha256": "847c930badfa6ed1b1d3c80042c6eebfdc5505651a4facca9f27baddc39bcfe5",
+    "script_sha256": "081f62d79319ab900347cb0e81a02e36d928a4fb96ec2c0b5dfc5be45427540e"
+  }
+}

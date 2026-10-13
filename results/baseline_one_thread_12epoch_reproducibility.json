@@ -1,0 +1,16 @@
+{
+  "protocol": "Independent baseline-arm reproducibility across interpolation/CDR families,12epochCPU1threadseed7; inner train/val and externalDEV only; no freshconfirmation",
+  "same_selected_checkpoint_parameters_bitwise": true,
+  "same_full_history": true,
+  "same_validation_predictions_and_metrics": true,
+  "same_threshold": true,
+  "same_initialization_sha256": true,
+  "same_batch_schedule_sha256": true,
+  "baseline_validation_ap": 0.38299999557052095,
+  "source_sha256": {
+    "interpolation_result": "ff5323cf540c16050901a51324a1b208fad1d3925e581ce0ae5a387985cfa3cf",
+    "cdr_baseline_checkpoint": "57abfc0e42d4cfcc88c2e81140977552af00d60a4510998ddc2d8171259d2e30",
+    "interpolation_baseline_checkpoint": "57abfc0e42d4cfcc88c2e81140977552af00d60a4510998ddc2d8171259d2e30"
+  },
+  "scope": "Same1threadbuild/hardware/seed/schedule andbaselinewrapper path; supportsreproducibility of these particular12epochbaselines, notallarchitectures orcrossmachine."
+}

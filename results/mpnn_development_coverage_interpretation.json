@@ -1,0 +1,105 @@
+{
+  "conclusion": "Suggestive dense-structure support pattern, with no established mechanism or confirmed predictive gain.",
+  "source_sha256": {
+    "results\\mpnn_development_coverage_diagnostics.json": "eaa7098a9bd39a4ba40935c363834abc0c62a9d3aeab1fc9babfdafba9a02a30",
+    "results\\sabdab_temporal_sequence_groups.json": "847c930badfa6ed1b1d3c80042c6eebfdc5505651a4facca9f27baddc39bcfe5",
+    "results\\external_development_mpnn_3seed_summary.json": "c35c5aa659daf7142d820d073f66d722411b2edc1757e109462f434e48003f83"
+  },
+  "simple_pipeline": "Baseline builds sparse independent antigen/antibody surfaces, compresses them to patches, matches partner patches by attention, then interpolates antigen patch context back to dense PLM residue features. The candidate keeps this path and adds frozen128D ProteinMPNN features from all observed antigen N/CA/C/O backbone positions (plus presence flag), selected back into the original antigen node order through a small gated fine-feature head.",
+  "development_findings": [
+    "Across three fixed seeds and all41DEV complexes, pretrained AP0.46253 versus baseline0.43473, difference+0.02780; the exact-antigen-cluster interval includes zero.",
+    "On sampled-point owners: pretrained-minus-baseline+0.01475 across41complexes/30exactAgclusters. On nonowners:+0.04835 across39complexes/28clusters. Each difference is positive in allthree seeds, but each nominal cluster interval includes zero.",
+    "Nonowner subsets omit pdb_00008zu9-B-A and pdb_00009pmt-H-L because they have no positive residues. This eligibility is identical for every model and seed. All41owner subsets remain eligible.",
+    "Random structural features already give+0.03354AP on nonowners. The pretrained-minus-random increment is+0.01481 there, with interval[-0.02804,0.05101]. Pretraining-specific value is not established.",
+    "Owner subsets contain3826residues/519positives (13.565% pooled prevalence); nonowners3391residues/242positives (7.137%). These AP levels measure different ranking problems and cannot be compared directly."
+  ],
+  "common_eligible_complex_check": {
+    "purpose": "Remove the39-versus41cohort difference when describing relative ownership-group changes; still exploratory, with different within-complex prevalence and AP nonlinearity.",
+    "formula": "Per complex average AP across3seeds; delta=pretrained-minus-baseline within each ownership subset. Interaction=nonowner delta-minus-owner delta. Uniformly resample28exactAgclusters10000times seed20261017, retaining all eligible members.",
+    "ids": [
+      "pdb_000011ha-G-K",
+      "pdb_000011hb-G-K",
+      "pdb_000023vf-B-A",
+      "pdb_00008vtd-B-A",
+      "pdb_00008vte-B-A",
+      "pdb_00008z2e-H-L",
+      "pdb_00008zyf-H-D",
+      "pdb_00009avo-B-D",
+      "pdb_00009bt5-C-D",
+      "pdb_00009cf6-H-L",
+      "pdb_00009dq3-H-L",
+      "pdb_00009f91-A-B",
+      "pdb_00009k6j-A-B",
+      "pdb_00009mns-H-L",
+      "pdb_00009myl-A-B",
+      "pdb_00009oao-H-L",
+      "pdb_00009oap-H-L",
+      "pdb_00009oar-B-D",
+      "pdb_00009oj4-B-A",
+      "pdb_00009osx-B-C",
+      "pdb_00009piu-H-L",
+      "pdb_00009piw-A-B",
+      "pdb_00009sg2-H-L",
+      "pdb_00009ssm-H-K",
+      "pdb_00009tux-B-A",
+      "pdb_00009tvz-H-L",
+      "pdb_00009uzb-H-L",
+      "pdb_00009uzc-H-L",
+      "pdb_00009uze-H-L",
+      "pdb_00009uzg-H-L",
+      "pdb_00009uzh-H-L",
+      "pdb_00009uzi-H-L",
+      "pdb_00009vl2-C-B",
+      "pdb_00009xf9-H-L",
+      "pdb_00009xsx-B-C",
+      "pdb_00009xth-B-C",
+      "pdb_00009y3x-H-L",
+      "pdb_00009ybg-E-F",
+      "pdb_00009zmq-H-L"
+    ],
+    "owner_delta": {
+      "delta": 0.01553101667470172,
+      "ci95": [
+        -0.011173024350163884,
+        0.03739386300321822
+      ],
+      "complexes": 39,
+      "exact_sequence_clusters": 28,
+      "positive_delta_complex_fraction": 0.6666666666666666
+    },
+    "nonowner_delta": {
+      "delta": 0.04834809176383825,
+      "ci95": [
+        -0.009510445739247463,
+        0.1074574013872572
+      ],
+      "complexes": 39,
+      "exact_sequence_clusters": 28,
+      "positive_delta_complex_fraction": 0.6153846153846154
+    },
+    "nonowner_minus_owner_delta": {
+      "delta": 0.03281707508913654,
+      "ci95": [
+        -0.01422808264041632,
+        0.08263473985818183
+      ],
+      "complexes": 39,
+      "exact_sequence_clusters": 28,
+      "positive_delta_complex_fraction": 0.6923076923076923
+    }
+  },
+  "training_findings": [
+    "Among INNERTRAIN898, full observed complete backbone has251571residues, while the released antigen surface mask selects231566.20005complete observed residues (7.952%) are omitted from selected-node inputs.",
+    "Unselected complete backbone residues occupy10.027% of nearest-k48CAneighbor slots of selected nodes.89.772% of selected nodes have at least one such neighbor.",
+    "Only90274/231566selected training residues (38.984%) own sampled surface points. The remainder still receives PLM features, own CA positions for interpolation and interpolated patch context; calling them geometrically invisible would be incorrect.",
+    "Full SEQRES includes7850missing-CA positions and6partially observed N/CA/C/O positions. These are recorded separately and are not counted as extra usable buried context."
+  ],
+  "interpretation_limits": [
+    "Results are consistent with frozen dense geometric features helping residues represented indirectly through sparse patches; they do not show that missing buried context caused the error or that learned pretraining is the key ingredient.",
+    "A full-backbone-versus-selected-backbone feature ablation would be required to isolate extra contextual nodes; it was not run in this diagnostic and no new candidate selection follows from the subgroup pattern.",
+    "AP over all residues is nonlinear and is not a weighted sum of owner/nonowner AP. The subgroup changes do not decompose the overall+0.02780gain.",
+    "All confidence intervals are nominal, exploratory and average the same3training seeds before resampling exact sequences. They do not correct adaptive model search, multiple comparisons, seed uncertainty or homologous-protein dependence.",
+    "This independent diagnostic uses bootstrap seed20261017 and sortedclusterorder; the prior overall summary uses seed1904 and cohortclusterorder. Small endpoint differences are MonteCarlo differences, especially near zero; neither interval should be used for a significance claim.",
+    "No task model calls, new fits, source changes, confirmation predictions or candidate selections occurred in this analysis."
+  ]
+}

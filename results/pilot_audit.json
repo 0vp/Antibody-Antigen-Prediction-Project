@@ -1,0 +1,1237 @@
+{
+  "scope": "Audit of exploratory 48-PDB pilot; does not audit the full SurfBind paper implementation",
+  "source_sha256": {
+    "src/gnn_extensions/data.py": "1f105037ccd788dcade7227253f9b29fd60fac3878a0d3cefc14382a4f85de73",
+    "src/gnn_extensions/experiment.py": "540b8cde3f7bdb23642d12eb8407e1966e04bc8b808e407b9dc13bcfc73b63eb",
+    "src/gnn_extensions/models.py": "f21ec31aea04c805b2141028a4d9bbcddf72d57f4fd9b396e090ac7ee594e071"
+  },
+  "nearest_point_mapping_summary": {
+    "train": {
+      "antigen_residues": 205.73333333333332,
+      "evaluated_residues": 129.96666666666667,
+      "nearest_point_residue_mismatch": 0.38788616259892783,
+      "nearest_point_label_mismatch": 0.03967171671489875,
+      "coarse_oracle_label_mismatch": 0.08229629695415497,
+      "positive_evaluated_residues": 15.0
+    },
+    "val": {
+      "antigen_residues": 163.88888888888889,
+      "evaluated_residues": 102.33333333333333,
+      "nearest_point_residue_mismatch": 0.36628958251741195,
+      "nearest_point_label_mismatch": 0.049055864517059594,
+      "coarse_oracle_label_mismatch": 0.08657289793093999,
+      "positive_evaluated_residues": 13.11111111111111
+    },
+    "test": {
+      "antigen_residues": 366.22222222222223,
+      "evaluated_residues": 167.88888888888889,
+      "nearest_point_residue_mismatch": 0.3343568378024631,
+      "nearest_point_label_mismatch": 0.021338609254194632,
+      "coarse_oracle_label_mismatch": 0.0703594388647212,
+      "positive_evaluated_residues": 13.333333333333334
+    }
+  },
+  "per_complex_mapping": [
+    {
+      "id": "1mlc",
+      "split": "train",
+      "antigen_residues": 129,
+      "evaluated_residues": 93,
+      "nearest_point_residue_mismatch": 0.40860214829444885,
+      "nearest_point_label_mismatch": 0.07526881992816925,
+      "coarse_oracle_label_mismatch": 0.07526881992816925,
+      "positive_evaluated_residues": 14
+    },
+    {
+      "id": "1n8z",
+      "split": "test",
+      "antigen_residues": 581,
+      "evaluated_residues": 230,
+      "nearest_point_residue_mismatch": 0.32608696818351746,
+      "nearest_point_label_mismatch": 0.01304347813129425,
+      "coarse_oracle_label_mismatch": 0.017391303554177284,
+      "positive_evaluated_residues": 11
+    },
+    {
+      "id": "1ahw",
+      "split": "train",
+      "antigen_residues": 200,
+      "evaluated_residues": 132,
+      "nearest_point_residue_mismatch": 0.40909090638160706,
+      "nearest_point_label_mismatch": 0.07575757801532745,
+      "coarse_oracle_label_mismatch": 0.10606060922145844,
+      "positive_evaluated_residues": 21
+    },
+    {
+      "id": "1jrh",
+      "split": "train",
+      "antigen_residues": 95,
+      "evaluated_residues": 77,
+      "nearest_point_residue_mismatch": 0.3636363744735718,
+      "nearest_point_label_mismatch": 0.03896103799343109,
+      "coarse_oracle_label_mismatch": 0.10389610379934311,
+      "positive_evaluated_residues": 14
+    },
+    {
+      "id": "1fbi",
+      "split": "train",
+      "antigen_residues": 129,
+      "evaluated_residues": 95,
+      "nearest_point_residue_mismatch": 0.3263157904148102,
+      "nearest_point_label_mismatch": 0.010526316240429878,
+      "coarse_oracle_label_mismatch": 0.10526315867900848,
+      "positive_evaluated_residues": 15
+    },
+    {
+      "id": "1vfb",
+      "split": "train",
+      "antigen_residues": 129,
+      "evaluated_residues": 91,
+      "nearest_point_residue_mismatch": 0.38461539149284363,
+      "nearest_point_label_mismatch": 0.04395604506134987,
+      "coarse_oracle_label_mismatch": 0.09890110045671463,
+      "positive_evaluated_residues": 12
+    },
+    {
+      "id": "1wej",
+      "split": "train",
+      "antigen_residues": 104,
+      "evaluated_residues": 84,
+      "nearest_point_residue_mismatch": 0.4285714328289032,
+      "nearest_point_label_mismatch": 0.0357142873108387,
+      "coarse_oracle_label_mismatch": 0.0357142873108387,
+      "positive_evaluated_residues": 10
+    },
+    {
+      "id": "1dqj",
+      "split": "train",
+      "antigen_residues": 129,
+      "evaluated_residues": 94,
+      "nearest_point_residue_mismatch": 0.5,
+      "nearest_point_label_mismatch": 0.06382978707551956,
+      "coarse_oracle_label_mismatch": 0.11702127754688263,
+      "positive_evaluated_residues": 20
+    },
+    {
+      "id": "1e6j",
+      "split": "train",
+      "antigen_residues": 210,
+      "evaluated_residues": 144,
+      "nearest_point_residue_mismatch": 0.3194444477558136,
+      "nearest_point_label_mismatch": 0.013888888992369175,
+      "coarse_oracle_label_mismatch": 0.0555555559694767,
+      "positive_evaluated_residues": 11
+    },
+    {
+      "id": "1egj",
+      "split": "test",
+      "antigen_residues": 101,
+      "evaluated_residues": 82,
+      "nearest_point_residue_mismatch": 0.32926830649375916,
+      "nearest_point_label_mismatch": 0.04878048598766327,
+      "coarse_oracle_label_mismatch": 0.13414634764194489,
+      "positive_evaluated_residues": 11
+    },
+    {
+      "id": "1fj1",
+      "split": "train",
+      "antigen_residues": 251,
+      "evaluated_residues": 163,
+      "nearest_point_residue_mismatch": 0.48466256260871887,
+      "nearest_point_label_mismatch": 0.030674846842885017,
+      "coarse_oracle_label_mismatch": 0.05521472543478012,
+      "positive_evaluated_residues": 15
+    },
+    {
+      "id": "1jps",
+      "split": "train",
+      "antigen_residues": 200,
+      "evaluated_residues": 131,
+      "nearest_point_residue_mismatch": 0.4198473393917084,
+      "nearest_point_label_mismatch": 0.022900763899087906,
+      "coarse_oracle_label_mismatch": 0.06870228797197342,
+      "positive_evaluated_residues": 19
+    },
+    {
+      "id": "1nca",
+      "split": "test",
+      "antigen_residues": 389,
+      "evaluated_residues": 171,
+      "nearest_point_residue_mismatch": 0.3742690086364746,
+      "nearest_point_label_mismatch": 0.023391813039779663,
+      "coarse_oracle_label_mismatch": 0.05847953259944916,
+      "positive_evaluated_residues": 15
+    },
+    {
+      "id": "1osp",
+      "split": "train",
+      "antigen_residues": 251,
+      "evaluated_residues": 160,
+      "nearest_point_residue_mismatch": 0.40625,
+      "nearest_point_label_mismatch": 0.012500000186264515,
+      "coarse_oracle_label_mismatch": 0.05624999850988388,
+      "positive_evaluated_residues": 14
+    },
+    {
+      "id": "1qfu",
+      "split": "train",
+      "antigen_residues": 317,
+      "evaluated_residues": 172,
+      "nearest_point_residue_mismatch": 0.3372093141078949,
+      "nearest_point_label_mismatch": 0.023255813866853714,
+      "coarse_oracle_label_mismatch": 0.09302325546741486,
+      "positive_evaluated_residues": 15
+    },
+    {
+      "id": "1rzj",
+      "split": "train",
+      "antigen_residues": 305,
+      "evaluated_residues": 176,
+      "nearest_point_residue_mismatch": 0.4261363744735718,
+      "nearest_point_label_mismatch": 0.028409091755747795,
+      "coarse_oracle_label_mismatch": 0.06818182021379471,
+      "positive_evaluated_residues": 10
+    },
+    {
+      "id": "1tqb",
+      "split": "val",
+      "antigen_residues": 102,
+      "evaluated_residues": 82,
+      "nearest_point_residue_mismatch": 0.31707316637039185,
+      "nearest_point_label_mismatch": 0.024390242993831635,
+      "coarse_oracle_label_mismatch": 0.0731707289814949,
+      "positive_evaluated_residues": 17
+    },
+    {
+      "id": "1uj3",
+      "split": "train",
+      "antigen_residues": 205,
+      "evaluated_residues": 135,
+      "nearest_point_residue_mismatch": 0.4148148000240326,
+      "nearest_point_label_mismatch": 0.04444444552063942,
+      "coarse_oracle_label_mismatch": 0.08148147910833359,
+      "positive_evaluated_residues": 15
+    },
+    {
+      "id": "1w72",
+      "split": "train",
+      "antigen_residues": 274,
+      "evaluated_residues": 166,
+      "nearest_point_residue_mismatch": 0.3674698770046234,
+      "nearest_point_label_mismatch": 0.048192769289016724,
+      "coarse_oracle_label_mismatch": 0.0602409653365612,
+      "positive_evaluated_residues": 13
+    },
+    {
+      "id": "1yyl",
+      "split": "train",
+      "antigen_residues": 301,
+      "evaluated_residues": 182,
+      "nearest_point_residue_mismatch": 0.3956044018268585,
+      "nearest_point_label_mismatch": 0.02747252769768238,
+      "coarse_oracle_label_mismatch": 0.032967034727334976,
+      "positive_evaluated_residues": 12
+    },
+    {
+      "id": "2ny7",
+      "split": "train",
+      "antigen_residues": 290,
+      "evaluated_residues": 176,
+      "nearest_point_residue_mismatch": 0.4375,
+      "nearest_point_label_mismatch": 0.04545454680919647,
+      "coarse_oracle_label_mismatch": 0.07954545319080353,
+      "positive_evaluated_residues": 19
+    },
+    {
+      "id": "2r29",
+      "split": "train",
+      "antigen_residues": 97,
+      "evaluated_residues": 79,
+      "nearest_point_residue_mismatch": 0.39240506291389465,
+      "nearest_point_label_mismatch": 0.06329113990068436,
+      "coarse_oracle_label_mismatch": 0.10126582533121109,
+      "positive_evaluated_residues": 15
+    },
+    {
+      "id": "2vxt",
+      "split": "val",
+      "antigen_residues": 156,
+      "evaluated_residues": 110,
+      "nearest_point_residue_mismatch": 0.3909091055393219,
+      "nearest_point_label_mismatch": 0.04545454680919647,
+      "coarse_oracle_label_mismatch": 0.09090909361839294,
+      "positive_evaluated_residues": 16
+    },
+    {
+      "id": "2w9e",
+      "split": "val",
+      "antigen_residues": 99,
+      "evaluated_residues": 76,
+      "nearest_point_residue_mismatch": 0.28947368264198303,
+      "nearest_point_label_mismatch": 0.03947368264198303,
+      "coarse_oracle_label_mismatch": 0.10526315867900848,
+      "positive_evaluated_residues": 14
+    },
+    {
+      "id": "3b2u",
+      "split": "train",
+      "antigen_residues": 194,
+      "evaluated_residues": 120,
+      "nearest_point_residue_mismatch": 0.42500001192092896,
+      "nearest_point_label_mismatch": 0.07500000298023224,
+      "coarse_oracle_label_mismatch": 0.10000000149011612,
+      "positive_evaluated_residues": 17
+    },
+    {
+      "id": "3d85",
+      "split": "train",
+      "antigen_residues": 133,
+      "evaluated_residues": 94,
+      "nearest_point_residue_mismatch": 0.3723404109477997,
+      "nearest_point_label_mismatch": 0.05319149047136307,
+      "coarse_oracle_label_mismatch": 0.11702127754688263,
+      "positive_evaluated_residues": 15
+    },
+    {
+      "id": "3g6d",
+      "split": "val",
+      "antigen_residues": 106,
+      "evaluated_residues": 84,
+      "nearest_point_residue_mismatch": 0.369047611951828,
+      "nearest_point_label_mismatch": 0.0714285746216774,
+      "coarse_oracle_label_mismatch": 0.130952388048172,
+      "positive_evaluated_residues": 13
+    },
+    {
+      "id": "3h42",
+      "split": "test",
+      "antigen_residues": 492,
+      "evaluated_residues": 199,
+      "nearest_point_residue_mismatch": 0.2763819098472595,
+      "nearest_point_label_mismatch": 0.015075377188622952,
+      "coarse_oracle_label_mismatch": 0.07537688314914703,
+      "positive_evaluated_residues": 16
+    },
+    {
+      "id": "3hfm",
+      "split": "train",
+      "antigen_residues": 129,
+      "evaluated_residues": 89,
+      "nearest_point_residue_mismatch": 0.3483146131038666,
+      "nearest_point_label_mismatch": 0.056179776787757874,
+      "coarse_oracle_label_mismatch": 0.06741572916507721,
+      "positive_evaluated_residues": 16
+    },
+    {
+      "id": "3l5w",
+      "split": "val",
+      "antigen_residues": 101,
+      "evaluated_residues": 78,
+      "nearest_point_residue_mismatch": 0.3589743673801422,
+      "nearest_point_label_mismatch": 0.07692307978868484,
+      "coarse_oracle_label_mismatch": 0.06410256773233414,
+      "positive_evaluated_residues": 10
+    },
+    {
+      "id": "3mxw",
+      "split": "train",
+      "antigen_residues": 153,
+      "evaluated_residues": 105,
+      "nearest_point_residue_mismatch": 0.3523809611797333,
+      "nearest_point_label_mismatch": 0.05714285746216774,
+      "coarse_oracle_label_mismatch": 0.10476190596818924,
+      "positive_evaluated_residues": 18
+    },
+    {
+      "id": "3n85",
+      "split": "test",
+      "antigen_residues": 605,
+      "evaluated_residues": 231,
+      "nearest_point_residue_mismatch": 0.2943722903728485,
+      "nearest_point_label_mismatch": 0.008658008649945259,
+      "coarse_oracle_label_mismatch": 0.03030303120613098,
+      "positive_evaluated_residues": 12
+    },
+    {
+      "id": "3nps",
+      "split": "test",
+      "antigen_residues": 241,
+      "evaluated_residues": 139,
+      "nearest_point_residue_mismatch": 0.36690646409988403,
+      "nearest_point_label_mismatch": 0.028776979073882103,
+      "coarse_oracle_label_mismatch": 0.10071942210197449,
+      "positive_evaluated_residues": 17
+    },
+    {
+      "id": "3p0y",
+      "split": "train",
+      "antigen_residues": 194,
+      "evaluated_residues": 116,
+      "nearest_point_residue_mismatch": 0.36206895112991333,
+      "nearest_point_label_mismatch": 0.008620689623057842,
+      "coarse_oracle_label_mismatch": 0.06034482643008232,
+      "positive_evaluated_residues": 13
+    },
+    {
+      "id": "3rhw",
+      "split": "train",
+      "antigen_residues": 340,
+      "evaluated_residues": 192,
+      "nearest_point_residue_mismatch": 0.3072916567325592,
+      "nearest_point_label_mismatch": 0.010416666977107525,
+      "coarse_oracle_label_mismatch": 0.046875,
+      "positive_evaluated_residues": 12
+    },
+    {
+      "id": "3rvv",
+      "split": "val",
+      "antigen_residues": 223,
+      "evaluated_residues": 128,
+      "nearest_point_residue_mismatch": 0.3984375,
+      "nearest_point_label_mismatch": 0.0546875,
+      "coarse_oracle_label_mismatch": 0.1015625,
+      "positive_evaluated_residues": 13
+    },
+    {
+      "id": "3s35",
+      "split": "train",
+      "antigen_residues": 112,
+      "evaluated_residues": 82,
+      "nearest_point_residue_mismatch": 0.39024388790130615,
+      "nearest_point_label_mismatch": 0.060975611209869385,
+      "coarse_oracle_label_mismatch": 0.1463414579629898,
+      "positive_evaluated_residues": 16
+    },
+    {
+      "id": "3u7y",
+      "split": "train",
+      "antigen_residues": 340,
+      "evaluated_residues": 185,
+      "nearest_point_residue_mismatch": 0.3567567467689514,
+      "nearest_point_label_mismatch": 0.037837836891412735,
+      "coarse_oracle_label_mismatch": 0.09189189225435257,
+      "positive_evaluated_residues": 26
+    },
+    {
+      "id": "4d9q",
+      "split": "test",
+      "antigen_residues": 228,
+      "evaluated_residues": 124,
+      "nearest_point_residue_mismatch": 0.3467741906642914,
+      "nearest_point_label_mismatch": 0.024193547666072845,
+      "coarse_oracle_label_mismatch": 0.10483870655298233,
+      "positive_evaluated_residues": 14
+    },
+    {
+      "id": "4h88",
+      "split": "val",
+      "antigen_residues": 102,
+      "evaluated_residues": 83,
+      "nearest_point_residue_mismatch": 0.5060241222381592,
+      "nearest_point_label_mismatch": 0.048192769289016724,
+      "coarse_oracle_label_mismatch": 0.10843373835086823,
+      "positive_evaluated_residues": 10
+    },
+    {
+      "id": "4jpv",
+      "split": "train",
+      "antigen_residues": 342,
+      "evaluated_residues": 180,
+      "nearest_point_residue_mismatch": 0.3611111044883728,
+      "nearest_point_label_mismatch": 0.03888889029622078,
+      "coarse_oracle_label_mismatch": 0.12777778506278992,
+      "positive_evaluated_residues": 17
+    },
+    {
+      "id": "4k3j",
+      "split": "val",
+      "antigen_residues": 499,
+      "evaluated_residues": 210,
+      "nearest_point_residue_mismatch": 0.2809523940086365,
+      "nearest_point_label_mismatch": 0.009523809887468815,
+      "coarse_oracle_label_mismatch": 0.0476190485060215,
+      "positive_evaluated_residues": 11
+    },
+    {
+      "id": "4k24",
+      "split": "test",
+      "antigen_residues": 273,
+      "evaluated_residues": 161,
+      "nearest_point_residue_mismatch": 0.30434781312942505,
+      "nearest_point_label_mismatch": 0.018633540719747543,
+      "coarse_oracle_label_mismatch": 0.03726708143949509,
+      "positive_evaluated_residues": 9
+    },
+    {
+      "id": "4lu5",
+      "split": "val",
+      "antigen_residues": 87,
+      "evaluated_residues": 70,
+      "nearest_point_residue_mismatch": 0.3857142925262451,
+      "nearest_point_label_mismatch": 0.0714285746216774,
+      "coarse_oracle_label_mismatch": 0.05714285746216774,
+      "positive_evaluated_residues": 14
+    },
+    {
+      "id": "4m5z",
+      "split": "train",
+      "antigen_residues": 210,
+      "evaluated_residues": 128,
+      "nearest_point_residue_mismatch": 0.4140625,
+      "nearest_point_label_mismatch": 0.0390625,
+      "coarse_oracle_label_mismatch": 0.0859375,
+      "positive_evaluated_residues": 12
+    },
+    {
+      "id": "4o58",
+      "split": "train",
+      "antigen_residues": 317,
+      "evaluated_residues": 177,
+      "nearest_point_residue_mismatch": 0.3050847351551056,
+      "nearest_point_label_mismatch": 0.011299435049295425,
+      "coarse_oracle_label_mismatch": 0.03954802080988884,
+      "positive_evaluated_residues": 10
+    },
+    {
+      "id": "4qci",
+      "split": "train",
+      "antigen_residues": 92,
+      "evaluated_residues": 81,
+      "nearest_point_residue_mismatch": 0.4197530746459961,
+      "nearest_point_label_mismatch": 0.03703703731298447,
+      "coarse_oracle_label_mismatch": 0.08641975373029709,
+      "positive_evaluated_residues": 14
+    },
+    {
+      "id": "4qnp",
+      "split": "test",
+      "antigen_residues": 386,
+      "evaluated_residues": 174,
+      "nearest_point_residue_mismatch": 0.39080458879470825,
+      "nearest_point_label_mismatch": 0.01149425283074379,
+      "coarse_oracle_label_mismatch": 0.07471264153718948,
+      "positive_evaluated_residues": 15
+    }
+  ],
+  "patch_target_summary": {
+    "mean_absolute_center_vs_fraction_target": 0.05993536786021044,
+    "center_vs_majority_label_mismatch": 0.029947916666666668,
+    "mixed_patch_fraction": 0.20833333333333334
+  },
+  "patch_target_per_complex": [
+    {
+      "id": "1mlc",
+      "mean_absolute_center_vs_fraction_target": 0.07458175718784332,
+      "center_vs_majority_label_mismatch": 0.03125,
+      "mixed_patch_fraction": 0.28125
+    },
+    {
+      "id": "1n8z",
+      "mean_absolute_center_vs_fraction_target": 0.0182291679084301,
+      "center_vs_majority_label_mismatch": 0.0,
+      "mixed_patch_fraction": 0.09375
+    },
+    {
+      "id": "1ahw",
+      "mean_absolute_center_vs_fraction_target": 0.08552827686071396,
+      "center_vs_majority_label_mismatch": 0.03125,
+      "mixed_patch_fraction": 0.28125
+    },
+    {
+      "id": "1jrh",
+      "mean_absolute_center_vs_fraction_target": 0.05271100252866745,
+      "center_vs_majority_label_mismatch": 0.03125,
+      "mixed_patch_fraction": 0.1875
+    },
+    {
+      "id": "1fbi",
+      "mean_absolute_center_vs_fraction_target": 0.08802178502082825,
+      "center_vs_majority_label_mismatch": 0.03125,
+      "mixed_patch_fraction": 0.3125
+    },
+    {
+      "id": "1vfb",
+      "mean_absolute_center_vs_fraction_target": 0.06439393758773804,
+      "center_vs_majority_label_mismatch": 0.0625,
+      "mixed_patch_fraction": 0.1875
+    },
+    {
+      "id": "1wej",
+      "mean_absolute_center_vs_fraction_target": 0.0396205335855484,
+      "center_vs_majority_label_mismatch": 0.0,
+      "mixed_patch_fraction": 0.15625
+    },
+    {
+      "id": "1dqj",
+      "mean_absolute_center_vs_fraction_target": 0.06707589328289032,
+      "center_vs_majority_label_mismatch": 0.03125,
+      "mixed_patch_fraction": 0.25
+    },
+    {
+      "id": "1e6j",
+      "mean_absolute_center_vs_fraction_target": 0.03797348588705063,
+      "center_vs_majority_label_mismatch": 0.03125,
+      "mixed_patch_fraction": 0.125
+    },
+    {
+      "id": "1egj",
+      "mean_absolute_center_vs_fraction_target": 0.049036115407943726,
+      "center_vs_majority_label_mismatch": 0.0,
+      "mixed_patch_fraction": 0.1875
+    },
+    {
+      "id": "1fj1",
+      "mean_absolute_center_vs_fraction_target": 0.05435267835855484,
+      "center_vs_majority_label_mismatch": 0.0625,
+      "mixed_patch_fraction": 0.125
+    },
+    {
+      "id": "1jps",
+      "mean_absolute_center_vs_fraction_target": 0.06023351475596428,
+      "center_vs_majority_label_mismatch": 0.0,
+      "mixed_patch_fraction": 0.1875
+    },
+    {
+      "id": "1nca",
+      "mean_absolute_center_vs_fraction_target": 0.03866792842745781,
+      "center_vs_majority_label_mismatch": 0.0,
+      "mixed_patch_fraction": 0.15625
+    },
+    {
+      "id": "1osp",
+      "mean_absolute_center_vs_fraction_target": 0.0316840261220932,
+      "center_vs_majority_label_mismatch": 0.0,
+      "mixed_patch_fraction": 0.125
+    },
+    {
+      "id": "1qfu",
+      "mean_absolute_center_vs_fraction_target": 0.06201637163758278,
+      "center_vs_majority_label_mismatch": 0.0625,
+      "mixed_patch_fraction": 0.1875
+    },
+    {
+      "id": "1rzj",
+      "mean_absolute_center_vs_fraction_target": 0.05523538962006569,
+      "center_vs_majority_label_mismatch": 0.03125,
+      "mixed_patch_fraction": 0.15625
+    },
+    {
+      "id": "1tqb",
+      "mean_absolute_center_vs_fraction_target": 0.07457385957241058,
+      "center_vs_majority_label_mismatch": 0.0625,
+      "mixed_patch_fraction": 0.25
+    },
+    {
+      "id": "1uj3",
+      "mean_absolute_center_vs_fraction_target": 0.05789141356945038,
+      "center_vs_majority_label_mismatch": 0.0,
+      "mixed_patch_fraction": 0.15625
+    },
+    {
+      "id": "1w72",
+      "mean_absolute_center_vs_fraction_target": 0.0624379962682724,
+      "center_vs_majority_label_mismatch": 0.0,
+      "mixed_patch_fraction": 0.25
+    },
+    {
+      "id": "1yyl",
+      "mean_absolute_center_vs_fraction_target": 0.02008928544819355,
+      "center_vs_majority_label_mismatch": 0.0,
+      "mixed_patch_fraction": 0.125
+    },
+    {
+      "id": "2ny7",
+      "mean_absolute_center_vs_fraction_target": 0.05591856315732002,
+      "center_vs_majority_label_mismatch": 0.03125,
+      "mixed_patch_fraction": 0.21875
+    },
+    {
+      "id": "2r29",
+      "mean_absolute_center_vs_fraction_target": 0.09108477830886841,
+      "center_vs_majority_label_mismatch": 0.0625,
+      "mixed_patch_fraction": 0.25
+    },
+    {
+      "id": "2vxt",
+      "mean_absolute_center_vs_fraction_target": 0.08557787537574768,
+      "center_vs_majority_label_mismatch": 0.03125,
+      "mixed_patch_fraction": 0.25
+    },
+    {
+      "id": "2w9e",
+      "mean_absolute_center_vs_fraction_target": 0.06848003715276718,
+      "center_vs_majority_label_mismatch": 0.0,
+      "mixed_patch_fraction": 0.21875
+    },
+    {
+      "id": "3b2u",
+      "mean_absolute_center_vs_fraction_target": 0.08194331079721451,
+      "center_vs_majority_label_mismatch": 0.03125,
+      "mixed_patch_fraction": 0.3125
+    },
+    {
+      "id": "3d85",
+      "mean_absolute_center_vs_fraction_target": 0.05275974050164223,
+      "center_vs_majority_label_mismatch": 0.0,
+      "mixed_patch_fraction": 0.21875
+    },
+    {
+      "id": "3g6d",
+      "mean_absolute_center_vs_fraction_target": 0.06621642410755157,
+      "center_vs_majority_label_mismatch": 0.03125,
+      "mixed_patch_fraction": 0.28125
+    },
+    {
+      "id": "3h42",
+      "mean_absolute_center_vs_fraction_target": 0.06682692468166351,
+      "center_vs_majority_label_mismatch": 0.0625,
+      "mixed_patch_fraction": 0.15625
+    },
+    {
+      "id": "3hfm",
+      "mean_absolute_center_vs_fraction_target": 0.056160859763622284,
+      "center_vs_majority_label_mismatch": 0.0,
+      "mixed_patch_fraction": 0.28125
+    },
+    {
+      "id": "3l5w",
+      "mean_absolute_center_vs_fraction_target": 0.06406249850988388,
+      "center_vs_majority_label_mismatch": 0.03125,
+      "mixed_patch_fraction": 0.21875
+    },
+    {
+      "id": "3mxw",
+      "mean_absolute_center_vs_fraction_target": 0.08604346960783005,
+      "center_vs_majority_label_mismatch": 0.09375,
+      "mixed_patch_fraction": 0.28125
+    },
+    {
+      "id": "3n85",
+      "mean_absolute_center_vs_fraction_target": 0.02656250074505806,
+      "center_vs_majority_label_mismatch": 0.03125,
+      "mixed_patch_fraction": 0.125
+    },
+    {
+      "id": "3nps",
+      "mean_absolute_center_vs_fraction_target": 0.0797991082072258,
+      "center_vs_majority_label_mismatch": 0.03125,
+      "mixed_patch_fraction": 0.25
+    },
+    {
+      "id": "3p0y",
+      "mean_absolute_center_vs_fraction_target": 0.03644593060016632,
+      "center_vs_majority_label_mismatch": 0.0,
+      "mixed_patch_fraction": 0.1875
+    },
+    {
+      "id": "3rhw",
+      "mean_absolute_center_vs_fraction_target": 0.05286458134651184,
+      "center_vs_majority_label_mismatch": 0.0625,
+      "mixed_patch_fraction": 0.125
+    },
+    {
+      "id": "3rvv",
+      "mean_absolute_center_vs_fraction_target": 0.0429687462747097,
+      "center_vs_majority_label_mismatch": 0.03125,
+      "mixed_patch_fraction": 0.125
+    },
+    {
+      "id": "3s35",
+      "mean_absolute_center_vs_fraction_target": 0.08520360291004181,
+      "center_vs_majority_label_mismatch": 0.0,
+      "mixed_patch_fraction": 0.34375
+    },
+    {
+      "id": "3u7y",
+      "mean_absolute_center_vs_fraction_target": 0.08944918215274811,
+      "center_vs_majority_label_mismatch": 0.03125,
+      "mixed_patch_fraction": 0.3125
+    },
+    {
+      "id": "4d9q",
+      "mean_absolute_center_vs_fraction_target": 0.05986201763153076,
+      "center_vs_majority_label_mismatch": 0.03125,
+      "mixed_patch_fraction": 0.1875
+    },
+    {
+      "id": "4h88",
+      "mean_absolute_center_vs_fraction_target": 0.06028025969862938,
+      "center_vs_majority_label_mismatch": 0.03125,
+      "mixed_patch_fraction": 0.21875
+    },
+    {
+      "id": "4jpv",
+      "mean_absolute_center_vs_fraction_target": 0.0939067006111145,
+      "center_vs_majority_label_mismatch": 0.09375,
+      "mixed_patch_fraction": 0.21875
+    },
+    {
+      "id": "4k3j",
+      "mean_absolute_center_vs_fraction_target": 0.05702674388885498,
+      "center_vs_majority_label_mismatch": 0.0625,
+      "mixed_patch_fraction": 0.15625
+    },
+    {
+      "id": "4k24",
+      "mean_absolute_center_vs_fraction_target": 0.04047619178891182,
+      "center_vs_majority_label_mismatch": 0.0,
+      "mixed_patch_fraction": 0.1875
+    },
+    {
+      "id": "4lu5",
+      "mean_absolute_center_vs_fraction_target": 0.06676014512777328,
+      "center_vs_majority_label_mismatch": 0.03125,
+      "mixed_patch_fraction": 0.25
+    },
+    {
+      "id": "4m5z",
+      "mean_absolute_center_vs_fraction_target": 0.05827037990093231,
+      "center_vs_majority_label_mismatch": 0.03125,
+      "mixed_patch_fraction": 0.25
+    },
+    {
+      "id": "4o58",
+      "mean_absolute_center_vs_fraction_target": 0.0409226194024086,
+      "center_vs_majority_label_mismatch": 0.03125,
+      "mixed_patch_fraction": 0.1875
+    },
+    {
+      "id": "4qci",
+      "mean_absolute_center_vs_fraction_target": 0.058570072054862976,
+      "center_vs_majority_label_mismatch": 0.03125,
+      "mixed_patch_fraction": 0.25
+    },
+    {
+      "id": "4qnp",
+      "mean_absolute_center_vs_fraction_target": 0.05809997394680977,
+      "center_vs_majority_label_mismatch": 0.0625,
+      "mixed_patch_fraction": 0.15625
+    }
+  ],
+  "mismatched_fab_copy_examples": [
+    {
+      "id": "1ahw",
+      "selected_antibody_chains": [
+        "A",
+        "E"
+      ],
+      "minimum_interchain_heavy_atom_distance_A": 21.046065299915917,
+      "antibody_heavy_atoms_within4A_of_other_chain": 0
+    },
+    {
+      "id": "4qnp",
+      "selected_antibody_chains": [
+        "L",
+        "E"
+      ],
+      "minimum_interchain_heavy_atom_distance_A": 27.40237311192441,
+      "antibody_heavy_atoms_within4A_of_other_chain": 0
+    }
+  ],
+  "antibody_sampling_summary": {
+    "antibody_residues": 424.0833333333333,
+    "contact_antibody_residues": 18.4375,
+    "contact_sampled_point_fraction": 0.06819661458333333,
+    "contact_patch_centers": 1.3333333333333333
+  },
+  "antibody_sampling_per_complex": [
+    {
+      "id": "1mlc",
+      "antibody_residues": 432,
+      "contact_antibody_residues": 19,
+      "contact_sampled_point_fraction": 0.046875,
+      "contact_patch_centers": 1
+    },
+    {
+      "id": "1n8z",
+      "antibody_residues": 434,
+      "contact_antibody_residues": 14,
+      "contact_sampled_point_fraction": 0.0625,
+      "contact_patch_centers": 1
+    },
+    {
+      "id": "1ahw",
+      "antibody_residues": 428,
+      "contact_antibody_residues": 19,
+      "contact_sampled_point_fraction": 0.0859375,
+      "contact_patch_centers": 3
+    },
+    {
+      "id": "1jrh",
+      "antibody_residues": 347,
+      "contact_antibody_residues": 19,
+      "contact_sampled_point_fraction": 0.078125,
+      "contact_patch_centers": 1
+    },
+    {
+      "id": "1fbi",
+      "antibody_residues": 435,
+      "contact_antibody_residues": 19,
+      "contact_sampled_point_fraction": 0.0703125,
+      "contact_patch_centers": 1
+    },
+    {
+      "id": "1vfb",
+      "antibody_residues": 223,
+      "contact_antibody_residues": 18,
+      "contact_sampled_point_fraction": 0.125,
+      "contact_patch_centers": 3
+    },
+    {
+      "id": "1wej",
+      "antibody_residues": 437,
+      "contact_antibody_residues": 16,
+      "contact_sampled_point_fraction": 0.0546875,
+      "contact_patch_centers": 0
+    },
+    {
+      "id": "1dqj",
+      "antibody_residues": 424,
+      "contact_antibody_residues": 20,
+      "contact_sampled_point_fraction": 0.0625,
+      "contact_patch_centers": 1
+    },
+    {
+      "id": "1e6j",
+      "antibody_residues": 429,
+      "contact_antibody_residues": 15,
+      "contact_sampled_point_fraction": 0.046875,
+      "contact_patch_centers": 0
+    },
+    {
+      "id": "1egj",
+      "antibody_residues": 435,
+      "contact_antibody_residues": 20,
+      "contact_sampled_point_fraction": 0.078125,
+      "contact_patch_centers": 1
+    },
+    {
+      "id": "1fj1",
+      "antibody_residues": 426,
+      "contact_antibody_residues": 23,
+      "contact_sampled_point_fraction": 0.078125,
+      "contact_patch_centers": 2
+    },
+    {
+      "id": "1jps",
+      "antibody_residues": 426,
+      "contact_antibody_residues": 20,
+      "contact_sampled_point_fraction": 0.078125,
+      "contact_patch_centers": 1
+    },
+    {
+      "id": "1nca",
+      "antibody_residues": 435,
+      "contact_antibody_residues": 21,
+      "contact_sampled_point_fraction": 0.0625,
+      "contact_patch_centers": 2
+    },
+    {
+      "id": "1osp",
+      "antibody_residues": 432,
+      "contact_antibody_residues": 13,
+      "contact_sampled_point_fraction": 0.0625,
+      "contact_patch_centers": 1
+    },
+    {
+      "id": "1qfu",
+      "antibody_residues": 440,
+      "contact_antibody_residues": 19,
+      "contact_sampled_point_fraction": 0.078125,
+      "contact_patch_centers": 2
+    },
+    {
+      "id": "1rzj",
+      "antibody_residues": 443,
+      "contact_antibody_residues": 12,
+      "contact_sampled_point_fraction": 0.0625,
+      "contact_patch_centers": 1
+    },
+    {
+      "id": "1tqb",
+      "antibody_residues": 431,
+      "contact_antibody_residues": 22,
+      "contact_sampled_point_fraction": 0.046875,
+      "contact_patch_centers": 0
+    },
+    {
+      "id": "1uj3",
+      "antibody_residues": 431,
+      "contact_antibody_residues": 22,
+      "contact_sampled_point_fraction": 0.09375,
+      "contact_patch_centers": 2
+    },
+    {
+      "id": "1w72",
+      "antibody_residues": 433,
+      "contact_antibody_residues": 15,
+      "contact_sampled_point_fraction": 0.0625,
+      "contact_patch_centers": 2
+    },
+    {
+      "id": "1yyl",
+      "antibody_residues": 443,
+      "contact_antibody_residues": 12,
+      "contact_sampled_point_fraction": 0.0625,
+      "contact_patch_centers": 1
+    },
+    {
+      "id": "2ny7",
+      "antibody_residues": 445,
+      "contact_antibody_residues": 15,
+      "contact_sampled_point_fraction": 0.046875,
+      "contact_patch_centers": 1
+    },
+    {
+      "id": "2r29",
+      "antibody_residues": 420,
+      "contact_antibody_residues": 20,
+      "contact_sampled_point_fraction": 0.0703125,
+      "contact_patch_centers": 2
+    },
+    {
+      "id": "2vxt",
+      "antibody_residues": 420,
+      "contact_antibody_residues": 27,
+      "contact_sampled_point_fraction": 0.0859375,
+      "contact_patch_centers": 2
+    },
+    {
+      "id": "2w9e",
+      "antibody_residues": 427,
+      "contact_antibody_residues": 19,
+      "contact_sampled_point_fraction": 0.078125,
+      "contact_patch_centers": 1
+    },
+    {
+      "id": "3b2u",
+      "antibody_residues": 429,
+      "contact_antibody_residues": 19,
+      "contact_sampled_point_fraction": 0.0546875,
+      "contact_patch_centers": 1
+    },
+    {
+      "id": "3d85",
+      "antibody_residues": 429,
+      "contact_antibody_residues": 21,
+      "contact_sampled_point_fraction": 0.0625,
+      "contact_patch_centers": 1
+    },
+    {
+      "id": "3g6d",
+      "antibody_residues": 433,
+      "contact_antibody_residues": 20,
+      "contact_sampled_point_fraction": 0.0625,
+      "contact_patch_centers": 1
+    },
+    {
+      "id": "3h42",
+      "antibody_residues": 435,
+      "contact_antibody_residues": 23,
+      "contact_sampled_point_fraction": 0.0703125,
+      "contact_patch_centers": 1
+    },
+    {
+      "id": "3hfm",
+      "antibody_residues": 429,
+      "contact_antibody_residues": 20,
+      "contact_sampled_point_fraction": 0.0546875,
+      "contact_patch_centers": 1
+    },
+    {
+      "id": "3l5w",
+      "antibody_residues": 436,
+      "contact_antibody_residues": 12,
+      "contact_sampled_point_fraction": 0.046875,
+      "contact_patch_centers": 1
+    },
+    {
+      "id": "3mxw",
+      "antibody_residues": 432,
+      "contact_antibody_residues": 19,
+      "contact_sampled_point_fraction": 0.078125,
+      "contact_patch_centers": 2
+    },
+    {
+      "id": "3n85",
+      "antibody_residues": 428,
+      "contact_antibody_residues": 20,
+      "contact_sampled_point_fraction": 0.078125,
+      "contact_patch_centers": 2
+    },
+    {
+      "id": "3nps",
+      "antibody_residues": 437,
+      "contact_antibody_residues": 21,
+      "contact_sampled_point_fraction": 0.0703125,
+      "contact_patch_centers": 2
+    },
+    {
+      "id": "3p0y",
+      "antibody_residues": 431,
+      "contact_antibody_residues": 18,
+      "contact_sampled_point_fraction": 0.0546875,
+      "contact_patch_centers": 1
+    },
+    {
+      "id": "3rhw",
+      "antibody_residues": 394,
+      "contact_antibody_residues": 13,
+      "contact_sampled_point_fraction": 0.0625,
+      "contact_patch_centers": 0
+    },
+    {
+      "id": "3rvv",
+      "antibody_residues": 427,
+      "contact_antibody_residues": 15,
+      "contact_sampled_point_fraction": 0.0625,
+      "contact_patch_centers": 1
+    },
+    {
+      "id": "3s35",
+      "antibody_residues": 428,
+      "contact_antibody_residues": 22,
+      "contact_sampled_point_fraction": 0.0859375,
+      "contact_patch_centers": 3
+    },
+    {
+      "id": "3u7y",
+      "antibody_residues": 429,
+      "contact_antibody_residues": 25,
+      "contact_sampled_point_fraction": 0.078125,
+      "contact_patch_centers": 3
+    },
+    {
+      "id": "4d9q",
+      "antibody_residues": 425,
+      "contact_antibody_residues": 27,
+      "contact_sampled_point_fraction": 0.0859375,
+      "contact_patch_centers": 1
+    },
+    {
+      "id": "4h88",
+      "antibody_residues": 431,
+      "contact_antibody_residues": 14,
+      "contact_sampled_point_fraction": 0.046875,
+      "contact_patch_centers": 1
+    },
+    {
+      "id": "4jpv",
+      "antibody_residues": 420,
+      "contact_antibody_residues": 20,
+      "contact_sampled_point_fraction": 0.0859375,
+      "contact_patch_centers": 2
+    },
+    {
+      "id": "4k3j",
+      "antibody_residues": 438,
+      "contact_antibody_residues": 20,
+      "contact_sampled_point_fraction": 0.0625,
+      "contact_patch_centers": 2
+    },
+    {
+      "id": "4k24",
+      "antibody_residues": 430,
+      "contact_antibody_residues": 9,
+      "contact_sampled_point_fraction": 0.03125,
+      "contact_patch_centers": 0
+    },
+    {
+      "id": "4lu5",
+      "antibody_residues": 429,
+      "contact_antibody_residues": 18,
+      "contact_sampled_point_fraction": 0.0625,
+      "contact_patch_centers": 2
+    },
+    {
+      "id": "4m5z",
+      "antibody_residues": 432,
+      "contact_antibody_residues": 18,
+      "contact_sampled_point_fraction": 0.078125,
+      "contact_patch_centers": 1
+    },
+    {
+      "id": "4o58",
+      "antibody_residues": 436,
+      "contact_antibody_residues": 10,
+      "contact_sampled_point_fraction": 0.0546875,
+      "contact_patch_centers": 1
+    },
+    {
+      "id": "4qci",
+      "antibody_residues": 407,
+      "contact_antibody_residues": 22,
+      "contact_sampled_point_fraction": 0.0859375,
+      "contact_patch_centers": 2
+    },
+    {
+      "id": "4qnp",
+      "antibody_residues": 435,
+      "contact_antibody_residues": 20,
+      "contact_sampled_point_fraction": 0.078125,
+      "contact_patch_centers": 0
+    }
+  ],
+  "frozen_graph_diffusion": {
+    "method": "Frozen residual-run baseline probabilities propagated on point kNN graphs; validation-only config selection, three seeds7/17/27; exploratory previously reused pilot test",
+    "parameter_grid": {
+      "k": [
+        2,
+        4,
+        6,
+        8,
+        12,
+        16,
+        24
+      ],
+      "alpha": [
+        0.25,
+        0.5,
+        0.75,
+        1
+      ],
+      "steps": [
+        1,
+        2,
+        4
+      ],
+      "edge_weights": [
+        "uniform",
+        "normal",
+        "distance",
+        "chem"
+      ]
+    },
+    "selected_config": {
+      "k": 16,
+      "alpha": 1,
+      "steps": 4,
+      "edge_weight": "exp(-distance/3Angstrom)"
+    },
+    "baseline_validation_macro_ap": 0.28744624396430923,
+    "selected_validation_macro_ap": 0.35833850759764707,
+    "baseline_test_macro_ap_per_seed": [
+      0.12906105,
+      0.1344489,
+      0.13614459
+    ],
+    "selected_test_macro_ap_per_seed": [
+      0.09850399,
+      0.09092224,
+      0.1513827
+    ],
+    "decision": "REJECT: validation gain did not generalize; mean testAP .11360 below .13322 baseline"
+  },
+  "implications": [
+    "Original pilot includes two mismatched heavy/light Fab copies and cannot support strong biological gain claims.",
+    "CA-to-nearest-point evaluation can select a point owned by another residue; residue-owned pooling is a cleaner control.",
+    "Center-label supervision mismatches patch pooled support; soft patch fraction is prescribed by SurfBind paper.",
+    "Full-Fab coarse sampling dilutes paratope information; inference-safe CDR annotations and CDR residue graphs are research-supported alternatives.",
+    "Fresh curated AsEP split and withheld test evaluation supersede repeated pilot-test exploration."
+  ],
+  "research_sources": [
+    "https://proceedings.neurips.cc/paper_files/paper/2024/file/15add6732964d5b1f0954058bf3ccc88-Paper-Datasets_and_Benchmarks_Track.pdf",
+    "https://academic.oup.com/bioinformatics/article/39/1/btac732/6825310",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC7332568/"
+  ]
+}

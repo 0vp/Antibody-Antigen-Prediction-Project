@@ -1,0 +1,621 @@
+{
+  "protocol": "Optional PyG port parity only, no task models or labels or confirmation evaluation",
+  "threads": 1,
+  "dtype": "float32",
+  "tolerance": {
+    "atol": 1e-05,
+    "rtol": 1e-05
+  },
+  "source_commit": "8907e6671bfbfc92303b5f79c4b5e6ce47cdef57",
+  "aggregation": "PyG message/edge passing with official ordered fixed-k sum; generic scatter_add was rejected after ~3e-5 synthetic edge drift",
+  "training_selection": "First5 lexicographically sorted INNER TRAIN IDs, independent of labels/performance",
+  "train_ids": [
+    "1a14_0P",
+    "1afv_1P",
+    "1ahw_1P",
+    "1ar1_0P",
+    "1bgx_0P"
+  ],
+  "synthetic": [
+    {
+      "batch": 1,
+      "seed": 114,
+      "nodes_per_graph": 61,
+      "missing_positions": [
+        8,
+        25,
+        60
+      ],
+      "layers": [
+        {
+          "layer": 1,
+          "node": {
+            "maximum_absolute": 0.0,
+            "mean_absolute": 0.0
+          },
+          "edge": {
+            "maximum_absolute": 0.0,
+            "mean_absolute": 0.0
+          }
+        },
+        {
+          "layer": 2,
+          "node": {
+            "maximum_absolute": 0.0,
+            "mean_absolute": 0.0
+          },
+          "edge": {
+            "maximum_absolute": 0.0,
+            "mean_absolute": 0.0
+          }
+        },
+        {
+          "layer": 3,
+          "node": {
+            "maximum_absolute": 0.0,
+            "mean_absolute": 0.0
+          },
+          "edge": {
+            "maximum_absolute": 0.0,
+            "mean_absolute": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "batch": 2,
+      "seed": 114,
+      "nodes_per_graph": 61,
+      "missing_positions": [
+        8,
+        25,
+        60
+      ],
+      "layers": [
+        {
+          "layer": 1,
+          "node": {
+            "maximum_absolute": 0.0,
+            "mean_absolute": 0.0
+          },
+          "edge": {
+            "maximum_absolute": 0.0,
+            "mean_absolute": 0.0
+          }
+        },
+        {
+          "layer": 2,
+          "node": {
+            "maximum_absolute": 0.0,
+            "mean_absolute": 0.0
+          },
+          "edge": {
+            "maximum_absolute": 0.0,
+            "mean_absolute": 0.0
+          }
+        },
+        {
+          "layer": 3,
+          "node": {
+            "maximum_absolute": 0.0,
+            "mean_absolute": 0.0
+          },
+          "edge": {
+            "maximum_absolute": 0.0,
+            "mean_absolute": 0.0
+          }
+        }
+      ]
+    }
+  ],
+  "real_training": [
+    {
+      "id": "1a14_0P",
+      "full_sequence_length": 388,
+      "selected_nodes": 322,
+      "encoders": {
+        "pretrained": {
+          "layers": [
+            {
+              "layer": 1,
+              "node": {
+                "maximum_absolute": 0.0,
+                "mean_absolute": 0.0
+              },
+              "edge": {
+                "maximum_absolute": 0.0,
+                "mean_absolute": 0.0
+              }
+            },
+            {
+              "layer": 2,
+              "node": {
+                "maximum_absolute": 0.0,
+                "mean_absolute": 0.0
+              },
+              "edge": {
+                "maximum_absolute": 0.0,
+                "mean_absolute": 0.0
+              }
+            },
+            {
+              "layer": 3,
+              "node": {
+                "maximum_absolute": 0.0,
+                "mean_absolute": 0.0
+              },
+              "edge": {
+                "maximum_absolute": 0.0,
+                "mean_absolute": 0.0
+              }
+            }
+          ],
+          "final_full_node": {
+            "maximum_absolute": 0.0,
+            "mean_absolute": 0.0
+          },
+          "cached_selected": {
+            "maximum_absolute": 0.0,
+            "mean_absolute": 0.0
+          }
+        },
+        "random": {
+          "layers": [
+            {
+              "layer": 1,
+              "node": {
+                "maximum_absolute": 0.0,
+                "mean_absolute": 0.0
+              },
+              "edge": {
+                "maximum_absolute": 0.0,
+                "mean_absolute": 0.0
+              }
+            },
+            {
+              "layer": 2,
+              "node": {
+                "maximum_absolute": 0.0,
+                "mean_absolute": 0.0
+              },
+              "edge": {
+                "maximum_absolute": 0.0,
+                "mean_absolute": 0.0
+              }
+            },
+            {
+              "layer": 3,
+              "node": {
+                "maximum_absolute": 0.0,
+                "mean_absolute": 0.0
+              },
+              "edge": {
+                "maximum_absolute": 0.0,
+                "mean_absolute": 0.0
+              }
+            }
+          ],
+          "final_full_node": {
+            "maximum_absolute": 0.0,
+            "mean_absolute": 0.0
+          },
+          "cached_selected": {
+            "maximum_absolute": 0.0,
+            "mean_absolute": 0.0
+          }
+        }
+      }
+    },
+    {
+      "id": "1afv_1P",
+      "full_sequence_length": 151,
+      "selected_nodes": 140,
+      "encoders": {
+        "pretrained": {
+          "layers": [
+            {
+              "layer": 1,
+              "node": {
+                "maximum_absolute": 0.0,
+                "mean_absolute": 0.0
+              },
+              "edge": {
+                "maximum_absolute": 0.0,
+                "mean_absolute": 0.0
+              }
+            },
+            {
+              "layer": 2,
+              "node": {
+                "maximum_absolute": 0.0,
+                "mean_absolute": 0.0
+              },
+              "edge": {
+                "maximum_absolute": 0.0,
+                "mean_absolute": 0.0
+              }
+            },
+            {
+              "layer": 3,
+              "node": {
+                "maximum_absolute": 0.0,
+                "mean_absolute": 0.0
+              },
+              "edge": {
+                "maximum_absolute": 0.0,
+                "mean_absolute": 0.0
+              }
+            }
+          ],
+          "final_full_node": {
+            "maximum_absolute": 0.0,
+            "mean_absolute": 0.0
+          },
+          "cached_selected": {
+            "maximum_absolute": 0.0,
+            "mean_absolute": 0.0
+          }
+        },
+        "random": {
+          "layers": [
+            {
+              "layer": 1,
+              "node": {
+                "maximum_absolute": 0.0,
+                "mean_absolute": 0.0
+              },
+              "edge": {
+                "maximum_absolute": 0.0,
+                "mean_absolute": 0.0
+              }
+            },
+            {
+              "layer": 2,
+              "node": {
+                "maximum_absolute": 0.0,
+                "mean_absolute": 0.0
+              },
+              "edge": {
+                "maximum_absolute": 0.0,
+                "mean_absolute": 0.0
+              }
+            },
+            {
+              "layer": 3,
+              "node": {
+                "maximum_absolute": 0.0,
+                "mean_absolute": 0.0
+              },
+              "edge": {
+                "maximum_absolute": 0.0,
+                "mean_absolute": 0.0
+              }
+            }
+          ],
+          "final_full_node": {
+            "maximum_absolute": 0.0,
+            "mean_absolute": 0.0
+          },
+          "cached_selected": {
+            "maximum_absolute": 0.0,
+            "mean_absolute": 0.0
+          }
+        }
+      }
+    },
+    {
+      "id": "1ahw_1P",
+      "full_sequence_length": 208,
+      "selected_nodes": 186,
+      "encoders": {
+        "pretrained": {
+          "layers": [
+            {
+              "layer": 1,
+              "node": {
+                "maximum_absolute": 0.0,
+                "mean_absolute": 0.0
+              },
+              "edge": {
+                "maximum_absolute": 0.0,
+                "mean_absolute": 0.0
+              }
+            },
+            {
+              "layer": 2,
+              "node": {
+                "maximum_absolute": 0.0,
+                "mean_absolute": 0.0
+              },
+              "edge": {
+                "maximum_absolute": 0.0,
+                "mean_absolute": 0.0
+              }
+            },
+            {
+              "layer": 3,
+              "node": {
+                "maximum_absolute": 0.0,
+                "mean_absolute": 0.0
+              },
+              "edge": {
+                "maximum_absolute": 0.0,
+                "mean_absolute": 0.0
+              }
+            }
+          ],
+          "final_full_node": {
+            "maximum_absolute": 0.0,
+            "mean_absolute": 0.0
+          },
+          "cached_selected": {
+            "maximum_absolute": 0.0,
+            "mean_absolute": 0.0
+          }
+        },
+        "random": {
+          "layers": [
+            {
+              "layer": 1,
+              "node": {
+                "maximum_absolute": 0.0,
+                "mean_absolute": 0.0
+              },
+              "edge": {
+                "maximum_absolute": 0.0,
+                "mean_absolute": 0.0
+              }
+            },
+            {
+              "layer": 2,
+              "node": {
+                "maximum_absolute": 0.0,
+                "mean_absolute": 0.0
+              },
+              "edge": {
+                "maximum_absolute": 0.0,
+                "mean_absolute": 0.0
+              }
+            },
+            {
+              "layer": 3,
+              "node": {
+                "maximum_absolute": 0.0,
+                "mean_absolute": 0.0
+              },
+              "edge": {
+                "maximum_absolute": 0.0,
+                "mean_absolute": 0.0
+              }
+            }
+          ],
+          "final_full_node": {
+            "maximum_absolute": 0.0,
+            "mean_absolute": 0.0
+          },
+          "cached_selected": {
+            "maximum_absolute": 0.0,
+            "mean_absolute": 0.0
+          }
+        }
+      }
+    },
+    {
+      "id": "1ar1_0P",
+      "full_sequence_length": 252,
+      "selected_nodes": 228,
+      "encoders": {
+        "pretrained": {
+          "layers": [
+            {
+              "layer": 1,
+              "node": {
+                "maximum_absolute": 0.0,
+                "mean_absolute": 0.0
+              },
+              "edge": {
+                "maximum_absolute": 0.0,
+                "mean_absolute": 0.0
+              }
+            },
+            {
+              "layer": 2,
+              "node": {
+                "maximum_absolute": 0.0,
+                "mean_absolute": 0.0
+              },
+              "edge": {
+                "maximum_absolute": 0.0,
+                "mean_absolute": 0.0
+              }
+            },
+            {
+              "layer": 3,
+              "node": {
+                "maximum_absolute": 0.0,
+                "mean_absolute": 0.0
+              },
+              "edge": {
+                "maximum_absolute": 0.0,
+                "mean_absolute": 0.0
+              }
+            }
+          ],
+          "final_full_node": {
+            "maximum_absolute": 0.0,
+            "mean_absolute": 0.0
+          },
+          "cached_selected": {
+            "maximum_absolute": 0.0,
+            "mean_absolute": 0.0
+          }
+        },
+        "random": {
+          "layers": [
+            {
+              "layer": 1,
+              "node": {
+                "maximum_absolute": 0.0,
+                "mean_absolute": 0.0
+              },
+              "edge": {
+                "maximum_absolute": 0.0,
+                "mean_absolute": 0.0
+              }
+            },
+            {
+              "layer": 2,
+              "node": {
+                "maximum_absolute": 0.0,
+                "mean_absolute": 0.0
+              },
+              "edge": {
+                "maximum_absolute": 0.0,
+                "mean_absolute": 0.0
+              }
+            },
+            {
+              "layer": 3,
+              "node": {
+                "maximum_absolute": 0.0,
+                "mean_absolute": 0.0
+              },
+              "edge": {
+                "maximum_absolute": 0.0,
+                "mean_absolute": 0.0
+              }
+            }
+          ],
+          "final_full_node": {
+            "maximum_absolute": 0.0,
+            "mean_absolute": 0.0
+          },
+          "cached_selected": {
+            "maximum_absolute": 0.0,
+            "mean_absolute": 0.0
+          }
+        }
+      }
+    },
+    {
+      "id": "1bgx_0P",
+      "full_sequence_length": 832,
+      "selected_nodes": 780,
+      "encoders": {
+        "pretrained": {
+          "layers": [
+            {
+              "layer": 1,
+              "node": {
+                "maximum_absolute": 0.0,
+                "mean_absolute": 0.0
+              },
+              "edge": {
+                "maximum_absolute": 0.0,
+                "mean_absolute": 0.0
+              }
+            },
+            {
+              "layer": 2,
+              "node": {
+                "maximum_absolute": 0.0,
+                "mean_absolute": 0.0
+              },
+              "edge": {
+                "maximum_absolute": 0.0,
+                "mean_absolute": 0.0
+              }
+            },
+            {
+              "layer": 3,
+              "node": {
+                "maximum_absolute": 0.0,
+                "mean_absolute": 0.0
+              },
+              "edge": {
+                "maximum_absolute": 0.0,
+                "mean_absolute": 0.0
+              }
+            }
+          ],
+          "final_full_node": {
+            "maximum_absolute": 0.0,
+            "mean_absolute": 0.0
+          },
+          "cached_selected": {
+            "maximum_absolute": 0.0,
+            "mean_absolute": 0.0
+          }
+        },
+        "random": {
+          "layers": [
+            {
+              "layer": 1,
+              "node": {
+                "maximum_absolute": 0.0,
+                "mean_absolute": 0.0
+              },
+              "edge": {
+                "maximum_absolute": 0.0,
+                "mean_absolute": 0.0
+              }
+            },
+            {
+              "layer": 2,
+              "node": {
+                "maximum_absolute": 0.0,
+                "mean_absolute": 0.0
+              },
+              "edge": {
+                "maximum_absolute": 0.0,
+                "mean_absolute": 0.0
+              }
+            },
+            {
+              "layer": 3,
+              "node": {
+                "maximum_absolute": 0.0,
+                "mean_absolute": 0.0
+              },
+              "edge": {
+                "maximum_absolute": 0.0,
+                "mean_absolute": 0.0
+              }
+            }
+          ],
+          "final_full_node": {
+            "maximum_absolute": 0.0,
+            "mean_absolute": 0.0
+          },
+          "cached_selected": {
+            "maximum_absolute": 0.0,
+            "mean_absolute": 0.0
+          }
+        }
+      }
+    }
+  ],
+  "feature_cache_sha256": "016a27e1013270d17f038e64f0c9a57f778ceaeec1540275763b446316c5b138",
+  "feature_manifest_sha256": "e922a544a1b90592a821c653d5d975837a929c1877e8ee34c1f3c9c1a53fe1f1",
+  "split_sha256": "a26cc8d75e9990943be27c3b460542a78ec5e87c8aa171cf76d8347f53fdac3d",
+  "structures_archive_sha256": "4553897975e601aec2c3047226faf77effb25725d08ffe7d42fd710f233b1c66",
+  "raw_graph_sha256": {
+    "1afv_1P": "285d52727ed3a112bc3577bdd957615eca70e0159ffe62c2f2b4aa88b4af5556",
+    "1bgx_0P": "88e3f424951deb7ebcc111720b23617dc25e133e946a4ed017240d630f14b6cb",
+    "1ahw_1P": "75da602393bc5b68fd28ee879386d416b1baa2359588ba06b2b2f5ca68698a3b",
+    "1ar1_0P": "d4ef6ccb3478071a0d1f092f331df0e0ae436789805feff0010789f22aa99f30",
+    "1a14_0P": "a3a8b2f57359d0aa0ce547bc25afcd8cbb3bb89358bb8c629cb883702b4ca3f7"
+  },
+  "source_sha256": {
+    "src\\gnn_extensions\\mpnn_pyg_parity.py": "383e21638a03402dd5dd3e9e4d2c9bf6b49fc2c19781f770f3cc9491ee7da355",
+    "src\\gnn_extensions\\mpnn_pyg_encoder.py": "c75ebc73decc651da3ec274adc699e5ce623ced1a79723214bc244bb83c6622f",
+    "src\\gnn_extensions\\mpnn_features.py": "5cf4b69097847170b8fe20d3e5447db2de83c96a231d70f45af03e1c8e4e250c",
+    "tests\\test_mpnn_pyg_encoder.py": "012e3cbe8cdd15e70f268548c3eea0a286039667d267ef7ef8eae8b8d60b9525",
+    "tmp\\reference-proteinmpnn\\protein_mpnn_utils.py": "a6fe8e0bcaf31b2f4ea89263a30e66508778105ac9bd216aaa42afd6722c32d4",
+    "tmp\\reference-proteinmpnn\\vanilla_model_weights\\v_48_020.pt": "c9cb4a671d79604111231f8dbfc7c590e06f1197453b7a6854ac6661a642f5bd",
+    "src\\gnn_extensions\\asep_surface_data.py": "ee883559b1cfb3079edfdc282f722653318bc90f6a1455e4d90297f01f9eee93",
+    "src\\gnn_extensions\\data.py": "1f105037ccd788dcade7227253f9b29fd60fac3878a0d3cefc14382a4f85de73"
+  },
+  "existing_extraction_or_training_modified": false,
+  "gradient_check": "Float64 node, edge and all parameter gradients passed atol=rtol=1e-10 in tests/test_mpnn_pyg_encoder.py"
+}

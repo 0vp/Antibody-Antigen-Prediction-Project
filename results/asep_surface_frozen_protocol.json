@@ -1,0 +1,98 @@
+{
+  "prepared_at_utc": "2026-10-13T01:50:26.304879+00:00",
+  "protocol": "Predeclared three-seed confirmation of two graph extensions on the strict AsEP surface cohort; component benchmark, not full SurfBind reproduction",
+  "variants": [
+    "baseline",
+    "fusion_mlp",
+    "graph_fusion",
+    "coupled_capacity",
+    "coupled_graph"
+  ],
+  "seeds": [
+    7,
+    17,
+    27
+  ],
+  "seed_shards": [
+    0,
+    1,
+    2
+  ],
+  "epochs": 24,
+  "dim": 64,
+  "features": "plm",
+  "train_limit": 0,
+  "val_limit": 0,
+  "batch_size": 8,
+  "lr": 0.001,
+  "weight_decay": 0.001,
+  "eval_every": 2,
+  "contact_weight": 0.25,
+  "dice_weight": 0.5,
+  "count_weight": 0.1,
+  "ranking_weight": 1.0,
+  "temperature": 0.2,
+  "batched": true,
+  "surface": true,
+  "hashes": {
+    "src/gnn_extensions/asep_experiment.py": "fb47492bb87186eb4f73752bc55dcb45047d62ce973921b5727922400c7d798a",
+    "src/gnn_extensions/asep_models.py": "fb66bc39a86a097d7e705eca9b59abcd9cea0c238d06e44f4987b2a8e909e0f0",
+    "src/gnn_extensions/asep_data.py": "ae3c55a5262cd3da8794e063430ded27e8bae5d1741ca7b0149fdc43f8ed5452",
+    "src/gnn_extensions/ranking.py": "606bf22f69add7d8d6bac9896323b8b7f2567f1d584653686a425cfb008ecc21",
+    "src/gnn_extensions/asep_batch.py": "07e3ab0fc66571932932f72ebc8b07998556f5c1319af54a3525297962ffbb41",
+    "src/gnn_extensions/models.py": "f21ec31aea04c805b2141028a4d9bbcddf72d57f4fd9b396e090ac7ee594e071",
+    "results/asep_prior_pilot_overlap.json": "1a3a02b680a2f08602175b6e3dffc4602f27ebc2db0dd4f9464ad1b1784126b5",
+    "results/asep_sequence_groups.json": "afbfde3b55f9f1cab2627ade2b95ca36dbb33b37adff69a3ccd3d62e0f443c91",
+    "src/gnn_extensions/asep_surface_models.py": "d09424956cc79bd1dfda9bd111b009cdd5a941773a4f249545cc9d628f2c95ee",
+    "src/gnn_extensions/asep_surface_data.py": "ee883559b1cfb3079edfdc282f722653318bc90f6a1455e4d90297f01f9eee93",
+    "src/gnn_extensions/asep_surface_batch.py": "3f8efdf3a66a6161425fbfa62c6e535e584eb3bc347760ec0f2c9d50c36639cd",
+    "src/gnn_extensions/residue_fusion.py": "35f6d5dafdddc624e07f2b1bfc5abec3da797c80e685917b6c56e6e6c5528e8e",
+    "tmp/reference-vqmae/src/models/surfformer_v1.py": "89e8067b6789a578faf7322798dd825918d867db4516b692c532b999fcc7506b"
+  },
+  "dataset_cache_sha256": "576d4e9040a4f0a092785bcd065cf40581225b823d63a412f1f45e73726f5bf0",
+  "analysis_files_sha256": {
+    "src/gnn_extensions/asep_merge.py": "ae4f5d144360dfec3bf91a562773ccd9e361038728d3326f791e7cb2c2ac6825",
+    "src/gnn_extensions/asep_report.py": "892dade84432a7b41497f2cbff3580f47ed09bd4795bf2c9a8782d42e16dd9ed",
+    "src/gnn_extensions/asep_diagnostics.py": "90b6a52096d88a692c89a8ac3cb1c7535c99fb3b7cf6d4e524bb9e1b51b89c3a",
+    "src/gnn_extensions/asep_graph_diagnostics.py": "25028c4786b0f45d998a0e6e43a90c044dd42638241e51090127ff32023b208c"
+  },
+  "data_manifest_sha256": "513f407f19ae828f5a219a9ddecf1744b64e7dd5e19e214548ce6c208a4da4ad",
+  "counts": {
+    "train": 1151,
+    "val": 140,
+    "test": 137
+  },
+  "primary_metric": "Mean per-complex sklearn average precision, averaged over three training seeds; higher is better",
+  "primary_comparisons": [
+    "graph_fusion_minus_baseline",
+    "graph_fusion_minus_fusion_mlp",
+    "coupled_graph_minus_baseline",
+    "coupled_graph_minus_coupled_capacity"
+  ],
+  "practical_effect_reference": "An absolute AP gain of 0.02 versus baseline is a useful feasibility target; report uncertainty and matched-control changes, not only threshold success",
+  "initialization": "All common modules shared within seed; surface fusion and its matched MLP start scalar gates at 0.5. Fusion uses max-reducing GraphSAGE-style updates; coupled refinement uses mean GraphSAGE.",
+  "selection": "Checkpoint by validation macro AP only; threshold by validation macro F1 only; identical 24-epoch budgets and BCE(node)+BCE(soft patch) objectives",
+  "intervals": "5000 paired bootstrap resamples of exact-antigen sequence clusters, model-seed-averaged per-complex differences; 95% unadjusted and 98.75% marginal for Bonferroni family of four. Seed SD reported separately. Not homology-family independence.",
+  "secondary_analyses": [
+    "macro ROC-AUC, F1, MCC",
+    "121 test complexes with exact antigen sequence absent from training",
+    "135 test complexes excluding all prior 48-pilot PDB accessions",
+    "feature-only antibody swap sensitivity and AP; diagnostic, not proof of binder specificity",
+    "descriptive AP on sampled-owner vs unowned residues and training-median antigen-size strata"
+  ],
+  "historical_exposure": "No curated test prediction under these models before this freeze. Two test PDBs, 1wej_0P and 4k24_0P, appeared in the earlier exploratory pilot; exclusion subset declared from metadata before confirmation.",
+  "validation_evidence_sha256": {
+    "results/asep_surface_explore.json": "895b4aa5fb57babbfcef0d00d2cf86e4405aa9057d11ce4ac8e0e63f9593663b",
+    "results/asep_surface_explore_long.json": "76b72159e998b960cc1ef88cb60ebb4c75bcfadb93182724983d414a727b56b1",
+    "results/asep_surface_open_gate_7.json": "db1a63cf6381094e70cf24b6e1438875cd3b95b70d8beaec26f53ee1e0d26c74",
+    "results/asep_surface_open_gate_17.json": "ae98cad8f8fd70e8bb42b0057d1b174a30c8b6540c4281e5acee0d1fa490e44b",
+    "results/asep_surface_max_gate_7.json": "72764cf185517091d10088f3d3f675598d9a58c7e4cb4bc71e7a65a887f02c70",
+    "results/asep_surface_max_gate_17.json": "ae53ab3ebf7c5d5294de7c9f75eb79335ac5060a18549c14cc00808a838e2659"
+  },
+  "limits": [
+    "Mapping-valid filtered official epitope-group cohort, 295 exclusions are label-blind geometry mapping failures",
+    "Uniform-radius approximate surfaces and Euclidean neighborhoods, frozen sequence PLMs, author patch attention, common dense head; no dMaSIF or generative surface pretraining",
+    "Official epitope-group split permits repeated PDBs and antigens; unseen-exact subset does not remove homologs",
+    "No combined-two-extension model or RL experiment is part of this confirmation"
+  ]
+}

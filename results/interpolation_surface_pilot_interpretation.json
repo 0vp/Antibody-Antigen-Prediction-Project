@@ -1,0 +1,52 @@
+{
+  "decision": "Reject learned interpolation as a demonstrated improvement; do not replicate this screen or evaluate fresh confirmation",
+  "protocol": "Single-seed exploratory12epochCPU1thread inner validation selection followed by frozen41externalDEV; untouched102confirmation not evaluated",
+  "result_sha256": "ff5323cf540c16050901a51324a1b208fad1d3925e581ce0ae5a387985cfa3cf",
+  "metrics": {
+    "baseline": {
+      "validation_ap": 0.38299999557052095,
+      "development_ap": 0.4770664718823667,
+      "best_epoch": 12,
+      "params": 199723,
+      "learned_gate": null
+    },
+    "interpolation_control": {
+      "validation_ap": 0.39231617065027713,
+      "development_ap": 0.45017286558384373,
+      "best_epoch": 12,
+      "params": 233580,
+      "learned_gate": 0.0907759740948677
+    },
+    "interpolation_graph": {
+      "validation_ap": 0.38962685094742694,
+      "development_ap": 0.3893627578013512,
+      "best_epoch": 12,
+      "params": 233580,
+      "learned_gate": 0.10631745308637619
+    }
+  },
+  "differences": {
+    "val": {
+      "graph_minus_baseline": 0.0066268553769059935,
+      "graph_minus_control": -0.0026893197028501903,
+      "control_minus_baseline": 0.009316175079756184
+    },
+    "development": {
+      "graph_minus_baseline": -0.08770371408101552,
+      "graph_minus_control": -0.06081010778249252,
+      "control_minus_baseline": -0.026893606298523
+    }
+  },
+  "comparability": {
+    "common_initialization_same": true,
+    "all12epoch_batch_schedules_same": true,
+    "graph_control_count_same": true,
+    "graph_control_initialization_same": true
+  },
+  "smoke_tests": {
+    "passed": 6,
+    "junit": "results/smoke_tests_interpolation_surface.xml"
+  },
+  "interpretation": "The original inverse-distance decoder remains stronger on external development. A small validation gain vs baseline, with no gain vs capacity control and substantial development loss, does not support this mechanism. Research and sparse ownership diagnostics motivated an experiment, not guaranteed improvement.",
+  "limitations": "One exploratory seed and12epochs cannot establish universal failure; no claim of statistical confirmation. No new hyperparameters selected using confirmation."
+}

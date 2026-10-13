@@ -1,0 +1,125 @@
+# Antibody-Antigen-Prediction-Project
+
+Two GNN extensions for antibody-conditioned epitope prediction are implemented and tested. Both learn their intended mechanisms on controlled synthetic tasks. **Neither improves average precision over the coarse baseline on the small real-PDB pilot.** The graph decoder does improve over the non-graph dense-decoder control. These are exploratory component results, not a reproduction of the published SurfBind benchmark.
+
+## Results at a glance
+
+All scores below are **macro average precision (AP), averaged over three training seeds**, on a 0–1 scale. AP is computed with scikit-learn's `average_precision_score`, not trapezoidal PR-AUC. Error bars in the figure are standard deviations across seeds, not confidence intervals across proteins.
+
+| Experiment | Baseline | Control | Proposed GNN | Interpretation |
+|---|---:|---:|---:|---|
+| Synthetic patch-neighborhood patterns | 0.712 ± 0.022 | Extra MLP: 0.613 ± 0.254 | Patch GNN: **0.783 ± 0.040** | Explicit neighbors help on this constructed local task |
+| Synthetic fine-resolution local patterns | 0.488 ± 0.009 | Dense MLP: 0.496 ± 0.018 | Graph decoder: **0.992 ± 0.014** | Learned fine graph can recover neighborhood-dependent labels |
+| Synthetic labels needing only each point's chemistry | 0.394 ± 0.002 | Dense MLP: **1.000** | Graph decoder: **1.000** | Fine supervision fixes this; graph connectivity adds no benefit |
+| Real PDB pilot, residual revision | **0.133 ± 0.004** | Extra MLP: 0.118; dense MLP: 0.111 | Patch GNN: 0.126; graph decoder: 0.124; combined: 0.126 | No gain over the original coarse baseline |
+
+![Component experiments](results/comparison.png)
+
+**Behavioral smoke score: 19/19 checks passed.** The checks cover optimization of both initial and residual variants, independent rigid transformations of the two partners, node permutations, antibody conditioning, exclusion of labels from inference, short neighborhoods, adapter tensor contracts, padding/batch isolation, and autograd. Passing these checks establishes implementation behavior, not scientific effectiveness.
+
+## What the existing code does
+
+The local project originally contained a paper and course rubrics, with no model implementation or dataset. The inspected external reference is the authors' [Surface-VQMAE repository](https://github.com/smiles724/VQMAE), pinned to commit `feba362c7d4a19372ecbde445769f7ab4c3cebb0`. Its README identifies it as the ICML 2024 precursor with subsequent modifications. It includes antibody-conditioned SurfFormer code, but is **not verified to be the complete KDD 2026 SurfBind release**.
+
+The active configuration uses `SurfaceTransformerV2`: a surface encoder creates point features, FPS/KNN partitions them into patches, max pooling creates patch embeddings, global self-attention exchanges antigen information, and cross-attention incorporates antibody features. A classifier predicts each patch's binding score. Inference assigns each antigen residue the score of its nearest patch center.
+
+Important differences from the supplied paper: the active V2 code trains coarse center-point labels, returns `ep_pred=None`, and does not implement the described fine-resolution prediction branch. The configuration also sets `fine: 0.0` and `ape: False`. The earlier V1 fine branch classifies point features before binder-conditioned patch attention. These are source-code observations, not claims that the paper's full model necessarily has the same gaps.
+
+Pinned evidence:
+
+- [V2 patch attention](https://github.com/smiles724/VQMAE/blob/feba362c7d4a19372ecbde445769f7ab4c3cebb0/src/models/surfformer_v2.py#L148): global attention with a distance bias, without an explicit patch message-passing layer.
+- [V2 coarse outputs and supervision](https://github.com/smiles724/VQMAE/blob/feba362c7d4a19372ecbde445769f7ab4c3cebb0/src/models/surfformer_v2.py#L241).
+- [Nearest-patch inference](https://github.com/smiles724/VQMAE/blob/feba362c7d4a19372ecbde445769f7ab4c3cebb0/infer.py).
+- [Active configuration](https://github.com/smiles724/VQMAE/blob/feba362c7d4a19372ecbde445769f7ab4c3cebb0/configs/surfformer.yml).
+
+Absolute-position rotation dependence is not selected as a primary limitation: APE is disabled in this configuration, and V1's simplified ordering uses distances rather than the paper's coordinate-based Morton curve.
+
+## Idea 1 Add local graph reasoning between surface patches
+
+**Limitation being tested:** geometry-biased global attention can model local interactions, but it has no explicit neighboring-patch aggregation step. Whether this is a biological bottleneck is a hypothesis; the real pilot does not establish it.
+
+**Change:** make each patch a graph node, connect six nearby patches, and learn messages from the two endpoint features and geometric edge descriptors. Combine these local updates with the existing global and antibody cross-attention. This gives the model a direct way to recognize a binding-relevant arrangement of neighboring patches.
+
+The design follows [GraphGPS](https://arxiv.org/abs/2205.12454), which combines local message passing and global attention, and the edge-feature reasoning in [DGCNN/EdgeConv](https://arxiv.org/abs/1801.07829). Our implementation uses fixed geometric neighbors and invariant scalar edge descriptors; it is not DGCNN's dynamic feature-space graph or an exact GraphGPS implementation.
+
+The PyG `MessagePassing` implementation is `PatchGraphEncoder` in `src/gnn_extensions/models.py`. Edge features include distance, the dot product of surface normals, and dot products of the relative displacement direction with each normal. No cross-molecule coordinates are used.
+
+**Observed:** synthetic neighborhood AP increases by **0.071**. Real pilot AP changes by **−0.0076** versus the coarse baseline. Its descriptive group-bootstrap 95% interval is [−0.0278, +0.0081]. Extra parameters alone are not a consistent explanation on the synthetic test, but three seeds and constructed data do not prove a general architecture advantage.
+
+## Idea 2 Learn a fine-resolution surface graph decoder
+
+**Limitation being tested:** assigning one patch score to every nearby residue loses within-patch detail. In the nine real pilot test complexes, an average of **16.7% of coarse Voronoi patches contain both positive and negative surface-point labels**. Nearest-patch inference cannot distinguish those points within a cell.
+
+**Change:** treat patches and surface points as two node sets. Each point receives learned, feature-conditioned messages from three nearby patches. Fuse the antibody-conditioned patch information with the point's own features, then refine it through a six-neighbor point graph and predict a separate score for each point. Train with both coarse and fine labels.
+
+The local feature-conditioned attention is inspired by [Point Transformer](https://arxiv.org/abs/2012.09164), with scalar invariant geometric descriptors replacing raw coordinate offsets. It is an adaptation, not an exact implementation of that paper's vector attention.
+
+The implementation is `AttentivePropagation` and `GraphSurfaceDecoder` in `src/gnn_extensions/models.py`. A plain inverse-distance interpolation + skip-feature MLP provides the dense non-graph control.
+
+**Observed:** on synthetic fine neighborhood labels, graph-decoder AP is **0.992**, compared with **0.496** for the dense MLP. On simple pointwise labels, both achieve 1.000; that test supports dense prediction but does not support a graph-specific benefit. On the real pilot, the graph decoder improves AP by **0.0133** over the dense MLP, but remains **0.0087 below the original coarse baseline**. The descriptive group-bootstrap intervals are [+0.0009, +0.0218] versus the dense MLP and [−0.0282, +0.0134] versus the coarse baseline. Six held-out sequence groups and an exploratory reused test set are too small for a robust improvement claim.
+
+## Iteration and full real pilot results
+
+The first version directly updated graph features and replaced the coarse output with a dense output. The second adds identity-initialized residual gates, so the extension starts from the same predictions as the baseline and learns corrections. The second run also explicitly matches the initialization of shared point-encoder, attention, and classifier parameters across variants. Checkpoints and F1 thresholds are selected using validation data only.
+
+| Variant | Initial test AP | Residual test AP | Residual test F1 | Residual parameters |
+|---|---:|---:|---:|---:|
+| Coarse baseline | 0.1332 | 0.1332 | 0.1130 | 13,289 |
+| Extra per-patch MLP control | 0.1221 | 0.1184 | 0.1330 | 21,705 |
+| Patch GNN | 0.1258 | 0.1256 | 0.1204 | 19,754 |
+| Dense MLP control | 0.1059 | 0.1112 | 0.1374 | 16,459 |
+| Graph decoder | 0.1089 | 0.1245 | 0.0904 | 26,156 |
+| Both GNNs | 0.0947 | 0.1262 | 0.1196 | 32,621 |
+
+The combined model's degradation became smaller, but it still did not beat the baseline. Because the initial test results were inspected during exploration, the later run is not an independent confirmation set. The two runs also differ in shared initialization handling, so their difference cannot be attributed exclusively to gating.
+
+Antibody-swap changes in the residual real-data models are very small (mean absolute probability changes below 0.00015). The pilot has not learned strong binder specificity. This is another reason to avoid interpreting synthetic gains as biological progress. Numerical rigid-transform drift is at most 4.83e-6 across the recorded residual diagnostics; fixed-patch node-permutation drift is zero.
+
+## Experimental scope
+
+- **48 real public PDB complexes**, with cached raw files, source URLs, SHA256 hashes, chosen chains, and excluded candidates in `results/data_manifest.json`. COMPND-based chain selection is heuristic; this is not SAbDab's curated snapshot. Some entries use single-chain antibody annotations.
+- Antigen residues are positive when any heavy atom is within **4 Å** of a selected antibody heavy atom. The complex pose is used only for labels. Model features and graph edges are computed separately within each protein.
+- Approximate exposed surfaces are sampled from the union of equal-radius 3.1 Å atomic spheres: 256 antigen points, 128 antibody points, 32 antigen patches and 16 antibody patches. This is a sparse solvent-accessible approximation, not the paper's SDF molecular surface. Neighborhoods use Euclidean distances, not true surface geodesics.
+- A small shared point MLP replaces dMaSIF; there is no surface pretraining or ESM embedding. The authors' **actual attention classes** are loaded by AST, without executing CUDA/PyMol imports, and used unchanged in all variants.
+- Antigen sequences are grouped by connected components at ≥30% full global-alignment identity: 29 groups total, **30 train / 9 validation / 9 test complexes**, with six test groups. This is a small custom split, not the paper's MMseqs2 protocol. Antibody homology is not independently excluded.
+- Evaluation uses one score per sampled exposed residue, mapped from the nearest surface point. It does not implement the paper's 15% RSA threshold. AP/F1 are macro averages across complexes.
+- Three seeds (7, 17, 27), 60 epochs per real-data run, AdamW, learning rate 0.001, validation AP checkpoint selection, validation-only F1 threshold selection, CPU execution. There are 36 complete real-data model fits across two iterations and 27 synthetic fits across three mechanism tasks.
+- The real test prevalence baseline is **0.0866 AP**; an empirical random-ranking reference averages **0.1147 AP** over 200 draws. Even the coarse baseline's 0.1332 AP is weak. The synthetic tasks are deliberately designed to isolate the two proposed mechanisms and do not measure real epitope generalization.
+- The graph adapters add parameters and compute. Neighborhood construction uses dense `cdist` for portability; these tests do not establish a memory or runtime improvement.
+
+## Reproduce
+
+PowerShell, from the project root:
+
+```powershell
+uv venv .venv --python 3.12
+uv pip install --python .venv/Scripts/python.exe torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu
+uv pip install --python .venv/Scripts/python.exe -r requirements-smoke.txt
+git clone https://github.com/smiles724/VQMAE.git tmp/reference-vqmae
+git -C tmp/reference-vqmae checkout feba362c7d4a19372ecbde445769f7ab4c3cebb0
+$env:PYTHONPATH='src'
+.venv/Scripts/python.exe -m gnn_extensions.data --limit 48
+.venv/Scripts/python.exe -m pytest -q --junitxml=results/smoke_tests.xml
+.venv/Scripts/python.exe -m gnn_extensions.experiment --epochs 60 --seeds 7 17 27 --output results/pilot.json
+.venv/Scripts/python.exe -m gnn_extensions.experiment --epochs 60 --seeds 7 17 27 --residual --output results/pilot_residual.json --checkpoint-dir results/checkpoints/residual
+.venv/Scripts/python.exe -m gnn_extensions.controlled
+.venv/Scripts/python.exe -m gnn_extensions.controlled --tasks fine_context --output results/controlled_context.json
+.venv/Scripts/python.exe -m gnn_extensions.diagnostics --run results/pilot_residual.json
+.venv/Scripts/python.exe -m gnn_extensions.summarize
+```
+
+An SSL-expired legacy SAbDab endpoint and a replacement returning HTML prevented a direct legacy summary download. Raw structures were instead fetched from RCSB over verified HTTPS. The generated data manifest records exactly which files were used.
+
+## Use with the original pipeline
+
+`src/gnn_extensions/integration.py` provides `SurfFormerGNNAdapter`, wrapping a loaded upstream `SurfaceTransformerV2`. It reuses the upstream pretrained point encoder, attention, and coarse classifier. The patch GNN and dense decoder can be enabled independently. A temporary forward hook captures existing point embeddings without recomputing dMaSIF and preserves autograd.
+
+The adapter's tensor contract, variable-size batches, gradient flow, and batch isolation pass tests. **The full CUDA/PyMol/dMaSIF pipeline has not been executed in this environment**, so full integration remains to be validated with its original dependencies and data. The local CPU pilot is the implementation that was trained here.
+
+## What this supports for the project
+
+Both extensions provide substantive PyG message-passing work and clear ablations for the surface model. Their components are established research ideas adapted to this pipeline; literature-wide novelty and novelty credit are not established by these tests.
+
+The next scientific experiment should retain the trained surface encoder, use the curated SAbDab/AsEP data and full evaluation protocol, and compare the coarse baseline, paper-style dense decoder, and graph decoder. A successful result requires improvement on a fresh held-out set, particularly for small epitopes, boundary residues, and multiple antibodies against the same antigen. The decoder is the more concrete repository repair; the local patch GNN remains an architectural hypothesis.
+
+Raw results: `results/pilot.json`, `results/pilot_residual.json`, `results/controlled.json`, `results/controlled_context.json`, `results/diagnostics.json`, `results/summary.csv`, and `results/smoke_tests.xml`. Downloaded data, the separate upstream checkout, and checkpoints remain local and are ignored by Git.

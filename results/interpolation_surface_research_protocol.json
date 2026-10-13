@@ -1,0 +1,103 @@
+{
+  "protocol": "Research hypotheses and fixed12epoch seed7 CPU1thread interpolation screen; no fresh confirmation authorized",
+  "training_diagnostics_sha256": "66a46dae5cf201d3d52d1cdc7fe6add432ff0de5b3a2dbcf34c0445f900f5a3e",
+  "training_diagnostics_summary": {
+    "ag": {
+      "total_nodes": 231566,
+      "sampled_owner_nodes": 90274,
+      "micro_owned_fraction": 0.3898413411295268,
+      "median_owned_fraction": 0.5454545454545454,
+      "sampled_nodes_without_matching_patch_in_nearest3": 3175,
+      "sampled_nodes_without_matching_patch_in_nearest3_fraction": 0.03517070252785963,
+      "macro_weight_on_matching_owner_patches": 0.7069934200337841
+    },
+    "ab": {
+      "total_nodes": 54484,
+      "sampled_owner_nodes": 34838,
+      "micro_owned_fraction": 0.6394170765729389,
+      "median_owned_fraction": 0.6415094339622641,
+      "sampled_nodes_without_matching_patch_in_nearest3": 969,
+      "sampled_nodes_without_matching_patch_in_nearest3_fraction": 0.02781445547964866,
+      "macro_weight_on_matching_owner_patches": 0.7423044324983201
+    },
+    "coarse_targets": {
+      "macro_mean_absolute_point_vs_unique_owner_fraction_gap": 0.012621087382520593,
+      "maximum_fraction_gap": 0.2666666805744171,
+      "patches_with_duplicate_residue_owners": 10335,
+      "patches_total": 14368
+    }
+  },
+  "primary_sources": [
+    {
+      "title": "PointNet++: Deep Hierarchical Feature Learning on Point Sets in a Metric Space",
+      "authors": "Qi et al.",
+      "venue": "NeurIPS2017",
+      "url": "https://arxiv.org/abs/1706.02413",
+      "specific_claim": "Section3.4 uses distance-weighted3nearest-neighbor feature propagation with p=2, concatenated skip features and pointwise layers. It establishes the exact interpolation baseline being adapted, not evidence of an epitope improvement."
+    },
+    {
+      "title": "Point Transformer",
+      "authors": "Zhao et al.",
+      "venue": "ICCV2021",
+      "url": "https://arxiv.org/abs/2012.09164",
+      "specific_claim": "Local feature/position-dependent vector attention learns channel-specific neighborhood aggregation. Table7 reports S3DIS Area5 mIoU70.4vector vs64.6scalar, demonstrating a point-cloud mechanism advantage under its own benchmark, not an epitope gain. Our3NN bipartite decoder is an adaptation and uses invariant radial encoding rather than raw vector coordinates."
+    },
+    {
+      "title": "Graph Matching Networks for Learning the Similarity of Graph Structured Objects",
+      "authors": "Li et al.",
+      "venue": "ICML2019",
+      "url": "https://proceedings.mlr.press/v97/li19d.html",
+      "specific_claim": "Cross-graph attention makes each representation conditional on the other graph and improves graph matching benchmarks. Supports a separate direct fine-residue antibody-conditioning hypothesis; not antibody-specific validation."
+    }
+  ],
+  "candidates": [
+    {
+      "limitation": "Fixed inverse-square3NN coarse-to-fine interpolation cannot choose patches by residue/patch semantics, despite heterogeneous nearby patches and imperfect owner-to-patch correspondence.",
+      "solution": "Bipartite3nearestpatch-to-residue vector-attention residual on top of existing context; queries use residue and originalcontext, keys/values use neighboring conditionedpatch features and ownpartner distance RBFs.",
+      "matched_control": "Identical parameters and geometry, replacing every sourcepatch feature by the target originalcontext, preserving nonlinearcapacity but removing actualneighbor-featurechoice.",
+      "scope": "SamebasePLM/surface sampling/authorEncoder/coarsehead/finehead/fine+coarseBCE; extra branch modifiescontext only; graph edges within ownantigen; no crosspose.",
+      "recommended": true
+    },
+    {
+      "limitation": "Baselinefine/coarse predictions use antibody only through8maxpooledsurfacepatches. About36.1percent of AbCDRnodes own no sampledpoint and have no path into these logits.",
+      "solution": "Direct fineAg-residue to allAb-CDR node bipartiteattention residual, with pooledAb repeated-node control.",
+      "recommended": false,
+      "reason": "Plausible but overlaps earlier coupled/link attention hypotheses; current interpolation experiment is moredistinct and smaller."
+    }
+  ],
+  "secondary_observation": "Point-weighted coarse targets differ from unique-residue fractions by mean0.0126 and max0.2667 across TRAIN patches; not treated as a bug or changed in this pilot.",
+  "fixed_screen": {
+    "seed": 7,
+    "epochs": 12,
+    "threads": 1,
+    "dim": 64,
+    "rbfs": 8,
+    "nearest_patches": 3,
+    "radial_centers_angstrom": [
+      0,
+      30
+    ],
+    "initial_gate": 0.1,
+    "optimizer": "AdamWlr.001weight_decay.001clip5",
+    "variants": [
+      "baseline",
+      "interpolation_control",
+      "interpolation_graph"
+    ],
+    "parameter_counts": {
+      "baseline": 199723,
+      "interpolation_control": 233580,
+      "interpolation_graph": 233580
+    },
+    "checkpoint_selection": "inner validation macroAP every2epochs andepoch1",
+    "external_development": "Only frozen41DEV IDs via development_samples, evaluated after all3inner fits. Threshold retained from inner validation.",
+    "confirmation": "No predictions or model selection on102freshconfirmation IDs.",
+    "replication_rule": "Only replicate beyondseed7 if meaningful inner validation andexternalDEVgain; finalgainclaim requires matchedbaseline/control andall3seeds."
+  },
+  "behavior_tests": {
+    "junit": "results/smoke_tests_interpolation_surface.xml",
+    "passed": 6,
+    "coverage": "Parameter equality; graphsourcefeaturecausality/controlsourceindependence; controlgeometrydependence; activegradients; labelblindness; batchisolation/singleequivalence; permutation andrigidtransform; exactzerogatebaseline/coarsepreservation."
+  },
+  "scientific_limit": "Research supports mechanisms only; no performance gain claimed before pilot and independent confirmation."
+}

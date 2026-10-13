@@ -1,0 +1,64 @@
+{
+  "protocol": "Exploratory external-development summary after model selection; not untouched confirmation",
+  "family": "link",
+  "variants": [
+    "baseline",
+    "link_baseline"
+  ],
+  "seeds": [
+    7,
+    17,
+    27
+  ],
+  "baseline": "baseline",
+  "development_complexes": 41,
+  "evaluable_complexes": 41,
+  "exact_antigen_sequence_clusters": 30,
+  "external_confirmation_evaluated": false,
+  "mean_ap": {
+    "baseline": 0.3937975225452095,
+    "link_baseline": 0.41733339447092876
+  },
+  "per_seed_ap": {
+    "baseline": {
+      "7": 0.3645381757561807,
+      "17": 0.40122766294507994,
+      "27": 0.41562672893436775
+    },
+    "link_baseline": {
+      "7": 0.46656803936295604,
+      "17": 0.39513895549759714,
+      "27": 0.39029318855223305
+    }
+  },
+  "paired_comparisons": {
+    "link_baseline_minus_baseline": {
+      "delta": 0.023535871925719296,
+      "ci95": [
+        0.0011274748129823946,
+        0.04500124638893032
+      ],
+      "seed_deltas": {
+        "7": 0.10202986360677535,
+        "17": -0.0060887074474828,
+        "27": -0.0253335403821347
+      }
+    }
+  },
+  "method": "Average seed AP within each complex; paired differences; resample explicit exact-full-antigen sequence clusters with replacement10000times(seed1904), retaining member complexes and macro-complex weighting",
+  "bootstrap_draws": 10000,
+  "limitations": [
+    "Development results informed subsequent selection and are optimistic estimates.",
+    "Intervals resample antigen groups after averaging seeds; they do not include seed estimation uncertainty.",
+    "Exact identity groups do not establish homology independence.",
+    "No adaptive-search or multiple-comparison correction is claimed."
+  ],
+  "provenance": {
+    "artifact_sha256": {
+      "results\\external_development_long.json": "91c0c39767deabe8158aa6039f61202e9bcf30af4948694a1051fb17f865c18f"
+    },
+    "split_sha256": "08c657d25b61c3e3fa85a0cc8ac1abd344a7127a25aba85e99cadabf5ce524f9",
+    "groups_sha256": "847c930badfa6ed1b1d3c80042c6eebfdc5505651a4facca9f27baddc39bcfe5",
+    "script_sha256": "081f62d79319ab900347cb0e81a02e36d928a4fb96ec2c0b5dfc5be45427540e"
+  }
+}

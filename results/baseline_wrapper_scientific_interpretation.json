@@ -1,0 +1,234 @@
+{
+  "conclusion": "The three baseline wrappers are semantically equivalent for the tested training computation. CPU2thread backward numerical variation is directly reproduced, including a same-code Link repeat, and can seed differing training trajectories. This audit does not quantitatively prove the full12/24epoch AP spread is entirely explained by those small differences.",
+  "evidence": {
+    "short_shared_weight_cases": "All forwards, fine+coarse losses, preclip gradients, and poststep parameters bitwise equal within each of1thread,2threads,and2threads+deterministic settings for first8real TRAIN batches; RNG not consumed.",
+    "first_full_epoch_difference": {
+      "step": 90,
+      "pair": "geometry__link",
+      "forward_max_abs": 0.0,
+      "gradient_max_abs": 9.313225746154785e-10,
+      "parameter_max_abs": 4.470348358154297e-08,
+      "loss_abs": 0.0
+    },
+    "first_difference_batch_ids": [
+      "3pnw_1P",
+      "7rfb_1P"
+    ],
+    "full_epoch_mean_training_losses": {
+      "geometry": 0.7417281954684077,
+      "link": 0.7417281952029081,
+      "propagation": 0.7417281952029081
+    },
+    "same_code_sequential_link_repeat": {
+      "epoch_mean_training_loss": 0.741728194970596,
+      "final_state_sha256": "bbb647a1bc200fabd76dcb6021d4e760bad80f5e5af19142bf80060f5e01f28e",
+      "same_as_simultaneous_link": false,
+      "final_parameter_difference_vs_simultaneous_link": {
+        "max_abs": 1.3813376426696777e-05,
+        "mean_abs": 1.4365623620271325e-09,
+        "l2": 2.2640902717538212e-05,
+        "grad_none_mismatches": [],
+        "largest_parameters": [
+          [
+            "base.patch_encoder.0.cross_attn.W_k.bias",
+            1.3813376426696777e-05
+          ],
+          [
+            "base.patch_encoder.0.self_attn.W_rpe.2.bias",
+            4.32133674621582e-06
+          ],
+          [
+            "base.patch_encoder.0.self_attn.W_k.bias",
+            1.5422701835632324e-06
+          ],
+          [
+            "base.patch_encoder.0.self_attn.W_rpe.0.bias",
+            6.109476089477539e-07
+          ],
+          [
+            "base.patch_encoder.0.self_attn.W_q.weight",
+            8.568167686462402e-08
+          ]
+        ]
+      }
+    },
+    "thread_setting_final_parameter_max_abs": 2.613663673400879e-05,
+    "determinism_setting_final_parameter_max_abs": 2.2351741790771484e-05
+  },
+  "code_audit": {
+    "same": "Same common baseline parameter initialization and post-initialization RNG state; same898/253 split andIDorder; same Python shuffle/batch pooling; AdamWlr.001,weight_decay.001; globalgradientclip5; fineBCE+coarseBCE and validation checkpoint selection. Historical source hashes all match current.",
+    "geometry_difference": "Geometry baseline computes the same required surface path while omitting unused antibody interpolation/contact projections. The unused computations have no task-loss gradients and consume no RNG. Link andPropagation baseline use the identical forward_surface_batch function.",
+    "causal_limit": "Exact low-level nondeterministic reduction/operator was not isolated; evidence establishes backward/optimizer numerical trajectory variability without a semantic or stochastic-model difference."
+  },
+  "scientific_implications": [
+    "Compare candidates with the baseline and matched control trained in the SAME family/objective/budget, and report all3seeds plus mean and between-seed dispersion. Do not subtract a weaker baseline from a different family or choose the best seed.",
+    "Small single-seed differences comparable to observed baseline drift are not persuasive improvement evidence. Historical exploratory validation figures are model selection evidence only.",
+    "A frozen external confirmation should compare preselected checkpoints/protocol and retain descriptive per-seed results. Complex-bootstrap confidence intervals do not include training-run numerical/seed uncertainty.",
+    "For a future explicit reproducibility protocol, freeze thread count, deterministic setting, PyTorch/build, input order, initialization and optimizer. Changing these settings changes the optimization trajectory; this audit does not authorize altering ongoing/frozen runs.",
+    "One-thread and deterministic-setting checks cover8steps only; no full-training or cross-machine bitwise reproducibility claim."
+  ],
+  "historical_records": [
+    {
+      "file": "geometry_grouped_validation_7.json",
+      "sha256": "945bf4a3917ae6a0d600b60238aa26cbf7fc468ae868b7d72709763579b268fd",
+      "source_hash_mismatches": [],
+      "config": {
+        "variants": [
+          "baseline",
+          "geometry_control",
+          "geometry_graph"
+        ],
+        "seeds": [
+          7
+        ],
+        "epochs": 12,
+        "dim": 64,
+        "rbfs": 8,
+        "layers": 2,
+        "initial_gate": 0.1,
+        "lr": 0.001,
+        "weight_decay": 0.001,
+        "batch_size": 8,
+        "eval_every": 2,
+        "train_limit": 0,
+        "val_limit": 0,
+        "split": "results\\asep_inner_antigen_split.json",
+        "output": "results\\geometry_grouped_validation_7.json",
+        "checkpoint_dir": "results\\checkpoints\\geometry_grouped_validation_7"
+      },
+      "split_counts": {
+        "train": 898,
+        "val": 253
+      },
+      "baseline_best_epoch": 10,
+      "baseline_val_ap": 0.39446462774700725,
+      "epoch1_history": {
+        "epoch": 1,
+        "loss": 0.7417281958334696,
+        "val_ap": 0.18901522619846983
+      }
+    },
+    {
+      "file": "link_surface_grouped_7.json",
+      "sha256": "ec8083e1099c70230d7768b475c409d86ddd40dab73422f9d6fd1bb5b8649b89",
+      "source_hash_mismatches": [],
+      "config": {
+        "variants": [
+          "baseline",
+          "link_baseline",
+          "link_control",
+          "link_graph"
+        ],
+        "split": "C:\\Users\\Qasim\\Desktop\\Projects\\Antibody-Antigen-Prediction-Project\\results\\asep_inner_antigen_split.json",
+        "seeds": [
+          7
+        ],
+        "epochs": 12,
+        "dim": 64,
+        "initial_gate": 0.0,
+        "contact_weight": 0.25,
+        "lr": 0.001,
+        "weight_decay": 0.001,
+        "batch_size": 8,
+        "eval_every": 2,
+        "output": "results\\link_surface_grouped_7.json",
+        "checkpoint_dir": "results\\checkpoints\\link_surface_grouped_7"
+      },
+      "split_counts": {
+        "train": 898,
+        "val": 253
+      },
+      "baseline_best_epoch": 10,
+      "baseline_val_ap": 0.3860000658580272,
+      "epoch1_history": {
+        "epoch": 1,
+        "loss": 0.7417281945391594,
+        "val_ap": 0.18901522619846983
+      }
+    },
+    {
+      "file": "link_surface_grouped_long_7.json",
+      "sha256": "0208e61b46664ef0ab7a04527df36ffb3521276bc910e05e287e6d6067f6040f",
+      "source_hash_mismatches": [],
+      "config": {
+        "variants": [
+          "baseline",
+          "link_baseline"
+        ],
+        "split": "C:\\Users\\Qasim\\Desktop\\Projects\\Antibody-Antigen-Prediction-Project\\results\\asep_inner_antigen_split.json",
+        "seeds": [
+          7
+        ],
+        "epochs": 24,
+        "dim": 64,
+        "initial_gate": 0.0,
+        "contact_weight": 0.25,
+        "lr": 0.001,
+        "weight_decay": 0.001,
+        "batch_size": 8,
+        "eval_every": 2,
+        "output": "results\\link_surface_grouped_long_7.json",
+        "checkpoint_dir": "results\\checkpoints\\link_surface_grouped_long_7"
+      },
+      "split_counts": {
+        "train": 898,
+        "val": 253
+      },
+      "baseline_best_epoch": 20,
+      "baseline_val_ap": 0.40489889809923096,
+      "epoch1_history": {
+        "epoch": 1,
+        "loss": 0.7417281950037835,
+        "val_ap": 0.18901522619846983
+      }
+    },
+    {
+      "file": "propagation_surface_grouped_7.json",
+      "sha256": "7df8efc0dd4b4c2080fcc1c8a7caf9215490c3149ce43bd65c93e31ee69cae51",
+      "source_hash_mismatches": [],
+      "config": {
+        "variants": [
+          "baseline",
+          "propagate",
+          "shuffled"
+        ],
+        "objectives": [
+          "bce"
+        ],
+        "split": "C:\\Users\\Qasim\\Desktop\\Projects\\Antibody-Antigen-Prediction-Project\\results\\asep_inner_antigen_split.json",
+        "seeds": [
+          7
+        ],
+        "epochs": 12,
+        "dim": 64,
+        "restart": 0.5,
+        "steps": 10,
+        "ranking_weight": 1.0,
+        "temperature": 0.2,
+        "lr": 0.001,
+        "weight_decay": 0.001,
+        "batch_size": 8,
+        "eval_every": 2,
+        "output": "results\\propagation_surface_grouped_7.json",
+        "checkpoint_dir": "results\\checkpoints\\propagation_surface_grouped_7"
+      },
+      "split_counts": {
+        "train": 898,
+        "val": 253
+      },
+      "baseline_best_epoch": 10,
+      "baseline_val_ap": 0.38313164490669666,
+      "epoch1_history": {
+        "epoch": 1,
+        "loss": 0.741728195036971,
+        "val_ap": 0.18901522619846983
+      }
+    }
+  ],
+  "source_sha256": {
+    "short_diagnostic": "0c24c9597ab61a5196ec35b05c4704952147ba66b7495a5d7cb926c31ed869be",
+    "full_epoch_diagnostic": "3369811a992fc0bbb91a8ddc349245f516f7b612c4f55bcc433c2d6b17bba45a",
+    "full_epoch_script": "d9bd467a36ba882aefda1e455c8fd585af1f7a342f6486559cf064743cb4bdb8"
+  },
+  "policy": "TRAIN-only real examples; no validation/test/fresh task model calls in diagnostics; frozen/running modules unchanged."
+}

@@ -1,0 +1,28 @@
+{
+  "protocol": "Development-only selected-surface-node structural context ablation",
+  "backbone_cache_sha256": "1eef06b33a342be433274361b58869246f85f1a0adb9814f93f879e95164ee67",
+  "full_feature_cache_sha256": "016a27e1013270d17f038e64f0c9a57f778ceaeec1540275763b446316c5b138",
+  "sources": {
+    "C:\\Users\\Qasim\\Desktop\\Projects\\Antibody-Antigen-Prediction-Project\\src\\gnn_extensions\\mpnn_selected_context.py": "624b6a47320e0de06d26e7b36b75084da8d3506680b3a9faf98caadb8fa0564b",
+    "C:\\Users\\Qasim\\Desktop\\Projects\\Antibody-Antigen-Prediction-Project\\src\\gnn_extensions\\mpnn_features.py": "5cf4b69097847170b8fe20d3e5447db2de83c96a231d70f45af03e1c8e4e250c",
+    "C:\\Users\\Qasim\\Desktop\\Projects\\Antibody-Antigen-Prediction-Project\\tmp\\reference-proteinmpnn\\protein_mpnn_utils.py": "a6fe8e0bcaf31b2f4ea89263a30e66508778105ac9bd216aaa42afd6722c32d4",
+    "C:\\Users\\Qasim\\Desktop\\Projects\\Antibody-Antigen-Prediction-Project\\tmp\\reference-proteinmpnn\\vanilla_model_weights\\v_48_020.pt": "c9cb4a671d79604111231f8dbfc7c590e06f1197453b7a6854ac6661a642f5bd"
+  },
+  "method": "Use only selected antigen backbone nodes, preserve original full-sequence indices, rederive official k48 neighborhoods",
+  "training": {
+    "epochs": 24,
+    "seeds": [
+      7,
+      17,
+      27
+    ],
+    "variants": [
+      "pretrained"
+    ],
+    "threads": 1,
+    "driver": "unchanged mpnn_surface_experiment.py",
+    "matched_full_runs": "results/mpnn_surface_long_{seed}.json"
+  },
+  "interpretation": "Descriptive mechanism ablation; does not select a replacement model or tune confirmation",
+  "external_confirmation_processed": false
+}

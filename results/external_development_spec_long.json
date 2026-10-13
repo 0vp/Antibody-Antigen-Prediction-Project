@@ -1,0 +1,26 @@
+[
+  {
+    "family": "rank",
+    "run_file": "results/rank_surface_grouped_long_7.json"
+  },
+  {
+    "family": "rank",
+    "run_file": "results/rank_surface_grouped_long_17.json"
+  },
+  {
+    "family": "rank",
+    "run_file": "results/rank_surface_grouped_long_27.json"
+  },
+  {
+    "family": "link",
+    "run_file": "results/link_surface_grouped_long_7.json"
+  },
+  {
+    "family": "link",
+    "run_file": "results/link_surface_grouped_long_17.json"
+  },
+  {
+    "family": "link",
+    "run_file": "results/link_surface_grouped_long_27.json"
+  }
+]

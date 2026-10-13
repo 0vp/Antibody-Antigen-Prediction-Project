@@ -1,0 +1,204 @@
+{
+  "complete": true,
+  "analysis_type": "POST-HOC saved-prediction exact-antigen-overlap exclusion sensitivity",
+  "predeclared": false,
+  "model_inference_performed": false,
+  "primary_files_changed": false,
+  "protocol_sha256": "79329d5db0f0384f71a2abafd0ef2d27b5030cf16efbc5e6983cf4a131682d4d",
+  "audit_source_sha256": "27b72f885fcbfebb6f3d94c76b024826eeeb01cab841c2e310981dc03a899770",
+  "input_sha256": {
+    "protocol": "79329d5db0f0384f71a2abafd0ef2d27b5030cf16efbc5e6983cf4a131682d4d",
+    "predictions": "9e1f07b5003105f5b0c431f941b1cdad5ccc6069ed444f56076c5ac761965220",
+    "summary": "89ee8efc62fb2052397d84f8e2972653cbf369abf8e7acad5a424397a0665f0e",
+    "receipt": "7d93db5fb1674a317d5af96acb317b060faa8bade00ba0741e0e54dc7452be7a",
+    "temporal_groups": "847c930badfa6ed1b1d3c80042c6eebfdc5505651a4facca9f27baddc39bcfe5",
+    "asep_groups": "afbfde3b55f9f1cab2627ade2b95ca36dbb33b37adff69a3ccd3d62e0f443c91",
+    "inner_split": "a26cc8d75e9990943be27c3b460542a78ec5e87c8aa171cf76d8347f53fdac3d",
+    "temporal_split": "08c657d25b61c3e3fa85a0cc8ac1abd344a7127a25aba85e99cadabf5ce524f9"
+  },
+  "excluded_id": "pdb_00009lf5-C-D",
+  "excluded_antigen_group_sha256": "a17c1e2f063acff89e296dd344b9a51397c738026fc5ab61bf2df1966d1bf062",
+  "verified_sole_exact_full_antigen_overlap": true,
+  "matching_inner_training_ids": [
+    "6xdg_0P",
+    "6xdg_1P",
+    "7cdi_0P",
+    "7cdj_0P",
+    "7cho_1P",
+    "7chs_0P",
+    "7dx4_0P",
+    "7e39_0P",
+    "7e3b_0P",
+    "7e3c_0P",
+    "7e7y_1P",
+    "7f3q_0P",
+    "7x7t_0P",
+    "7x7t_1P"
+  ],
+  "matching_inner_training_complexes": 14,
+  "matching_any_asep_complexes": 18,
+  "primary_complexes": 102,
+  "retained_complexes": 101,
+  "primary_antigen_clusters": 69,
+  "retained_antigen_clusters": 68,
+  "seeds": [
+    7,
+    17,
+    27
+  ],
+  "variants": {
+    "mpnn_baseline": {
+      "params": 199723,
+      "per_seed_macro_ap": {
+        "7": 0.35117262779070796,
+        "17": 0.3364748656427458,
+        "27": 0.35301264460443793
+      },
+      "mean_macro_ap": 0.3468867126792972,
+      "seed_sd": 0.009063737336392241,
+      "primary102_macro_ap": 0.34588905981756063,
+      "change_from_primary102": 0.0009976528617365865
+    },
+    "mpnn_capacity": {
+      "params": 220654,
+      "per_seed_macro_ap": {
+        "7": 0.37877195260034224,
+        "17": 0.35841832199599666,
+        "27": 0.3498753689156638
+      },
+      "mean_macro_ap": 0.36235521450400093,
+      "seed_sd": 0.014845116339257542,
+      "primary102_macro_ap": 0.3602854907007577,
+      "change_from_primary102": 0.0020697238032432175
+    },
+    "mpnn_random": {
+      "params": 220654,
+      "per_seed_macro_ap": {
+        "7": 0.3661941875327002,
+        "17": 0.3505560179591598,
+        "27": 0.37122337856892434
+      },
+      "mean_macro_ap": 0.36265786135359473,
+      "seed_sd": 0.010777947428767759,
+      "primary102_macro_ap": 0.3609224270624753,
+      "change_from_primary102": 0.001735434291119442
+    },
+    "mpnn_pretrained": {
+      "params": 220654,
+      "per_seed_macro_ap": {
+        "7": 0.4019777472810346,
+        "17": 0.360296218947907,
+        "27": 0.36630660060175163
+      },
+      "mean_macro_ap": 0.37619352227689773,
+      "seed_sd": 0.0225311088542971,
+      "primary102_macro_ap": 0.3750464268575721,
+      "change_from_primary102": 0.0011470954193256166
+    },
+    "pst_none": {
+      "params": 199723,
+      "per_seed_macro_ap": {
+        "7": 0.36302460780294177,
+        "17": 0.3297867503698382,
+        "27": 0.3584039260989452
+      },
+      "mean_macro_ap": 0.35040509475724174,
+      "seed_sd": 0.018004854034692798,
+      "primary102_macro_ap": 0.35015392336283035,
+      "change_from_primary102": 0.0002511713944113869
+    },
+    "pst_empty": {
+      "params": 199723,
+      "per_seed_macro_ap": {
+        "7": 0.32882830397881707,
+        "17": 0.32093623768772106,
+        "27": 0.30504770292421013
+      },
+      "mean_macro_ap": 0.3182707481969161,
+      "seed_sd": 0.012112302518463904,
+      "primary102_macro_ap": 0.31666556742030877,
+      "change_from_primary102": 0.0016051807766073178
+    },
+    "pst_graph": {
+      "params": 199723,
+      "per_seed_macro_ap": {
+        "7": 0.35719921306617153,
+        "17": 0.38978106425405595,
+        "27": 0.3837513716979665
+      },
+      "mean_macro_ap": 0.37691054967273135,
+      "seed_sd": 0.017334701935512724,
+      "primary102_macro_ap": 0.37484654051285693,
+      "change_from_primary102": 0.002064009159874425
+    }
+  },
+  "baseline_contrasts": {
+    "mpnn_pretrained_minus_mpnn_baseline": {
+      "candidate": "mpnn_pretrained",
+      "reference": "mpnn_baseline",
+      "delta": 0.029306809597600524,
+      "ci95": [
+        0.006808722869206677,
+        0.05039374666212849
+      ],
+      "ci_family6": [
+        0.0007477655668184182,
+        0.058486428202764486
+      ],
+      "per_seed_delta": {
+        "7": 0.05080511949032662,
+        "17": 0.023821353305161164,
+        "27": 0.0132939559973137
+      },
+      "seed_delta_sd": 0.019347855687442034,
+      "primary102_delta": 0.029157367040011494,
+      "change_from_primary102": 0.00014944255758903013,
+      "point_delta_at_least_practical_reference": true,
+      "nominal_interval_above_zero": true,
+      "family_interval_above_zero": true,
+      "family_interval_above_practical_reference": false
+    },
+    "pst_graph_minus_mpnn_baseline": {
+      "candidate": "pst_graph",
+      "reference": "mpnn_baseline",
+      "delta": 0.030023836993434173,
+      "ci95": [
+        0.004876756240559449,
+        0.055705505325521994
+      ],
+      "ci_family6": [
+        -0.0036758950011632177,
+        0.06322930009975203
+      ],
+      "per_seed_delta": {
+        "7": 0.00602658527546357,
+        "17": 0.05330619861131014,
+        "27": 0.030738727093528595
+      },
+      "seed_delta_sd": 0.023647912385413646,
+      "primary102_delta": 0.02895748069529629,
+      "change_from_primary102": 0.0010663562981378834,
+      "point_delta_at_least_practical_reference": true,
+      "nominal_interval_above_zero": true,
+      "family_interval_above_zero": false,
+      "family_interval_above_practical_reference": false
+    }
+  },
+  "analysis": {
+    "metric": "macroAP",
+    "seeds_averaged_within_complex_before_resampling": true,
+    "bootstrap_draws": 5000,
+    "bootstrap_seed": 1904,
+    "nominal_alpha": 0.05,
+    "original_family_size_retained": 6,
+    "family_marginal_confidence": 0.9916666666666667,
+    "practical_delta": 0.02
+  },
+  "interpretation": [
+    "This sensitivity compares both baseline gains after removing the known exact-antigen overlap.",
+    "This is an explicitly post-hoc robustness check; it does not replace the frozen primary102-complex analysis or upgrade its inferential status.",
+    "The original six-contrast multiplicity correction remains, although only two sensitivity contrasts are recomputed.",
+    "The remaining101 antigens are exact-sequence unseen relative to stored AsEP groups; this does not establish homology independence or exclude foundation-model pretraining overlap.",
+    "Intervals quantify retained-cohort sampling uncertainty, not variability from new model training or adaptive development."
+  ]
+}

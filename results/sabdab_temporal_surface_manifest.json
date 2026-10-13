@@ -1,0 +1,3233 @@
+{
+  "protocol": "Frozen temporal SAbDab cohort with supervision-only 0<4.5A heavy-atom contacts; no model predictions or external training",
+  "source": {
+    "geometry_manifest_sha256": "6e402a9603af2ad702bf1c4afba38840cb99132b5fd4e84b99d8bd1969ec7b37",
+    "geometry_cache_sha256": "7215cc64287efa9b67dc3096605c28a51a4a55a4cac3382bd105e5b71a7766ae",
+    "feature_cache_sha256": "a78554717a1071723748400a6f6567c3cc3b0f598f1fad331c0a5ee558178a5f",
+    "feature_provenance": {
+      "protocol": "Original-model frozen sequence features from full experimental constructs; masks applied after sequence inference. No coordinates, binding labels, contacts or task predictions accessed.",
+      "input_jobs_path": "C:\\Users\\Qasim\\Desktop\\Projects\\Antibody-Antigen-Prediction-Project\\data\\processed\\sabdab_temporal_sequence_jobs.json",
+      "input_jobs_sha256": "edc327ba3b6be2579058b9efa83c59f655c150bef5be31ad2be0973ede736e79",
+      "input_source": {
+        "candidate_sha256": "48ea8f2f94e49ad0e312f0728351c9e7fb9d9d3b8c06756595b9e3d0c3e27b7a",
+        "mapping_audit_sha256": "0f9d756160be2447a88e63e419ad3a74946f99f8c91f7dfb042fc32f0ba33cb7",
+        "construct_policy": "Complete authoritative variable domains for H/L independently, excluding Fab constant regions; full selected Ag entity polymer sequence. Old AbDb Fv context sometimes contains short terminal tails beyond SAbDab2 variable domain boundaries. No truncation or noncanonical sequence normalization."
+      },
+      "model_provenance": {
+        "antigen": {
+          "model": "esm2_t12_35M_UR50D",
+          "layer": 12,
+          "dimension": 480,
+          "special_tokens": "exclude BOS and EOS",
+          "sequence_context": "full single antigen chain"
+        },
+        "antibody": {
+          "model": "AntiBERTy_md_smooth",
+          "layer": 8,
+          "dimension": 512,
+          "special_tokens": "exclude CLS and SEP per chain",
+          "sequence_context": "full H and L independently; concatenate H then L",
+          "igfold_equivalent_field": "bert_embs; no folding model or refinement required"
+        },
+        "packages": {
+          "torch": "2.14.1+cpu",
+          "fair-esm": "2.0.0",
+          "antiberty": "0.1.3",
+          "transformers": "4.40.2",
+          "tokenizers": "0.19.1"
+        },
+        "checkpoint_sha256": {
+          "antigen": "7f21e80e61d16a71735163ef555d3009afb0c98da74c48e29df08606973cc55e",
+          "antibody": "f1ae33eac8cc8784a7d4be5a600141d2fa7bc7d8d5b3f5324d64a6a63bd0f137"
+        },
+        "device": "cpu",
+        "autograd": "no_grad; normal tensors remain usable by trainable downstream layers",
+        "dropout": "disabled; eval mode",
+        "truncation": "none"
+      },
+      "extractor_sha256": "3e83bad9bb66da89aaf459ae0323b997c03fbf0fbd75e2cafa58bc0a3ad7c1c0",
+      "embedding_module_sha256": "3067959239dba8ab0108741532fd48b1f9ae514372f72ee3954fb5ad38e766c6",
+      "full_sequence_output": true,
+      "torch_threads": 2,
+      "seconds": 30.15484219999962,
+      "requested": 143,
+      "successful": 143,
+      "failed": [],
+      "complexes": [
+        {
+          "id": "pdb_000011ha-G-K",
+          "full_lengths": {
+            "H": 120,
+            "L": 106,
+            "ag": 311
+          },
+          "node_counts": {
+            "x_b_full": 226,
+            "x_g_full": 311
+          },
+          "sequence_sha256": {
+            "H": "850865d1f5980b48da42310c7163814b268432b99ff3bededd50901f060cc423",
+            "L": "b2758591b214f65f287cdd62ffff792cbe0deb8fb598950a6927096dbafe98ed",
+            "ag": "451cdf965eb624d31d19fa4d655eb89796dc42776e9926e22b1f63610699de7f"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "342619197a396db7793c17adc0b2a2e1884ed1f97b26aa33ccdf37e9b348628a"
+          },
+          "seconds": 2.1587961000004725
+        },
+        {
+          "id": "pdb_000011hb-G-K",
+          "full_lengths": {
+            "H": 116,
+            "L": 118,
+            "ag": 311
+          },
+          "node_counts": {
+            "x_b_full": 234,
+            "x_g_full": 311
+          },
+          "sequence_sha256": {
+            "H": "41aa975f292732981dfef823e0597406d50bab42a54a249cca8ac56183414b8f",
+            "L": "03bdda426c22bcb5bb04fdf9a6002f9684c8c05b56c098dcae2305c9e502711a",
+            "ag": "451cdf965eb624d31d19fa4d655eb89796dc42776e9926e22b1f63610699de7f"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "8511476b170c4c9df61386dbacca256f83f5f35a8b7eb802b506f3fde36162d7"
+          },
+          "seconds": 0.07849800000076357
+        },
+        {
+          "id": "pdb_000023vf-B-A",
+          "full_lengths": {
+            "H": 121,
+            "L": 110,
+            "ag": 110
+          },
+          "node_counts": {
+            "x_b_full": 231,
+            "x_g_full": 110
+          },
+          "sequence_sha256": {
+            "H": "b647ac9fa40ee95188740b4db065a4278ed1ba039ef8f7f981c012e6d41f9fe5",
+            "L": "b6b154d252859ef41f02c5162f2a76af78f82ec66f43862e169e23ba5310fb8e",
+            "ag": "ee02a5024091ac24fb335bf15398ce40aac8de74d437026d203773e91026539e"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "03856a4cc3cbd66ddd9549c0f1754eda4e3505d25982bf46dcef0ed552c06d23"
+          },
+          "seconds": 0.16765879999911704
+        },
+        {
+          "id": "pdb_000035uh-A-B",
+          "full_lengths": {
+            "H": 120,
+            "L": 112,
+            "ag": 71
+          },
+          "node_counts": {
+            "x_b_full": 232,
+            "x_g_full": 71
+          },
+          "sequence_sha256": {
+            "H": "107bd32afb42115b21e80eba7b96dc920b09f9eb03edf1a8e852e9d4f3bd249f",
+            "L": "307584d5a743a6d7ac6ed0de120db192e01178acc97e5f287df3a6c91471d1ea",
+            "ag": "1bf91506e815ba1d2f1dc8ca250e947694139c40c071ddb1e59084bfed4f5226"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "29abc908ef9cfd19ebcbc50076a95935c2b0aac40e1974f4252e5cd8c9f13bc3"
+          },
+          "seconds": 0.1441011000006256
+        },
+        {
+          "id": "pdb_000035ui-H-L",
+          "full_lengths": {
+            "H": 116,
+            "L": 110,
+            "ag": 71
+          },
+          "node_counts": {
+            "x_b_full": 226,
+            "x_g_full": 71
+          },
+          "sequence_sha256": {
+            "H": "9236ac4953336d10b964c3e513d463a09d12a4a04f0e02896b14c1a61799fc67",
+            "L": "80c96c58e7f0cffc43cbd45dc117b7fd675b3099bbd68493178e3a89cc51c669",
+            "ag": "1bf91506e815ba1d2f1dc8ca250e947694139c40c071ddb1e59084bfed4f5226"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "f9731cc77cf1845bc77443da64a5c08f35dcb372646037c5a8fe0560c2db8740"
+          },
+          "seconds": 0.09274039999945671
+        },
+        {
+          "id": "pdb_000035uj-H-L",
+          "full_lengths": {
+            "H": 119,
+            "L": 107,
+            "ag": 71
+          },
+          "node_counts": {
+            "x_b_full": 226,
+            "x_g_full": 71
+          },
+          "sequence_sha256": {
+            "H": "8fbec5d0c0a738da0e055a7ae133bf9373b27b4d40991604c528d0fdd0554452",
+            "L": "12f055e0a7e880d172f02a73819524a08234d9793b974c2499c7b5ce886672c2",
+            "ag": "1bf91506e815ba1d2f1dc8ca250e947694139c40c071ddb1e59084bfed4f5226"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "941282975ec71574b2b31093392619bccdb080ebff8694a02bcf48c137afb586"
+          },
+          "seconds": 0.09716090000074473
+        },
+        {
+          "id": "pdb_000045ic-C-A",
+          "full_lengths": {
+            "H": 128,
+            "L": 110,
+            "ag": 194
+          },
+          "node_counts": {
+            "x_b_full": 238,
+            "x_g_full": 194
+          },
+          "sequence_sha256": {
+            "H": "e5ac4b16b5f1dd4aeda479e46afa3217e5a213e6b18337bf6eba063043c3d72c",
+            "L": "05e1f8450fa791fb3495159a6263ff7294793dfecbb31bc270e01a41c0053d70",
+            "ag": "bb85a1449dc36fa551eb1588abd5504b7ee1ca057747398a0392b53208e044e0"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "f9ab15efa49c8bbaee6cfccaa106209228f675d7ab3db7d1f2012f260550c555"
+          },
+          "seconds": 0.21954640000149084
+        },
+        {
+          "id": "pdb_00008rmx-B-C",
+          "full_lengths": {
+            "H": 118,
+            "L": 112,
+            "ag": 464
+          },
+          "node_counts": {
+            "x_b_full": 230,
+            "x_g_full": 464
+          },
+          "sequence_sha256": {
+            "H": "c95d353482d308441757135c60a23186dd18bcb4fc15f8f9f793289cd1dc18f9",
+            "L": "16c435bfb1d1733ad291d5176d8bf65e67ec653f233d38acd2440601557dc63d",
+            "ag": "1eb382bae536c09b499455e7a8f2fb656db878b60a71dd78da4397e1c3f239d5"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "71b4a5bc629d24babf48a360e9c2167135834747edf1bfb6f5b1b2461a8cab09"
+          },
+          "seconds": 0.4349988000012672
+        },
+        {
+          "id": "pdb_00008rmy-B-C",
+          "full_lengths": {
+            "H": 118,
+            "L": 112,
+            "ag": 464
+          },
+          "node_counts": {
+            "x_b_full": 230,
+            "x_g_full": 464
+          },
+          "sequence_sha256": {
+            "H": "c95d353482d308441757135c60a23186dd18bcb4fc15f8f9f793289cd1dc18f9",
+            "L": "16c435bfb1d1733ad291d5176d8bf65e67ec653f233d38acd2440601557dc63d",
+            "ag": "1eb382bae536c09b499455e7a8f2fb656db878b60a71dd78da4397e1c3f239d5"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "71b4a5bc629d24babf48a360e9c2167135834747edf1bfb6f5b1b2461a8cab09"
+          },
+          "seconds": 0.0003649000009318115
+        },
+        {
+          "id": "pdb_00008vkx-H-L",
+          "full_lengths": {
+            "H": 123,
+            "L": 110,
+            "ag": 306
+          },
+          "node_counts": {
+            "x_b_full": 233,
+            "x_g_full": 306
+          },
+          "sequence_sha256": {
+            "H": "4ed421e7b6fe51fe013aeb9610db40216023708273d5f72979929253973a88b1",
+            "L": "38f9e617825185a7b7b4bca013a88d7592ab2b697813b1a63a0d2253cebe2b6f",
+            "ag": "2749bfd0adf8278847dc6ed9bd652022bf6035d489d18af1e48f44b0d9323fb9"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "5efabffa404998ff6ef5561a9433ee97df8a490d391c13d72dd332c157f13170"
+          },
+          "seconds": 0.30125170000064827
+        },
+        {
+          "id": "pdb_00008vtd-B-A",
+          "full_lengths": {
+            "H": 119,
+            "L": 107,
+            "ag": 122
+          },
+          "node_counts": {
+            "x_b_full": 226,
+            "x_g_full": 122
+          },
+          "sequence_sha256": {
+            "H": "37627d750b1eea549ecab2d34213b034d91fc08a014313a80dcc2e4c6918788a",
+            "L": "89bd6d996002c9d4fb17f84cc8423f837bdf082141d1409c752d52e3fd01b5c9",
+            "ag": "08898f38f985aa2290b3d33a7ad29d686df281f89d5347e732e4516e17967aef"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "941282975ec71574b2b31093392619bccdb080ebff8694a02bcf48c137afb586"
+          },
+          "seconds": 0.1743793999994523
+        },
+        {
+          "id": "pdb_00008vte-B-A",
+          "full_lengths": {
+            "H": 126,
+            "L": 113,
+            "ag": 122
+          },
+          "node_counts": {
+            "x_b_full": 239,
+            "x_g_full": 122
+          },
+          "sequence_sha256": {
+            "H": "cf8bfdd3a5f9f56f15e79b8d458b570bedd0293d6226fbdb82a174370373725f",
+            "L": "ed65f66e67635a9b150d230d914e476bb03837667784cd84ba1d1cd4cff3e6de",
+            "ag": "08898f38f985aa2290b3d33a7ad29d686df281f89d5347e732e4516e17967aef"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "25c75e49fc37d48b40d1ecdfab62c65f688547c713cc6e1f7e15662d8869743e"
+          },
+          "seconds": 0.09915389999878244
+        },
+        {
+          "id": "pdb_00008ykt-H-L",
+          "full_lengths": {
+            "H": 124,
+            "L": 110,
+            "ag": 239
+          },
+          "node_counts": {
+            "x_b_full": 234,
+            "x_g_full": 239
+          },
+          "sequence_sha256": {
+            "H": "00c16884143eff7b63baf10901d9ca4d6d62e93cc196797e65c041452e7fc79d",
+            "L": "14c6598a4928a645035e8d72c65d7ee35b2a7fc8352b671f7cbd96fed919ecb0",
+            "ag": "60cd6e8453bdae75d4c13ae0146d965294924c513995e2dbb473b6974f19a032"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "c8b48af926caaf34263adde415f57d027dcb20aa7f402956d25f65d14c9c5830"
+          },
+          "seconds": 0.2556105999992724
+        },
+        {
+          "id": "pdb_00008yub-A-B",
+          "full_lengths": {
+            "H": 127,
+            "L": 111,
+            "ag": 197
+          },
+          "node_counts": {
+            "x_b_full": 238,
+            "x_g_full": 197
+          },
+          "sequence_sha256": {
+            "H": "5c2892458122030b0b4af54c2523c5a78a0e4fba5e3c7ec640c04c532a05e5c6",
+            "L": "591ede789eac1b0c56bfc6164b23992ab0498e3d6ad9e813cffbaf1d6fee86b3",
+            "ag": "892903ad078ec0e37b81f8e67442025aa62b01e968525caaa295d79af8374847"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "6f6fbd13eb907196d89150cb41211e249638e46ef87ab5386bfdd3a70c58265a"
+          },
+          "seconds": 0.21933209999951941
+        },
+        {
+          "id": "pdb_00008z2e-H-L",
+          "full_lengths": {
+            "H": 117,
+            "L": 107,
+            "ag": 217
+          },
+          "node_counts": {
+            "x_b_full": 224,
+            "x_g_full": 217
+          },
+          "sequence_sha256": {
+            "H": "d91946811061c47db7e2d6044b72719595f939a7fa686c0397bcb385e3128acf",
+            "L": "eb107c7c7ffd67392434afa14946049930e8e649ce57755c19647361842deb13",
+            "ag": "15f5146ef334d78d1dfbe531e6537bbd89abbeaf556d28035f9e8f11fe3ed348"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "078ea92fa4175d8f3fd5f967513ccea5e4c79af9a2042c6d954439e0ec14c6a8"
+          },
+          "seconds": 0.2495006999997713
+        },
+        {
+          "id": "pdb_00008zh7-B-C",
+          "full_lengths": {
+            "H": 120,
+            "L": 110,
+            "ag": 384
+          },
+          "node_counts": {
+            "x_b_full": 230,
+            "x_g_full": 384
+          },
+          "sequence_sha256": {
+            "H": "b52c95f5be1f9087a2bd4eee894ac6ef9ecb0b46c96acb2c2f871ada2967d466",
+            "L": "870597a5dc1976a63b06aa1aa13e5889bebd5d0813b8f8d4a1609e54ce5ecc35",
+            "ag": "444dbb886aa586cf46a52af1edf2b4f74cba8211a5afd233b274fe64bf1689c9"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "6355fcfa0e0250c38995bd3a95a76136fc0f29b5de6e6db19b37f1fec7353b94"
+          },
+          "seconds": 0.39972230000057607
+        },
+        {
+          "id": "pdb_00008zpq-A-B",
+          "full_lengths": {
+            "H": 122,
+            "L": 109,
+            "ag": 223
+          },
+          "node_counts": {
+            "x_b_full": 231,
+            "x_g_full": 223
+          },
+          "sequence_sha256": {
+            "H": "92129ad925ac64ad45e3db52aab5154693a38a891cda1b4e756d51b9c69be2d1",
+            "L": "ff1880c498757678dc4c35e0b48b8f1092e134a3eb78820dd4c58665dfb892e5",
+            "ag": "3f01d913b92749990632a1367814006abf0d4dbf72f12a8daf179975f9e89160"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "3565ed024f69b000bc1122996a4ef8e6d36b722907398e11c4fa128ed15ef512"
+          },
+          "seconds": 0.23780409999926633
+        },
+        {
+          "id": "pdb_00008zu9-B-A",
+          "full_lengths": {
+            "H": 123,
+            "L": 107,
+            "ag": 187
+          },
+          "node_counts": {
+            "x_b_full": 230,
+            "x_g_full": 187
+          },
+          "sequence_sha256": {
+            "H": "ee881341168f08eb961dff9f6ecb876e635b1f67d9fdab43e736b3a2410a3ab7",
+            "L": "d6002fc29bdd1f3608b87dfaef9711b3dd4f582b8afe02c001f8c444ec992ecf",
+            "ag": "97564140a7e15f992616de8d2e26fe150170cb12e300e17e2bae64c634d6d929"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "7566f3daea7f1a7c2a814bae5990dba772761e43a6fa42365fa838bc4cdaead8"
+          },
+          "seconds": 0.22872869999991963
+        },
+        {
+          "id": "pdb_00008zyf-H-D",
+          "full_lengths": {
+            "H": 128,
+            "L": 111,
+            "ag": 195
+          },
+          "node_counts": {
+            "x_b_full": 239,
+            "x_g_full": 195
+          },
+          "sequence_sha256": {
+            "H": "93af9686de4d4b5cba4bf99a4717fab0cd12ba6727429394f049f8a492cc94b0",
+            "L": "226c33810f024e36e55c2a88cc89b1063e80f7e82e19f0cc9caab771fe1defb9",
+            "ag": "4dfef6277e7f98d88e84c30703970066508aff02cce80d04562b979b105e19ba"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "11d58086f44ff11ad4bdb4cb351c5580e390de96361d3e22c28f6d24bc2bb5a7"
+          },
+          "seconds": 0.24229879999984405
+        },
+        {
+          "id": "pdb_00009avo-B-D",
+          "full_lengths": {
+            "H": 117,
+            "L": 107,
+            "ag": 164
+          },
+          "node_counts": {
+            "x_b_full": 224,
+            "x_g_full": 164
+          },
+          "sequence_sha256": {
+            "H": "04642d4732d33353fd12dff5d894d337d759b9c2d654291848e748235ac4630e",
+            "L": "35a918f5c4a6ae4ce9fbb7a373777405b24e7bc3e7401aa341a39172d62aa930",
+            "ag": "6dcc6f968e8bed6b4e4b96862006a7eebc1f56e10ab0794537a860f6f2d7176c"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "2d655444d49bf8b984304a3a8359729d4276d26b34daea34026eedf4206ac9e4"
+          },
+          "seconds": 0.2201370999991923
+        },
+        {
+          "id": "pdb_00009awe-B-D",
+          "full_lengths": {
+            "H": 117,
+            "L": 107,
+            "ag": 161
+          },
+          "node_counts": {
+            "x_b_full": 224,
+            "x_g_full": 161
+          },
+          "sequence_sha256": {
+            "H": "04642d4732d33353fd12dff5d894d337d759b9c2d654291848e748235ac4630e",
+            "L": "35a918f5c4a6ae4ce9fbb7a373777405b24e7bc3e7401aa341a39172d62aa930",
+            "ag": "0421e9d490051249601997af28f0bb7efbd0f8c97dcdaa2a4987de2374bd4bc3"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "2d655444d49bf8b984304a3a8359729d4276d26b34daea34026eedf4206ac9e4"
+          },
+          "seconds": 0.12799400000039896
+        },
+        {
+          "id": "pdb_00009azr-H-L",
+          "full_lengths": {
+            "H": 126,
+            "L": 108,
+            "ag": 224
+          },
+          "node_counts": {
+            "x_b_full": 234,
+            "x_g_full": 224
+          },
+          "sequence_sha256": {
+            "H": "050c8d89dfd7de7474ba838895300fbbac5d73bb821e707370048430e4677839",
+            "L": "0bfb62ccb301a318551a123d0831edbf69d6b82ac545090bd414d8002ec6763a",
+            "ag": "56dcb12687a43825e9aa761bed946f69c4c0a319e6e3050d8dd29e9a3b9aad59"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "38cfaf09d42042aa04876c8239c9cba674c7106276b7221295cc8b4208f894f4"
+          },
+          "seconds": 0.2993802000000869
+        },
+        {
+          "id": "pdb_00009azv-H-L",
+          "full_lengths": {
+            "H": 126,
+            "L": 108,
+            "ag": 224
+          },
+          "node_counts": {
+            "x_b_full": 234,
+            "x_g_full": 224
+          },
+          "sequence_sha256": {
+            "H": "bc1f6f04b3e1295ca7ed4875e0c791738308e6d8e2e17aa5623e5f0aecdbf420",
+            "L": "e6b01e55f06ace533e9d631751daf70ce6c4979a2756b422b176e14ca9d4f46f",
+            "ag": "058bb5b12e33a28735d054646a115d67bfa420489d834cccfa09da0d61bc56bf"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "38cfaf09d42042aa04876c8239c9cba674c7106276b7221295cc8b4208f894f4"
+          },
+          "seconds": 0.2589464000011503
+        },
+        {
+          "id": "pdb_00009bdh-H-L",
+          "full_lengths": {
+            "H": 122,
+            "L": 111,
+            "ag": 153
+          },
+          "node_counts": {
+            "x_b_full": 233,
+            "x_g_full": 153
+          },
+          "sequence_sha256": {
+            "H": "5614b7765a0a6be4fb49d4d59870a77343f5ccb5dee2325cda838b355c69ba7e",
+            "L": "af5b79172bc3b94a8e81d18712aa9b856f9f7edff70737a150dc40feb9533a85",
+            "ag": "a91aa59fa636a13bad7eb80e2d060a7f60a3475811023d03f85370e981e821ae"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "910b582ff97227d5bc33109619eba19f2ad6f2ed56cd61d03a88e43def8f53b6"
+          },
+          "seconds": 0.19759479999993346
+        },
+        {
+          "id": "pdb_00009bdi-C-D",
+          "full_lengths": {
+            "H": 131,
+            "L": 107,
+            "ag": 153
+          },
+          "node_counts": {
+            "x_b_full": 238,
+            "x_g_full": 153
+          },
+          "sequence_sha256": {
+            "H": "840f36309ad34f42054367348e7d808496747fa02a0f13ae3c2d2c76660f393c",
+            "L": "2a7b2083d0a5f8e3d08251cb0c5d94cb895404337c50c4c7e7e28d26b6386f78",
+            "ag": "4d9b79fb277592e267f80d7158f30ddc1c47d414d4cd493fbe71ccc12f1707c0"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "e406378de0e0a832928846bd25afde842bbe35b52f4afe062abd50132cdd33b4"
+          },
+          "seconds": 0.2155942999997933
+        },
+        {
+          "id": "pdb_00009bjg-H-L",
+          "full_lengths": {
+            "H": 129,
+            "L": 107,
+            "ag": 347
+          },
+          "node_counts": {
+            "x_b_full": 236,
+            "x_g_full": 347
+          },
+          "sequence_sha256": {
+            "H": "3885cf88a2ee185e38986745aab9614d03246ad5e96604fac3f9fbd71c5b5e97",
+            "L": "308f2a55312baa82f651f8ba00800fa808d9d7ddd7bef9deee76fbe528a24af6",
+            "ag": "1a5277e22301eba3124ff6685b7c7cd519c6bc6626d31a0c22f84cbf1ab72d52"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "b4a3914157ac5faff157cf2c34003bd67be3838e3bad7d71750a1e3ecf2cd228"
+          },
+          "seconds": 0.36845739999989746
+        },
+        {
+          "id": "pdb_00009bjh-H-L",
+          "full_lengths": {
+            "H": 121,
+            "L": 108,
+            "ag": 347
+          },
+          "node_counts": {
+            "x_b_full": 229,
+            "x_g_full": 347
+          },
+          "sequence_sha256": {
+            "H": "0427d107e0e6691ee0cfaa04bec3cc04328b23b3ef7080e0524666068176e357",
+            "L": "ee0131d93e0069bc01a895a3111e48dd0bbbadf76a206e3559c62a1dcbbec1a6",
+            "ag": "1a5277e22301eba3124ff6685b7c7cd519c6bc6626d31a0c22f84cbf1ab72d52"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "a9e5f45b6ff151924c283d77a6b885a5fbd5fa14b6b44cc5948d7525821aa2dd"
+          },
+          "seconds": 0.10238329999992857
+        },
+        {
+          "id": "pdb_00009bt5-C-D",
+          "full_lengths": {
+            "H": 125,
+            "L": 112,
+            "ag": 217
+          },
+          "node_counts": {
+            "x_b_full": 237,
+            "x_g_full": 217
+          },
+          "sequence_sha256": {
+            "H": "2c99b0869cb562c4e47cfe5b5f6c7665d2b5cb8343b7667dedd860eba2275512",
+            "L": "2d2d9007212518798bae950e3676e5a6532f96f940416ee9e761edef860a1a36",
+            "ag": "019e13cc6d2c6dac795f8a71b0a8ebd674c72f1c2bb658fdacc0d91e938fccb4"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "19679c63a8bd12313b8708b02a3c632cb88c6ac3c408050575f42d43a63003d0"
+          },
+          "seconds": 0.2522001999986969
+        },
+        {
+          "id": "pdb_00009c6y-A-B",
+          "full_lengths": {
+            "H": 122,
+            "L": 110,
+            "ag": 216
+          },
+          "node_counts": {
+            "x_b_full": 232,
+            "x_g_full": 216
+          },
+          "sequence_sha256": {
+            "H": "8e2e06eae06cef66f045b20a29544997c3924aca59c43b402409bdb8df865534",
+            "L": "c98c7a7554a44cd41b73b5028d3567b67230797f136c78cbadbcf0e295c66d09",
+            "ag": "509fe01b3eaa25558114dcd6c5c5adfc2d68b30818760c68fde1617975f8cc96"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "83fe879e18348334bb89127e02db31245272fab1fa4f231869ef3df6cbeaeb65"
+          },
+          "seconds": 0.2560546999993676
+        },
+        {
+          "id": "pdb_00009cds-E-D",
+          "full_lengths": {
+            "H": 113,
+            "L": 107,
+            "ag": 290
+          },
+          "node_counts": {
+            "x_b_full": 220,
+            "x_g_full": 290
+          },
+          "sequence_sha256": {
+            "H": "a2776495c064d6b4484bb998535c0cdf93612a3d73169fe1a3ef627b06917b65",
+            "L": "13bd495a58e739477db762dd1af105d20da019416d3f538b28ec7890a423bbb6",
+            "ag": "7f7d9f8f5e947ac8525539b17363c9fe9d92b16390ca23ff4dd2b3f09bce73e4"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "01aa4c030c5df2d8a4f70663a92e603db29cb31e703c4bc30c0ff3de1115ea36"
+          },
+          "seconds": 0.29712800000015704
+        },
+        {
+          "id": "pdb_00009cf6-H-L",
+          "full_lengths": {
+            "H": 118,
+            "L": 110,
+            "ag": 183
+          },
+          "node_counts": {
+            "x_b_full": 228,
+            "x_g_full": 183
+          },
+          "sequence_sha256": {
+            "H": "0487bfbf15e725d831688a5fda75199a7da95c89636ad45b966fa570a74a366a",
+            "L": "efd62dae1ce558af7905e956f0a7e7ad5174584c996e3832df45f3c626e72a34",
+            "ag": "8636196c606819adabdbf023fb578d3974c49539860bac163f448744be409d4a"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "44f641bef9bd6bd04d4138e275f38388dd8753af12c547e4c403b5b6178a9f4f"
+          },
+          "seconds": 0.23808510000162642
+        },
+        {
+          "id": "pdb_00009cmc-C-D",
+          "full_lengths": {
+            "H": 121,
+            "L": 107,
+            "ag": 140
+          },
+          "node_counts": {
+            "x_b_full": 228,
+            "x_g_full": 140
+          },
+          "sequence_sha256": {
+            "H": "59ee94a761608cbcbd1962562bfbf053471e34e22162c33ce62687b87b6e4c6b",
+            "L": "7a5a1358a75db2a284ef7ee8069fd0a3e874e8ab1ea239fee5d4898557115e04",
+            "ag": "d09d86fa9d150330f2b61d4a1807f3b009c48683ca455b5027d0b83e3fe92e61"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "2442a539a9a3e4aca6bccaafcb28c32dfc092bf7e468d0bd5fe10b9f81e0a5a1"
+          },
+          "seconds": 0.19999989999996615
+        },
+        {
+          "id": "pdb_00009cpp-H-L",
+          "full_lengths": {
+            "H": 119,
+            "L": 113,
+            "ag": 205
+          },
+          "node_counts": {
+            "x_b_full": 232,
+            "x_g_full": 205
+          },
+          "sequence_sha256": {
+            "H": "5a81e8bacdf0fa030fb9c1666b798623a3089e0dc2f04af8c6e3cb42fab984f9",
+            "L": "a3f07391f5383b57ad83d3d7139c0b0f5c0316930bcd3f5db7164e1c0d02078d",
+            "ag": "f0b02c9c7479e7635b40aeae601c4cb7b0d9e7f158e020a81311a9f40fad03ee"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "7328e7466912e0af805a4ac1216c6490ad09ff7cbc0bd0219effb9f0a99fea25"
+          },
+          "seconds": 0.26394299999992654
+        },
+        {
+          "id": "pdb_00009cpr-H-L",
+          "full_lengths": {
+            "H": 119,
+            "L": 113,
+            "ag": 205
+          },
+          "node_counts": {
+            "x_b_full": 232,
+            "x_g_full": 205
+          },
+          "sequence_sha256": {
+            "H": "153295d73a445a8874f2765a4e9eb1dfca5046723aca201a07c9afe1342539c2",
+            "L": "c56d9ed426c2f98e2a3f1a782ec79a70b3dc641840b06289ed20d571243a4ad6",
+            "ag": "f0b02c9c7479e7635b40aeae601c4cb7b0d9e7f158e020a81311a9f40fad03ee"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "7328e7466912e0af805a4ac1216c6490ad09ff7cbc0bd0219effb9f0a99fea25"
+          },
+          "seconds": 0.09355700000014622
+        },
+        {
+          "id": "pdb_00009cps-H-L",
+          "full_lengths": {
+            "H": 119,
+            "L": 113,
+            "ag": 205
+          },
+          "node_counts": {
+            "x_b_full": 232,
+            "x_g_full": 205
+          },
+          "sequence_sha256": {
+            "H": "90bee16ca4174a238d859c6d64b29e0a318754a3e75ca3da92d499647305547b",
+            "L": "3e1864a39746e2a236e60ebe51a8fe97144df284ecd1e9cc860fd9b857a17676",
+            "ag": "f0b02c9c7479e7635b40aeae601c4cb7b0d9e7f158e020a81311a9f40fad03ee"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "7328e7466912e0af805a4ac1216c6490ad09ff7cbc0bd0219effb9f0a99fea25"
+          },
+          "seconds": 0.09593110000059824
+        },
+        {
+          "id": "pdb_00009cpu-F-G",
+          "full_lengths": {
+            "H": 117,
+            "L": 107,
+            "ag": 205
+          },
+          "node_counts": {
+            "x_b_full": 224,
+            "x_g_full": 205
+          },
+          "sequence_sha256": {
+            "H": "c4904eb2082b85f9069f60c9e4eda06d03e675f0aeb5702ad8ad797c351bf388",
+            "L": "03d032017d9a77f314cbca46beaf0b358d1f6ddc30b6e03f192be05e9d2dd890",
+            "ag": "f0b02c9c7479e7635b40aeae601c4cb7b0d9e7f158e020a81311a9f40fad03ee"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "9f3afb69aaff82f216cd172250b4b9b16e6a532e12834d7338e9c1145a0235f9"
+          },
+          "seconds": 0.09484040000097593
+        },
+        {
+          "id": "pdb_00009cpv-C-D",
+          "full_lengths": {
+            "H": 117,
+            "L": 107,
+            "ag": 205
+          },
+          "node_counts": {
+            "x_b_full": 224,
+            "x_g_full": 205
+          },
+          "sequence_sha256": {
+            "H": "c4904eb2082b85f9069f60c9e4eda06d03e675f0aeb5702ad8ad797c351bf388",
+            "L": "03d032017d9a77f314cbca46beaf0b358d1f6ddc30b6e03f192be05e9d2dd890",
+            "ag": "f0b02c9c7479e7635b40aeae601c4cb7b0d9e7f158e020a81311a9f40fad03ee"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "9f3afb69aaff82f216cd172250b4b9b16e6a532e12834d7338e9c1145a0235f9"
+          },
+          "seconds": 0.00019260000044596381
+        },
+        {
+          "id": "pdb_00009cpw-C-D",
+          "full_lengths": {
+            "H": 117,
+            "L": 107,
+            "ag": 205
+          },
+          "node_counts": {
+            "x_b_full": 224,
+            "x_g_full": 205
+          },
+          "sequence_sha256": {
+            "H": "c4904eb2082b85f9069f60c9e4eda06d03e675f0aeb5702ad8ad797c351bf388",
+            "L": "03d032017d9a77f314cbca46beaf0b358d1f6ddc30b6e03f192be05e9d2dd890",
+            "ag": "f0b02c9c7479e7635b40aeae601c4cb7b0d9e7f158e020a81311a9f40fad03ee"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "9f3afb69aaff82f216cd172250b4b9b16e6a532e12834d7338e9c1145a0235f9"
+          },
+          "seconds": 0.0002500000009604264
+        },
+        {
+          "id": "pdb_00009cpx-C-D",
+          "full_lengths": {
+            "H": 117,
+            "L": 107,
+            "ag": 205
+          },
+          "node_counts": {
+            "x_b_full": 224,
+            "x_g_full": 205
+          },
+          "sequence_sha256": {
+            "H": "c4904eb2082b85f9069f60c9e4eda06d03e675f0aeb5702ad8ad797c351bf388",
+            "L": "03d032017d9a77f314cbca46beaf0b358d1f6ddc30b6e03f192be05e9d2dd890",
+            "ag": "f0b02c9c7479e7635b40aeae601c4cb7b0d9e7f158e020a81311a9f40fad03ee"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "9f3afb69aaff82f216cd172250b4b9b16e6a532e12834d7338e9c1145a0235f9"
+          },
+          "seconds": 0.00022739999985788018
+        },
+        {
+          "id": "pdb_00009cpy-C-D",
+          "full_lengths": {
+            "H": 117,
+            "L": 107,
+            "ag": 205
+          },
+          "node_counts": {
+            "x_b_full": 224,
+            "x_g_full": 205
+          },
+          "sequence_sha256": {
+            "H": "c4904eb2082b85f9069f60c9e4eda06d03e675f0aeb5702ad8ad797c351bf388",
+            "L": "03d032017d9a77f314cbca46beaf0b358d1f6ddc30b6e03f192be05e9d2dd890",
+            "ag": "f0b02c9c7479e7635b40aeae601c4cb7b0d9e7f158e020a81311a9f40fad03ee"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "9f3afb69aaff82f216cd172250b4b9b16e6a532e12834d7338e9c1145a0235f9"
+          },
+          "seconds": 0.00018929999896499794
+        },
+        {
+          "id": "pdb_00009d3j-E-F",
+          "full_lengths": {
+            "H": 120,
+            "L": 107,
+            "ag": 64
+          },
+          "node_counts": {
+            "x_b_full": 227,
+            "x_g_full": 64
+          },
+          "sequence_sha256": {
+            "H": "4a35b66d2dd291da128713c26db59b22f73b06ebba5c88dc23e574c154bb0213",
+            "L": "7ed0949a8c952f2751df7e0961138a238645eda38f4eae6d1adf98cd5cf4b5c5",
+            "ag": "fe9227c9e09d57c345af90cc055f694544e4f3baa4a3e99872d17db5ab9fb9eb"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "07664b5f389f567821417661d936f66706f0c342924fd7d99c0955d672ede2a1"
+          },
+          "seconds": 0.15356169999904523
+        },
+        {
+          "id": "pdb_00009dbo-H-L",
+          "full_lengths": {
+            "H": 123,
+            "L": 107,
+            "ag": 93
+          },
+          "node_counts": {
+            "x_b_full": 230,
+            "x_g_full": 93
+          },
+          "sequence_sha256": {
+            "H": "a610df53a10fdd682819722d5f03747d5dfed70e60e34b4eeec72bcbb761df1a",
+            "L": "952bbe4217b518565c8c1048d2fee8d8de1ad8e2634828003c40a7d30ef7ca7d",
+            "ag": "f45414d2eb4b97f686095b4099e7982d2927c1ee5ab99f9ef07aa0d4d7d65091"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "7566f3daea7f1a7c2a814bae5990dba772761e43a6fa42365fa838bc4cdaead8"
+          },
+          "seconds": 0.17396060000100988
+        },
+        {
+          "id": "pdb_00009dl0-A-Y",
+          "full_lengths": {
+            "H": 123,
+            "L": 107,
+            "ag": 98
+          },
+          "node_counts": {
+            "x_b_full": 230,
+            "x_g_full": 98
+          },
+          "sequence_sha256": {
+            "H": "7ff3ce2a0f8d2b1b8f6cb858953038cb6f3b2c1214b7ad552a4fa4a7348c39f1",
+            "L": "4772f0f5d837329542e6c8eafbd5a1bb01db4f6cc5f062b537c77ae72a9dec97",
+            "ag": "b757617dd380a582ac6a16e3e0cd350a3d58cf20e23f4007eb240a1559d5086b"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "7566f3daea7f1a7c2a814bae5990dba772761e43a6fa42365fa838bc4cdaead8"
+          },
+          "seconds": 0.18707749999884982
+        },
+        {
+          "id": "pdb_00009dq3-H-L",
+          "full_lengths": {
+            "H": 118,
+            "L": 108,
+            "ag": 125
+          },
+          "node_counts": {
+            "x_b_full": 226,
+            "x_g_full": 125
+          },
+          "sequence_sha256": {
+            "H": "8eed24f17d778c47e8a9c4610114f5be9443102f263e40f13b53afd386dbfe7d",
+            "L": "1541e843893548827fe7913139398e90f648473491094eb29a448610114481bb",
+            "ag": "2d7541d4e44939f804a18c2df044bb0373ed4d7c905743f474bb22cd6a338a1a"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "5b47dfdc09a83033c3035d1f943ce497b31d7df10782535caeab955e2034ee26"
+          },
+          "seconds": 0.18538679999983287
+        },
+        {
+          "id": "pdb_00009dq5-H-L",
+          "full_lengths": {
+            "H": 117,
+            "L": 112,
+            "ag": 135
+          },
+          "node_counts": {
+            "x_b_full": 229,
+            "x_g_full": 135
+          },
+          "sequence_sha256": {
+            "H": "e6a7ee2c8d111ab0308a7497d021b4317e3e8e847b7e9c6b49e3b27b645e14d9",
+            "L": "3a503e51fc56ab35ff76829893349b017d389cee15b07b2fd5cfc12865ddd344",
+            "ag": "dd92016b0c6389fc2bca330e22117b6d02c16297da1266ad54262e165698cd37"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "e679f657a01cdfc875ad90899d78fe41e4de202c7f91759ca1d30504467e7a8c"
+          },
+          "seconds": 0.19758179999917047
+        },
+        {
+          "id": "pdb_00009eht-B-A",
+          "full_lengths": {
+            "H": 119,
+            "L": 111,
+            "ag": 125
+          },
+          "node_counts": {
+            "x_b_full": 230,
+            "x_g_full": 125
+          },
+          "sequence_sha256": {
+            "H": "543ad4fa85b1b1459e2ee47daa9222ca585d9d0ad05237e35696ba7bc9c4aca1",
+            "L": "b19000b046d790605d58a5b82a7cf5b17ce27fe631651057b171320972e272c8",
+            "ag": "c29a0af3a79c20833c2145c12ab9eacfa056fc6e8e93ad9a0e61c679e33198e9"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "3e4d7e8ea6fe1003f2822f47c9579654619180d10b1ca6ef2adb0b0c8a4cd2ee"
+          },
+          "seconds": 0.1913693999995303
+        },
+        {
+          "id": "pdb_00009eti-H-L",
+          "full_lengths": {
+            "H": 119,
+            "L": 108,
+            "ag": 207
+          },
+          "node_counts": {
+            "x_b_full": 227,
+            "x_g_full": 207
+          },
+          "sequence_sha256": {
+            "H": "470b0e442dccdafc396918799f6689772886cd1593c0abc62c3a960fe7ffc5cc",
+            "L": "23bdbee3c915ee814273117a65b503fe3320cdc7f04d959478287cdcfa180e36",
+            "ag": "cd29d865b7dcbd7018225e8f1ed40d1deb0c50208688ffb611063b04b096bc44"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "c6482e0791dbb06d11952ff6fe64c988865b45fd1a9d3c2618d313fa333f1cfa"
+          },
+          "seconds": 0.25483620000159135
+        },
+        {
+          "id": "pdb_00009eze-B-C",
+          "full_lengths": {
+            "H": 118,
+            "L": 107,
+            "ag": 300
+          },
+          "node_counts": {
+            "x_b_full": 225,
+            "x_g_full": 300
+          },
+          "sequence_sha256": {
+            "H": "23de25acaa72d29cfb01ffc50ff86331d78f7c96d96f56ca595d3c49d11f5305",
+            "L": "4e43056986cef2f55874cc7738747a073cdeca274219428dc0128831111b7339",
+            "ag": "b75324c25b0a0ee37eae38670d3b83f74d9c5bbc195ea4c8a3f8486886932af3"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "0fb1ad0d05d76a566935b0c42e8200307af4ed3fdbd84c8659b80b063348ab17"
+          },
+          "seconds": 0.3033896000015375
+        },
+        {
+          "id": "pdb_00009f90-A-B",
+          "full_lengths": {
+            "H": 120,
+            "L": 106,
+            "ag": 134
+          },
+          "node_counts": {
+            "x_b_full": 226,
+            "x_g_full": 134
+          },
+          "sequence_sha256": {
+            "H": "d586057c3f7a6af921848092d61a101936114d6ba743ee849f481abc2eab777f",
+            "L": "d0278b9f2d7f4df5a748c06a05cb49237b4c8aac8cbb1f499e51b6909cff2c69",
+            "ag": "9501079414460ceeafe291836c7ff1706e15a1a2387d352b67f1b65dd51080b8"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "57cb4ad8515cbaa4a7b73188845c859af69275d51220abe649f7e5eb579f98f6"
+          },
+          "seconds": 0.19783920000008948
+        },
+        {
+          "id": "pdb_00009f91-A-B",
+          "full_lengths": {
+            "H": 125,
+            "L": 107,
+            "ag": 97
+          },
+          "node_counts": {
+            "x_b_full": 232,
+            "x_g_full": 97
+          },
+          "sequence_sha256": {
+            "H": "cdf474cb922ba6835096bf1fcf546a0ae26d350d960daa92644641834833c1b6",
+            "L": "5326636db4bf42f8a584397c89b632ffccc3c113b98502bcac75716afa4932ea",
+            "ag": "3ac37543b39057d227ba6d1092dc3823d58ee574ec47f3b8e6805a5b8e31a98f"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "ea6a56f968767a9c5e68c89de0486feb4d5e7eea863184d948b364814d293974"
+          },
+          "seconds": 0.1863021999997727
+        },
+        {
+          "id": "pdb_00009hk1-H-L",
+          "full_lengths": {
+            "H": 120,
+            "L": 108,
+            "ag": 129
+          },
+          "node_counts": {
+            "x_b_full": 228,
+            "x_g_full": 129
+          },
+          "sequence_sha256": {
+            "H": "5e887ad5c917930bee1397042a2f42afccd88d54182626e9e48a99850231ae2d",
+            "L": "f097262c50dfcee9123287b00092db45ab5309770986784cd429d162324ad8ad",
+            "ag": "942e19c3854f9501ab46bf0637c658c05d278086dbda64ee86b46d99ba315aa0"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "45a461e52acc9cfd3f2a0451d0a3c28e73d78e5074516ff23433e75de4c189ab"
+          },
+          "seconds": 0.22668510000039532
+        },
+        {
+          "id": "pdb_00009iw2-H-L",
+          "full_lengths": {
+            "H": 121,
+            "L": 108,
+            "ag": 406
+          },
+          "node_counts": {
+            "x_b_full": 229,
+            "x_g_full": 406
+          },
+          "sequence_sha256": {
+            "H": "4490fd7cacb02487e38995b52054348ac0466074a11e10383fb7ab6e6e35e6d9",
+            "L": "737491ecd408b9769732565dcbc890d284e4ca6c947068cce7c07aeabef12cf8",
+            "ag": "418cf8e4ca4a52506374f817c4d26d79155a3d0b94254451e89117ebc58bc4c5"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "63187150bd379f8ca8a6bd5e38f9775f7b5592b6bfe7b45b343ba606bdc32abd"
+          },
+          "seconds": 0.4265501999998378
+        },
+        {
+          "id": "pdb_00009jno-D-B",
+          "full_lengths": {
+            "H": 126,
+            "L": 107,
+            "ag": 242
+          },
+          "node_counts": {
+            "x_b_full": 233,
+            "x_g_full": 242
+          },
+          "sequence_sha256": {
+            "H": "54c8d085d4ee00f4e1d5eb6e0e517db358541511d37bd5b56b6d87493dfce3c1",
+            "L": "b491923c887ab24dbf174d354127512b9ca250c8c26e4d858fc9612219b4bca8",
+            "ag": "663ee331e05feebd346c6f9510f6dbce4c47b0455f4d6defad5ecc2a9686ef96"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "ceed08208ff63133f47cae8136b7354e0b8d94bbc64641f9b8f3e1ee96c7ae70"
+          },
+          "seconds": 0.28386390000014217
+        },
+        {
+          "id": "pdb_00009jqv-C-D",
+          "full_lengths": {
+            "H": 121,
+            "L": 107,
+            "ag": 325
+          },
+          "node_counts": {
+            "x_b_full": 228,
+            "x_g_full": 325
+          },
+          "sequence_sha256": {
+            "H": "112c1e7d07a8024e96baf4693dd2e9592ec5d61839f828dadbc127dc1d157dfa",
+            "L": "6dea2e18c4f883840854874fd2469be6ff3dfa66554aaa7c7e950ba134a366aa",
+            "ag": "196e24a6a3452a8c019ca8df90ea255bba2c4dbd3eba78f6806d36aabfedb6ff"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "2442a539a9a3e4aca6bccaafcb28c32dfc092bf7e468d0bd5fe10b9f81e0a5a1"
+          },
+          "seconds": 0.3484037999987777
+        },
+        {
+          "id": "pdb_00009k6j-A-B",
+          "full_lengths": {
+            "H": 117,
+            "L": 107,
+            "ag": 271
+          },
+          "node_counts": {
+            "x_b_full": 224,
+            "x_g_full": 271
+          },
+          "sequence_sha256": {
+            "H": "944089984900ae023a5daef47b9de245d618bd2b29576d4e55254cf173840041",
+            "L": "32dbf92a8d9cb144207d2cf4553591b8f680959439889cc295441bd5b3861e7b",
+            "ag": "e8dea33afb89b836273354fa185926f34492933740569a4debef89f4ec6c1494"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "078ea92fa4175d8f3fd5f967513ccea5e4c79af9a2042c6d954439e0ec14c6a8"
+          },
+          "seconds": 0.2858864000008907
+        },
+        {
+          "id": "pdb_00009kef-H-L",
+          "full_lengths": {
+            "H": 122,
+            "L": 107,
+            "ag": 439
+          },
+          "node_counts": {
+            "x_b_full": 229,
+            "x_g_full": 439
+          },
+          "sequence_sha256": {
+            "H": "a9e13efb4401a21fc42e7c4f38d155a5fe7cd3f969e30f32870ab96499ee2958",
+            "L": "5317ed32e98a0a080106168eba6adbdd60a0c45f322ec1dbafadd39e2460ef2c",
+            "ag": "914cb7cfc93514c08d4702f71b74acb8579f08164d7a6555c278b7b2e1535d64"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "c507019a79e58ffe085d0a9329a43d92e23e311afdd8b70cdc5a1f147c15c32d"
+          },
+          "seconds": 0.4448565000002418
+        },
+        {
+          "id": "pdb_00009l9y-A-B",
+          "full_lengths": {
+            "H": 114,
+            "L": 106,
+            "ag": 148
+          },
+          "node_counts": {
+            "x_b_full": 220,
+            "x_g_full": 148
+          },
+          "sequence_sha256": {
+            "H": "35259900d547a5b99cfbf5cd55a44525354172ec472428cf0f6295b5ee3f86b1",
+            "L": "c2c31a0608cdff2858a7c20d04ccdd91792af75a80e60fc165c557ed21542aee",
+            "ag": "7c6f955fa27e8b5b5ee7ceee62386c72433af29370629a25e66bb2c3c0f1b1ff"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "0f0f02e04e5c6f70069802357b88fbb80d2d2a0e46ee07cff067c5034eb4373f"
+          },
+          "seconds": 0.1881563000006281
+        },
+        {
+          "id": "pdb_00009lf4-D-E",
+          "full_lengths": {
+            "H": 118,
+            "L": 109,
+            "ag": 194
+          },
+          "node_counts": {
+            "x_b_full": 227,
+            "x_g_full": 194
+          },
+          "sequence_sha256": {
+            "H": "b147e251ddb58a9b8c80e0570f4361deb4f1f2988e7eb988b94342b789b9fe02",
+            "L": "f31142514cd3c6d4541d8ccd2e16ce5e7e51d5ee749efd2b45e593c9060d1265",
+            "ag": "4eb0453431bded56c30a170db4c61e26983d55e86a2ccffb42328baa8d1c1b28"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "36866bd62120a44da129d53f9f38f28a0b8ef8dfad06b53067cc90001bfc7121"
+          },
+          "seconds": 0.2529086999984429
+        },
+        {
+          "id": "pdb_00009lf5-C-D",
+          "full_lengths": {
+            "H": 122,
+            "L": 114,
+            "ag": 194
+          },
+          "node_counts": {
+            "x_b_full": 236,
+            "x_g_full": 194
+          },
+          "sequence_sha256": {
+            "H": "87ea7fbce95a4c9119ccbbd4b9b60375046416a5da358681dd3c4f680bfe357b",
+            "L": "63c915102ef6ebf7c9e268af2ee3eda2726afc4d728f71c081ff8a1336775170",
+            "ag": "a17c1e2f063acff89e296dd344b9a51397c738026fc5ab61bf2df1966d1bf062"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "b0ba701f3aeb9307d2744bf29475c5bc11a4dec0c6900dc2e5bd34ee172749f3"
+          },
+          "seconds": 0.24071829999957117
+        },
+        {
+          "id": "pdb_00009lf8-D-C",
+          "full_lengths": {
+            "H": 119,
+            "L": 107,
+            "ag": 181
+          },
+          "node_counts": {
+            "x_b_full": 226,
+            "x_g_full": 181
+          },
+          "sequence_sha256": {
+            "H": "a01cec8375a7b3d5cfaeb2a465ce7e755feced4a51e0ed80e1a44a419372ad9e",
+            "L": "445b7f6ce587d410c3ba8b73dfd74e8cc09a8f2f47f650f6753fef59180f45b1",
+            "ag": "224ec42c2f5fac86a8135e0e20d7b07068184d0a717f07258074bac716437bbd"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "941282975ec71574b2b31093392619bccdb080ebff8694a02bcf48c137afb586"
+          },
+          "seconds": 0.2084020000002056
+        },
+        {
+          "id": "pdb_00009lfp-E-C",
+          "full_lengths": {
+            "H": 118,
+            "L": 109,
+            "ag": 223
+          },
+          "node_counts": {
+            "x_b_full": 227,
+            "x_g_full": 223
+          },
+          "sequence_sha256": {
+            "H": "9346e53a721127f3d91ad35de45de95314196fd1dfea6eaf3f7e0e46090c9ad2",
+            "L": "1b69195b081450c2c81949b4de1c24a67a41a3099e120e18e21bda05ae9190a7",
+            "ag": "af5ee94d7b888059635fa1e91fc810f86583974e810182490d1b44808b68055a"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "36866bd62120a44da129d53f9f38f28a0b8ef8dfad06b53067cc90001bfc7121"
+          },
+          "seconds": 0.23894259999906353
+        },
+        {
+          "id": "pdb_00009lrf-H-L",
+          "full_lengths": {
+            "H": 123,
+            "L": 107,
+            "ag": 210
+          },
+          "node_counts": {
+            "x_b_full": 230,
+            "x_g_full": 210
+          },
+          "sequence_sha256": {
+            "H": "eedf134be4db7d8b89e57daa5d0e626a8c5fabe03d4b38621d8ddfeb581bf7ac",
+            "L": "dd0a352c7c14310f646e84191f0e146e43b84959229ab6f609a0a1d2c55e2f08",
+            "ag": "71ec07903bb3a2092d8cae4ffb74c9cbfb0b771b563e925f8f132ef27d142e59"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "7566f3daea7f1a7c2a814bae5990dba772761e43a6fa42365fa838bc4cdaead8"
+          },
+          "seconds": 0.2246515000006184
+        },
+        {
+          "id": "pdb_00009mic-H-L",
+          "full_lengths": {
+            "H": 120,
+            "L": 103,
+            "ag": 183
+          },
+          "node_counts": {
+            "x_b_full": 223,
+            "x_g_full": 183
+          },
+          "sequence_sha256": {
+            "H": "a1e44f6bae596a1ccc76bdfb16a7481808902871e985f9320d485e68ac3ad405",
+            "L": "f1fdecc0cc60c54d0880763c2de5b67357779da869ff168c7389225c07c0664b",
+            "ag": "67c0c0fe9acfe6288e6aea654acdcbc6197cf070fabc889c6f56b4bbf164cefc"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "62dc62c4ebda0b6efa00e38d9321b931b41634658f4ad00368ecd6b05e8e7ee5"
+          },
+          "seconds": 0.1992893999995431
+        },
+        {
+          "id": "pdb_00009mif-H-L",
+          "full_lengths": {
+            "H": 123,
+            "L": 103,
+            "ag": 183
+          },
+          "node_counts": {
+            "x_b_full": 226,
+            "x_g_full": 183
+          },
+          "sequence_sha256": {
+            "H": "8ed3de061f72dfea4518cf730bef46d305cec606e78fc8535a1411c5a641e404",
+            "L": "84cdc78f5f12a9f1740cfc73778aea75b28612d93fde9416a1bed850b806b906",
+            "ag": "67c0c0fe9acfe6288e6aea654acdcbc6197cf070fabc889c6f56b4bbf164cefc"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "25d803304cde2241104ecb33762b77aece23aea1381d15fa7d3aa9d5b2136ace"
+          },
+          "seconds": 0.09665399999903457
+        },
+        {
+          "id": "pdb_00009mj3-H-L",
+          "full_lengths": {
+            "H": 123,
+            "L": 104,
+            "ag": 183
+          },
+          "node_counts": {
+            "x_b_full": 227,
+            "x_g_full": 183
+          },
+          "sequence_sha256": {
+            "H": "f18b98213762b86262deedf9f83f8042f6dd7889ce983528c6a6e91d57c1aa00",
+            "L": "85584a0001b6074114eadbc11196a11e9e9e384d9cf6042932ca4206cdeeddfe",
+            "ag": "67c0c0fe9acfe6288e6aea654acdcbc6197cf070fabc889c6f56b4bbf164cefc"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "d27c69e0c82624a68efbb90a43c34b1ab317a9f5adcd92476474aac3869f4c4f"
+          },
+          "seconds": 0.08308709999982966
+        },
+        {
+          "id": "pdb_00009ml8-E-F",
+          "full_lengths": {
+            "H": 130,
+            "L": 110,
+            "ag": 212
+          },
+          "node_counts": {
+            "x_b_full": 240,
+            "x_g_full": 212
+          },
+          "sequence_sha256": {
+            "H": "18552c2078bff112ef0d85e88379fe2acb2ca6efc19985bbe1994f22b89e8eb4",
+            "L": "81ab1ec909d17b38826ecc6734cde9cace985512ed5f08052a25148bec5a48ef",
+            "ag": "0d0a7618e46356b597a479e5c97ef750550e723d2feea055cacfd6db19d7e2ff"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "afd33f3482011f1ef3bf77c1a1638dd0a2c57023adb5f543f84b3b133d25e58b"
+          },
+          "seconds": 0.21987069999886444
+        },
+        {
+          "id": "pdb_00009mns-H-L",
+          "full_lengths": {
+            "H": 124,
+            "L": 107,
+            "ag": 231
+          },
+          "node_counts": {
+            "x_b_full": 231,
+            "x_g_full": 231
+          },
+          "sequence_sha256": {
+            "H": "bfa2552a5b104aeddc5aa53a132b36c5f618839fcfb43d7d5603e62cb48b4994",
+            "L": "19cb32a029ad82cc5e50fa38a3597b373d1ef39a0792f938e2cfed2c2af9b227",
+            "ag": "deb233a853e6dfd9bc6897a6538465f50b6aa0650cf0bc3ddabdef90edaaa89e"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "20b481a5477740bb04b45b9acd1ba2630f7bb2d22ea1e94a148a217dc96e845a"
+          },
+          "seconds": 0.2233818999993673
+        },
+        {
+          "id": "pdb_00009mnu-h-l",
+          "full_lengths": {
+            "H": 125,
+            "L": 112,
+            "ag": 189
+          },
+          "node_counts": {
+            "x_b_full": 237,
+            "x_g_full": 189
+          },
+          "sequence_sha256": {
+            "H": "6bcf692a5149ea3efaf97418cedb361ac77b3a404b2975ec720d74d056d33cad",
+            "L": "967662e3470acf745af1cc3602b7ceb42e242f9e7308fec439981d8bc5ec5ee8",
+            "ag": "2c38687f891a149c1b034da4311af605ca2b077261d3b24f8c7ed7690616cf24"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "c26b087eedda2fbee91ff98cddd603d6e40406c17bc7c9b30f97178e6b759a9c"
+          },
+          "seconds": 0.21002629999929923
+        },
+        {
+          "id": "pdb_00009myl-A-B",
+          "full_lengths": {
+            "H": 115,
+            "L": 107,
+            "ag": 238
+          },
+          "node_counts": {
+            "x_b_full": 222,
+            "x_g_full": 238
+          },
+          "sequence_sha256": {
+            "H": "b9225705a43ba170ecef4ebe91af8ea910574aaf827d822eb7ddcc6ca553dc62",
+            "L": "6397c29163fda73fed4ad9f43d83ec61e59055343f84c3fa247f45c1da4fc62b",
+            "ag": "cb27a3298d8f32794d4cbac7645a0a00970df9e2bc8a3e966983f4607ef454ef"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "a2ef9f54a8639acb2e2e3b8ffa959f7ade9da90b35e3e662231afdf4db8b0509"
+          },
+          "seconds": 0.25994790000004286
+        },
+        {
+          "id": "pdb_00009nhv-A-B",
+          "full_lengths": {
+            "H": 126,
+            "L": 107,
+            "ag": 73
+          },
+          "node_counts": {
+            "x_b_full": 233,
+            "x_g_full": 73
+          },
+          "sequence_sha256": {
+            "H": "248e8dbc7f1fce0be4d021f9c299a6f20e715b4cfdb76d39b7bc581e10a6a115",
+            "L": "87ab6debac2c320dfd8a1d5002aadf985ede7a4a6423ea850a797192fb51384b",
+            "ag": "b22bc8a868824d53e4667b83f803182e7828351c786f26e2ff3f0c1305de7591"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "60a9b2501368e43b56a05021ebf0c4c031e32b9304d4ae37607e602680484b4e"
+          },
+          "seconds": 0.16447549999975308
+        },
+        {
+          "id": "pdb_00009niw-H-L",
+          "full_lengths": {
+            "H": 122,
+            "L": 107,
+            "ag": 73
+          },
+          "node_counts": {
+            "x_b_full": 229,
+            "x_g_full": 73
+          },
+          "sequence_sha256": {
+            "H": "cc6062ada6c8cff97b77836f38dc54f2b8f79260ece790e5413fbc04ab4f931f",
+            "L": "31b82d59a740b88c785d7c4b5dd6202588d1bb92e7f089911fa3b85e57183f6d",
+            "ag": "b22bc8a868824d53e4667b83f803182e7828351c786f26e2ff3f0c1305de7591"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "8c7c74f9b804e5ce9ad77159f3ff09486e7b76ce60fe4492e9918471f822ce69"
+          },
+          "seconds": 0.10545940000156406
+        },
+        {
+          "id": "pdb_00009niy-H-L",
+          "full_lengths": {
+            "H": 123,
+            "L": 107,
+            "ag": 73
+          },
+          "node_counts": {
+            "x_b_full": 230,
+            "x_g_full": 73
+          },
+          "sequence_sha256": {
+            "H": "55bf0eccbdb4988bf6cf8b27b038d397765bd2cc34ef05afb0fa148390a0ce99",
+            "L": "39c1ec50a4c7ae377ac9aa7e2944c5ce1242c90cc6f93505c07dfae3b66cc2b8",
+            "ag": "b22bc8a868824d53e4667b83f803182e7828351c786f26e2ff3f0c1305de7591"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "7566f3daea7f1a7c2a814bae5990dba772761e43a6fa42365fa838bc4cdaead8"
+          },
+          "seconds": 0.10699369999929331
+        },
+        {
+          "id": "pdb_00009npg-A-B",
+          "full_lengths": {
+            "H": 122,
+            "L": 108,
+            "ag": 148
+          },
+          "node_counts": {
+            "x_b_full": 230,
+            "x_g_full": 148
+          },
+          "sequence_sha256": {
+            "H": "b2fce0fa630ce5abc93439419001e2a50a76a4a2b59b888736bf94ca252f746b",
+            "L": "b23bd55f704fbfc8c17bad64636b25133a56f201f16b7ce39c1d244bee10b6cf",
+            "ag": "643749fc42eeea0807771b72f274e5c0bbea7e2954fdf096173f8ab2d45cb802"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "a327ba52e87cac469dc9ee8bb4d17e81618cda11e6220b16c3593e0653182e05"
+          },
+          "seconds": 0.20494909999979427
+        },
+        {
+          "id": "pdb_00009o18-A-B",
+          "full_lengths": {
+            "H": 127,
+            "L": 107,
+            "ag": 73
+          },
+          "node_counts": {
+            "x_b_full": 234,
+            "x_g_full": 73
+          },
+          "sequence_sha256": {
+            "H": "59edef113e8f8666ba5a2dba24e6ea962bf11a46f32cba6e28abcfb8a2923c0c",
+            "L": "1c8ee69bb81bdce98a4e8ec33e005bd18ba94d59082ab8ce0a660424ad2f9b82",
+            "ag": "b22bc8a868824d53e4667b83f803182e7828351c786f26e2ff3f0c1305de7591"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "9c311d4f0a192390dc906e15cc6125cd204f3980800a79cc098b8dfc99e5be06"
+          },
+          "seconds": 0.10584130000097502
+        },
+        {
+          "id": "pdb_00009o8o-H-L",
+          "full_lengths": {
+            "H": 124,
+            "L": 105,
+            "ag": 73
+          },
+          "node_counts": {
+            "x_b_full": 229,
+            "x_g_full": 73
+          },
+          "sequence_sha256": {
+            "H": "8095fe893c75f8db51f90eddd91874914d05d9aeee0a39cbb1d7ea9cc14d132c",
+            "L": "53ba1e45065b12910f46c8f4ed25fb25684495f42f62588dcc46d1cbaa267b03",
+            "ag": "b22bc8a868824d53e4667b83f803182e7828351c786f26e2ff3f0c1305de7591"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "eb172974dcc644af42dccb38c2acfe2f310edf8d174b4fbe52de7302d1c2b585"
+          },
+          "seconds": 0.10245039999972505
+        },
+        {
+          "id": "pdb_00009oao-H-L",
+          "full_lengths": {
+            "H": 118,
+            "L": 104,
+            "ag": 183
+          },
+          "node_counts": {
+            "x_b_full": 222,
+            "x_g_full": 183
+          },
+          "sequence_sha256": {
+            "H": "749de9ae4a603ca8d2148744fcfe43a26f08dba0482d66770edb9e7bd14a42d5",
+            "L": "99493dea9ba28bff3acaf9ad2d7a3cc07f54ba3f73f902f4179b13d7085d8375",
+            "ag": "8636196c606819adabdbf023fb578d3974c49539860bac163f448744be409d4a"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "9689d41f0ccab3a0603b4a71a73534b89f8466a97503c398657e1f875dd56778"
+          },
+          "seconds": 0.10427510000045004
+        },
+        {
+          "id": "pdb_00009oap-H-L",
+          "full_lengths": {
+            "H": 120,
+            "L": 103,
+            "ag": 183
+          },
+          "node_counts": {
+            "x_b_full": 223,
+            "x_g_full": 183
+          },
+          "sequence_sha256": {
+            "H": "402c82056f95f3e06005e7df67f11f5994badd866996e83cbb5cecb63bf8bad1",
+            "L": "7e400675126244c27c9f252a3867e13cd5a4fc5e1993a562060e0e6f6a731055",
+            "ag": "8636196c606819adabdbf023fb578d3974c49539860bac163f448744be409d4a"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "62dc62c4ebda0b6efa00e38d9321b931b41634658f4ad00368ecd6b05e8e7ee5"
+          },
+          "seconds": 0.10718180000003485
+        },
+        {
+          "id": "pdb_00009oar-B-D",
+          "full_lengths": {
+            "H": 124,
+            "L": 103,
+            "ag": 183
+          },
+          "node_counts": {
+            "x_b_full": 227,
+            "x_g_full": 183
+          },
+          "sequence_sha256": {
+            "H": "399735aa8041b3c53302cef0e1ca0bc3841d506d0b5a74f0746935323c6c33be",
+            "L": "c06cdd9934461c745b31b8c12e8593471ad802be2dec176776ef955b66b60efd",
+            "ag": "8636196c606819adabdbf023fb578d3974c49539860bac163f448744be409d4a"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "8c3191bb6935df68f052e8b537af05c30b7cab8cae71971aacd0599164df86d7"
+          },
+          "seconds": 0.10660540000026231
+        },
+        {
+          "id": "pdb_00009oj4-B-A",
+          "full_lengths": {
+            "H": 123,
+            "L": 107,
+            "ag": 458
+          },
+          "node_counts": {
+            "x_b_full": 230,
+            "x_g_full": 458
+          },
+          "sequence_sha256": {
+            "H": "e04d666e749f9630e9e393efea5fd8fef4f8ead0604ddc2f97526de8bf4246c8",
+            "L": "ce0e9e70b919bf3d675d1a7c37ce4a5f18071cdaeb627679edeec70313f917f8",
+            "ag": "20b2f189be53dfc579f242aa546fe0d41b5f312dd86fc78a98a91f2545b4fe3e"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "7566f3daea7f1a7c2a814bae5990dba772761e43a6fa42365fa838bc4cdaead8"
+          },
+          "seconds": 0.4989347999999154
+        },
+        {
+          "id": "pdb_00009osx-B-C",
+          "full_lengths": {
+            "H": 126,
+            "L": 102,
+            "ag": 131
+          },
+          "node_counts": {
+            "x_b_full": 228,
+            "x_g_full": 131
+          },
+          "sequence_sha256": {
+            "H": "45fa73d715aa9cbfa82cafcdec53dc5b2d03b7132c260195e80be06eaa31cbf5",
+            "L": "72e17a95625a6c8edc1bebf2d33a161501bfc3eb9c2b27c7069a8b264652549f",
+            "ag": "d22883f4407ee0ac69476c78a81451ad4c527e5ad3f584970ac8962ad883f6a7"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "f42415b8741a183de6a781a7d390d2a9cb1fb82f34ea05dc4c3fa82b176a7807"
+          },
+          "seconds": 0.20222439999997732
+        },
+        {
+          "id": "pdb_00009piu-H-L",
+          "full_lengths": {
+            "H": 127,
+            "L": 104,
+            "ag": 92
+          },
+          "node_counts": {
+            "x_b_full": 231,
+            "x_g_full": 92
+          },
+          "sequence_sha256": {
+            "H": "fe61498ae6d619c693a5c60cdcf778a4bcd9827c1061792aead04a193728a4a8",
+            "L": "575e995afc456712823d67d56c8ab0438e03d958f27cc256a11b86d496863380",
+            "ag": "134db669190ff2fc814d0ed74f2f2cf28f09513d057ac3c62b4b6320e1b45aa7"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "c8b8b9ba98eb5cf05f48ce2b9eb8c1f1368418555c70ffd75f47ecc922463bfa"
+          },
+          "seconds": 0.1648948999991262
+        },
+        {
+          "id": "pdb_00009piw-A-B",
+          "full_lengths": {
+            "H": 125,
+            "L": 106,
+            "ag": 92
+          },
+          "node_counts": {
+            "x_b_full": 231,
+            "x_g_full": 92
+          },
+          "sequence_sha256": {
+            "H": "74f98445b8df86e0dfb544696e03678bc505738c13046c5f5fe2f534d250931d",
+            "L": "d82a3c0322c1a6b775440d17476a616f41d263dba2fabc134bcad375b9c67e1e",
+            "ag": "134db669190ff2fc814d0ed74f2f2cf28f09513d057ac3c62b4b6320e1b45aa7"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "07f466ad0fb5a221b3462065056c07deaba1bdfeb543863f0a939aaa20e9f31c"
+          },
+          "seconds": 0.1010151999998925
+        },
+        {
+          "id": "pdb_00009pmt-H-L",
+          "full_lengths": {
+            "H": 118,
+            "L": 110,
+            "ag": 136
+          },
+          "node_counts": {
+            "x_b_full": 228,
+            "x_g_full": 136
+          },
+          "sequence_sha256": {
+            "H": "4510b7c43319842adc7b605acc997693cefe6cd72de6945fad8836e822afd310",
+            "L": "925547644099ea89ad2d299a50af8428df1917ac1483bcd24dafbc7cb94390ac",
+            "ag": "00062831384459509aaff52cbc6ca17a36bfed7525bfa5ec49a40b273f432558"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "6ce9bced27fe636c23d6cc1b26e56ec674e0f4b7bc3fb66e5c929e01777dae03"
+          },
+          "seconds": 0.2066060999986803
+        },
+        {
+          "id": "pdb_00009pru-F-E",
+          "full_lengths": {
+            "H": 118,
+            "L": 111,
+            "ag": 175
+          },
+          "node_counts": {
+            "x_b_full": 229,
+            "x_g_full": 175
+          },
+          "sequence_sha256": {
+            "H": "db4f107ef0ee5d5741ae0c385764e947a0fba20c56bc37f38f43e08b01646fa4",
+            "L": "6c842074eaeb58cce4eef222d50f3d8bdc4ad523d88744f93e5a40a32ed683bc",
+            "ag": "4bb9eca85ff31b58d6a5ec480dd9d0e7c3452397cbb82fbe5637253c9d29abfb"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "3da3cc8896c25029013fb0363fcbcfb9db3dc07ff54ece31489240ed0f91616e"
+          },
+          "seconds": 0.2434663999993063
+        },
+        {
+          "id": "pdb_00009pso-H-L",
+          "full_lengths": {
+            "H": 119,
+            "L": 113,
+            "ag": 209
+          },
+          "node_counts": {
+            "x_b_full": 232,
+            "x_g_full": 209
+          },
+          "sequence_sha256": {
+            "H": "3c1df4f325303c7b11b0fde696934e12934493e37f9fd6e5be6fb7d7bfa4ba9b",
+            "L": "461a4c27b856edea34d2afaea5053c019cf702e4db4c545ee834551f18f27ebe",
+            "ag": "98b305c5501bd1098d3998bb320f17dbd10f8ef82ec1e4c1bb4a291fc2319fac"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "7328e7466912e0af805a4ac1216c6490ad09ff7cbc0bd0219effb9f0a99fea25"
+          },
+          "seconds": 0.24436559999958263
+        },
+        {
+          "id": "pdb_00009pzi-F-E",
+          "full_lengths": {
+            "H": 126,
+            "L": 108,
+            "ag": 134
+          },
+          "node_counts": {
+            "x_b_full": 234,
+            "x_g_full": 134
+          },
+          "sequence_sha256": {
+            "H": "ac7e321b0637c180d26602c7e8234978792521b657d897c843b64236b985944c",
+            "L": "f172748123bc68230cfdf2b568312ec6ffec171c9513d9c188c0b6ba8b748ba7",
+            "ag": "5f7e76c4f1fe609999c2ce8083265f14cff246894081513afbc4620de984c509"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "99fb2307c5b2df9bff0a82b96eea562cba542861e75f960a522f860bf869acfd"
+          },
+          "seconds": 0.19340419999934966
+        },
+        {
+          "id": "pdb_00009q5t-H-L",
+          "full_lengths": {
+            "H": 120,
+            "L": 106,
+            "ag": 115
+          },
+          "node_counts": {
+            "x_b_full": 226,
+            "x_g_full": 115
+          },
+          "sequence_sha256": {
+            "H": "ebdce6fde0cc1b66274a52528f40071c15f6e8de863c327d448ec04ba4555209",
+            "L": "6c173893fefd8ce83f03276ac225dfe1a9242f141a6ffd21d6593bf5410fafd0",
+            "ag": "34097cde3bdfd954b17073cabde5039ce046738d813d1426b05993af19e79c7f"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "342619197a396db7793c17adc0b2a2e1884ed1f97b26aa33ccdf37e9b348628a"
+          },
+          "seconds": 0.18504360000042652
+        },
+        {
+          "id": "pdb_00009q68-E-F",
+          "full_lengths": {
+            "H": 120,
+            "L": 108,
+            "ag": 115
+          },
+          "node_counts": {
+            "x_b_full": 228,
+            "x_g_full": 115
+          },
+          "sequence_sha256": {
+            "H": "6207baf1eaf990475d77f2ac4077f5ce66eb1175137e535f0d68135dcc4db772",
+            "L": "cbfd63edb151b3b1eeda263058e52cc59a548f34cdab827fab5523e2f46f5d02",
+            "ag": "34097cde3bdfd954b17073cabde5039ce046738d813d1426b05993af19e79c7f"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "8947fb241956df67d03640e0a4124be773492d9d3c13dbf15a6dacca1b8a6912"
+          },
+          "seconds": 0.09932429999935266
+        },
+        {
+          "id": "pdb_00009qt3-B-C",
+          "full_lengths": {
+            "H": 125,
+            "L": 107,
+            "ag": 457
+          },
+          "node_counts": {
+            "x_b_full": 232,
+            "x_g_full": 457
+          },
+          "sequence_sha256": {
+            "H": "67c56a499ca6cc582fb99df6555e670cbc91abd9e1cc543f7371a1028c204ecd",
+            "L": "7cd6e17543b67c343fb93f7d7063d69f2eef93f410298672bc737f967f08c9b3",
+            "ag": "f83db6a15e338a4dadc854a9be3e9b057c2d89ccf6dec516eb8f1c327ab787fe"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "8f4745cfc46be881bd76f33c2392dd0f8149b532c53585354c2cadb878f9df7a"
+          },
+          "seconds": 0.49763419999908365
+        },
+        {
+          "id": "pdb_00009rwi-H-L",
+          "full_lengths": {
+            "H": 114,
+            "L": 110,
+            "ag": 275
+          },
+          "node_counts": {
+            "x_b_full": 224,
+            "x_g_full": 275
+          },
+          "sequence_sha256": {
+            "H": "9897c1f64b1244f0ce94862a1738a1dab28b3828c26ece8b56a25e6202a08c88",
+            "L": "36aef532acf7198d774815414c5520131408e5743a505fc7c798ca516c7f4068",
+            "ag": "8398c90dd48eae0a2fdf92428435b05722ae2fbd80372a3f97eb79a82916abd6"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "7a4bad1e8bd9df54fcf54ad5d9376b8566f3c8c9dcb05def790de49e7762d08f"
+          },
+          "seconds": 0.3257231999996293
+        },
+        {
+          "id": "pdb_00009s8w-H-L",
+          "full_lengths": {
+            "H": 124,
+            "L": 111,
+            "ag": 386
+          },
+          "node_counts": {
+            "x_b_full": 235,
+            "x_g_full": 386
+          },
+          "sequence_sha256": {
+            "H": "8d17635bb8c86b3dfcf7e93e9fd4d36868cb3558215b81734c0a1014da73eb6d",
+            "L": "285f9ced928c5e4d0d4a664ba9f8f300a25d938475b638692be9e24eba8b91ad",
+            "ag": "a2fd60ba028ce7f5f75c619b90749544c904b8841f35a4925735b6ed076ac019"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "8ef83e9767471280081f672941589161c966d9e2e92cdf7087597662b5782981"
+          },
+          "seconds": 0.41306059999988065
+        },
+        {
+          "id": "pdb_00009sat-H-L",
+          "full_lengths": {
+            "H": 125,
+            "L": 109,
+            "ag": 266
+          },
+          "node_counts": {
+            "x_b_full": 234,
+            "x_g_full": 266
+          },
+          "sequence_sha256": {
+            "H": "7dea56fa28c8308102e62d760cd0f9dcc99b6d676f61b81c4fd32355da4d77a1",
+            "L": "547f9e3b764c1c5a9fa9ee8b6af8304250a44cf39eb5c24d56f0a876f8cb7d3a",
+            "ag": "ebe3a56e812b11a0fffb625d8f72e8ce44e31e3718e30d72c9a97eb9158b231f"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "2b0c80d5e058c6a0b2b51fc46a7c26f60e15f3824f86b64aa3cfc674d20645b7"
+          },
+          "seconds": 0.3083940000014991
+        },
+        {
+          "id": "pdb_00009sg2-H-L",
+          "full_lengths": {
+            "H": 119,
+            "L": 112,
+            "ag": 138
+          },
+          "node_counts": {
+            "x_b_full": 231,
+            "x_g_full": 138
+          },
+          "sequence_sha256": {
+            "H": "21158e9a1551a42c482ac4acb767ade866be09e1eccb7f6c4482b86b243ce800",
+            "L": "9efceb27c9f0115306d037c422f76e328d9e7b97da2ce11af11833c0f4829921",
+            "ag": "e6bd42713e11e6e33b2c163f6316fb939210e118362cdfd2d1e60ca698ad62a5"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "d2e245e38ce011f9aba8fedca2d9c541ba51c316a0594c28f0079b7734e9a309"
+          },
+          "seconds": 0.19996330000140006
+        },
+        {
+          "id": "pdb_00009shd-H-L",
+          "full_lengths": {
+            "H": 126,
+            "L": 107,
+            "ag": 457
+          },
+          "node_counts": {
+            "x_b_full": 233,
+            "x_g_full": 457
+          },
+          "sequence_sha256": {
+            "H": "62ddf7db80a0966afce775d226798502851e71858f06ec5a8c6f972b068ff3f9",
+            "L": "a81aa3bcf765f290384f38fa61282af9b88ed5e20a30c95f630188db9ae5fe75",
+            "ag": "f83db6a15e338a4dadc854a9be3e9b057c2d89ccf6dec516eb8f1c327ab787fe"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "ceed08208ff63133f47cae8136b7354e0b8d94bbc64641f9b8f3e1ee96c7ae70"
+          },
+          "seconds": 0.10371950000080687
+        },
+        {
+          "id": "pdb_00009ssm-H-K",
+          "full_lengths": {
+            "H": 120,
+            "L": 107,
+            "ag": 249
+          },
+          "node_counts": {
+            "x_b_full": 227,
+            "x_g_full": 249
+          },
+          "sequence_sha256": {
+            "H": "727331d5570306ddb248f3b5942c2d850135d125459cf642af18815d6f195f99",
+            "L": "32a01fe1d2091f3d0b95b08ebdffcd7ddd35e048f998348827dc8585dfd2154a",
+            "ag": "4637bda588d0e42ebf1f13241a1ae00fab6e9800fbc6b523192568d6cde509c0"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "07664b5f389f567821417661d936f66706f0c342924fd7d99c0955d672ede2a1"
+          },
+          "seconds": 0.2769077999982983
+        },
+        {
+          "id": "pdb_00009tuw-B-C",
+          "full_lengths": {
+            "H": 115,
+            "L": 107,
+            "ag": 343
+          },
+          "node_counts": {
+            "x_b_full": 222,
+            "x_g_full": 343
+          },
+          "sequence_sha256": {
+            "H": "cd9c5f111d2318c5c988ed4aa38b4ee7c3812b8e2d9cec492eec7b52a2c2853a",
+            "L": "38685710e93ae40e86d6b6b5550e6bac94ea52bf621c3014e14fee5aca03a6c0",
+            "ag": "6dc0554dc22e6577243b3ec9cb39b800c89757e93164dbd1aea87f9897d95fff"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "a2ef9f54a8639acb2e2e3b8ffa959f7ade9da90b35e3e662231afdf4db8b0509"
+          },
+          "seconds": 0.35258260000045993
+        },
+        {
+          "id": "pdb_00009tux-B-A",
+          "full_lengths": {
+            "H": 119,
+            "L": 113,
+            "ag": 231
+          },
+          "node_counts": {
+            "x_b_full": 232,
+            "x_g_full": 231
+          },
+          "sequence_sha256": {
+            "H": "928eed4772a5de3359a8de350519aa63fb47bcf88b649a909b4561c4caf350fc",
+            "L": "048e6826cac47ad9231e869c5b407bdf4915a965140ae575b565e46484c587a7",
+            "ag": "e65683e17c1c8c1d5c4895e38bf76bf8e7cbcf645968411eaa48dde3958650d5"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "7328e7466912e0af805a4ac1216c6490ad09ff7cbc0bd0219effb9f0a99fea25"
+          },
+          "seconds": 0.2487330000003567
+        },
+        {
+          "id": "pdb_00009tvr-B-A",
+          "full_lengths": {
+            "H": 119,
+            "L": 107,
+            "ag": 114
+          },
+          "node_counts": {
+            "x_b_full": 226,
+            "x_g_full": 114
+          },
+          "sequence_sha256": {
+            "H": "94379174cdc8b279dd19e26038a0273bfebc7d2757faeacfef4ca00ae089576c",
+            "L": "890aadfb6409929baea4dec2744ae9a1348b4a6b3e0e41632924bf6ccc2f12b1",
+            "ag": "c21b15caa7958c29ba079cc0be45c06dc934b307bad533f60f4d607daff07f5f"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "2b4d407b4daa726f8396c98fb318a602487f26d932cbc80c225f22ccf05a081f"
+          },
+          "seconds": 0.1599581999998918
+        },
+        {
+          "id": "pdb_00009tvt-C-D",
+          "full_lengths": {
+            "H": 115,
+            "L": 107,
+            "ag": 231
+          },
+          "node_counts": {
+            "x_b_full": 222,
+            "x_g_full": 231
+          },
+          "sequence_sha256": {
+            "H": "b7ed4cb6e4f75fe133ea132ac01c103bb65edb12575e2d979f9069c56b09f6bc",
+            "L": "c7cba1d55251609d98097f129a9aefb7aded8fc9ec3a48920ed6f54976f5e31a",
+            "ag": "5e90e1fb5a901ee9e19e39f57da3ac9853c2f4b58274274ceb98007434455de8"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "4598a1e17bcd20e29b126231a38e256c7881593bffd00ac97670be0bc30a44e3"
+          },
+          "seconds": 0.2529088999999658
+        },
+        {
+          "id": "pdb_00009tvz-H-L",
+          "full_lengths": {
+            "H": 119,
+            "L": 107,
+            "ag": 107
+          },
+          "node_counts": {
+            "x_b_full": 226,
+            "x_g_full": 107
+          },
+          "sequence_sha256": {
+            "H": "ab3ded4aa5f411fdf0fff6e496c99dfb1305a7d7cfafa47d084bac1097d24a13",
+            "L": "0e2defbbaaa52391795e3c5602e266f3dc4375409548204d89252614d9bb6bbd",
+            "ag": "181ce7d5a8969bbf1ed53d9786c13f7013888a7cc14389619cb808a6f9bed306"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "2b4d407b4daa726f8396c98fb318a602487f26d932cbc80c225f22ccf05a081f"
+          },
+          "seconds": 0.17070919999969192
+        },
+        {
+          "id": "pdb_00009tw7-I-M",
+          "full_lengths": {
+            "H": 119,
+            "L": 107,
+            "ag": 114
+          },
+          "node_counts": {
+            "x_b_full": 226,
+            "x_g_full": 114
+          },
+          "sequence_sha256": {
+            "H": "ab3ded4aa5f411fdf0fff6e496c99dfb1305a7d7cfafa47d084bac1097d24a13",
+            "L": "fee82a1aace8a36cdf6662871b339dc90fbd61fa6681c49eaa39c0ccc947a15f",
+            "ag": "c21b15caa7958c29ba079cc0be45c06dc934b307bad533f60f4d607daff07f5f"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "2b4d407b4daa726f8396c98fb318a602487f26d932cbc80c225f22ccf05a081f"
+          },
+          "seconds": 0.053179000000454835
+        },
+        {
+          "id": "pdb_00009udq-F-A",
+          "full_lengths": {
+            "H": 123,
+            "L": 108,
+            "ag": 124
+          },
+          "node_counts": {
+            "x_b_full": 231,
+            "x_g_full": 124
+          },
+          "sequence_sha256": {
+            "H": "a93cff0e7f88d4d096d831a1d7aca52a8fc716b870771ec31786b289d05b60b4",
+            "L": "649815a97218a55a360485449cb2b2a5773600e6a5ce8e89c7301a778fe3489c",
+            "ag": "c10412fde17c6381142aa00fa620cbd626ba384cefabde71fe8218fcb5148a73"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "c6b230a39f6e790587f83cbb5daba51fe71a8fe2cd0430ff9f7e7f6c184364b0"
+          },
+          "seconds": 0.19060910000007425
+        },
+        {
+          "id": "pdb_00009uk5-H-L",
+          "full_lengths": {
+            "H": 119,
+            "L": 106,
+            "ag": 144
+          },
+          "node_counts": {
+            "x_b_full": 225,
+            "x_g_full": 144
+          },
+          "sequence_sha256": {
+            "H": "7d68c463eb71b13535c72b4e701e3bc70203ba71769f781329443fe75e839b59",
+            "L": "ba802d6c64a5b67cdd11ce59df62ff0fce2a85314535fe06e0f1ee4c84d5c505",
+            "ag": "7fbd884124845130353125b61e27f318e3ad29d511bc2029cf6009c4986d6ae7"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "32c61f4bf55d02f6ac1795e725bea8d6609fe5ea055dce904cb4bb1c4c8e43b7"
+          },
+          "seconds": 0.18544740000106685
+        },
+        {
+          "id": "pdb_00009utf-H-L",
+          "full_lengths": {
+            "H": 124,
+            "L": 111,
+            "ag": 271
+          },
+          "node_counts": {
+            "x_b_full": 235,
+            "x_g_full": 271
+          },
+          "sequence_sha256": {
+            "H": "052d3b462a93cf56bcc3a269fd28aa32aa91ea505c721a94a701a85108565d55",
+            "L": "fdd5be1e9a6d2aecdc72f3ff0da605c8de99e7efea061887ab07b40f86ba6625",
+            "ag": "c667d4d12637abc502e7f008cc462d6e5e6ca8a835e66bfc830d2ada85c9f8cb"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "d03a0ac232581164180f0cc03f4ef47df4e3ea62133fe082c25427fa963ea760"
+          },
+          "seconds": 0.291910399999324
+        },
+        {
+          "id": "pdb_00009uza-C-D",
+          "full_lengths": {
+            "H": 116,
+            "L": 112,
+            "ag": 319
+          },
+          "node_counts": {
+            "x_b_full": 228,
+            "x_g_full": 319
+          },
+          "sequence_sha256": {
+            "H": "ab68720611f453a22b4c4d4844d11f7c9a53a0d2b3bc0e6b443a2fe45bd75508",
+            "L": "c0cc09da07eca359565ee5701e149982d521ffd62866aaf401904220688421f3",
+            "ag": "3fbea5d4e638a94a58a8816396f14eafddd6697829f9195b4426b861e3834b7e"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "cae714ed808661755ce1f9a301717596b16e36687574f57dea01b8d13af1b065"
+          },
+          "seconds": 0.3071952999998757
+        },
+        {
+          "id": "pdb_00009uzb-H-L",
+          "full_lengths": {
+            "H": 118,
+            "L": 112,
+            "ag": 295
+          },
+          "node_counts": {
+            "x_b_full": 230,
+            "x_g_full": 295
+          },
+          "sequence_sha256": {
+            "H": "72c92d93c5f41fee247d2453014f3c08d8c1b25c0ca82ea0bae620f9175c45c9",
+            "L": "da2b15f60e805395a9666c73ed72ceea83abac081b1de1e33df8b3fa17405f64",
+            "ag": "928b60d1a39e3b87bc7ff5c75feacd4b81876f72e5d1970516b8358721652ab6"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "de6a2e7960c8d01f9dbcf6703c0e0e81b973843d7323afe589f645e4b30f7044"
+          },
+          "seconds": 0.2828145000003133
+        },
+        {
+          "id": "pdb_00009uzc-H-L",
+          "full_lengths": {
+            "H": 118,
+            "L": 112,
+            "ag": 300
+          },
+          "node_counts": {
+            "x_b_full": 230,
+            "x_g_full": 300
+          },
+          "sequence_sha256": {
+            "H": "72c92d93c5f41fee247d2453014f3c08d8c1b25c0ca82ea0bae620f9175c45c9",
+            "L": "da2b15f60e805395a9666c73ed72ceea83abac081b1de1e33df8b3fa17405f64",
+            "ag": "5554548bf4ae8446c396ed786dc5a3e6a8c2aba692eabaf737d3273c74570e54"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "de6a2e7960c8d01f9dbcf6703c0e0e81b973843d7323afe589f645e4b30f7044"
+          },
+          "seconds": 0.20129430000088178
+        },
+        {
+          "id": "pdb_00009uzd-H-L",
+          "full_lengths": {
+            "H": 118,
+            "L": 112,
+            "ag": 300
+          },
+          "node_counts": {
+            "x_b_full": 230,
+            "x_g_full": 300
+          },
+          "sequence_sha256": {
+            "H": "72c92d93c5f41fee247d2453014f3c08d8c1b25c0ca82ea0bae620f9175c45c9",
+            "L": "da2b15f60e805395a9666c73ed72ceea83abac081b1de1e33df8b3fa17405f64",
+            "ag": "2f2cc5f733235dcda668ff6fc140689ffb451dfdbcb590f8ae4aefd4fcb18af1"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "de6a2e7960c8d01f9dbcf6703c0e0e81b973843d7323afe589f645e4b30f7044"
+          },
+          "seconds": 0.1850155000011
+        },
+        {
+          "id": "pdb_00009uze-H-L",
+          "full_lengths": {
+            "H": 118,
+            "L": 112,
+            "ag": 300
+          },
+          "node_counts": {
+            "x_b_full": 230,
+            "x_g_full": 300
+          },
+          "sequence_sha256": {
+            "H": "72c92d93c5f41fee247d2453014f3c08d8c1b25c0ca82ea0bae620f9175c45c9",
+            "L": "da2b15f60e805395a9666c73ed72ceea83abac081b1de1e33df8b3fa17405f64",
+            "ag": "5375bc66ce3f05f31a344c7f8dab8dc6e2ce278c6a80464eb2554a75786818f7"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "de6a2e7960c8d01f9dbcf6703c0e0e81b973843d7323afe589f645e4b30f7044"
+          },
+          "seconds": 0.17772929999955522
+        },
+        {
+          "id": "pdb_00009uzf-H-L",
+          "full_lengths": {
+            "H": 118,
+            "L": 112,
+            "ag": 300
+          },
+          "node_counts": {
+            "x_b_full": 230,
+            "x_g_full": 300
+          },
+          "sequence_sha256": {
+            "H": "72c92d93c5f41fee247d2453014f3c08d8c1b25c0ca82ea0bae620f9175c45c9",
+            "L": "da2b15f60e805395a9666c73ed72ceea83abac081b1de1e33df8b3fa17405f64",
+            "ag": "0d7d8d09778ff998f6a73cceff3ca960b00e27a7afa38d1e8bc31900fc38f495"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "de6a2e7960c8d01f9dbcf6703c0e0e81b973843d7323afe589f645e4b30f7044"
+          },
+          "seconds": 0.18568090000007942
+        },
+        {
+          "id": "pdb_00009uzg-H-L",
+          "full_lengths": {
+            "H": 118,
+            "L": 112,
+            "ag": 300
+          },
+          "node_counts": {
+            "x_b_full": 230,
+            "x_g_full": 300
+          },
+          "sequence_sha256": {
+            "H": "72c92d93c5f41fee247d2453014f3c08d8c1b25c0ca82ea0bae620f9175c45c9",
+            "L": "da2b15f60e805395a9666c73ed72ceea83abac081b1de1e33df8b3fa17405f64",
+            "ag": "5554548bf4ae8446c396ed786dc5a3e6a8c2aba692eabaf737d3273c74570e54"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "de6a2e7960c8d01f9dbcf6703c0e0e81b973843d7323afe589f645e4b30f7044"
+          },
+          "seconds": 0.0002901999996538507
+        },
+        {
+          "id": "pdb_00009uzh-H-L",
+          "full_lengths": {
+            "H": 118,
+            "L": 112,
+            "ag": 300
+          },
+          "node_counts": {
+            "x_b_full": 230,
+            "x_g_full": 300
+          },
+          "sequence_sha256": {
+            "H": "72c92d93c5f41fee247d2453014f3c08d8c1b25c0ca82ea0bae620f9175c45c9",
+            "L": "da2b15f60e805395a9666c73ed72ceea83abac081b1de1e33df8b3fa17405f64",
+            "ag": "5554548bf4ae8446c396ed786dc5a3e6a8c2aba692eabaf737d3273c74570e54"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "de6a2e7960c8d01f9dbcf6703c0e0e81b973843d7323afe589f645e4b30f7044"
+          },
+          "seconds": 0.000216500000533415
+        },
+        {
+          "id": "pdb_00009uzi-H-L",
+          "full_lengths": {
+            "H": 118,
+            "L": 112,
+            "ag": 300
+          },
+          "node_counts": {
+            "x_b_full": 230,
+            "x_g_full": 300
+          },
+          "sequence_sha256": {
+            "H": "72c92d93c5f41fee247d2453014f3c08d8c1b25c0ca82ea0bae620f9175c45c9",
+            "L": "da2b15f60e805395a9666c73ed72ceea83abac081b1de1e33df8b3fa17405f64",
+            "ag": "5554548bf4ae8446c396ed786dc5a3e6a8c2aba692eabaf737d3273c74570e54"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "de6a2e7960c8d01f9dbcf6703c0e0e81b973843d7323afe589f645e4b30f7044"
+          },
+          "seconds": 0.00016419999883510172
+        },
+        {
+          "id": "pdb_00009vdy-C-D",
+          "full_lengths": {
+            "H": 120,
+            "L": 111,
+            "ag": 338
+          },
+          "node_counts": {
+            "x_b_full": 231,
+            "x_g_full": 338
+          },
+          "sequence_sha256": {
+            "H": "623bfbf4e9dddd904ae00c106b47e1f927e9a6fa25cef668716c5089cbcf543e",
+            "L": "71dec63522b7d12bc673a7730be1cdf6a800211098d4e56be994797d9829e692",
+            "ag": "2631b6b562c2789468f3957f9ba65f8ca1695ab30ea916cb21c276f50d023fb0"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "c6b04257a52c2dd94a1af3668a7bc5bcce7cb926f73f2e8c7388a6d40b310bce"
+          },
+          "seconds": 0.279273900001499
+        },
+        {
+          "id": "pdb_00009vdz-A-B",
+          "full_lengths": {
+            "H": 120,
+            "L": 111,
+            "ag": 338
+          },
+          "node_counts": {
+            "x_b_full": 231,
+            "x_g_full": 338
+          },
+          "sequence_sha256": {
+            "H": "623bfbf4e9dddd904ae00c106b47e1f927e9a6fa25cef668716c5089cbcf543e",
+            "L": "0d8ed4ccd508100a4be2e38e7d52dff2bf5569c4ff0e3ee086d5a2dd0a3ebe20",
+            "ag": "2631b6b562c2789468f3957f9ba65f8ca1695ab30ea916cb21c276f50d023fb0"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "c6b04257a52c2dd94a1af3668a7bc5bcce7cb926f73f2e8c7388a6d40b310bce"
+          },
+          "seconds": 0.04595329999938258
+        },
+        {
+          "id": "pdb_00009ve0-H-L",
+          "full_lengths": {
+            "H": 120,
+            "L": 111,
+            "ag": 338
+          },
+          "node_counts": {
+            "x_b_full": 231,
+            "x_g_full": 338
+          },
+          "sequence_sha256": {
+            "H": "623bfbf4e9dddd904ae00c106b47e1f927e9a6fa25cef668716c5089cbcf543e",
+            "L": "b18d46d0b77a5f538a267e7d225a2b4257701e2139208a38225d03d5280bc576",
+            "ag": "2631b6b562c2789468f3957f9ba65f8ca1695ab30ea916cb21c276f50d023fb0"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "c6b04257a52c2dd94a1af3668a7bc5bcce7cb926f73f2e8c7388a6d40b310bce"
+          },
+          "seconds": 0.04247089999989839
+        },
+        {
+          "id": "pdb_00009vhz-A-B",
+          "full_lengths": {
+            "H": 119,
+            "L": 112,
+            "ag": 181
+          },
+          "node_counts": {
+            "x_b_full": 231,
+            "x_g_full": 181
+          },
+          "sequence_sha256": {
+            "H": "ef192f880ef38e413867ad026dc519eb5e7dfed442a8e0808b1f26531a26ea1e",
+            "L": "f98da26d28700d1f9d14f3bf5b6c3383f5f9067e99ca8ce54ad5e22f44f52972",
+            "ag": "224ec42c2f5fac86a8135e0e20d7b07068184d0a717f07258074bac716437bbd"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "d2e245e38ce011f9aba8fedca2d9c541ba51c316a0594c28f0079b7734e9a309"
+          },
+          "seconds": 0.07718899999963469
+        },
+        {
+          "id": "pdb_00009vl2-C-B",
+          "full_lengths": {
+            "H": 119,
+            "L": 107,
+            "ag": 214
+          },
+          "node_counts": {
+            "x_b_full": 226,
+            "x_g_full": 214
+          },
+          "sequence_sha256": {
+            "H": "4e480407c73484da6f64112a4d6f36b491c06563f91e757e96253e5ccbfc0c6a",
+            "L": "8f7f80bde722424061f1a0919b09ff15fed307ffcf3cf376ba9d4ca8252162dd",
+            "ag": "868ac7aaa2c32141f6bc75146d0caca46954158739194107923f211a5446a784"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "941282975ec71574b2b31093392619bccdb080ebff8694a02bcf48c137afb586"
+          },
+          "seconds": 0.20174229999975068
+        },
+        {
+          "id": "pdb_00009vnp-C-A",
+          "full_lengths": {
+            "H": 120,
+            "L": 112,
+            "ag": 192
+          },
+          "node_counts": {
+            "x_b_full": 232,
+            "x_g_full": 192
+          },
+          "sequence_sha256": {
+            "H": "cf351d6d30b1db5b117060541a8a32497980880d8759ae329175a996229bc111",
+            "L": "cce50f758031813a8dad0c498ec86d02c7a45734563ea60e07a1d0a6283eafae",
+            "ag": "45b8dd4592d5c0dbd3c2d0b5d99bb0855e8e433b0143787e5ac87abab0e0d96d"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "fa2b13522c761c3e2a17ad457b0025169a813e3d52f39c3a40b9d2351645f861"
+          },
+          "seconds": 0.17926059999990684
+        },
+        {
+          "id": "pdb_00009vp0-H-L",
+          "full_lengths": {
+            "H": 119,
+            "L": 106,
+            "ag": 144
+          },
+          "node_counts": {
+            "x_b_full": 225,
+            "x_g_full": 144
+          },
+          "sequence_sha256": {
+            "H": "7d68c463eb71b13535c72b4e701e3bc70203ba71769f781329443fe75e839b59",
+            "L": "ba802d6c64a5b67cdd11ce59df62ff0fce2a85314535fe06e0f1ee4c84d5c505",
+            "ag": "7fbd884124845130353125b61e27f318e3ad29d511bc2029cf6009c4986d6ae7"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "32c61f4bf55d02f6ac1795e725bea8d6609fe5ea055dce904cb4bb1c4c8e43b7"
+          },
+          "seconds": 0.0002944999996543629
+        },
+        {
+          "id": "pdb_00009wfx-B-C",
+          "full_lengths": {
+            "H": 123,
+            "L": 107,
+            "ag": 124
+          },
+          "node_counts": {
+            "x_b_full": 230,
+            "x_g_full": 124
+          },
+          "sequence_sha256": {
+            "H": "d44aa1669275494c0066886d9047cf9b445d2858b8b1006800080c6695f241c5",
+            "L": "6043241188c7086dc970eff632cd281891d2439660b88d183c898f06d26348e4",
+            "ag": "c10412fde17c6381142aa00fa620cbd626ba384cefabde71fe8218fcb5148a73"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "7566f3daea7f1a7c2a814bae5990dba772761e43a6fa42365fa838bc4cdaead8"
+          },
+          "seconds": 0.08905369999956747
+        },
+        {
+          "id": "pdb_00009xar-B-C",
+          "full_lengths": {
+            "H": 123,
+            "L": 109,
+            "ag": 298
+          },
+          "node_counts": {
+            "x_b_full": 232,
+            "x_g_full": 298
+          },
+          "sequence_sha256": {
+            "H": "2bac4ff9192d9d09b2c641e74c8bea8cd640ebbbf06238955a93687afac223ef",
+            "L": "ae7c52f91718a0cf55d7c275d21f0a41fea898e64d5dec241526ebf71f40c4fe",
+            "ag": "b42311f3d1e82713cbd2b4cd18c83845ade768de99a16091012b7afccac8067d"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "e0206421386aec78e7f1fb765385c455afcdfd9ddee1effe3c8c52b24e6759be"
+          },
+          "seconds": 0.2772277000003669
+        },
+        {
+          "id": "pdb_00009xaw-E-F",
+          "full_lengths": {
+            "H": 117,
+            "L": 106,
+            "ag": 298
+          },
+          "node_counts": {
+            "x_b_full": 223,
+            "x_g_full": 298
+          },
+          "sequence_sha256": {
+            "H": "6106672c23081eae0600bcd9c168fbe7f2417d49fa21e72689ccd99495d3a8f1",
+            "L": "34cbeaa2c6da731a80b62c30c75e2b0ee65d12215a8ef4f40019068fb67397e1",
+            "ag": "b42311f3d1e82713cbd2b4cd18c83845ade768de99a16091012b7afccac8067d"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "c191fc99b633912990ee7a2839bec4b37ce1b3b52d8f286ebdc2b0b83e7b672d"
+          },
+          "seconds": 0.09085830000003625
+        },
+        {
+          "id": "pdb_00009xf9-H-L",
+          "full_lengths": {
+            "H": 118,
+            "L": 112,
+            "ag": 300
+          },
+          "node_counts": {
+            "x_b_full": 230,
+            "x_g_full": 300
+          },
+          "sequence_sha256": {
+            "H": "72c92d93c5f41fee247d2453014f3c08d8c1b25c0ca82ea0bae620f9175c45c9",
+            "L": "da2b15f60e805395a9666c73ed72ceea83abac081b1de1e33df8b3fa17405f64",
+            "ag": "5554548bf4ae8446c396ed786dc5a3e6a8c2aba692eabaf737d3273c74570e54"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "de6a2e7960c8d01f9dbcf6703c0e0e81b973843d7323afe589f645e4b30f7044"
+          },
+          "seconds": 0.0002204000011261087
+        },
+        {
+          "id": "pdb_00009xsx-B-C",
+          "full_lengths": {
+            "H": 125,
+            "L": 106,
+            "ag": 240
+          },
+          "node_counts": {
+            "x_b_full": 231,
+            "x_g_full": 240
+          },
+          "sequence_sha256": {
+            "H": "44335db00c2b4eed9d5424683f81564d923df90ade3d4a38287af4d33c179103",
+            "L": "f1987ad7b1864e1d8d7ee3242c265ecbdff1643b6dc1ce1ce8ad9125944d12d7",
+            "ag": "e059ae43da32cd69b5c59382e63a32a9599804e18abbf095526dcd0525d6405f"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "dd87ea8a7bf2baa28d809d0831687588d8c46effdbe32534307ec5a28d836323"
+          },
+          "seconds": 0.24714140000105544
+        },
+        {
+          "id": "pdb_00009xth-B-C",
+          "full_lengths": {
+            "H": 126,
+            "L": 107,
+            "ag": 240
+          },
+          "node_counts": {
+            "x_b_full": 233,
+            "x_g_full": 240
+          },
+          "sequence_sha256": {
+            "H": "54c8d085d4ee00f4e1d5eb6e0e517db358541511d37bd5b56b6d87493dfce3c1",
+            "L": "b491923c887ab24dbf174d354127512b9ca250c8c26e4d858fc9612219b4bca8",
+            "ag": "e059ae43da32cd69b5c59382e63a32a9599804e18abbf095526dcd0525d6405f"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "ceed08208ff63133f47cae8136b7354e0b8d94bbc64641f9b8f3e1ee96c7ae70"
+          },
+          "seconds": 0.00016420000065409113
+        },
+        {
+          "id": "pdb_00009xyb-H-L",
+          "full_lengths": {
+            "H": 120,
+            "L": 111,
+            "ag": 277
+          },
+          "node_counts": {
+            "x_b_full": 231,
+            "x_g_full": 277
+          },
+          "sequence_sha256": {
+            "H": "0555742bbee7985846682c9bf0368b20252881b8542661ceaef46f8e6298951d",
+            "L": "24b2aeba52f77d6a9dce6d4408969f00d31ba5c58007a2f8300970245857b7af",
+            "ag": "3f5d6b8de29c5fa1afd2ddaa5cebcb3133f968e4a9caccb78d070a2405bad4d9"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "b738f7eb9bd030decd5a9ac9d096f89e2a9e7166c578da5b833d1801c0503dda"
+          },
+          "seconds": 0.2231067000011535
+        },
+        {
+          "id": "pdb_00009y0e-A-B",
+          "full_lengths": {
+            "H": 124,
+            "L": 110,
+            "ag": 160
+          },
+          "node_counts": {
+            "x_b_full": 234,
+            "x_g_full": 160
+          },
+          "sequence_sha256": {
+            "H": "d2e8ece0eb17b14685aec4b88bb799e38667a211a6da3e03461438a45ff5576d",
+            "L": "29f9a873f5bbce8b0e183562394399af214bba8294f3dec65bed058fac85d60b",
+            "ag": "f00ff34a042f4f245901bdc48f70eb5c866ce36601daaa58f26d3346b27baab5"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "39300520e9424c9a374bce95b93edc252b30531c974b6ce7c5ce3964c9fdd342"
+          },
+          "seconds": 0.19478290000006382
+        },
+        {
+          "id": "pdb_00009y3x-H-L",
+          "full_lengths": {
+            "H": 122,
+            "L": 109,
+            "ag": 327
+          },
+          "node_counts": {
+            "x_b_full": 231,
+            "x_g_full": 327
+          },
+          "sequence_sha256": {
+            "H": "ebcf3c6fe6d495d732f26552af72f68ed64ad6059a07c05ab2315234524f9af4",
+            "L": "d6a5a643581d4effd365a5092ccebdc76c5b58b52c5e897d511954b16e61271d",
+            "ag": "08fe990f262b211943588eca947e038e3615a873415aa7bc2beb8c60bc2cd23f"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "29a61f06be408cc31315bea0737ea163670897f7756f99ebb114498db96a966b"
+          },
+          "seconds": 0.3044363999997586
+        },
+        {
+          "id": "pdb_00009y41-A-B",
+          "full_lengths": {
+            "H": 125,
+            "L": 108,
+            "ag": 223
+          },
+          "node_counts": {
+            "x_b_full": 233,
+            "x_g_full": 223
+          },
+          "sequence_sha256": {
+            "H": "f4741e6cb4dd299a81d96a5d43586948207308feac95718ebe6b08313a6746fb",
+            "L": "c5001a6838d862c4702d33aabb17b26c3a86b58fc81081a463d47cb72c451327",
+            "ag": "fdecd4e56262787a1cb20525b01fd255ccf28f6b62932786dc9483b8fb303e89"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "82f09303b9f65d1f522dc129398d484818e8bf4e14382877b89fc2e8627f85c1"
+          },
+          "seconds": 0.2242246999994677
+        },
+        {
+          "id": "pdb_00009ybg-E-F",
+          "full_lengths": {
+            "H": 135,
+            "L": 108,
+            "ag": 116
+          },
+          "node_counts": {
+            "x_b_full": 243,
+            "x_g_full": 116
+          },
+          "sequence_sha256": {
+            "H": "02fbae48460c19549ccaa7f2e5358505d86a463d9939f3155b35f21c18481b87",
+            "L": "eb1ca39cac005e5034f602fa40980d7abdfdb38dd1bf288dd0638a5df3ca4e13",
+            "ag": "b71a76ca7b8162285c2ec6627673012df53d669dea4fb0b94031be69885b621e"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "dc42637e7c12776028a151ec0d46a19b024191ecdc2941aaa96e9ad8d2041c3b"
+          },
+          "seconds": 0.17369109999890497
+        },
+        {
+          "id": "pdb_00009ybh-H-L",
+          "full_lengths": {
+            "H": 118,
+            "L": 113,
+            "ag": 115
+          },
+          "node_counts": {
+            "x_b_full": 231,
+            "x_g_full": 115
+          },
+          "sequence_sha256": {
+            "H": "ec586aed22f6e41bd7e5b3d693bbf8e856e5d81138db12e125067a148d7b6c6c",
+            "L": "2b26b32cd48ac2ef1535b8151fd6d733a39468a6a0077ea5b9aa81035f118aa9",
+            "ag": "34097cde3bdfd954b17073cabde5039ce046738d813d1426b05993af19e79c7f"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "5c63876d182812986c47d35bca3abfffc7c0c624bed7a2585e457a56c47bce15"
+          },
+          "seconds": 0.08923270000013872
+        },
+        {
+          "id": "pdb_00009yxw-H-L",
+          "full_lengths": {
+            "H": 131,
+            "L": 110,
+            "ag": 305
+          },
+          "node_counts": {
+            "x_b_full": 241,
+            "x_g_full": 305
+          },
+          "sequence_sha256": {
+            "H": "4e61d49abd4fcacfa8cc685ae0ea36270921d17db8735cd8c95ad388458a35f5",
+            "L": "f9ec9137bd2a5c93664ce3d601a2561bcb8c51753b24b310132bcc8fba6138ec",
+            "ag": "e9393e9bc6e5884d3a788e9a516fc53e7616123197b4ebdf80ea549eb5ffeb44"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "8329f8a2cda3cce1f9aa5993e7bc2df3d18ca394729ee35cca5fe27c7f7638bb"
+          },
+          "seconds": 0.3218120000001363
+        },
+        {
+          "id": "pdb_00009z9f-C-D",
+          "full_lengths": {
+            "H": 130,
+            "L": 107,
+            "ag": 625
+          },
+          "node_counts": {
+            "x_b_full": 237,
+            "x_g_full": 625
+          },
+          "sequence_sha256": {
+            "H": "77ae5a450a548f540f427d94372275e6ae9fdd183c50e598049527abcf8d076a",
+            "L": "d069e1395533bd06e95ebe6b6111098b48455fc706e1dab04a4575be8d35ebb5",
+            "ag": "67cc112e081f6f9b31a4e30a103130857942abd0ae47f48d5de1aa4cf4dbf932"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "d5ab69d26552c01e44b5fbacb2f1ab6fc2ccb396bcc6f3a85e78d02df233c96c"
+          },
+          "seconds": 0.7052530000000843
+        },
+        {
+          "id": "pdb_00009zbw-A-B",
+          "full_lengths": {
+            "H": 119,
+            "L": 109,
+            "ag": 205
+          },
+          "node_counts": {
+            "x_b_full": 228,
+            "x_g_full": 205
+          },
+          "sequence_sha256": {
+            "H": "01527a350d7dfd93d0d27f8cdd39ca303572f81a3f6adf3559712af95751c49c",
+            "L": "fb751e8dc04ec936b648658aef664126eb975d70968340ad28c3b25cc3550f30",
+            "ag": "f0b02c9c7479e7635b40aeae601c4cb7b0d9e7f158e020a81311a9f40fad03ee"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "2939495e64a22cc575fda9e801f49c2e3b526a110bc202ab6cdda13fac035f6d"
+          },
+          "seconds": 0.09526630000073055
+        },
+        {
+          "id": "pdb_00009zbx-A-B",
+          "full_lengths": {
+            "H": 119,
+            "L": 109,
+            "ag": 205
+          },
+          "node_counts": {
+            "x_b_full": 228,
+            "x_g_full": 205
+          },
+          "sequence_sha256": {
+            "H": "01527a350d7dfd93d0d27f8cdd39ca303572f81a3f6adf3559712af95751c49c",
+            "L": "fb751e8dc04ec936b648658aef664126eb975d70968340ad28c3b25cc3550f30",
+            "ag": "f0b02c9c7479e7635b40aeae601c4cb7b0d9e7f158e020a81311a9f40fad03ee"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "2939495e64a22cc575fda9e801f49c2e3b526a110bc202ab6cdda13fac035f6d"
+          },
+          "seconds": 0.00017530000150145497
+        },
+        {
+          "id": "pdb_00009zby-A-B",
+          "full_lengths": {
+            "H": 119,
+            "L": 109,
+            "ag": 205
+          },
+          "node_counts": {
+            "x_b_full": 228,
+            "x_g_full": 205
+          },
+          "sequence_sha256": {
+            "H": "01527a350d7dfd93d0d27f8cdd39ca303572f81a3f6adf3559712af95751c49c",
+            "L": "fb751e8dc04ec936b648658aef664126eb975d70968340ad28c3b25cc3550f30",
+            "ag": "6fdbdcd181bc19d70ff14904d013be4c0e1156b9194ec8e80b68f178bf23a31a"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "2939495e64a22cc575fda9e801f49c2e3b526a110bc202ab6cdda13fac035f6d"
+          },
+          "seconds": 0.15398169999934908
+        },
+        {
+          "id": "pdb_00009zdu-H-L",
+          "full_lengths": {
+            "H": 129,
+            "L": 108,
+            "ag": 212
+          },
+          "node_counts": {
+            "x_b_full": 237,
+            "x_g_full": 212
+          },
+          "sequence_sha256": {
+            "H": "c3bf64105afc55ccabcfb27715f6d80e753b5ae5755b92f7ecab804c20e1e365",
+            "L": "8ef36f937f64284270d47ca65d8cbc79e0eba9c7c43ebdcbc6fea9934bff1a36",
+            "ag": "0d0a7618e46356b597a479e5c97ef750550e723d2feea055cacfd6db19d7e2ff"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "7f8105c7986e8a13ae525ca5b50f07c94b38bf6665fbdc190265bfe92fcb60d7"
+          },
+          "seconds": 0.12999590000072203
+        },
+        {
+          "id": "pdb_00009zmq-H-L",
+          "full_lengths": {
+            "H": 120,
+            "L": 107,
+            "ag": 482
+          },
+          "node_counts": {
+            "x_b_full": 227,
+            "x_g_full": 482
+          },
+          "sequence_sha256": {
+            "H": "f42b9b0ff9d88ee53d91fb71fca9f2c31e6e5de0ecf3de01fe10de2dd014d9e1",
+            "L": "4a307722a2fc12c982f40daee3d0c44bf68c4910f9c03649c094717f84530af9",
+            "ag": "32eab755c54def29f478bb6fd3107597d228cb0615361ccd154718798e74a659"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "07664b5f389f567821417661d936f66706f0c342924fd7d99c0955d672ede2a1"
+          },
+          "seconds": 0.5473285000007309
+        },
+        {
+          "id": "pdb_00009zrm-H-L",
+          "full_lengths": {
+            "H": 126,
+            "L": 107,
+            "ag": 102
+          },
+          "node_counts": {
+            "x_b_full": 233,
+            "x_g_full": 102
+          },
+          "sequence_sha256": {
+            "H": "4ac909b9050c82c3cfd07818174628732995c80ce477194061cfba50a3f5dc30",
+            "L": "733cf5bc6bf4967c7dbfebdcaaa51bb267ccf0ce35f5060a84d34844c16704a5",
+            "ag": "9328cc06afa3d082a83e3fb4ab2fe629bf508c06eeede12b228e9a67305fe245"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "ceed08208ff63133f47cae8136b7354e0b8d94bbc64641f9b8f3e1ee96c7ae70"
+          },
+          "seconds": 0.17679319999842846
+        },
+        {
+          "id": "pdb_00009zrn-H-L",
+          "full_lengths": {
+            "H": 124,
+            "L": 109,
+            "ag": 102
+          },
+          "node_counts": {
+            "x_b_full": 233,
+            "x_g_full": 102
+          },
+          "sequence_sha256": {
+            "H": "9161b1bf903b1e90b84a5b4bb91a34e89090aef21d6ca39f4967d67b9d97b0fb",
+            "L": "6dd9f44bd317d75fc7f57c78dea953ec32eea8d2ca6341c22c2dded6759844df",
+            "ag": "9328cc06afa3d082a83e3fb4ab2fe629bf508c06eeede12b228e9a67305fe245"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "c325a45ef25f724c141ebc1268d71ee0a7e28171eca32348772ddf3ba884597f"
+          },
+          "seconds": 0.10790380000071309
+        },
+        {
+          "id": "pdb_00009zro-A-B",
+          "full_lengths": {
+            "H": 118,
+            "L": 107,
+            "ag": 102
+          },
+          "node_counts": {
+            "x_b_full": 225,
+            "x_g_full": 102
+          },
+          "sequence_sha256": {
+            "H": "62053351157ccd8887341fa4ad9bb8f97982e2082c09a3c1b10b6ca4dd1e22bc",
+            "L": "c844157981de2bc2a684a099aa401792cf2f46a9108f189f2985fe25527c97b1",
+            "ag": "9328cc06afa3d082a83e3fb4ab2fe629bf508c06eeede12b228e9a67305fe245"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "e7d2d56e6fb7492f7a96115e36ddf81d9abcc4cedf5e73b00bec3e3a77e8c932"
+          },
+          "seconds": 0.08856379999997444
+        },
+        {
+          "id": "pdb_00009zrp-A-B",
+          "full_lengths": {
+            "H": 126,
+            "L": 108,
+            "ag": 102
+          },
+          "node_counts": {
+            "x_b_full": 234,
+            "x_g_full": 102
+          },
+          "sequence_sha256": {
+            "H": "6a2676659c89e7014100fd39f5e8eb17f90097c1bea2cb7e89a27e1cde5026d5",
+            "L": "efa980e6d02b8a3e9b64266590c590df92ca76f7619368aeca1cbe1a647a1cf8",
+            "ag": "9328cc06afa3d082a83e3fb4ab2fe629bf508c06eeede12b228e9a67305fe245"
+          },
+          "indices_sha256": {
+            "antibody_cdr_indices": "d4477ab11fe7be4052f14fa3b779bc77430370f59d07e10551346926b7543e14"
+          },
+          "seconds": 0.11116260000017064
+        }
+      ]
+    },
+    "source_sha256": {
+      "candidates": "48ea8f2f94e49ad0e312f0728351c9e7fb9d9d3b8c06756595b9e3d0c3e27b7a",
+      "mapping_audit": "0f9d756160be2447a88e63e419ad3a74946f99f8c91f7dfb042fc32f0ba33cb7",
+      "sequence_jobs": "edc327ba3b6be2579058b9efa83c59f655c150bef5be31ad2be0973ede736e79",
+      "sequence_groups": "847c930badfa6ed1b1d3c80042c6eebfdc5505651a4facca9f27baddc39bcfe5",
+      "split": "08c657d25b61c3e3fa85a0cc8ac1abd344a7127a25aba85e99cadabf5ce524f9",
+      "sabdab_temporal_surface.py": "98ca649b577ccc89602e36d1969da900eea62553b82a6ed241f139d40c091846",
+      "sabdab_temporal_data.py": "c2b3f1fe3a4b20faca1b0ee625d1888e21e995fbeb40ed96e253208b9d4d301c",
+      "antibody_numbering.py": "9e3c78a1077263567537e729357801b68a700627e893a3c8406739bfbe77ff6e",
+      "asep_surface_data.py": "ee883559b1cfb3079edfdc282f722653318bc90f6a1455e4d90297f01f9eee93",
+      "data.py": "1f105037ccd788dcade7227253f9b29fd60fac3878a0d3cefc14382a4f85de73"
+    }
+  },
+  "cache_sha256": "474c58b054e65e7448cc3c95462de4d568940bce463dff93c8f05fcca0a39a9e",
+  "complexes": 143,
+  "split": {
+    "dev": [
+      "pdb_000011ha-G-K",
+      "pdb_000011hb-G-K",
+      "pdb_000023vf-B-A",
+      "pdb_00008vtd-B-A",
+      "pdb_00008vte-B-A",
+      "pdb_00008z2e-H-L",
+      "pdb_00008zu9-B-A",
+      "pdb_00008zyf-H-D",
+      "pdb_00009avo-B-D",
+      "pdb_00009bt5-C-D",
+      "pdb_00009cf6-H-L",
+      "pdb_00009dq3-H-L",
+      "pdb_00009f91-A-B",
+      "pdb_00009k6j-A-B",
+      "pdb_00009mns-H-L",
+      "pdb_00009myl-A-B",
+      "pdb_00009oao-H-L",
+      "pdb_00009oap-H-L",
+      "pdb_00009oar-B-D",
+      "pdb_00009oj4-B-A",
+      "pdb_00009osx-B-C",
+      "pdb_00009piu-H-L",
+      "pdb_00009piw-A-B",
+      "pdb_00009pmt-H-L",
+      "pdb_00009sg2-H-L",
+      "pdb_00009ssm-H-K",
+      "pdb_00009tux-B-A",
+      "pdb_00009tvz-H-L",
+      "pdb_00009uzb-H-L",
+      "pdb_00009uzc-H-L",
+      "pdb_00009uze-H-L",
+      "pdb_00009uzg-H-L",
+      "pdb_00009uzh-H-L",
+      "pdb_00009uzi-H-L",
+      "pdb_00009vl2-C-B",
+      "pdb_00009xf9-H-L",
+      "pdb_00009xsx-B-C",
+      "pdb_00009xth-B-C",
+      "pdb_00009y3x-H-L",
+      "pdb_00009ybg-E-F",
+      "pdb_00009zmq-H-L"
+    ],
+    "test": [
+      "pdb_000035uh-A-B",
+      "pdb_000035ui-H-L",
+      "pdb_000035uj-H-L",
+      "pdb_000045ic-C-A",
+      "pdb_00008rmx-B-C",
+      "pdb_00008rmy-B-C",
+      "pdb_00008vkx-H-L",
+      "pdb_00008ykt-H-L",
+      "pdb_00008yub-A-B",
+      "pdb_00008zh7-B-C",
+      "pdb_00008zpq-A-B",
+      "pdb_00009awe-B-D",
+      "pdb_00009azr-H-L",
+      "pdb_00009azv-H-L",
+      "pdb_00009bdh-H-L",
+      "pdb_00009bdi-C-D",
+      "pdb_00009bjg-H-L",
+      "pdb_00009bjh-H-L",
+      "pdb_00009c6y-A-B",
+      "pdb_00009cds-E-D",
+      "pdb_00009cmc-C-D",
+      "pdb_00009cpp-H-L",
+      "pdb_00009cpr-H-L",
+      "pdb_00009cps-H-L",
+      "pdb_00009cpu-F-G",
+      "pdb_00009cpv-C-D",
+      "pdb_00009cpw-C-D",
+      "pdb_00009cpx-C-D",
+      "pdb_00009cpy-C-D",
+      "pdb_00009d3j-E-F",
+      "pdb_00009dbo-H-L",
+      "pdb_00009dl0-A-Y",
+      "pdb_00009dq5-H-L",
+      "pdb_00009eht-B-A",
+      "pdb_00009eti-H-L",
+      "pdb_00009eze-B-C",
+      "pdb_00009f90-A-B",
+      "pdb_00009hk1-H-L",
+      "pdb_00009iw2-H-L",
+      "pdb_00009jno-D-B",
+      "pdb_00009jqv-C-D",
+      "pdb_00009kef-H-L",
+      "pdb_00009l9y-A-B",
+      "pdb_00009lf4-D-E",
+      "pdb_00009lf5-C-D",
+      "pdb_00009lf8-D-C",
+      "pdb_00009lfp-E-C",
+      "pdb_00009lrf-H-L",
+      "pdb_00009mic-H-L",
+      "pdb_00009mif-H-L",
+      "pdb_00009mj3-H-L",
+      "pdb_00009ml8-E-F",
+      "pdb_00009mnu-h-l",
+      "pdb_00009nhv-A-B",
+      "pdb_00009niw-H-L",
+      "pdb_00009niy-H-L",
+      "pdb_00009npg-A-B",
+      "pdb_00009o18-A-B",
+      "pdb_00009o8o-H-L",
+      "pdb_00009pru-F-E",
+      "pdb_00009pso-H-L",
+      "pdb_00009pzi-F-E",
+      "pdb_00009q5t-H-L",
+      "pdb_00009q68-E-F",
+      "pdb_00009qt3-B-C",
+      "pdb_00009rwi-H-L",
+      "pdb_00009s8w-H-L",
+      "pdb_00009sat-H-L",
+      "pdb_00009shd-H-L",
+      "pdb_00009tuw-B-C",
+      "pdb_00009tvr-B-A",
+      "pdb_00009tvt-C-D",
+      "pdb_00009tw7-I-M",
+      "pdb_00009udq-F-A",
+      "pdb_00009uk5-H-L",
+      "pdb_00009utf-H-L",
+      "pdb_00009uza-C-D",
+      "pdb_00009uzd-H-L",
+      "pdb_00009uzf-H-L",
+      "pdb_00009vdy-C-D",
+      "pdb_00009vdz-A-B",
+      "pdb_00009ve0-H-L",
+      "pdb_00009vhz-A-B",
+      "pdb_00009vnp-C-A",
+      "pdb_00009vp0-H-L",
+      "pdb_00009wfx-B-C",
+      "pdb_00009xar-B-C",
+      "pdb_00009xaw-E-F",
+      "pdb_00009xyb-H-L",
+      "pdb_00009y0e-A-B",
+      "pdb_00009y41-A-B",
+      "pdb_00009ybh-H-L",
+      "pdb_00009yxw-H-L",
+      "pdb_00009z9f-C-D",
+      "pdb_00009zbw-A-B",
+      "pdb_00009zbx-A-B",
+      "pdb_00009zby-A-B",
+      "pdb_00009zdu-H-L",
+      "pdb_00009zrm-H-L",
+      "pdb_00009zrn-H-L",
+      "pdb_00009zro-A-B",
+      "pdb_00009zrp-A-B"
+    ]
+  },
+  "split_counts": {
+    "dev": 41,
+    "test": 102
+  },
+  "geometry_manifest": "C:\\Users\\Qasim\\Desktop\\Projects\\Antibody-Antigen-Prediction-Project\\results\\sabdab_temporal_geometry_manifest.json",
+  "schema": "Matches AsEP surface cache; x_b512/x_g480,onehot20,intrapartner edges,node_pos,ag_surface/ab_surface.x_native25; all labels nested",
+  "label_policy": "Bound cross-partner geometry only constructs nested y_b/y_g/edge_index_bg/surface_y_g/coarse_y_g. No label-based selection or prevalence tuning; no cross-partner coordinates stored as inputs."
+}

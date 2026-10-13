@@ -1,0 +1,147 @@
+{
+  "protocol": "Identical model/initialization/batches/labels; onlytorch intraop thread count1vs2 differs; TRAIN only, no evaluation",
+  "source_sha256": "d82f11ba8f641b81cb1ac3104e1fa98b6bfe9f1017b9bd315dcf836784c0a0f9",
+  "rows": [
+    {
+      "step": 1,
+      "node_max_abs": 1.043081283569336e-07,
+      "gradient_max_abs": 2.384185791015625e-07,
+      "parameter_max_abs": 8.267350494861603e-06,
+      "patch_group_index_mismatches": 0
+    },
+    {
+      "step": 2,
+      "node_max_abs": 2.682209014892578e-07,
+      "gradient_max_abs": 1.043081283569336e-07,
+      "parameter_max_abs": 1.093745231628418e-05,
+      "patch_group_index_mismatches": 0
+    },
+    {
+      "step": 3,
+      "node_max_abs": 2.980232238769531e-07,
+      "gradient_max_abs": 8.940696716308594e-08,
+      "parameter_max_abs": 1.5288591384887695e-05,
+      "patch_group_index_mismatches": 0
+    },
+    {
+      "step": 4,
+      "node_max_abs": 3.5762786865234375e-07,
+      "gradient_max_abs": 1.043081283569336e-07,
+      "parameter_max_abs": 1.7881393432617188e-05,
+      "patch_group_index_mismatches": 0
+    },
+    {
+      "step": 5,
+      "node_max_abs": 4.76837158203125e-07,
+      "gradient_max_abs": 2.2351741790771484e-08,
+      "parameter_max_abs": 2.059340476989746e-05,
+      "patch_group_index_mismatches": 0
+    },
+    {
+      "step": 6,
+      "node_max_abs": 7.152557373046875e-07,
+      "gradient_max_abs": 5.960464477539063e-08,
+      "parameter_max_abs": 2.2977590560913086e-05,
+      "patch_group_index_mismatches": 0
+    },
+    {
+      "step": 7,
+      "node_max_abs": 5.960464477539062e-07,
+      "gradient_max_abs": 2.9802322387695312e-08,
+      "parameter_max_abs": 2.473592758178711e-05,
+      "patch_group_index_mismatches": 0
+    },
+    {
+      "step": 8,
+      "node_max_abs": 4.76837158203125e-07,
+      "gradient_max_abs": 3.0850060284137726e-08,
+      "parameter_max_abs": 2.613663673400879e-05,
+      "patch_group_index_mismatches": 0
+    },
+    {
+      "step": 9,
+      "node_max_abs": 4.76837158203125e-07,
+      "gradient_max_abs": 1.4901161193847656e-08,
+      "parameter_max_abs": 2.726912498474121e-05,
+      "patch_group_index_mismatches": 0
+    },
+    {
+      "step": 10,
+      "node_max_abs": 4.76837158203125e-07,
+      "gradient_max_abs": 4.470348358154297e-08,
+      "parameter_max_abs": 2.804398536682129e-05,
+      "patch_group_index_mismatches": 0
+    },
+    {
+      "step": 11,
+      "node_max_abs": 5.960464477539062e-07,
+      "gradient_max_abs": 7.450580596923828e-08,
+      "parameter_max_abs": 2.8759241104125977e-05,
+      "patch_group_index_mismatches": 0
+    },
+    {
+      "step": 12,
+      "node_max_abs": 4.76837158203125e-07,
+      "gradient_max_abs": 4.889443516731262e-08,
+      "parameter_max_abs": 2.950429916381836e-05,
+      "patch_group_index_mismatches": 0
+    },
+    {
+      "step": 13,
+      "node_max_abs": 4.76837158203125e-07,
+      "gradient_max_abs": 1.4901161193847656e-07,
+      "parameter_max_abs": 3.018975257873535e-05,
+      "patch_group_index_mismatches": 0
+    },
+    {
+      "step": 14,
+      "node_max_abs": 4.76837158203125e-07,
+      "gradient_max_abs": 1.7767888493835926e-08,
+      "parameter_max_abs": 3.0487775802612305e-05,
+      "patch_group_index_mismatches": 0
+    },
+    {
+      "step": 15,
+      "node_max_abs": 4.76837158203125e-07,
+      "gradient_max_abs": 9.371433407068253e-09,
+      "parameter_max_abs": 3.063678741455078e-05,
+      "patch_group_index_mismatches": 0
+    },
+    {
+      "step": 16,
+      "node_max_abs": 4.76837158203125e-07,
+      "gradient_max_abs": 1.4901161193847656e-08,
+      "parameter_max_abs": 3.078579902648926e-05,
+      "patch_group_index_mismatches": 0
+    },
+    {
+      "step": 17,
+      "node_max_abs": 4.76837158203125e-07,
+      "gradient_max_abs": 1.043081283569336e-07,
+      "parameter_max_abs": 3.0934810638427734e-05,
+      "patch_group_index_mismatches": 0
+    },
+    {
+      "step": 18,
+      "node_max_abs": 7.152557373046875e-07,
+      "gradient_max_abs": 4.470348358154297e-08,
+      "parameter_max_abs": 3.108382225036621e-05,
+      "patch_group_index_mismatches": 0
+    },
+    {
+      "step": 19,
+      "node_max_abs": 4.76837158203125e-07,
+      "gradient_max_abs": 3.725290298461914e-08,
+      "parameter_max_abs": 3.11732292175293e-05,
+      "patch_group_index_mismatches": 0
+    },
+    {
+      "step": 20,
+      "node_max_abs": 7.152557373046875e-07,
+      "gradient_max_abs": 2.491287887096405e-08,
+      "parameter_max_abs": 3.1322240829467773e-05,
+      "patch_group_index_mismatches": 0
+    }
+  ],
+  "interpretation": "This quantifies numerical sensitivity, not the cause of any full-run AP difference"
+}

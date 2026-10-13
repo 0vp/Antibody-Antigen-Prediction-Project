@@ -1,0 +1,305 @@
+{
+  "purpose": "Independent read-only code/provenance audit; no models, new fits, epitope labels, saved probabilities or confirmation features inspected",
+  "audited_utc": "2026-10-13T03:27:55.911692+00:00",
+  "blocking_findings": [],
+  "source_commit": "8907e6671bfbfc92303b5f79c4b5e6ce47cdef57",
+  "official_worktree_clean": true,
+  "weights_history": {
+    "source_url": "https://api.github.com/repos/dauparas/ProteinMPNN/commits?path=vanilla_model_weights%2Fv_48_020.pt&per_page=5",
+    "introduced_commit": "e198bd5b00bd1a2636d4b34cd4cc99e9f6531f3a",
+    "commit_utc": "2022-08-19T00:30:28Z",
+    "retrieved_2026_10_12": true
+  },
+  "feature_cache_sha256": "016a27e1013270d17f038e64f0c9a57f778ceaeec1540275763b446316c5b138",
+  "feature_cache_matches_manifest": true,
+  "feature_manifest_sha256": "e922a544a1b90592a821c653d5d975837a929c1877e8ee34c1f3c9c1a53fe1f1",
+  "exact_inner_train_ids": 898,
+  "exact_inner_val_ids": 253,
+  "exact_external_development_ids": 41,
+  "confirmation_ids_encoded": 0,
+  "cohorts": {
+    "inner": {
+      "complexes": 1151,
+      "selected_nodes": 296037,
+      "complete_selected_backbones": 296037,
+      "maximum_ca_translation_error_angstrom": 3.785306944337208e-06
+    },
+    "external_development": {
+      "complexes": 41,
+      "selected_nodes": 7217,
+      "complete_selected_backbones": 7216,
+      "maximum_ca_translation_error_angstrom": 3.628494020802009e-06
+    }
+  },
+  "missing_selected_backbone_rows": [
+    {
+      "id": "pdb_00008vtd-B-A",
+      "missing_selected_indices": [
+        95
+      ],
+      "cohort": "external_development"
+    }
+  ],
+  "all_feature_shapes_finite_and_missing_rows_zero": true,
+  "feature_source_hash_checks": {
+    "src\\gnn_extensions\\mpnn_features.py": true,
+    "tmp\\reference-proteinmpnn\\protein_mpnn_utils.py": true,
+    "tmp\\reference-proteinmpnn\\vanilla_model_weights\\v_48_020.pt": true,
+    "src\\gnn_extensions\\asep_surface_data.py": true,
+    "src\\gnn_extensions\\sabdab_temporal_surface.py": true
+  },
+  "training_protocols": [
+    {
+      "protocol_path": "results\\mpnn_surface_controls_17_27.protocol.json",
+      "protocol_sha256": "f9f949b39dabf43684ee2b79494adb45ce99976676505948adf102cbc706dcb5",
+      "protocol_last_write_utc": "2026-10-13T03:10:43.280546+00:00",
+      "source_checks": {
+        "src/gnn_extensions/mpnn_surface_experiment.py": true,
+        "tmp/reference-vqmae/src/models/surfformer_v1.py": true,
+        "src/gnn_extensions/mpnn_surface.py": true,
+        "src/gnn_extensions/mpnn_features.py": true,
+        "src/gnn_extensions/asep_surface_models.py": true,
+        "src/gnn_extensions/asep_surface_batch.py": true,
+        "src/gnn_extensions/asep_batch.py": true,
+        "src/gnn_extensions/models.py": true,
+        "src/gnn_extensions/asep_experiment.py": true,
+        "src/gnn_extensions/inner_split.py": true,
+        "src/gnn_extensions/surface_objectives.py": true,
+        "src/gnn_extensions/ranking.py": true,
+        "src/gnn_extensions/external_development.py": true,
+        "src/gnn_extensions/residue_fusion.py": true
+      },
+      "feature_cache_sha256": null,
+      "completed_runs_at_audit": [
+        {
+          "variant": "baseline",
+          "seed": 17,
+          "seconds": 57.6708507000003,
+          "params": 199723,
+          "checkpoint_sha256": "300f073d7a402fdffadf4038903532027428acf235d89a9d62b456e9cbdc47cf"
+        },
+        {
+          "variant": "capacity",
+          "seed": 17,
+          "seconds": 66.63152039999841,
+          "params": 220654,
+          "checkpoint_sha256": "b3bc8d7539b979c9013ea0c4d70dfdee96b394c4a2c6b2ae0a9dfcf3915e0e4d"
+        },
+        {
+          "variant": "baseline",
+          "seed": 27,
+          "seconds": 51.91096540000217,
+          "params": 199723,
+          "checkpoint_sha256": "6f129140ce09a9df4d08a9732e8cb5a88c6b69719094cd7d292ce02016f55312"
+        },
+        {
+          "variant": "capacity",
+          "seed": 27,
+          "seconds": 66.21136860000115,
+          "params": 220654,
+          "checkpoint_sha256": "15257e29372e68f10099c3c06019327c3b0faf5c8a5ffee6bbf37c7b797ef231"
+        }
+      ],
+      "threads": 1
+    },
+    {
+      "protocol_path": "results\\mpnn_surface_controls_7.protocol.json",
+      "protocol_sha256": "ed15513c25bc165313ff23eeb2b780c0464b31fa176733d589ec40b846ad20c5",
+      "protocol_last_write_utc": "2026-10-13T03:09:03.615348+00:00",
+      "source_checks": {
+        "src/gnn_extensions/mpnn_surface_experiment.py": true,
+        "tmp/reference-vqmae/src/models/surfformer_v1.py": true,
+        "src/gnn_extensions/mpnn_surface.py": true,
+        "src/gnn_extensions/mpnn_features.py": true,
+        "src/gnn_extensions/asep_surface_models.py": true,
+        "src/gnn_extensions/asep_surface_batch.py": true,
+        "src/gnn_extensions/asep_batch.py": true,
+        "src/gnn_extensions/models.py": true,
+        "src/gnn_extensions/asep_experiment.py": true,
+        "src/gnn_extensions/inner_split.py": true,
+        "src/gnn_extensions/surface_objectives.py": true,
+        "src/gnn_extensions/ranking.py": true,
+        "src/gnn_extensions/external_development.py": true,
+        "src/gnn_extensions/residue_fusion.py": true
+      },
+      "feature_cache_sha256": null,
+      "completed_runs_at_audit": [
+        {
+          "variant": "baseline",
+          "seed": 7,
+          "seconds": 59.12033660000088,
+          "params": 199723,
+          "checkpoint_sha256": "2d1ce2a8c3a307f3ef4905f1ad9162210634a801a9f745bf468da3be155b8bab"
+        },
+        {
+          "variant": "capacity",
+          "seed": 7,
+          "seconds": 76.136871900002,
+          "params": 220654,
+          "checkpoint_sha256": "dfdbbd317333fe7edb1a33935195c48bfe01be613dce703e00942ddc821819ee"
+        }
+      ],
+      "threads": 1
+    },
+    {
+      "protocol_path": "results\\mpnn_surface_transfer_17.protocol.json",
+      "protocol_sha256": "1357854ab87de9d774ec59ebd10ee0883365af2c238d37d5ad8d303b36a0c2a3",
+      "protocol_last_write_utc": "2026-10-13T03:24:28.885596+00:00",
+      "source_checks": {
+        "src/gnn_extensions/mpnn_surface_experiment.py": true,
+        "tmp/reference-vqmae/src/models/surfformer_v1.py": true,
+        "src/gnn_extensions/mpnn_surface.py": true,
+        "src/gnn_extensions/mpnn_features.py": true,
+        "src/gnn_extensions/asep_surface_models.py": true,
+        "src/gnn_extensions/asep_surface_batch.py": true,
+        "src/gnn_extensions/asep_batch.py": true,
+        "src/gnn_extensions/models.py": true,
+        "src/gnn_extensions/asep_experiment.py": true,
+        "src/gnn_extensions/inner_split.py": true,
+        "src/gnn_extensions/surface_objectives.py": true,
+        "src/gnn_extensions/ranking.py": true,
+        "src/gnn_extensions/external_development.py": true,
+        "src/gnn_extensions/residue_fusion.py": true
+      },
+      "feature_cache_sha256": "016a27e1013270d17f038e64f0c9a57f778ceaeec1540275763b446316c5b138",
+      "completed_runs_at_audit": [
+        {
+          "variant": "random",
+          "seed": 17,
+          "seconds": 53.611579899999924,
+          "params": 220654,
+          "checkpoint_sha256": "aab93febb8b3214829b8e51be779be79fe66615fab455b36083d7b298c2e388c"
+        },
+        {
+          "variant": "pretrained",
+          "seed": 17,
+          "seconds": 53.545739799999865,
+          "params": 220654,
+          "checkpoint_sha256": "94777813ab22fb8a0f26ff04d658bc994d8796fd1ba0225932d9cde5558d8cf8"
+        }
+      ],
+      "threads": 1
+    },
+    {
+      "protocol_path": "results\\mpnn_surface_transfer_27.protocol.json",
+      "protocol_sha256": "9dbd321168aa7a8665528371f97bd616bb5b8c4bd11f40c7db5d6ed599c894c9",
+      "protocol_last_write_utc": "2026-10-13T03:24:29.100597+00:00",
+      "source_checks": {
+        "src/gnn_extensions/mpnn_surface_experiment.py": true,
+        "tmp/reference-vqmae/src/models/surfformer_v1.py": true,
+        "src/gnn_extensions/mpnn_surface.py": true,
+        "src/gnn_extensions/mpnn_features.py": true,
+        "src/gnn_extensions/asep_surface_models.py": true,
+        "src/gnn_extensions/asep_surface_batch.py": true,
+        "src/gnn_extensions/asep_batch.py": true,
+        "src/gnn_extensions/models.py": true,
+        "src/gnn_extensions/asep_experiment.py": true,
+        "src/gnn_extensions/inner_split.py": true,
+        "src/gnn_extensions/surface_objectives.py": true,
+        "src/gnn_extensions/ranking.py": true,
+        "src/gnn_extensions/external_development.py": true,
+        "src/gnn_extensions/residue_fusion.py": true
+      },
+      "feature_cache_sha256": "016a27e1013270d17f038e64f0c9a57f778ceaeec1540275763b446316c5b138",
+      "completed_runs_at_audit": [
+        {
+          "variant": "random",
+          "seed": 27,
+          "seconds": 53.426617400000396,
+          "params": 220654,
+          "checkpoint_sha256": "92526174509911d070c668edba7e07e4f54e1a6d26557994bedc0262c9468485"
+        },
+        {
+          "variant": "pretrained",
+          "seed": 27,
+          "seconds": 53.64874340000097,
+          "params": 220654,
+          "checkpoint_sha256": "080cb108410f0e08c9a78f6cbdb22ef0aba04f825e7f5cd3ba8cefd536ed762b"
+        }
+      ],
+      "threads": 1
+    },
+    {
+      "protocol_path": "results\\mpnn_surface_transfer_7.protocol.json",
+      "protocol_sha256": "bdc6b27d3c862b04fe17646cec5e23d19145944b1d7adb34af026a7fda55ae51",
+      "protocol_last_write_utc": "2026-10-13T03:24:28.712009+00:00",
+      "source_checks": {
+        "src/gnn_extensions/mpnn_surface_experiment.py": true,
+        "tmp/reference-vqmae/src/models/surfformer_v1.py": true,
+        "src/gnn_extensions/mpnn_surface.py": true,
+        "src/gnn_extensions/mpnn_features.py": true,
+        "src/gnn_extensions/asep_surface_models.py": true,
+        "src/gnn_extensions/asep_surface_batch.py": true,
+        "src/gnn_extensions/asep_batch.py": true,
+        "src/gnn_extensions/models.py": true,
+        "src/gnn_extensions/asep_experiment.py": true,
+        "src/gnn_extensions/inner_split.py": true,
+        "src/gnn_extensions/surface_objectives.py": true,
+        "src/gnn_extensions/ranking.py": true,
+        "src/gnn_extensions/external_development.py": true,
+        "src/gnn_extensions/residue_fusion.py": true
+      },
+      "feature_cache_sha256": "016a27e1013270d17f038e64f0c9a57f778ceaeec1540275763b446316c5b138",
+      "completed_runs_at_audit": [
+        {
+          "variant": "random",
+          "seed": 7,
+          "seconds": 53.75235799999791,
+          "params": 220654,
+          "checkpoint_sha256": "f3aa4577251a59c4e827e2dd94582c038aba32125ae21182c0a9d8b1ed057049"
+        },
+        {
+          "variant": "pretrained",
+          "seed": 7,
+          "seconds": 53.74158230000103,
+          "params": 220654,
+          "checkpoint_sha256": "f59a3c82f6e05ca19ebefbcb4c01c8ff2ecae0b676cd0782513515395f19bbe1"
+        }
+      ],
+      "threads": 1
+    }
+  ],
+  "additional_dependency_and_protocol_hashes": {
+    "src/gnn_extensions/data.py": "1f105037ccd788dcade7227253f9b29fd60fac3878a0d3cefc14382a4f85de73",
+    "src/gnn_extensions/asep_data.py": "ae3c55a5262cd3da8794e063430ded27e8bae5d1741ca7b0149fdc43f8ed5452",
+    "src/gnn_extensions/sabdab_temporal_data.py": "c2b3f1fe3a4b20faca1b0ee625d1888e21e995fbeb40ed96e253208b9d4d301c",
+    "src/gnn_extensions/inner_split.py": "ea55ecab317a37872a2435528374ac626c458294ab15cc9ab6111a2e6242e930",
+    "src/gnn_extensions/external_development.py": "90d15ee2b0dca266741de64b73742c80b283153bb5da681cd10ed7f0fc28660a",
+    "results/mpnn_reference_provenance.json": "185876a03085f84f77f8adf5ea7fd98ff410128fb2e69f2016b913dda3fe1446",
+    "results/mpnn_surface_research_protocol.json": "d10d28656f75cc8bb81285a9807b87074ce96bff4f06b71068fc6d6a9b9cd97f",
+    "results/mpnn_surface_three_seed_transfer_protocol.json": "7da9fabf8ce562ec1da1f3c0cdf264fd3ddddd868f32c888954469300caf3c8f"
+  },
+  "code_findings": [
+    "The extraction follows official ProteinMPNN.forward through its three encoder layers exactly, stopping before amino-acid embedding W_s and autoregressive decoding.",
+    "Only one antigen chain full SEQRES backbone is encoded; antibody coordinates, interpartner distances, contact edges and epitope labels are not passed into encoder or fusion.",
+    "Full antigen positions precede surface-mask selection; observed-to-SEQRES alignment and independent translation-only CA checks preserve original node order.",
+    "Incomplete N/CA/C/O positions are masked out of every node message and final node state; selected incomplete nodes remain in the cohort as zero128D plus presence0.",
+    "Capacity, random and pretrained branches share active downstream head shape, normalization, gate and common copied initialization. Capacity projects existing ESM only; random and pretrained get identical structures and masks.",
+    "Training and validation use nested labels outside inputs(sample), with unchanged coarse/fine BCE and shared schedules. The CLI has no confirmation selector; exact feature IDs are restricted to inner train/val and external development.",
+    "All observed training protocol hashes still match current frozen sources. The independent native/MPNN baseline audit establishes bitwise common checkpoint parity across seeds7/17/27 on CPU1thread."
+  ],
+  "caveats": [
+    "Historical AsEP structures may occur in ProteinMPNN structure pretraining; the 2025+ external cohort postdates the 2022 vanilla checkpoint, but homologous proteins can still occur in pretraining.",
+    "Coordinates are isolated from bound structures. Independent centering removes relative pose, not binding-induced own-protein conformations. This remains a component/transfer experiment with approximate surfaces.",
+    "Equal trainable counts are controlled, while fixed-random and pretrained representation quality/scale naturally differ. LayerNorm partly normalizes scale; it does not equalize useful functional information.",
+    "External41 development is exploratory and repeatedly inspected across candidate hypotheses; it cannot provide an unbiased final improvement claim.102 confirmation remains required under a frozen selected-checkpoint protocol.",
+    "The feature manifest records immediate extraction sources but not every transitive dependency (for example data.py residues). This audit records additional dependency hashes; the immutable feature-cache SHA fixes the actual vectors used. The training consumer verifies cohort cache/split provenance and records feature SHA; it does not rerun all extractor-source hash checks.",
+    "The compact training protocol is written before fits, but detailed research prose was saved after completed control fits, as disclosed. Saved file timestamps are supporting chronology, not cryptographic proof of authorship or preregistration.",
+    "PyG scatter sums may differ numerically from packed ordered torch.sum. A future port must remain optional and preserve published caches until per-layer and full real-TRAIN embedding parity is verified."
+  ],
+  "reported_tests": {
+    "source": "Parent reported seven focused test_mpnn_*.py tests passed; this audit did not rerun them",
+    "coverage": "Frozen pose invariance/missing mask/alignment, batch isolation/label exclusion/feature use/finite gradients, matched branch counts and zero-gate equivalence"
+  },
+  "environment": {
+    "python": "3.12.12",
+    "torch": "2.14.1+cpu",
+    "numpy": "2.5.4",
+    "biopython": "1.88",
+    "scipy": "1.18.1"
+  },
+  "primary_sources": [
+    "https://github.com/dauparas/ProteinMPNN",
+    "https://doi.org/10.1126/science.add2187"
+  ]
+}

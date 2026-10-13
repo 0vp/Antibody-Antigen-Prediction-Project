@@ -1,0 +1,15 @@
+{
+  "repository": "https://github.com/dauparas/ProteinMPNN",
+  "commit": "8907e6671bfbfc92303b5f79c4b5e6ce47cdef57",
+  "paper": "https://doi.org/10.1126/science.add2187",
+  "license": "MIT",
+  "model": "vanilla v_48_020 full N/CA/C/O backbone, k48, 128hidden, 3encoder layers",
+  "extraction": "Frozen encoder states only, no sequence decoding, full isolated antigen before surface masking",
+  "pretraining_overlap_caveat": "Historical AsEP antigens may have occurred in structure pretraining; no epitope labels used. Fresh temporal data released2025+ postdates2022 weights. This is transfer learning, not training from scratch.",
+  "source_sha256": {
+    "protein_mpnn_utils.py": "a6fe8e0bcaf31b2f4ea89263a30e66508778105ac9bd216aaa42afd6722c32d4",
+    "vanilla_model_weights/v_48_020.pt": "c9cb4a671d79604111231f8dbfc7c590e06f1197453b7a6854ac6661a642f5bd",
+    "README.md": "ee90e55652ec543f9a6b9ca42d58ba7e33a6585234dde6bbad25c59a65b18691",
+    "LICENSE": "b9a1bb786a419ebb1ece0687e199f127d493c7061e237d6f88e67ca1923c4610"
+  }
+}

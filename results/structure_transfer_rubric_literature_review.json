@@ -1,0 +1,204 @@
+{
+  "protocol": "Independent read-only literature, rubric and wording review after saved one-shot confirmation; no fitting, inference, selection or bound-file modifications",
+  "rubric_alignment": {
+    "recommended_track": "Project1: Real-world applications of GNNs; blog post plus reproducible Google Colab",
+    "guideline_evidence": {
+      "path": "report//rubrics/project_guidelines.md",
+      "lines": [
+        69,
+        71,
+        73,
+        75
+      ],
+      "key_requirement": "Novelty OR comprehensive analyses; simply applying an existing GNN to a new dataset is insufficient."
+    },
+    "strengths": [
+      "Public biological dataset and explicit residue-node epitope classification task.",
+      "Two graph-pretraining mechanisms integrated into the same surface prediction pipeline.",
+      "Matched capacity/random/no-branch/empty-edge controls, three seeds, inner selection and frozen fresh external confirmation.",
+      "Substantive implementation, alignment/invariance/leakage tests, and independent numerical parity checks."
+    ],
+    "rubric_facing_presentations": [
+      "Explain why graph nodes represent residues, how spatial edges differ from sequence adjacency, and how message passing provides 3D neighborhood context.",
+      "Show multiple informative PyG snippets: graph construction/alignment, PST GIN structure injection, and optional parity-tested ProteinMPNN MessagePassing port.",
+      "Include method diagram, paired AP/uncertainty plot and compact ablation table with clear captions.",
+      "Document preprocessing, data exclusions, training/selection and tests in a runnable Colab."
+    ],
+    "deliverables_still_not_verified": [
+      "A reproducible Google Colab and private Medium draft link/account are not established by completed experiments alone.",
+      "Project3 would additionally require a qualifying PR to PyG contrib; no such PR is claimed."
+    ],
+    "cross_course_caveat": "Local proposal guidelines say trivial pretrained transfer/fine-tuning alone is not method novelty and joint projects require instructor approval. allows comprehensive analysis, but this does not establish novelty approval.",
+    "document_caveat": "The supplied guideline is titled Fall2026 but contains2025 due dates; this review uses its substantive requirements and does not assert a current deadline."
+  },
+  "baseline": {
+    "plain_description": "Build each protein surface separately. Attach local chemical/geometric and frozen sequence features to points, pool points into patches, let antigen patches exchange information and attend to antibody patches, then interpolate patch context back to antigen residues and predict each residue score.",
+    "published_surfbind": "The paper uses SDF-generated oriented surfaces, nearby-residue chemical aggregation, a surface point network, patch self-attention and binder-aware cross-attention, hierarchical coarse/fine heads, and generative surface pretraining.",
+    "tested_component": "Our component baseline instead uses approximate atom-sphere surfaces128/64points and16/8patches, native25 features plus frozen480D antigen/512D antibody PLMs, the authors original patch Encoder, three-neighbor inverse-square interpolation, dense residue head, and coarse+fine BCE. It does not reproduce SDF/geodesics/dMaSIF/VQMAE pretraining.",
+    "important_existing_capabilities": [
+      "SurfBind already aggregates nearby-residue chemistry.",
+      "SurfBind already conditions predictions on the binder via cross-attention.",
+      "Fig1 on paperpage2 explicitly lists GNNs/ProteinMPNN/GVP/IPA as optional candidate-antibody structure encoders."
+    ],
+    "scope": "Scores compare controlled component variants on the same cohort, not the full published SurfBind benchmark."
+  },
+  "limitations_and_adapters": [
+    {
+      "limitation": "Dense full-backbone structural context is missing from our strong surface/PLM component residue representation.",
+      "simple_explanation": "Sparse surface patches can miss detailed backbone patterns. Give every antigen residue a second description learned from its full3D backbone.",
+      "solution": "ProteinMPNN dense antigen adapter",
+      "mechanism": "Frozen v_48_020 full-backbone encoder builds48-neighbor residue geometry and performs3 node/edge message-passing layers with128hidden dimensions on the isolated antigen before surface masking. Gather128D states and a validity scalar onto selected antigen residues; a learned residual MLP fuses them with the unchanged residue PLM and interpolated antibody-conditioned patch context before the common fine head.",
+      "primary_research": {
+        "title": "Robust deep learning based protein sequence design using ProteinMPNN",
+        "year": 2022,
+        "paper": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9997061/",
+        "doi": "https://doi.org/10.1126/science.add2187",
+        "official_code": "https://github.com/dauparas/ProteinMPNN"
+      },
+      "research_scope": "The source paper validates backbone-conditioned sequence design. It motivates transferable structural states but does not establish epitope gains for this adapter.",
+      "controls": "Extra-capacity projected-PLM control and fixed-random ProteinMPNN encoder use the same220654trainable-parameter fusion architecture. Baseline has199723parameters.",
+      "project_contribution": "Antigen-side dense feature insertion, label-independent alignment and isolated-partner extraction, matched controls, parity-tested PyG encoder implementation, and controlled external epitope evaluation. ProteinMPNN itself is existing research and appears as an option on the original SurfBind antibody branch.",
+      "main_contrast": "mpnn_pretrained_minus_mpnn_baseline"
+    },
+    {
+      "limitation": "The baseline antigen sequence representation has no explicit3D-neighbor conditioning inside language-model attention.",
+      "simple_explanation": "Two residues far apart in sequence can touch in3D. Let the protein language model look at those spatial neighbors when it forms residue features.",
+      "solution": "PST graph-conditioned antigen feature replacement",
+      "mechanism": "Use frozen pst_t12_so: two-layer GIN structure extractors aggregate8angstrom CA-neighborhood subgraphs and inject their contexts into Q/K/V at each ESM2 transformer block. Replace the480D antigen PLM representation in both point-owner and dense residue paths; keep antibody features, native25, patch Encoder, heads, loss and199723trainable parameters unchanged.",
+      "primary_research": {
+        "title": "Endowing Protein Language Models with Structural Knowledge",
+        "year": 2024,
+        "paper": "https://arxiv.org/abs/2401.14819",
+        "official_code": "https://github.com/BorgwardtLab/PST"
+      },
+      "research_scope": "PST paper studies structurally enhanced protein representations/function prediction, not proof of epitope prediction improvement. Its structural-only pretraining keeps ESM2 sequence weights fixed while learning graph modules on542K AlphaFoldSwissProt structures.",
+      "controls": "None skips structural branch. Empty retains the same frozen GIN self/unary and structural QKV modules but removes all neighbor edges. Graph uses full uncapped8angstrom CA edges; all three downstream architectures and per-seed initial states are exact matches.",
+      "project_contribution": "FullSEQRES/BOS alignment with unresolved CA isolation, isolated-partner graph extraction and frozen representation replacement at both antigen paths; matched mechanism controls and controlled external evaluation. This is an adaptation, not a newly invented GIN or language model.",
+      "control_caveat": "Empty graph is outside the checkpoint pretraining graph distribution; beating empty alone cannot establish improvement over the original baseline.",
+      "main_contrast": "pst_graph_minus_mpnn_baseline"
+    }
+  ],
+  "overlap_and_distinction": {
+    "overlap": "Both interventions supply pretrained residue-level structural information missing from the tested sequence-feature pathway; they are related representation limitations, not two independent proofs of defects in SurfBind.",
+    "distinction": "ProteinMPNN adds full-backbone inverse-folding geometry states at the dense decoder. PST replaces sequence features using CA-neighbor-conditioned transformer attention throughout point and dense paths.",
+    "not_claimed": [
+      "Literature-wide novelty of combining proteins and GNNs.",
+      "First use of ProteinMPNN in SurfBind.",
+      "That original SurfBind lacks geometry, nearby-residue chemistry or antibody attention.",
+      "Performance of combining both adapters; that combined model was not tested."
+    ]
+  },
+  "confirmation_evidence": {
+    "protocol_sha256": "79329d5db0f0384f71a2abafd0ef2d27b5030cf16efbc5e6983cf4a131682d4d",
+    "complexes": 102,
+    "exact_sequence_clusters": 69,
+    "seeds": [
+      7,
+      17,
+      27
+    ],
+    "mean_ap": {
+      "mpnn_baseline": 0.34588905981756063,
+      "mpnn_capacity": 0.3602854907007577,
+      "mpnn_random": 0.3609224270624753,
+      "mpnn_pretrained": 0.3750464268575721,
+      "pst_none": 0.35015392336283035,
+      "pst_empty": 0.31666556742030877,
+      "pst_graph": 0.37484654051285693
+    },
+    "primary_contrasts": {
+      "mpnn_pretrained_minus_mpnn_baseline": {
+        "delta": 0.029157367040011494,
+        "ci95": [
+          0.007768228588103839,
+          0.050310946029272004
+        ],
+        "ci_family": [
+          -0.0007998665542658722,
+          0.05765205451659523
+        ],
+        "nominal_confidence": 0.95,
+        "family_marginal_confidence": 0.9916666666666667,
+        "sequence_clusters_total": 69,
+        "sequence_clusters_with_defined_metric": 69,
+        "complexes_with_defined_metric": 102,
+        "bootstrap_draws": 5000,
+        "bootstrap_seed": 1904,
+        "candidate": "mpnn_pretrained",
+        "reference": "mpnn_baseline",
+        "per_seed_delta": {
+          "7": 0.04903520013813678,
+          "17": 0.024206512096921318,
+          "27": 0.014230388884976297
+        },
+        "seed_delta_sd": 0.017922805168072094,
+        "practical_delta_reference": 0.02,
+        "point_delta_at_least_practical_reference": true,
+        "nominal_interval_above_zero": true,
+        "family_interval_above_zero": false,
+        "family_interval_above_practical_reference": false
+      },
+      "pst_graph_minus_mpnn_baseline": {
+        "delta": 0.02895748069529629,
+        "ci95": [
+          0.004134433682076707,
+          0.05444130301581446
+        ],
+        "ci_family": [
+          -0.0029080699676618488,
+          0.06524854862506445
+        ],
+        "nominal_confidence": 0.95,
+        "family_marginal_confidence": 0.9916666666666667,
+        "sequence_clusters_total": 69,
+        "sequence_clusters_with_defined_metric": 69,
+        "complexes_with_defined_metric": 102,
+        "bootstrap_draws": 5000,
+        "bootstrap_seed": 1904,
+        "candidate": "pst_graph",
+        "reference": "mpnn_baseline",
+        "per_seed_delta": {
+          "7": 0.004580632202490831,
+          "17": 0.051895532856050586,
+          "27": 0.03039627702734743
+        },
+        "seed_delta_sd": 0.023690241812355992,
+        "practical_delta_reference": 0.02,
+        "point_delta_at_least_practical_reference": true,
+        "nominal_interval_above_zero": true,
+        "family_interval_above_zero": false,
+        "family_interval_above_practical_reference": false
+      }
+    },
+    "interpretation": "Two working adapters show observed mean gains about2.9AP points over baseline on the one-shot102-complex cohort, exceeding the predeclared+.02point practical reference; baseline gains are positive in all3seeds. Nominal95percent intervals are positive, but six-contrast family intervals include0. Therefore two conclusive family-adjusted gains are not established.",
+    "mechanism_limits": [
+      "MPNN pretrained-minus-capacity and pretrained-minus-random nominal intervals include0, so the unique benefit of pretraining versus additional geometry/capacity is uncertain.",
+      "PST graph-minus-None nominal interval is positive but family interval includes0; graph-minus-empty remains positive after family adjustment, with its distribution-shift caveat.",
+      "Intervals resample exact antigen identity groups after averaging seeds; they do not guarantee homology independence or capture all training-seed uncertainty.",
+      "2025complex release does not prove absence of its antigen sequence/structure from sequence or AlphaFold pretraining.",
+      "The approximate-surface pipeline and structure-derived labels are not clinical or biochemical validation."
+    ],
+    "policy_after_confirmation": "Do not tune, refit or select on these102 outcomes; any next model requires a new independent confirmation cohort."
+  },
+  "smoke_checks": {
+    "tests": 383,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "meaning": "Implementation behavior and protocol integrity; not an epitope performance score."
+  },
+  "provenance": {
+    "files": {
+      "report//rubrics/project_guidelines.md": "89c3516780977b0338047b606d5499cf7cca1214081a36d70514534c38cc128e",
+      "report//rubrics/grading_rubric.md": "9651c406d76977954c989c82bcf6abb3a5106dcd985f566fbea89518ae810b74",
+      "report//rubrics/proposal_guidelines.md": "bf1a80d82e426b83bf2e1a4d8d9e4f2f2934df2531a16b849bb04a2c709ca213",
+      "research/3770855.3818825.pdf": "9e98ce01463910a806ee0e76df29652e6bf5b87eacc5c2693794602e7612ee5c",
+      "results/structure_transfer_confirmation_summary.json": "89ee8efc62fb2052397d84f8e2972653cbf369abf8e7acad5a424397a0665f0e",
+      "results/structure_transfer_frozen_protocol.json": "79329d5db0f0384f71a2abafd0ef2d27b5030cf16efbc5e6983cf4a131682d4d",
+      "results/smoke_tests_structure_transfer_frozen.xml": "578cd82d4d97dc54953273bca18416ac3d70ce36cf84e959575661bce7436daa",
+      "results/mpnn_reference_provenance.json": "185876a03085f84f77f8adf5ea7fd98ff410128fb2e69f2016b913dda3fe1446",
+      "results/pst_cpu_benchmark.json": "b9f29cbee074a47584de218d01e5329d343807d8fc000bb23a660fba2b0e790b"
+    },
+    "created_without_model_execution": true
+  }
+}

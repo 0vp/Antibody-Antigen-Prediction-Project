@@ -1,0 +1,26 @@
+{
+  "purpose": "Test whether an independently pretrained residue-structure GNN improves the sparse surface component baseline, beyond extra fusion-head capacity and an identical frozen random encoder.",
+  "limitations": [
+    "The portable baseline exposes dense sequence PLMs but geometry only through sparse surface patches; selected surface-node graph features omit buried backbone context.",
+    "Epitope training data are small; residue-structure message passing trained from scratch has shown unstable gains. Pretrained inverse-folding representations offer an unsupervised structure prior."
+  ],
+  "scope": "A research-inspired transfer adaptation, not an exact ProteinMPNN downstream method or a complete SurfBind reproduction.",
+  "research": [
+    "https://doi.org/10.1126/science.add2187",
+    "https://github.com/dauparas/ProteinMPNN",
+    "https://arxiv.org/abs/2203.06125"
+  ],
+  "variants": [
+    "baseline",
+    "capacity",
+    "random",
+    "pretrained"
+  ],
+  "architecture": "Unchanged PLMs, point features, authorpatch attention, coarse head, 3NN interpolation and fine head. Antigen-only full-backbone128D frozenencoder+presence fused through an additive gated small head into dense antigenresidue latent.",
+  "controls": "Capacity gets a fixed129D orthogonal projection of existing ESM features, without structural features. Random gets identical backbone graph and randomly initialized frozen encoder. Both have the same active fusion head/trainablecount as pretrained.",
+  "budget": "12epochs, seeds7/17/27 if selected for replication, width64, batch8, AdamW lr0.001 wd0.001, clip5, percomplex fineBCE+coarseBCE, CPU1thread.",
+  "selection": "Inner898TRAIN/253VAL; checkpointmacroAP andF1threshold from VAL only. FreshDEV41for exploratorymodelselection; freshconfirmation102notaccessed.",
+  "timing_disclosure": "Four variants were designed before starting their control fits. This written research summary was saved after control fits, but before any pretrained/random feature-model fits or predictions. Each separate training artifact also saves a protocol before its fits.",
+  "pretraining_caveat": "Historical AsEP proteins may overlap inverse-folding structure pretraining. No epitope labels enter the pretrained encoder. Fresh2025+structures postdate2022modelrelease.",
+  "feature_policy": "Full isolated antigen N/CA/C/O backbone, maskedmissingatoms, select existing surface nodes onlyafterencoder; no Ab geometry, no truecontactinputs. Exacttranslation-only CAalignment checked against original cache."
+}

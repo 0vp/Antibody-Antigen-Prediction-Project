@@ -1,0 +1,1203 @@
+{
+  "protocol": "Metadata-only overlap audit before confirmation; no labels, predictions or performance used. PDB grouping uses the first four characters of curated complex IDs; antigen grouping uses exact full SEQRES SHA256 only.",
+  "source_sha256": {
+    "results\\data_manifest.json": "52cf52e5407edaadcd01d26399c0ced5abdd34b94e6999e710104949aae39bf2",
+    "results\\pilot_residual.json": "f9ffb40e1524e247f2057f5a3442277ace5c3b461336fba87c4313465aa1dc45",
+    "results\\asep_data_manifest.json": "eb4dd5704187af38bbfd8a5cf7f48cc9a21ca9c0f44d63a6cdd4dde5f65a644e",
+    "results\\asep_surface_data_manifest.json": "513f407f19ae828f5a219a9ddecf1744b64e7dd5e19e214548ce6c208a4da4ad",
+    "results\\asep_sequence_groups.json": "afbfde3b55f9f1cab2627ade2b95ca36dbb33b37adff69a3ccd3d62e0f443c91"
+  },
+  "prior_pdb_ids": [
+    "1ahw",
+    "1dqj",
+    "1e6j",
+    "1egj",
+    "1fbi",
+    "1fj1",
+    "1jps",
+    "1jrh",
+    "1mlc",
+    "1n8z",
+    "1nca",
+    "1osp",
+    "1qfu",
+    "1rzj",
+    "1tqb",
+    "1uj3",
+    "1vfb",
+    "1w72",
+    "1wej",
+    "1yyl",
+    "2ny7",
+    "2r29",
+    "2vxt",
+    "2w9e",
+    "3b2u",
+    "3d85",
+    "3g6d",
+    "3h42",
+    "3hfm",
+    "3l5w",
+    "3mxw",
+    "3n85",
+    "3nps",
+    "3p0y",
+    "3rhw",
+    "3rvv",
+    "3s35",
+    "3u7y",
+    "4d9q",
+    "4h88",
+    "4jpv",
+    "4k24",
+    "4k3j",
+    "4lu5",
+    "4m5z",
+    "4o58",
+    "4qci",
+    "4qnp"
+  ],
+  "prior_pdb_count": 48,
+  "prior_split": {
+    "train": [
+      "1mlc",
+      "1ahw",
+      "1jrh",
+      "1fbi",
+      "1vfb",
+      "1wej",
+      "1dqj",
+      "1e6j",
+      "1fj1",
+      "1jps",
+      "1osp",
+      "1qfu",
+      "1rzj",
+      "1uj3",
+      "1w72",
+      "1yyl",
+      "2ny7",
+      "2r29",
+      "3b2u",
+      "3d85",
+      "3hfm",
+      "3mxw",
+      "3p0y",
+      "3rhw",
+      "3s35",
+      "3u7y",
+      "4jpv",
+      "4m5z",
+      "4o58",
+      "4qci"
+    ],
+    "val": [
+      "1tqb",
+      "2vxt",
+      "2w9e",
+      "3g6d",
+      "3l5w",
+      "3rvv",
+      "4h88",
+      "4k3j",
+      "4lu5"
+    ],
+    "test": [
+      "1n8z",
+      "1egj",
+      "1nca",
+      "3h42",
+      "3n85",
+      "3nps",
+      "4d9q",
+      "4k24",
+      "4qnp"
+    ]
+  },
+  "cohorts": {
+    "official": {
+      "split_complex_counts": {
+        "train": 1383,
+        "val": 170,
+        "test": 170
+      },
+      "test_overlap_prior_pilot_ids": [
+        "1wej_0P",
+        "4k24_0P"
+      ],
+      "test_overlap_prior_pilot_pdbs": [
+        "1wej",
+        "4k24"
+      ],
+      "test_overlap_prior_pilot_split": {
+        "1wej_0P": "train",
+        "4k24_0P": "test"
+      },
+      "test_excluding_prior_pilot_ids": [
+        "5veb_0P",
+        "5x2m_1P",
+        "7wog_0P",
+        "6o9i_1P",
+        "7nx3_1P",
+        "7yms_0P",
+        "5hdq_0P",
+        "5h37_1P",
+        "5xj4_0P",
+        "7vaf_0P",
+        "5voc_0P",
+        "7lab_1P",
+        "7u8m_3P",
+        "7zxf_0P",
+        "5hbv_0P",
+        "7sjn_0P",
+        "1ob1_0P",
+        "5w4l_3P",
+        "6c5v_0P",
+        "6pxh_0P",
+        "6pe9_2P",
+        "3gi8_0P",
+        "6lbh_1P",
+        "5dfw_0P",
+        "7xw7_0P",
+        "4xwo_3P",
+        "4f9l_1P",
+        "6fn4_0P",
+        "6hjq_1P",
+        "7l5j_0P",
+        "6okm_0P",
+        "7bsc_0P",
+        "6c9u_0P",
+        "3wd5_0P",
+        "4f2m_1P",
+        "3hi6_1P",
+        "1oaz_1P",
+        "7epu_0P",
+        "6d6t_0P",
+        "7joo_0P",
+        "7tz5_0P",
+        "6s5a_0P",
+        "6cbv_0P",
+        "7c4s_1P",
+        "6wzt_0P",
+        "4fqj_0P",
+        "4o02_0P",
+        "6pz8_0P",
+        "4xx1_2P",
+        "4ywg_1P",
+        "6mb3_0P",
+        "2nr6_1P",
+        "7mww_0P",
+        "7mhy_0P",
+        "4zs7_0P",
+        "4ckd_0P",
+        "3eff_0P",
+        "7lf8_0P",
+        "6cyf_2P",
+        "5any_0P",
+        "7cec_1P",
+        "6was_1P",
+        "6w1c_0P",
+        "5y9f_0P",
+        "3qum_2P",
+        "3ulu_0P",
+        "7bu8_0P",
+        "4edw_0P",
+        "7cbp_1P",
+        "2h8p_0P",
+        "7d85_1P",
+        "7l7r_1P",
+        "1tpx_0P",
+        "7txz_1P",
+        "7kzx_0P",
+        "6hga_0P",
+        "5umi_1P",
+        "7cqd_0P",
+        "6i9i_1P",
+        "7rew_0P",
+        "1oak_0P",
+        "7mlh_1P",
+        "6xqw_0P",
+        "6y97_0P",
+        "7tzg_1P",
+        "5nh3_0P",
+        "7lf7_1P",
+        "7kq7_0P",
+        "6s3t_0P",
+        "4okv_1P",
+        "6wmw_0P",
+        "6ml8_0P",
+        "5xku_0P",
+        "3opz_0P",
+        "7t0r_0P",
+        "7cn2_4P",
+        "7dzx_0P",
+        "6lz9_0P",
+        "1rvf_0P",
+        "7m3n_0P",
+        "6pe8_1P",
+        "6wer_0P",
+        "6a4k_1P",
+        "7ue9_0P",
+        "6o39_0P",
+        "2h32_0P",
+        "2ypv_0P",
+        "2j88_0P",
+        "6al0_0P",
+        "4r4h_0P",
+        "3l95_1P",
+        "3nh7_0P",
+        "6ppg_1P",
+        "3p30_0P",
+        "3grw_0P",
+        "4ot1_0P",
+        "6kyz_1P",
+        "5d8j_0P",
+        "6flc_0P",
+        "7teb_0P",
+        "5wi9_1P",
+        "6pcu_1P",
+        "7lk4_3P",
+        "7jtg_0P",
+        "4cmh_0P",
+        "5nj6_0P",
+        "3w2d_0P",
+        "3r08_0P",
+        "3hmx_0P",
+        "3w9e_0P",
+        "2jix_5P",
+        "6vca_0P",
+        "3kr3_0P",
+        "6nmt_0P",
+        "4nnp_1P",
+        "5fyk_2P",
+        "6rcv_2P",
+        "3j70_0P",
+        "3t2n_1P",
+        "3iyw_1P",
+        "5fhx_1P",
+        "7uar_0P",
+        "6pe9_3P",
+        "4r4n_0P",
+        "1ors_0P",
+        "4fqk_1P",
+        "7yrh_0P",
+        "6a0z_0P",
+        "5w2b_0P",
+        "4liq_0P",
+        "6w4m_0P",
+        "7a5s_0P",
+        "7fbi_1P",
+        "7mta_0P",
+        "3f5w_0P",
+        "5kem_2P",
+        "6rps_1P",
+        "6g8r_0P",
+        "6i8s_3P",
+        "4dw2_0P",
+        "4k8r_0P",
+        "6wqo_1P",
+        "3fmg_0P",
+        "5tz2_0P",
+        "4idj_0P",
+        "6ywd_0P",
+        "3vrl_1P",
+        "6iap_0P"
+      ],
+      "test_excluding_prior_pilot_count": 168,
+      "same_pdb_train_test": {
+        "shared_pdb_count": 7,
+        "shared_pdbs": [
+          "3ulu",
+          "5kem",
+          "6hjq",
+          "6iap",
+          "6wmw",
+          "7fbi",
+          "7l7r"
+        ],
+        "train_complex_count": 7,
+        "test_complex_count": 7,
+        "groups": {
+          "3ulu": {
+            "train": [
+              "3ulu_2P"
+            ],
+            "test": [
+              "3ulu_0P"
+            ]
+          },
+          "5kem": {
+            "train": [
+              "5kem_1P"
+            ],
+            "test": [
+              "5kem_2P"
+            ]
+          },
+          "6hjq": {
+            "train": [
+              "6hjq_0P"
+            ],
+            "test": [
+              "6hjq_1P"
+            ]
+          },
+          "6iap": {
+            "train": [
+              "6iap_1P"
+            ],
+            "test": [
+              "6iap_0P"
+            ]
+          },
+          "6wmw": {
+            "train": [
+              "6wmw_1P"
+            ],
+            "test": [
+              "6wmw_0P"
+            ]
+          },
+          "7fbi": {
+            "train": [
+              "7fbi_0P"
+            ],
+            "test": [
+              "7fbi_1P"
+            ]
+          },
+          "7l7r": {
+            "train": [
+              "7l7r_0P"
+            ],
+            "test": [
+              "7l7r_1P"
+            ]
+          }
+        }
+      },
+      "exact_antigen_sequence_train_test": {
+        "shared_exact_sequence_count": 20,
+        "train_complex_count": 26,
+        "test_complex_count": 21,
+        "test_unseen_exact_antigen_ids": [
+          "5veb_0P",
+          "5x2m_1P",
+          "7wog_0P",
+          "6o9i_1P",
+          "7nx3_1P",
+          "7yms_0P",
+          "5hdq_0P",
+          "5xj4_0P",
+          "7vaf_0P",
+          "5voc_0P",
+          "7u8m_3P",
+          "7zxf_0P",
+          "5hbv_0P",
+          "7sjn_0P",
+          "1ob1_0P",
+          "5w4l_3P",
+          "6c5v_0P",
+          "6pxh_0P",
+          "6pe9_2P",
+          "3gi8_0P",
+          "6lbh_1P",
+          "1wej_0P",
+          "7xw7_0P",
+          "4xwo_3P",
+          "6fn4_0P",
+          "7l5j_0P",
+          "6okm_0P",
+          "7bsc_0P",
+          "6c9u_0P",
+          "3wd5_0P",
+          "4f2m_1P",
+          "3hi6_1P",
+          "1oaz_1P",
+          "7epu_0P",
+          "6d6t_0P",
+          "7joo_0P",
+          "7tz5_0P",
+          "6s5a_0P",
+          "6cbv_0P",
+          "7c4s_1P",
+          "6wzt_0P",
+          "4fqj_0P",
+          "4o02_0P",
+          "6pz8_0P",
+          "4xx1_2P",
+          "4k24_0P",
+          "4ywg_1P",
+          "6mb3_0P",
+          "2nr6_1P",
+          "7mww_0P",
+          "7mhy_0P",
+          "4zs7_0P",
+          "4ckd_0P",
+          "3eff_0P",
+          "7lf8_0P",
+          "6cyf_2P",
+          "5any_0P",
+          "7cec_1P",
+          "6was_1P",
+          "6w1c_0P",
+          "5y9f_0P",
+          "4edw_0P",
+          "7cbp_1P",
+          "2h8p_0P",
+          "7d85_1P",
+          "1tpx_0P",
+          "7txz_1P",
+          "7kzx_0P",
+          "6hga_0P",
+          "5umi_1P",
+          "7cqd_0P",
+          "6i9i_1P",
+          "7rew_0P",
+          "1oak_0P",
+          "6xqw_0P",
+          "6y97_0P",
+          "7tzg_1P",
+          "5nh3_0P",
+          "7lf7_1P",
+          "7kq7_0P",
+          "6s3t_0P",
+          "4okv_1P",
+          "6ml8_0P",
+          "5xku_0P",
+          "3opz_0P",
+          "7t0r_0P",
+          "7cn2_4P",
+          "6lz9_0P",
+          "1rvf_0P",
+          "7m3n_0P",
+          "6pe8_1P",
+          "6wer_0P",
+          "6a4k_1P",
+          "7ue9_0P",
+          "6o39_0P",
+          "2h32_0P",
+          "2ypv_0P",
+          "2j88_0P",
+          "6al0_0P",
+          "4r4h_0P",
+          "3l95_1P",
+          "3nh7_0P",
+          "6ppg_1P",
+          "3p30_0P",
+          "3grw_0P",
+          "4ot1_0P",
+          "6kyz_1P",
+          "5d8j_0P",
+          "6flc_0P",
+          "5wi9_1P",
+          "6pcu_1P",
+          "7lk4_3P",
+          "4cmh_0P",
+          "5nj6_0P",
+          "3w2d_0P",
+          "3r08_0P",
+          "3w9e_0P",
+          "2jix_5P",
+          "3kr3_0P",
+          "6nmt_0P",
+          "4nnp_1P",
+          "5fyk_2P",
+          "6rcv_2P",
+          "3j70_0P",
+          "3t2n_1P",
+          "3iyw_1P",
+          "5fhx_1P",
+          "6pe9_3P",
+          "4r4n_0P",
+          "1ors_0P",
+          "4fqk_1P",
+          "7yrh_0P",
+          "6a0z_0P",
+          "5w2b_0P",
+          "4liq_0P",
+          "6w4m_0P",
+          "7a5s_0P",
+          "3f5w_0P",
+          "6rps_1P",
+          "6g8r_0P",
+          "6i8s_3P",
+          "4dw2_0P",
+          "4k8r_0P",
+          "6wqo_1P",
+          "3fmg_0P",
+          "5tz2_0P",
+          "4idj_0P",
+          "6ywd_0P",
+          "3vrl_1P"
+        ],
+        "test_unseen_exact_antigen_count": 149,
+        "groups": {
+          "041db3648956339ba2c7569ff9cfd28677d596207974afa89924dc07f041950f": {
+            "train": [
+              "7m6i_1P",
+              "7lcn_0P",
+              "7m6h_1P",
+              "7k8s_0P",
+              "7k8x_0P"
+            ],
+            "test": [
+              "7lab_1P"
+            ]
+          },
+          "0b6d8b42199cdb24d1359e35bf2fd36b253ce8fec8441cd7518e7853f66563aa": {
+            "train": [
+              "6vc9_0P"
+            ],
+            "test": [
+              "6vca_0P"
+            ]
+          },
+          "0d452b63d2f5f5f9efb0fa6052f2864f5b5cbf61b8c708489ec4243176e13236": {
+            "train": [
+              "7dzy_0P"
+            ],
+            "test": [
+              "7dzx_0P"
+            ]
+          },
+          "33156dae9a4c457a47748bc888b81428eb9769fe3bf743a022e2e34f400da1cf": {
+            "train": [
+              "7mtb_0P"
+            ],
+            "test": [
+              "7mta_0P"
+            ]
+          },
+          "361c0a3c1dea45d6789afb7581d2e2196fd5ee643502d524347b83d4ba9f3348": {
+            "train": [
+              "6bkd_0P"
+            ],
+            "test": [
+              "7jtg_0P"
+            ]
+          },
+          "3ed7ecfa41322527b559c2f4140c4926cb059711daa4768495a01f400f36674d": {
+            "train": [
+              "7fbi_0P"
+            ],
+            "test": [
+              "7fbi_1P"
+            ]
+          },
+          "452cbf5ba522b51b2862c016cdd365d16e1bc2860838bc784ca4c02420582065": {
+            "train": [
+              "7s0c_1P"
+            ],
+            "test": [
+              "7uar_0P"
+            ]
+          },
+          "50634aff38314b08466013a6154e79e17cff1eae9a428ea8f51193131f92c685": {
+            "train": [
+              "6xlq_0P",
+              "4f9p_1P"
+            ],
+            "test": [
+              "4f9l_1P"
+            ]
+          },
+          "546660c5a72271425fe68df79511055bdd5acc5668decffbff87d5772373ae7c": {
+            "train": [
+              "7bua_2P",
+              "7bua_0P"
+            ],
+            "test": [
+              "5h37_1P",
+              "7bu8_0P"
+            ]
+          },
+          "5da584bf6c382039b87b58987854ff5b76760402cfbdb42050cd847c95f09679": {
+            "train": [
+              "6hjq_0P"
+            ],
+            "test": [
+              "6hjq_1P"
+            ]
+          },
+          "6c6db33e01a341de5ae8356d03e17005c0569288a7603f84d86175a87cf8d62b": {
+            "train": [
+              "3ulu_2P"
+            ],
+            "test": [
+              "3ulu_0P"
+            ]
+          },
+          "77056a7a66a0226692bea909533b1cee487ddc4dafe2ddd04e6b61be118435a7": {
+            "train": [
+              "2zch_0P"
+            ],
+            "test": [
+              "3qum_2P"
+            ]
+          },
+          "792b827a311abb93e5106ac9e847683b69847ae79027cb0eb68947274f03c497": {
+            "train": [
+              "6wmw_1P"
+            ],
+            "test": [
+              "6wmw_0P"
+            ]
+          },
+          "7e582488efb76c5c22b83cb15e9ae64f13363b542b880437d3de03acfc0286cc": {
+            "train": [
+              "7l7r_0P"
+            ],
+            "test": [
+              "7l7r_1P"
+            ]
+          },
+          "8125f5c56911a31f313c6902a8c5ccb9c7ad5db659cc0f1007bc7629391c4ba2": {
+            "train": [
+              "6iap_1P"
+            ],
+            "test": [
+              "6iap_0P"
+            ]
+          },
+          "8cc56900b27fbceca5150989dac6acb5ba8c5d6313ba84fb1786a65e629c0b0e": {
+            "train": [
+              "5kem_1P"
+            ],
+            "test": [
+              "5kem_2P"
+            ]
+          },
+          "a1f23fa110e9b1df8d08870b9e40ab0be5e9c72194828cf7b716b405afc17e3f": {
+            "train": [
+              "5njd_3P"
+            ],
+            "test": [
+              "3hmx_0P"
+            ]
+          },
+          "e06149737da8e8e19b57a2305daf4ad52c3e40aefadf2a924cab66b33512b672": {
+            "train": [
+              "6oy4_0P"
+            ],
+            "test": [
+              "7mlh_1P"
+            ]
+          },
+          "ebd0d6c19022be515de2e6168bbb4d9d1bb53faf23815d176d9e802c8bba8fe4": {
+            "train": [
+              "5dfv_0P"
+            ],
+            "test": [
+              "5dfw_0P"
+            ]
+          },
+          "fa4208a86a984bf965daefd43795252a2acf2ededac4d61e225218ce99503adb": {
+            "train": [
+              "7teq_0P"
+            ],
+            "test": [
+              "7teb_0P"
+            ]
+          }
+        }
+      }
+    },
+    "surface": {
+      "split_complex_counts": {
+        "train": 1151,
+        "val": 140,
+        "test": 137
+      },
+      "test_overlap_prior_pilot_ids": [
+        "1wej_0P",
+        "4k24_0P"
+      ],
+      "test_overlap_prior_pilot_pdbs": [
+        "1wej",
+        "4k24"
+      ],
+      "test_overlap_prior_pilot_split": {
+        "1wej_0P": "train",
+        "4k24_0P": "test"
+      },
+      "test_excluding_prior_pilot_ids": [
+        "7wog_0P",
+        "6o9i_1P",
+        "7nx3_1P",
+        "5hdq_0P",
+        "5h37_1P",
+        "7vaf_0P",
+        "5voc_0P",
+        "5hbv_0P",
+        "1ob1_0P",
+        "5w4l_3P",
+        "6c5v_0P",
+        "6pxh_0P",
+        "6pe9_2P",
+        "3gi8_0P",
+        "6lbh_1P",
+        "5dfw_0P",
+        "7xw7_0P",
+        "4f9l_1P",
+        "6hjq_1P",
+        "7l5j_0P",
+        "6okm_0P",
+        "7bsc_0P",
+        "3wd5_0P",
+        "4f2m_1P",
+        "3hi6_1P",
+        "1oaz_1P",
+        "6d6t_0P",
+        "7joo_0P",
+        "7tz5_0P",
+        "6s5a_0P",
+        "6cbv_0P",
+        "7c4s_1P",
+        "6wzt_0P",
+        "4fqj_0P",
+        "4o02_0P",
+        "6pz8_0P",
+        "4xx1_2P",
+        "4ywg_1P",
+        "6mb3_0P",
+        "2nr6_1P",
+        "7mhy_0P",
+        "4ckd_0P",
+        "3eff_0P",
+        "6cyf_2P",
+        "5any_0P",
+        "7cec_1P",
+        "6was_1P",
+        "6w1c_0P",
+        "5y9f_0P",
+        "3qum_2P",
+        "3ulu_0P",
+        "7bu8_0P",
+        "4edw_0P",
+        "7cbp_1P",
+        "2h8p_0P",
+        "7d85_1P",
+        "7l7r_1P",
+        "1tpx_0P",
+        "7txz_1P",
+        "7kzx_0P",
+        "6hga_0P",
+        "5umi_1P",
+        "7cqd_0P",
+        "7rew_0P",
+        "1oak_0P",
+        "7mlh_1P",
+        "6y97_0P",
+        "7tzg_1P",
+        "5nh3_0P",
+        "7lf7_1P",
+        "7kq7_0P",
+        "6s3t_0P",
+        "4okv_1P",
+        "6wmw_0P",
+        "6ml8_0P",
+        "5xku_0P",
+        "3opz_0P",
+        "7t0r_0P",
+        "7cn2_4P",
+        "7dzx_0P",
+        "6lz9_0P",
+        "1rvf_0P",
+        "7m3n_0P",
+        "6wer_0P",
+        "6a4k_1P",
+        "7ue9_0P",
+        "6o39_0P",
+        "2h32_0P",
+        "2ypv_0P",
+        "2j88_0P",
+        "6al0_0P",
+        "3l95_1P",
+        "3nh7_0P",
+        "3p30_0P",
+        "3grw_0P",
+        "4ot1_0P",
+        "6kyz_1P",
+        "5d8j_0P",
+        "6flc_0P",
+        "5wi9_1P",
+        "6pcu_1P",
+        "4cmh_0P",
+        "3w2d_0P",
+        "3r08_0P",
+        "3hmx_0P",
+        "3w9e_0P",
+        "2jix_5P",
+        "6vca_0P",
+        "3kr3_0P",
+        "6nmt_0P",
+        "5fyk_2P",
+        "6rcv_2P",
+        "3j70_0P",
+        "3iyw_1P",
+        "5fhx_1P",
+        "7uar_0P",
+        "6pe9_3P",
+        "4r4n_0P",
+        "1ors_0P",
+        "4fqk_1P",
+        "7yrh_0P",
+        "6a0z_0P",
+        "5w2b_0P",
+        "7a5s_0P",
+        "7fbi_1P",
+        "3f5w_0P",
+        "5kem_2P",
+        "6rps_1P",
+        "6g8r_0P",
+        "6i8s_3P",
+        "6wqo_1P",
+        "3fmg_0P",
+        "5tz2_0P",
+        "3vrl_1P",
+        "6iap_0P"
+      ],
+      "test_excluding_prior_pilot_count": 135,
+      "same_pdb_train_test": {
+        "shared_pdb_count": 7,
+        "shared_pdbs": [
+          "3ulu",
+          "5kem",
+          "6hjq",
+          "6iap",
+          "6wmw",
+          "7fbi",
+          "7l7r"
+        ],
+        "train_complex_count": 7,
+        "test_complex_count": 7,
+        "groups": {
+          "3ulu": {
+            "train": [
+              "3ulu_2P"
+            ],
+            "test": [
+              "3ulu_0P"
+            ]
+          },
+          "5kem": {
+            "train": [
+              "5kem_1P"
+            ],
+            "test": [
+              "5kem_2P"
+            ]
+          },
+          "6hjq": {
+            "train": [
+              "6hjq_0P"
+            ],
+            "test": [
+              "6hjq_1P"
+            ]
+          },
+          "6iap": {
+            "train": [
+              "6iap_1P"
+            ],
+            "test": [
+              "6iap_0P"
+            ]
+          },
+          "6wmw": {
+            "train": [
+              "6wmw_1P"
+            ],
+            "test": [
+              "6wmw_0P"
+            ]
+          },
+          "7fbi": {
+            "train": [
+              "7fbi_0P"
+            ],
+            "test": [
+              "7fbi_1P"
+            ]
+          },
+          "7l7r": {
+            "train": [
+              "7l7r_0P"
+            ],
+            "test": [
+              "7l7r_1P"
+            ]
+          }
+        }
+      },
+      "exact_antigen_sequence_train_test": {
+        "shared_exact_sequence_count": 15,
+        "train_complex_count": 16,
+        "test_complex_count": 16,
+        "test_unseen_exact_antigen_ids": [
+          "7wog_0P",
+          "6o9i_1P",
+          "7nx3_1P",
+          "5hdq_0P",
+          "7vaf_0P",
+          "5voc_0P",
+          "5hbv_0P",
+          "1ob1_0P",
+          "5w4l_3P",
+          "6c5v_0P",
+          "6pxh_0P",
+          "6pe9_2P",
+          "3gi8_0P",
+          "6lbh_1P",
+          "1wej_0P",
+          "7xw7_0P",
+          "7l5j_0P",
+          "6okm_0P",
+          "7bsc_0P",
+          "3wd5_0P",
+          "4f2m_1P",
+          "3hi6_1P",
+          "1oaz_1P",
+          "6d6t_0P",
+          "7joo_0P",
+          "7tz5_0P",
+          "6s5a_0P",
+          "6cbv_0P",
+          "7c4s_1P",
+          "6wzt_0P",
+          "4fqj_0P",
+          "4o02_0P",
+          "6pz8_0P",
+          "4xx1_2P",
+          "4k24_0P",
+          "4ywg_1P",
+          "6mb3_0P",
+          "2nr6_1P",
+          "7mhy_0P",
+          "4ckd_0P",
+          "3eff_0P",
+          "6cyf_2P",
+          "5any_0P",
+          "7cec_1P",
+          "6was_1P",
+          "6w1c_0P",
+          "5y9f_0P",
+          "4edw_0P",
+          "7cbp_1P",
+          "2h8p_0P",
+          "7d85_1P",
+          "1tpx_0P",
+          "7txz_1P",
+          "7kzx_0P",
+          "6hga_0P",
+          "5umi_1P",
+          "7cqd_0P",
+          "7rew_0P",
+          "1oak_0P",
+          "6y97_0P",
+          "7tzg_1P",
+          "5nh3_0P",
+          "7lf7_1P",
+          "7kq7_0P",
+          "6s3t_0P",
+          "4okv_1P",
+          "6ml8_0P",
+          "5xku_0P",
+          "3opz_0P",
+          "7t0r_0P",
+          "7cn2_4P",
+          "6lz9_0P",
+          "1rvf_0P",
+          "7m3n_0P",
+          "6wer_0P",
+          "6a4k_1P",
+          "7ue9_0P",
+          "6o39_0P",
+          "2h32_0P",
+          "2ypv_0P",
+          "2j88_0P",
+          "6al0_0P",
+          "3l95_1P",
+          "3nh7_0P",
+          "3p30_0P",
+          "3grw_0P",
+          "4ot1_0P",
+          "6kyz_1P",
+          "5d8j_0P",
+          "6flc_0P",
+          "5wi9_1P",
+          "6pcu_1P",
+          "4cmh_0P",
+          "3w2d_0P",
+          "3r08_0P",
+          "3w9e_0P",
+          "2jix_5P",
+          "3kr3_0P",
+          "6nmt_0P",
+          "5fyk_2P",
+          "6rcv_2P",
+          "3j70_0P",
+          "3iyw_1P",
+          "5fhx_1P",
+          "7uar_0P",
+          "6pe9_3P",
+          "4r4n_0P",
+          "1ors_0P",
+          "4fqk_1P",
+          "7yrh_0P",
+          "6a0z_0P",
+          "5w2b_0P",
+          "7a5s_0P",
+          "3f5w_0P",
+          "6rps_1P",
+          "6g8r_0P",
+          "6i8s_3P",
+          "6wqo_1P",
+          "3fmg_0P",
+          "5tz2_0P",
+          "3vrl_1P"
+        ],
+        "test_unseen_exact_antigen_count": 121,
+        "groups": {
+          "0b6d8b42199cdb24d1359e35bf2fd36b253ce8fec8441cd7518e7853f66563aa": {
+            "train": [
+              "6vc9_0P"
+            ],
+            "test": [
+              "6vca_0P"
+            ]
+          },
+          "0d452b63d2f5f5f9efb0fa6052f2864f5b5cbf61b8c708489ec4243176e13236": {
+            "train": [
+              "7dzy_0P"
+            ],
+            "test": [
+              "7dzx_0P"
+            ]
+          },
+          "3ed7ecfa41322527b559c2f4140c4926cb059711daa4768495a01f400f36674d": {
+            "train": [
+              "7fbi_0P"
+            ],
+            "test": [
+              "7fbi_1P"
+            ]
+          },
+          "50634aff38314b08466013a6154e79e17cff1eae9a428ea8f51193131f92c685": {
+            "train": [
+              "4f9p_1P"
+            ],
+            "test": [
+              "4f9l_1P"
+            ]
+          },
+          "546660c5a72271425fe68df79511055bdd5acc5668decffbff87d5772373ae7c": {
+            "train": [
+              "7bua_2P",
+              "7bua_0P"
+            ],
+            "test": [
+              "5h37_1P",
+              "7bu8_0P"
+            ]
+          },
+          "5da584bf6c382039b87b58987854ff5b76760402cfbdb42050cd847c95f09679": {
+            "train": [
+              "6hjq_0P"
+            ],
+            "test": [
+              "6hjq_1P"
+            ]
+          },
+          "6c6db33e01a341de5ae8356d03e17005c0569288a7603f84d86175a87cf8d62b": {
+            "train": [
+              "3ulu_2P"
+            ],
+            "test": [
+              "3ulu_0P"
+            ]
+          },
+          "77056a7a66a0226692bea909533b1cee487ddc4dafe2ddd04e6b61be118435a7": {
+            "train": [
+              "2zch_0P"
+            ],
+            "test": [
+              "3qum_2P"
+            ]
+          },
+          "792b827a311abb93e5106ac9e847683b69847ae79027cb0eb68947274f03c497": {
+            "train": [
+              "6wmw_1P"
+            ],
+            "test": [
+              "6wmw_0P"
+            ]
+          },
+          "7e582488efb76c5c22b83cb15e9ae64f13363b542b880437d3de03acfc0286cc": {
+            "train": [
+              "7l7r_0P"
+            ],
+            "test": [
+              "7l7r_1P"
+            ]
+          },
+          "8125f5c56911a31f313c6902a8c5ccb9c7ad5db659cc0f1007bc7629391c4ba2": {
+            "train": [
+              "6iap_1P"
+            ],
+            "test": [
+              "6iap_0P"
+            ]
+          },
+          "8cc56900b27fbceca5150989dac6acb5ba8c5d6313ba84fb1786a65e629c0b0e": {
+            "train": [
+              "5kem_1P"
+            ],
+            "test": [
+              "5kem_2P"
+            ]
+          },
+          "a1f23fa110e9b1df8d08870b9e40ab0be5e9c72194828cf7b716b405afc17e3f": {
+            "train": [
+              "5njd_3P"
+            ],
+            "test": [
+              "3hmx_0P"
+            ]
+          },
+          "e06149737da8e8e19b57a2305daf4ad52c3e40aefadf2a924cab66b33512b672": {
+            "train": [
+              "6oy4_0P"
+            ],
+            "test": [
+              "7mlh_1P"
+            ]
+          },
+          "ebd0d6c19022be515de2e6168bbb4d9d1bb53faf23815d176d9e802c8bba8fe4": {
+            "train": [
+              "5dfv_0P"
+            ],
+            "test": [
+              "5dfw_0P"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "official_test_overlap_ids": [
+    "1wej_0P",
+    "4k24_0P"
+  ],
+  "surface_test_overlap_ids": [
+    "1wej_0P",
+    "4k24_0P"
+  ],
+  "interpretation": {
+    "official_split_unit": "Epitope groups, not PDB accessions or exact antigen sequences. Different epitopes/antibodies for the same antigen can span splits; same-PDB sharing is not automatically contrary to that intended protocol.",
+    "novel_antigen_claim": "Results on the whole official split do not establish generalization to novel antigen families or unseen PDB structures. Exact sequence exclusion still does not exclude homologous proteins.",
+    "historical_test_exposure": "Two official/surface test PDBs appeared in the earlier exploratory pilot. Current model weights are retrained, but these examples are not historically untouched; report a predefined supplemental prior-PDB-exclusion subset.",
+    "source": "https://proceedings.neurips.cc/paper_files/paper/2024/file/15add6732964d5b1f0954058bf3ccc88-Paper-Datasets_and_Benchmarks_Track.pdf"
+  }
+}

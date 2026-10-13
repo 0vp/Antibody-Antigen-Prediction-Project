@@ -1,0 +1,22 @@
+{
+  "protocol": "Full isolated antigen sequence/backbone, no labels, no antibody coordinates, no confirmation",
+  "inner_cache_sha256": "576d4e9040a4f0a092785bcd065cf40581225b823d63a412f1f45e73726f5bf0",
+  "inner_split_sha256": "a26cc8d75e9990943be27c3b460542a78ec5e87c8aa171cf76d8347f53fdac3d",
+  "external_cache_sha256": "474c58b054e65e7448cc3c95462de4d568940bce463dff93c8f05fcca0a39a9e",
+  "external_split_sha256": "08c657d25b61c3e3fa85a0cc8ac1abd344a7127a25aba85e99cadabf5ce524f9",
+  "structure_archive_sha256": "4553897975e601aec2c3047226faf77effb25725d08ffe7d42fd710f233b1c66",
+  "count": 1192,
+  "external_confirmation_processed": false,
+  "sources": {
+    "C:\\Users\\Qasim\\Desktop\\Projects\\Antibody-Antigen-Prediction-Project\\src\\gnn_extensions\\protein_backbone_cache.py": "39b2b4789006b012ce10516316c624855082d2331dbfc2f8bd22eb319a482de4",
+    "C:\\Users\\Qasim\\Desktop\\Projects\\Antibody-Antigen-Prediction-Project\\src\\gnn_extensions\\mpnn_features.py": "5cf4b69097847170b8fe20d3e5447db2de83c96a231d70f45af03e1c8e4e250c",
+    "C:\\Users\\Qasim\\Desktop\\Projects\\Antibody-Antigen-Prediction-Project\\src\\gnn_extensions\\asep_surface_data.py": "ee883559b1cfb3079edfdc282f722653318bc90f6a1455e4d90297f01f9eee93",
+    "C:\\Users\\Qasim\\Desktop\\Projects\\Antibody-Antigen-Prediction-Project\\src\\gnn_extensions\\sabdab_temporal_surface.py": "98ca649b577ccc89602e36d1969da900eea62553b82a6ed241f139d40c091846",
+    "C:\\Users\\Qasim\\Desktop\\Projects\\Antibody-Antigen-Prediction-Project\\results\\sabdab_temporal_candidates.json": "48ea8f2f94e49ad0e312f0728351c9e7fb9d9d3b8c06756595b9e3d0c3e27b7a",
+    "C:\\Users\\Qasim\\Desktop\\Projects\\Antibody-Antigen-Prediction-Project\\results\\sabdab_temporal_mapping_audit.json": "0f9d756160be2447a88e63e419ad3a74946f99f8c91f7dfb042fc32f0ba33cb7",
+    "C:\\Users\\Qasim\\Desktop\\Projects\\Antibody-Antigen-Prediction-Project\\data\\processed\\sabdab_temporal_sequence_jobs.json": "edc327ba3b6be2579058b9efa83c59f655c150bef5be31ad2be0973ede736e79",
+    "C:\\Users\\Qasim\\Desktop\\Projects\\Antibody-Antigen-Prediction-Project\\results\\sabdab_temporal_sequence_groups.json": "847c930badfa6ed1b1d3c80042c6eebfdc5505651a4facca9f27baddc39bcfe5",
+    "C:\\Users\\Qasim\\Desktop\\Projects\\Antibody-Antigen-Prediction-Project\\results\\sabdab_temporal_split.json": "08c657d25b61c3e3fa85a0cc8ac1abd344a7127a25aba85e99cadabf5ce524f9"
+  },
+  "cache_sha256": "1eef06b33a342be433274361b58869246f85f1a0adb9814f93f879e95164ee67"
+}

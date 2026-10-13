@@ -1,0 +1,17 @@
+{
+  "python": "3.12.12",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "packages": {
+    "torch": "2.14.1+cpu",
+    "torch-geometric": "2.8.1",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "biopython": "1.88",
+    "requests": "2.34.2",
+    "pytest": "9.1.1",
+    "matplotlib": "3.11.2"
+  },
+  "cuda_available": false,
+  "training_threads_per_worker": 2
+}

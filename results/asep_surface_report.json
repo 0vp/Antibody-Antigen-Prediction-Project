@@ -1,0 +1,582 @@
+{
+  "protocol": "AsEP epitope-group approximate surface component benchmark; not SurfBind reproduction",
+  "split": "test",
+  "counts": {
+    "train": 1151,
+    "val": 140,
+    "test": 137
+  },
+  "config": {
+    "phase": "confirm",
+    "surface": true,
+    "upstream": "tmp/reference-vqmae",
+    "protocol": "results/asep_surface_frozen_protocol.json",
+    "variants": [
+      "baseline",
+      "fusion_mlp",
+      "graph_fusion",
+      "coupled_capacity",
+      "coupled_graph"
+    ],
+    "seeds": [
+      7,
+      17,
+      27
+    ],
+    "seed_shard": null,
+    "epochs": 24,
+    "dim": 64,
+    "features": "plm",
+    "train_limit": 0,
+    "val_limit": 0,
+    "batch_size": 8,
+    "lr": 0.001,
+    "batched": true,
+    "weight_decay": 0.001,
+    "contact_weight": 0.25,
+    "dice_weight": 0.5,
+    "count_weight": 0.1,
+    "ranking_weight": 1.0,
+    "temperature": 0.2,
+    "eval_every": 2,
+    "output": "C:\\Users\\Qasim\\Desktop\\Projects\\Antibody-Antigen-Prediction-Project\\results\\asep_surface_confirmation.json"
+  },
+  "summary": {
+    "baseline": {
+      "seeds": [
+        7,
+        17,
+        27
+      ],
+      "params": 199723,
+      "ap": {
+        "mean": 0.25031142582381055,
+        "std": 0.0032139570193724597,
+        "values": [
+          0.25025991542989967,
+          0.2535508284394887,
+          0.24712353360204334
+        ]
+      },
+      "auc": {
+        "mean": 0.6297739717632632,
+        "std": 0.008204407351848065,
+        "values": [
+          0.6392347393833656,
+          0.6246161455315046,
+          0.6254710303749195
+        ]
+      },
+      "f1": {
+        "mean": 0.2077820714184332,
+        "std": 0.0014092712600574531,
+        "values": [
+          0.20728909622987868,
+          0.20937160669690716,
+          0.20668551132851373
+        ]
+      },
+      "mcc": {
+        "mean": 0.12225375883258534,
+        "std": 0.0024343691596596714,
+        "values": [
+          0.11971701895334981,
+          0.12457087387675626,
+          0.12247338366764995
+        ]
+      },
+      "antibody_swap_mae": 0.033347862575077415,
+      "antibody_swap_ap": 0.24058230133323258,
+      "mean_seconds": 99.56590700000015,
+      "best_epochs": [
+        20,
+        22,
+        22
+      ],
+      "unseen_exact_antigen_ap": 0.2587751471178565
+    },
+    "fusion_mlp": {
+      "seeds": [
+        7,
+        17,
+        27
+      ],
+      "params": 355245,
+      "ap": {
+        "mean": 0.22753656115339185,
+        "std": 0.008873504874007478,
+        "values": [
+          0.23769348405482724,
+          0.22128900747801541,
+          0.2236271919273329
+        ]
+      },
+      "auc": {
+        "mean": 0.6206364111349024,
+        "std": 0.007287571626388332,
+        "values": [
+          0.6289476877871808,
+          0.6153402858440371,
+          0.6176212597734896
+        ]
+      },
+      "f1": {
+        "mean": 0.17838099506132468,
+        "std": 0.008622433299460698,
+        "values": [
+          0.17979778334499516,
+          0.16913791350734078,
+          0.18620728833163816
+        ]
+      },
+      "mcc": {
+        "mean": 0.10053770785090466,
+        "std": 0.016337530026263886,
+        "values": [
+          0.11089734670885484,
+          0.08170419663513759,
+          0.10901158020872152
+        ]
+      },
+      "antibody_swap_mae": 0.039458779470075644,
+      "antibody_swap_ap": 0.21866894582411533,
+      "mean_seconds": 160.28743110000082,
+      "best_epochs": [
+        22,
+        24,
+        24
+      ],
+      "unseen_exact_antigen_ap": 0.23861719937703807
+    },
+    "graph_fusion": {
+      "seeds": [
+        7,
+        17,
+        27
+      ],
+      "params": 355245,
+      "ap": {
+        "mean": 0.25104182911904555,
+        "std": 0.011922675678376071,
+        "values": [
+          0.2374036336370658,
+          0.25623307142166885,
+          0.2594887822984021
+        ]
+      },
+      "auc": {
+        "mean": 0.6336918731156985,
+        "std": 0.015077879599847174,
+        "values": [
+          0.61654461793391,
+          0.6448772401701417,
+          0.6396537612430437
+        ]
+      },
+      "f1": {
+        "mean": 0.19323948710249325,
+        "std": 0.025019935569614574,
+        "values": [
+          0.16509331117438708,
+          0.21295542553202368,
+          0.2016697246010689
+        ]
+      },
+      "mcc": {
+        "mean": 0.12022560288262125,
+        "std": 0.023924401500444892,
+        "values": [
+          0.09365850024137436,
+          0.14006802453978734,
+          0.12695028386670207
+        ]
+      },
+      "antibody_swap_mae": 0.024282326098132672,
+      "antibody_swap_ap": 0.2461520215743492,
+      "mean_seconds": 251.4736151666663,
+      "best_epochs": [
+        20,
+        24,
+        20
+      ],
+      "unseen_exact_antigen_ap": 0.2570915406008606
+    },
+    "coupled_capacity": {
+      "seeds": [
+        7,
+        17,
+        27
+      ],
+      "params": 317099,
+      "ap": {
+        "mean": 0.2386646755091986,
+        "std": 0.0044437395385783125,
+        "values": [
+          0.23372964216126946,
+          0.24234911678142085,
+          0.23991526758490553
+        ]
+      },
+      "auc": {
+        "mean": 0.6256124203807372,
+        "std": 0.01055004284402925,
+        "values": [
+          0.6172257305669836,
+          0.6221539041096543,
+          0.6374576264655735
+        ]
+      },
+      "f1": {
+        "mean": 0.21645904623226353,
+        "std": 0.007295341754398861,
+        "values": [
+          0.20814731912608375,
+          0.21942814708886646,
+          0.22180167248184032
+        ]
+      },
+      "mcc": {
+        "mean": 0.11853611027562787,
+        "std": 0.011534360432849371,
+        "values": [
+          0.1056337519172947,
+          0.12212576325541345,
+          0.12784881565417544
+        ]
+      },
+      "antibody_swap_mae": 0.0476894284164592,
+      "antibody_swap_ap": 0.23340154796172707,
+      "mean_seconds": 222.7118086333327,
+      "best_epochs": [
+        20,
+        24,
+        24
+      ],
+      "unseen_exact_antigen_ap": 0.24910433205329677
+    },
+    "coupled_graph": {
+      "seeds": [
+        7,
+        17,
+        27
+      ],
+      "params": 317099,
+      "ap": {
+        "mean": 0.2434872706515326,
+        "std": 0.010961343520359372,
+        "values": [
+          0.25547234083111764,
+          0.24101888387929707,
+          0.23397058724418301
+        ]
+      },
+      "auc": {
+        "mean": 0.6436114098955805,
+        "std": 0.0014608568118008416,
+        "values": [
+          0.6442369018355232,
+          0.6419419500650679,
+          0.6446553777861507
+        ]
+      },
+      "f1": {
+        "mean": 0.21370410314953026,
+        "std": 0.0028295256051322068,
+        "values": [
+          0.21043972058243818,
+          0.21521767743662223,
+          0.21545491142953035
+        ]
+      },
+      "mcc": {
+        "mean": 0.12253912773902227,
+        "std": 0.002737824862941917,
+        "values": [
+          0.12544407618699707,
+          0.12216676502136166,
+          0.12000654200870808
+        ]
+      },
+      "antibody_swap_mae": 0.04684518426364976,
+      "antibody_swap_ap": 0.23411880641293745,
+      "mean_seconds": 242.64699603333307,
+      "best_epochs": [
+        24,
+        24,
+        24
+      ],
+      "unseen_exact_antigen_ap": 0.25086627867091427
+    }
+  },
+  "paired_ap": {
+    "baseline_minus_fusion_mlp": {
+      "delta": 0.022774864670418723,
+      "ci95": [
+        0.006890919147376302,
+        0.03928440142535152
+      ],
+      "ci95_family_four": [
+        0.002189758856527614,
+        0.04339930380589528
+      ],
+      "antigen_sequence_clusters": 136
+    },
+    "baseline_minus_graph_fusion": {
+      "delta": -0.0007304032952350099,
+      "ci95": [
+        -0.022831876184165528,
+        0.020902708764627638
+      ],
+      "ci95_family_four": [
+        -0.028782047534672565,
+        0.027001681612771576
+      ],
+      "antigen_sequence_clusters": 136
+    },
+    "baseline_minus_coupled_capacity": {
+      "delta": 0.011646750314611952,
+      "ci95": [
+        -0.004823411125066107,
+        0.027707042109024634
+      ],
+      "ci95_family_four": [
+        -0.009965456106761172,
+        0.03156553932390387
+      ],
+      "antigen_sequence_clusters": 136
+    },
+    "coupled_capacity_minus_baseline": {
+      "delta": -0.011646750314611952,
+      "ci95": [
+        -0.027707042109024638,
+        0.00482341112506609
+      ],
+      "ci95_family_four": [
+        -0.03156553932390381,
+        0.009965456106761224
+      ],
+      "antigen_sequence_clusters": 136
+    },
+    "coupled_capacity_minus_fusion_mlp": {
+      "delta": 0.011128114355806767,
+      "ci95": [
+        -0.004197463011706998,
+        0.027424205229406844
+      ],
+      "ci95_family_four": [
+        -0.00843697261903221,
+        0.03156844322023463
+      ],
+      "antigen_sequence_clusters": 136
+    },
+    "coupled_capacity_minus_graph_fusion": {
+      "delta": -0.012377153609846963,
+      "ci95": [
+        -0.03322946713009227,
+        0.00802905119411156
+      ],
+      "ci95_family_four": [
+        -0.03894959566677398,
+        0.012994134388758318
+      ],
+      "antigen_sequence_clusters": 136
+    },
+    "coupled_graph_minus_baseline": {
+      "delta": -0.006824155172277996,
+      "ci95": [
+        -0.024035821951837528,
+        0.009724761724564206
+      ],
+      "ci95_family_four": [
+        -0.028634450577935403,
+        0.014773433125720518
+      ],
+      "antigen_sequence_clusters": 136
+    },
+    "coupled_graph_minus_fusion_mlp": {
+      "delta": 0.015950709498140727,
+      "ci95": [
+        -0.0013444393323720242,
+        0.03297506394194625
+      ],
+      "ci95_family_four": [
+        -0.005358672498831302,
+        0.037532632522850815
+      ],
+      "antigen_sequence_clusters": 136
+    },
+    "coupled_graph_minus_graph_fusion": {
+      "delta": -0.007554558467513007,
+      "ci95": [
+        -0.028146475933207214,
+        0.012667428325115533
+      ],
+      "ci95_family_four": [
+        -0.03260326039648648,
+        0.018893023827141395
+      ],
+      "antigen_sequence_clusters": 136
+    },
+    "coupled_graph_minus_coupled_capacity": {
+      "delta": 0.004822595142333954,
+      "ci95": [
+        -0.012277523276739472,
+        0.020479235816035984
+      ],
+      "ci95_family_four": [
+        -0.015660742508816522,
+        0.025317318493877878
+      ],
+      "antigen_sequence_clusters": 136
+    },
+    "fusion_mlp_minus_baseline": {
+      "delta": -0.022774864670418723,
+      "ci95": [
+        -0.03928440142535153,
+        -0.006890919147376314
+      ],
+      "ci95_family_four": [
+        -0.04339930380589521,
+        -0.0021897588565276
+      ],
+      "antigen_sequence_clusters": 136
+    },
+    "fusion_mlp_minus_graph_fusion": {
+      "delta": -0.023505267965653727,
+      "ci95": [
+        -0.04689616666582925,
+        -0.0005126310152320944
+      ],
+      "ci95_family_four": [
+        -0.053318759556289716,
+        0.005789596075307485
+      ],
+      "antigen_sequence_clusters": 136
+    },
+    "fusion_mlp_minus_coupled_capacity": {
+      "delta": -0.011128114355806767,
+      "ci95": [
+        -0.027424205229406848,
+        0.004197463011706969
+      ],
+      "ci95_family_four": [
+        -0.03156844322023461,
+        0.008436972619032215
+      ],
+      "antigen_sequence_clusters": 136
+    },
+    "graph_fusion_minus_baseline": {
+      "delta": 0.0007304032952350099,
+      "ci95": [
+        -0.020902708764627638,
+        0.022831876184165524
+      ],
+      "ci95_family_four": [
+        -0.027001681612771566,
+        0.02878204753467269
+      ],
+      "antigen_sequence_clusters": 136
+    },
+    "graph_fusion_minus_fusion_mlp": {
+      "delta": 0.023505267965653727,
+      "ci95": [
+        0.0005126310152320909,
+        0.046896166665829235
+      ],
+      "ci95_family_four": [
+        -0.005789596075307381,
+        0.05331875955628991
+      ],
+      "antigen_sequence_clusters": 136
+    },
+    "graph_fusion_minus_coupled_capacity": {
+      "delta": 0.012377153609846963,
+      "ci95": [
+        -0.008029051194111587,
+        0.03322946713009227
+      ],
+      "ci95_family_four": [
+        -0.012994134388758266,
+        0.03894959566677402
+      ],
+      "antigen_sequence_clusters": 136
+    }
+  },
+  "complete_declared_run_grid": true,
+  "missing_runs": [],
+  "missing_primary_contrasts": [],
+  "primary_surface_contrasts": {
+    "graph_fusion_minus_baseline": {
+      "delta": 0.0007304032952350099,
+      "ci95": [
+        -0.020902708764627638,
+        0.022831876184165524
+      ],
+      "ci95_family_four": [
+        -0.027001681612771566,
+        0.02878204753467269
+      ],
+      "antigen_sequence_clusters": 136
+    },
+    "graph_fusion_minus_fusion_mlp": {
+      "delta": 0.023505267965653727,
+      "ci95": [
+        0.0005126310152320909,
+        0.046896166665829235
+      ],
+      "ci95_family_four": [
+        -0.005789596075307381,
+        0.05331875955628991
+      ],
+      "antigen_sequence_clusters": 136
+    },
+    "coupled_graph_minus_baseline": {
+      "delta": -0.006824155172277996,
+      "ci95": [
+        -0.024035821951837528,
+        0.009724761724564206
+      ],
+      "ci95_family_four": [
+        -0.028634450577935403,
+        0.014773433125720518
+      ],
+      "antigen_sequence_clusters": 136
+    },
+    "coupled_graph_minus_coupled_capacity": {
+      "delta": 0.004822595142333954,
+      "ci95": [
+        -0.012277523276739472,
+        0.020479235816035984
+      ],
+      "ci95_family_four": [
+        -0.015660742508816522,
+        0.025317318493877878
+      ],
+      "antigen_sequence_clusters": 136
+    }
+  },
+  "plotted_interval_field": "ci95_family_four",
+  "interval_policy": "98.75% marginal bootstrap intervals; nominal 95% Bonferroni family coverage for four prespecified contrasts",
+  "source_hashes": {
+    "src/gnn_extensions/asep_experiment.py": "fb47492bb87186eb4f73752bc55dcb45047d62ce973921b5727922400c7d798a",
+    "src/gnn_extensions/asep_models.py": "fb66bc39a86a097d7e705eca9b59abcd9cea0c238d06e44f4987b2a8e909e0f0",
+    "src/gnn_extensions/asep_data.py": "ae3c55a5262cd3da8794e063430ded27e8bae5d1741ca7b0149fdc43f8ed5452",
+    "src/gnn_extensions/ranking.py": "606bf22f69add7d8d6bac9896323b8b7f2567f1d584653686a425cfb008ecc21",
+    "src/gnn_extensions/asep_batch.py": "07e3ab0fc66571932932f72ebc8b07998556f5c1319af54a3525297962ffbb41",
+    "src/gnn_extensions/models.py": "f21ec31aea04c805b2141028a4d9bbcddf72d57f4fd9b396e090ac7ee594e071",
+    "results/asep_prior_pilot_overlap.json": "1a3a02b680a2f08602175b6e3dffc4602f27ebc2db0dd4f9464ad1b1784126b5",
+    "results/asep_sequence_groups.json": "afbfde3b55f9f1cab2627ade2b95ca36dbb33b37adff69a3ccd3d62e0f443c91",
+    "src/gnn_extensions/asep_surface_models.py": "d09424956cc79bd1dfda9bd111b009cdd5a941773a4f249545cc9d628f2c95ee",
+    "src/gnn_extensions/asep_surface_data.py": "ee883559b1cfb3079edfdc282f722653318bc90f6a1455e4d90297f01f9eee93",
+    "src/gnn_extensions/asep_surface_batch.py": "3f8efdf3a66a6161425fbfa62c6e535e584eb3bc347760ec0f2c9d50c36639cd",
+    "src/gnn_extensions/residue_fusion.py": "35f6d5dafdddc624e07f2b1bfc5abec3da797c80e685917b6c56e6e6c5528e8e",
+    "tmp/reference-vqmae/src/models/surfformer_v1.py": "89e8067b6789a578faf7322798dd825918d867db4516b692c532b999fcc7506b"
+  },
+  "frozen_protocol_sha256": "dcdcf5b7e878ef003cd8eaa3cf88ffc2901e24c2c111227ccaf1dfdcaf5921d7",
+  "limits": [
+    "Component benchmark; no dMaSIF or SurfBind generative pretraining.",
+    "Bootstrap clusters use exact antigen sequences, not homology families.",
+    "Seed standard deviations and bootstrap intervals measure different uncertainties.",
+    "Validation results are development evidence, not held-out confirmation."
+  ]
+}

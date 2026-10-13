@@ -1,0 +1,1021 @@
+{
+  "protocol": "Schema/finite/owner/sequence/centering/intraedge/label-consistency audit only; no task model or prediction calls. Zero-contact complexes retained, labels never used to alter cohort. AP for a zero-positive complex is undefined and must be omitted explicitly from macro-AP with counts disclosed.",
+  "cache_sha256": "474c58b054e65e7448cc3c95462de4d568940bce463dff93c8f05fcca0a39a9e",
+  "source_sha256": "98ca649b577ccc89602e36d1969da900eea62553b82a6ed241f139d40c091846",
+  "schema_checks_passed_complexes": 143,
+  "split": {
+    "dev": {
+      "complexes": 41,
+      "zero_positive_complexes": 0,
+      "zero_positive_ids": []
+    },
+    "test": {
+      "complexes": 102,
+      "zero_positive_complexes": 0,
+      "zero_positive_ids": []
+    }
+  },
+  "complexes": [
+    {
+      "id": "pdb_000011ha-G-K",
+      "antigen_nodes": 269,
+      "antibody_nodes": 57,
+      "positive_antigen_nodes": 22,
+      "positive_contacts": 41
+    },
+    {
+      "id": "pdb_000011hb-G-K",
+      "antigen_nodes": 279,
+      "antibody_nodes": 65,
+      "positive_antigen_nodes": 24,
+      "positive_contacts": 42
+    },
+    {
+      "id": "pdb_000023vf-B-A",
+      "antigen_nodes": 102,
+      "antibody_nodes": 63,
+      "positive_antigen_nodes": 25,
+      "positive_contacts": 46
+    },
+    {
+      "id": "pdb_000035uh-A-B",
+      "antigen_nodes": 53,
+      "antibody_nodes": 64,
+      "positive_antigen_nodes": 16,
+      "positive_contacts": 44
+    },
+    {
+      "id": "pdb_000035ui-H-L",
+      "antigen_nodes": 53,
+      "antibody_nodes": 58,
+      "positive_antigen_nodes": 15,
+      "positive_contacts": 45
+    },
+    {
+      "id": "pdb_000035uj-H-L",
+      "antigen_nodes": 55,
+      "antibody_nodes": 57,
+      "positive_antigen_nodes": 15,
+      "positive_contacts": 35
+    },
+    {
+      "id": "pdb_000045ic-C-A",
+      "antigen_nodes": 179,
+      "antibody_nodes": 70,
+      "positive_antigen_nodes": 20,
+      "positive_contacts": 47
+    },
+    {
+      "id": "pdb_00008rmx-B-C",
+      "antigen_nodes": 394,
+      "antibody_nodes": 61,
+      "positive_antigen_nodes": 14,
+      "positive_contacts": 37
+    },
+    {
+      "id": "pdb_00008rmy-B-C",
+      "antigen_nodes": 395,
+      "antibody_nodes": 61,
+      "positive_antigen_nodes": 16,
+      "positive_contacts": 41
+    },
+    {
+      "id": "pdb_00008vkx-H-L",
+      "antigen_nodes": 270,
+      "antibody_nodes": 65,
+      "positive_antigen_nodes": 16,
+      "positive_contacts": 44
+    },
+    {
+      "id": "pdb_00008vtd-B-A",
+      "antigen_nodes": 96,
+      "antibody_nodes": 57,
+      "positive_antigen_nodes": 22,
+      "positive_contacts": 51
+    },
+    {
+      "id": "pdb_00008vte-B-A",
+      "antigen_nodes": 95,
+      "antibody_nodes": 70,
+      "positive_antigen_nodes": 18,
+      "positive_contacts": 39
+    },
+    {
+      "id": "pdb_00008ykt-H-L",
+      "antigen_nodes": 198,
+      "antibody_nodes": 66,
+      "positive_antigen_nodes": 13,
+      "positive_contacts": 39
+    },
+    {
+      "id": "pdb_00008yub-A-B",
+      "antigen_nodes": 184,
+      "antibody_nodes": 70,
+      "positive_antigen_nodes": 21,
+      "positive_contacts": 47
+    },
+    {
+      "id": "pdb_00008z2e-H-L",
+      "antigen_nodes": 180,
+      "antibody_nodes": 55,
+      "positive_antigen_nodes": 24,
+      "positive_contacts": 56
+    },
+    {
+      "id": "pdb_00008zh7-B-C",
+      "antigen_nodes": 331,
+      "antibody_nodes": 60,
+      "positive_antigen_nodes": 17,
+      "positive_contacts": 40
+    },
+    {
+      "id": "pdb_00008zpq-A-B",
+      "antigen_nodes": 181,
+      "antibody_nodes": 63,
+      "positive_antigen_nodes": 28,
+      "positive_contacts": 58
+    },
+    {
+      "id": "pdb_00008zu9-B-A",
+      "antigen_nodes": 157,
+      "antibody_nodes": 61,
+      "positive_antigen_nodes": 10,
+      "positive_contacts": 30
+    },
+    {
+      "id": "pdb_00008zyf-H-D",
+      "antigen_nodes": 176,
+      "antibody_nodes": 71,
+      "positive_antigen_nodes": 16,
+      "positive_contacts": 47
+    },
+    {
+      "id": "pdb_00009avo-B-D",
+      "antigen_nodes": 149,
+      "antibody_nodes": 55,
+      "positive_antigen_nodes": 32,
+      "positive_contacts": 67
+    },
+    {
+      "id": "pdb_00009awe-B-D",
+      "antigen_nodes": 151,
+      "antibody_nodes": 55,
+      "positive_antigen_nodes": 29,
+      "positive_contacts": 60
+    },
+    {
+      "id": "pdb_00009azr-H-L",
+      "antigen_nodes": 190,
+      "antibody_nodes": 66,
+      "positive_antigen_nodes": 21,
+      "positive_contacts": 43
+    },
+    {
+      "id": "pdb_00009azv-H-L",
+      "antigen_nodes": 200,
+      "antibody_nodes": 66,
+      "positive_antigen_nodes": 18,
+      "positive_contacts": 41
+    },
+    {
+      "id": "pdb_00009bdh-H-L",
+      "antigen_nodes": 143,
+      "antibody_nodes": 64,
+      "positive_antigen_nodes": 22,
+      "positive_contacts": 56
+    },
+    {
+      "id": "pdb_00009bdi-C-D",
+      "antigen_nodes": 138,
+      "antibody_nodes": 69,
+      "positive_antigen_nodes": 12,
+      "positive_contacts": 29
+    },
+    {
+      "id": "pdb_00009bjg-H-L",
+      "antigen_nodes": 242,
+      "antibody_nodes": 67,
+      "positive_antigen_nodes": 20,
+      "positive_contacts": 40
+    },
+    {
+      "id": "pdb_00009bjh-H-L",
+      "antigen_nodes": 247,
+      "antibody_nodes": 60,
+      "positive_antigen_nodes": 15,
+      "positive_contacts": 39
+    },
+    {
+      "id": "pdb_00009bt5-C-D",
+      "antigen_nodes": 185,
+      "antibody_nodes": 68,
+      "positive_antigen_nodes": 24,
+      "positive_contacts": 42
+    },
+    {
+      "id": "pdb_00009c6y-A-B",
+      "antigen_nodes": 199,
+      "antibody_nodes": 62,
+      "positive_antigen_nodes": 26,
+      "positive_contacts": 66
+    },
+    {
+      "id": "pdb_00009cds-E-D",
+      "antigen_nodes": 243,
+      "antibody_nodes": 51,
+      "positive_antigen_nodes": 19,
+      "positive_contacts": 47
+    },
+    {
+      "id": "pdb_00009cf6-H-L",
+      "antigen_nodes": 154,
+      "antibody_nodes": 60,
+      "positive_antigen_nodes": 15,
+      "positive_contacts": 41
+    },
+    {
+      "id": "pdb_00009cmc-C-D",
+      "antigen_nodes": 83,
+      "antibody_nodes": 59,
+      "positive_antigen_nodes": 13,
+      "positive_contacts": 47
+    },
+    {
+      "id": "pdb_00009cpp-H-L",
+      "antigen_nodes": 181,
+      "antibody_nodes": 63,
+      "positive_antigen_nodes": 21,
+      "positive_contacts": 50
+    },
+    {
+      "id": "pdb_00009cpr-H-L",
+      "antigen_nodes": 181,
+      "antibody_nodes": 63,
+      "positive_antigen_nodes": 22,
+      "positive_contacts": 57
+    },
+    {
+      "id": "pdb_00009cps-H-L",
+      "antigen_nodes": 180,
+      "antibody_nodes": 63,
+      "positive_antigen_nodes": 25,
+      "positive_contacts": 59
+    },
+    {
+      "id": "pdb_00009cpu-F-G",
+      "antigen_nodes": 179,
+      "antibody_nodes": 55,
+      "positive_antigen_nodes": 28,
+      "positive_contacts": 64
+    },
+    {
+      "id": "pdb_00009cpv-C-D",
+      "antigen_nodes": 178,
+      "antibody_nodes": 55,
+      "positive_antigen_nodes": 28,
+      "positive_contacts": 61
+    },
+    {
+      "id": "pdb_00009cpw-C-D",
+      "antigen_nodes": 182,
+      "antibody_nodes": 55,
+      "positive_antigen_nodes": 24,
+      "positive_contacts": 58
+    },
+    {
+      "id": "pdb_00009cpx-C-D",
+      "antigen_nodes": 175,
+      "antibody_nodes": 55,
+      "positive_antigen_nodes": 28,
+      "positive_contacts": 62
+    },
+    {
+      "id": "pdb_00009cpy-C-D",
+      "antigen_nodes": 177,
+      "antibody_nodes": 55,
+      "positive_antigen_nodes": 29,
+      "positive_contacts": 61
+    },
+    {
+      "id": "pdb_00009d3j-E-F",
+      "antigen_nodes": 49,
+      "antibody_nodes": 58,
+      "positive_antigen_nodes": 9,
+      "positive_contacts": 29
+    },
+    {
+      "id": "pdb_00009dbo-H-L",
+      "antigen_nodes": 89,
+      "antibody_nodes": 61,
+      "positive_antigen_nodes": 22,
+      "positive_contacts": 62
+    },
+    {
+      "id": "pdb_00009dl0-A-Y",
+      "antigen_nodes": 87,
+      "antibody_nodes": 61,
+      "positive_antigen_nodes": 19,
+      "positive_contacts": 45
+    },
+    {
+      "id": "pdb_00009dq3-H-L",
+      "antigen_nodes": 93,
+      "antibody_nodes": 57,
+      "positive_antigen_nodes": 21,
+      "positive_contacts": 43
+    },
+    {
+      "id": "pdb_00009dq5-H-L",
+      "antigen_nodes": 103,
+      "antibody_nodes": 60,
+      "positive_antigen_nodes": 17,
+      "positive_contacts": 44
+    },
+    {
+      "id": "pdb_00009eht-B-A",
+      "antigen_nodes": 103,
+      "antibody_nodes": 61,
+      "positive_antigen_nodes": 20,
+      "positive_contacts": 56
+    },
+    {
+      "id": "pdb_00009eti-H-L",
+      "antigen_nodes": 190,
+      "antibody_nodes": 58,
+      "positive_antigen_nodes": 25,
+      "positive_contacts": 70
+    },
+    {
+      "id": "pdb_00009eze-B-C",
+      "antigen_nodes": 120,
+      "antibody_nodes": 56,
+      "positive_antigen_nodes": 20,
+      "positive_contacts": 44
+    },
+    {
+      "id": "pdb_00009f90-A-B",
+      "antigen_nodes": 113,
+      "antibody_nodes": 57,
+      "positive_antigen_nodes": 11,
+      "positive_contacts": 34
+    },
+    {
+      "id": "pdb_00009f91-A-B",
+      "antigen_nodes": 68,
+      "antibody_nodes": 63,
+      "positive_antigen_nodes": 19,
+      "positive_contacts": 45
+    },
+    {
+      "id": "pdb_00009hk1-H-L",
+      "antigen_nodes": 94,
+      "antibody_nodes": 59,
+      "positive_antigen_nodes": 18,
+      "positive_contacts": 46
+    },
+    {
+      "id": "pdb_00009iw2-H-L",
+      "antigen_nodes": 313,
+      "antibody_nodes": 60,
+      "positive_antigen_nodes": 20,
+      "positive_contacts": 48
+    },
+    {
+      "id": "pdb_00009jno-D-B",
+      "antigen_nodes": 209,
+      "antibody_nodes": 64,
+      "positive_antigen_nodes": 20,
+      "positive_contacts": 48
+    },
+    {
+      "id": "pdb_00009jqv-C-D",
+      "antigen_nodes": 291,
+      "antibody_nodes": 59,
+      "positive_antigen_nodes": 15,
+      "positive_contacts": 45
+    },
+    {
+      "id": "pdb_00009k6j-A-B",
+      "antigen_nodes": 169,
+      "antibody_nodes": 55,
+      "positive_antigen_nodes": 24,
+      "positive_contacts": 57
+    },
+    {
+      "id": "pdb_00009kef-H-L",
+      "antigen_nodes": 343,
+      "antibody_nodes": 61,
+      "positive_antigen_nodes": 24,
+      "positive_contacts": 65
+    },
+    {
+      "id": "pdb_00009l9y-A-B",
+      "antigen_nodes": 137,
+      "antibody_nodes": 51,
+      "positive_antigen_nodes": 14,
+      "positive_contacts": 36
+    },
+    {
+      "id": "pdb_00009lf4-D-E",
+      "antigen_nodes": 178,
+      "antibody_nodes": 58,
+      "positive_antigen_nodes": 24,
+      "positive_contacts": 54
+    },
+    {
+      "id": "pdb_00009lf5-C-D",
+      "antigen_nodes": 181,
+      "antibody_nodes": 67,
+      "positive_antigen_nodes": 14,
+      "positive_contacts": 39
+    },
+    {
+      "id": "pdb_00009lf8-D-C",
+      "antigen_nodes": 118,
+      "antibody_nodes": 57,
+      "positive_antigen_nodes": 10,
+      "positive_contacts": 28
+    },
+    {
+      "id": "pdb_00009lfp-E-C",
+      "antigen_nodes": 180,
+      "antibody_nodes": 58,
+      "positive_antigen_nodes": 24,
+      "positive_contacts": 57
+    },
+    {
+      "id": "pdb_00009lrf-H-L",
+      "antigen_nodes": 183,
+      "antibody_nodes": 61,
+      "positive_antigen_nodes": 21,
+      "positive_contacts": 42
+    },
+    {
+      "id": "pdb_00009mic-H-L",
+      "antigen_nodes": 154,
+      "antibody_nodes": 54,
+      "positive_antigen_nodes": 22,
+      "positive_contacts": 56
+    },
+    {
+      "id": "pdb_00009mif-H-L",
+      "antigen_nodes": 155,
+      "antibody_nodes": 57,
+      "positive_antigen_nodes": 24,
+      "positive_contacts": 64
+    },
+    {
+      "id": "pdb_00009mj3-H-L",
+      "antigen_nodes": 152,
+      "antibody_nodes": 58,
+      "positive_antigen_nodes": 20,
+      "positive_contacts": 44
+    },
+    {
+      "id": "pdb_00009ml8-E-F",
+      "antigen_nodes": 179,
+      "antibody_nodes": 73,
+      "positive_antigen_nodes": 21,
+      "positive_contacts": 45
+    },
+    {
+      "id": "pdb_00009mns-H-L",
+      "antigen_nodes": 145,
+      "antibody_nodes": 63,
+      "positive_antigen_nodes": 19,
+      "positive_contacts": 40
+    },
+    {
+      "id": "pdb_00009mnu-h-l",
+      "antigen_nodes": 121,
+      "antibody_nodes": 68,
+      "positive_antigen_nodes": 14,
+      "positive_contacts": 43
+    },
+    {
+      "id": "pdb_00009myl-A-B",
+      "antigen_nodes": 191,
+      "antibody_nodes": 53,
+      "positive_antigen_nodes": 18,
+      "positive_contacts": 42
+    },
+    {
+      "id": "pdb_00009nhv-A-B",
+      "antigen_nodes": 63,
+      "antibody_nodes": 64,
+      "positive_antigen_nodes": 18,
+      "positive_contacts": 48
+    },
+    {
+      "id": "pdb_00009niw-H-L",
+      "antigen_nodes": 63,
+      "antibody_nodes": 62,
+      "positive_antigen_nodes": 20,
+      "positive_contacts": 49
+    },
+    {
+      "id": "pdb_00009niy-H-L",
+      "antigen_nodes": 62,
+      "antibody_nodes": 61,
+      "positive_antigen_nodes": 16,
+      "positive_contacts": 39
+    },
+    {
+      "id": "pdb_00009npg-A-B",
+      "antigen_nodes": 134,
+      "antibody_nodes": 61,
+      "positive_antigen_nodes": 30,
+      "positive_contacts": 56
+    },
+    {
+      "id": "pdb_00009o18-A-B",
+      "antigen_nodes": 66,
+      "antibody_nodes": 67,
+      "positive_antigen_nodes": 21,
+      "positive_contacts": 54
+    },
+    {
+      "id": "pdb_00009o8o-H-L",
+      "antigen_nodes": 62,
+      "antibody_nodes": 63,
+      "positive_antigen_nodes": 17,
+      "positive_contacts": 46
+    },
+    {
+      "id": "pdb_00009oao-H-L",
+      "antigen_nodes": 159,
+      "antibody_nodes": 53,
+      "positive_antigen_nodes": 20,
+      "positive_contacts": 48
+    },
+    {
+      "id": "pdb_00009oap-H-L",
+      "antigen_nodes": 164,
+      "antibody_nodes": 54,
+      "positive_antigen_nodes": 22,
+      "positive_contacts": 50
+    },
+    {
+      "id": "pdb_00009oar-B-D",
+      "antigen_nodes": 157,
+      "antibody_nodes": 58,
+      "positive_antigen_nodes": 21,
+      "positive_contacts": 48
+    },
+    {
+      "id": "pdb_00009oj4-B-A",
+      "antigen_nodes": 403,
+      "antibody_nodes": 61,
+      "positive_antigen_nodes": 19,
+      "positive_contacts": 52
+    },
+    {
+      "id": "pdb_00009osx-B-C",
+      "antigen_nodes": 106,
+      "antibody_nodes": 61,
+      "positive_antigen_nodes": 16,
+      "positive_contacts": 35
+    },
+    {
+      "id": "pdb_00009piu-H-L",
+      "antigen_nodes": 86,
+      "antibody_nodes": 65,
+      "positive_antigen_nodes": 15,
+      "positive_contacts": 29
+    },
+    {
+      "id": "pdb_00009piw-A-B",
+      "antigen_nodes": 83,
+      "antibody_nodes": 63,
+      "positive_antigen_nodes": 17,
+      "positive_contacts": 45
+    },
+    {
+      "id": "pdb_00009pmt-H-L",
+      "antigen_nodes": 109,
+      "antibody_nodes": 61,
+      "positive_antigen_nodes": 12,
+      "positive_contacts": 36
+    },
+    {
+      "id": "pdb_00009pru-F-E",
+      "antigen_nodes": 154,
+      "antibody_nodes": 60,
+      "positive_antigen_nodes": 13,
+      "positive_contacts": 37
+    },
+    {
+      "id": "pdb_00009pso-H-L",
+      "antigen_nodes": 175,
+      "antibody_nodes": 63,
+      "positive_antigen_nodes": 26,
+      "positive_contacts": 63
+    },
+    {
+      "id": "pdb_00009pzi-F-E",
+      "antigen_nodes": 118,
+      "antibody_nodes": 65,
+      "positive_antigen_nodes": 30,
+      "positive_contacts": 60
+    },
+    {
+      "id": "pdb_00009q5t-H-L",
+      "antigen_nodes": 93,
+      "antibody_nodes": 57,
+      "positive_antigen_nodes": 16,
+      "positive_contacts": 45
+    },
+    {
+      "id": "pdb_00009q68-E-F",
+      "antigen_nodes": 91,
+      "antibody_nodes": 59,
+      "positive_antigen_nodes": 15,
+      "positive_contacts": 48
+    },
+    {
+      "id": "pdb_00009qt3-B-C",
+      "antigen_nodes": 299,
+      "antibody_nodes": 63,
+      "positive_antigen_nodes": 22,
+      "positive_contacts": 44
+    },
+    {
+      "id": "pdb_00009rwi-H-L",
+      "antigen_nodes": 257,
+      "antibody_nodes": 58,
+      "positive_antigen_nodes": 11,
+      "positive_contacts": 29
+    },
+    {
+      "id": "pdb_00009s8w-H-L",
+      "antigen_nodes": 348,
+      "antibody_nodes": 66,
+      "positive_antigen_nodes": 21,
+      "positive_contacts": 43
+    },
+    {
+      "id": "pdb_00009sat-H-L",
+      "antigen_nodes": 179,
+      "antibody_nodes": 65,
+      "positive_antigen_nodes": 27,
+      "positive_contacts": 52
+    },
+    {
+      "id": "pdb_00009sg2-H-L",
+      "antigen_nodes": 100,
+      "antibody_nodes": 62,
+      "positive_antigen_nodes": 20,
+      "positive_contacts": 47
+    },
+    {
+      "id": "pdb_00009shd-H-L",
+      "antigen_nodes": 301,
+      "antibody_nodes": 64,
+      "positive_antigen_nodes": 18,
+      "positive_contacts": 43
+    },
+    {
+      "id": "pdb_00009ssm-H-K",
+      "antigen_nodes": 179,
+      "antibody_nodes": 58,
+      "positive_antigen_nodes": 17,
+      "positive_contacts": 34
+    },
+    {
+      "id": "pdb_00009tuw-B-C",
+      "antigen_nodes": 60,
+      "antibody_nodes": 53,
+      "positive_antigen_nodes": 13,
+      "positive_contacts": 37
+    },
+    {
+      "id": "pdb_00009tux-B-A",
+      "antigen_nodes": 163,
+      "antibody_nodes": 63,
+      "positive_antigen_nodes": 22,
+      "positive_contacts": 58
+    },
+    {
+      "id": "pdb_00009tvr-B-A",
+      "antigen_nodes": 90,
+      "antibody_nodes": 57,
+      "positive_antigen_nodes": 19,
+      "positive_contacts": 44
+    },
+    {
+      "id": "pdb_00009tvt-C-D",
+      "antigen_nodes": 176,
+      "antibody_nodes": 53,
+      "positive_antigen_nodes": 23,
+      "positive_contacts": 53
+    },
+    {
+      "id": "pdb_00009tvz-H-L",
+      "antigen_nodes": 89,
+      "antibody_nodes": 57,
+      "positive_antigen_nodes": 20,
+      "positive_contacts": 46
+    },
+    {
+      "id": "pdb_00009tw7-I-M",
+      "antigen_nodes": 83,
+      "antibody_nodes": 57,
+      "positive_antigen_nodes": 16,
+      "positive_contacts": 41
+    },
+    {
+      "id": "pdb_00009udq-F-A",
+      "antigen_nodes": 77,
+      "antibody_nodes": 62,
+      "positive_antigen_nodes": 18,
+      "positive_contacts": 49
+    },
+    {
+      "id": "pdb_00009uk5-H-L",
+      "antigen_nodes": 107,
+      "antibody_nodes": 56,
+      "positive_antigen_nodes": 19,
+      "positive_contacts": 54
+    },
+    {
+      "id": "pdb_00009utf-H-L",
+      "antigen_nodes": 183,
+      "antibody_nodes": 67,
+      "positive_antigen_nodes": 25,
+      "positive_contacts": 63
+    },
+    {
+      "id": "pdb_00009uza-C-D",
+      "antigen_nodes": 234,
+      "antibody_nodes": 59,
+      "positive_antigen_nodes": 16,
+      "positive_contacts": 51
+    },
+    {
+      "id": "pdb_00009uzb-H-L",
+      "antigen_nodes": 208,
+      "antibody_nodes": 61,
+      "positive_antigen_nodes": 14,
+      "positive_contacts": 49
+    },
+    {
+      "id": "pdb_00009uzc-H-L",
+      "antigen_nodes": 207,
+      "antibody_nodes": 61,
+      "positive_antigen_nodes": 14,
+      "positive_contacts": 50
+    },
+    {
+      "id": "pdb_00009uzd-H-L",
+      "antigen_nodes": 221,
+      "antibody_nodes": 61,
+      "positive_antigen_nodes": 15,
+      "positive_contacts": 51
+    },
+    {
+      "id": "pdb_00009uze-H-L",
+      "antigen_nodes": 211,
+      "antibody_nodes": 61,
+      "positive_antigen_nodes": 14,
+      "positive_contacts": 51
+    },
+    {
+      "id": "pdb_00009uzf-H-L",
+      "antigen_nodes": 218,
+      "antibody_nodes": 61,
+      "positive_antigen_nodes": 16,
+      "positive_contacts": 55
+    },
+    {
+      "id": "pdb_00009uzg-H-L",
+      "antigen_nodes": 208,
+      "antibody_nodes": 61,
+      "positive_antigen_nodes": 14,
+      "positive_contacts": 50
+    },
+    {
+      "id": "pdb_00009uzh-H-L",
+      "antigen_nodes": 210,
+      "antibody_nodes": 61,
+      "positive_antigen_nodes": 16,
+      "positive_contacts": 51
+    },
+    {
+      "id": "pdb_00009uzi-H-L",
+      "antigen_nodes": 212,
+      "antibody_nodes": 61,
+      "positive_antigen_nodes": 16,
+      "positive_contacts": 52
+    },
+    {
+      "id": "pdb_00009vdy-C-D",
+      "antigen_nodes": 284,
+      "antibody_nodes": 62,
+      "positive_antigen_nodes": 20,
+      "positive_contacts": 47
+    },
+    {
+      "id": "pdb_00009vdz-A-B",
+      "antigen_nodes": 287,
+      "antibody_nodes": 62,
+      "positive_antigen_nodes": 20,
+      "positive_contacts": 43
+    },
+    {
+      "id": "pdb_00009ve0-H-L",
+      "antigen_nodes": 286,
+      "antibody_nodes": 62,
+      "positive_antigen_nodes": 23,
+      "positive_contacts": 51
+    },
+    {
+      "id": "pdb_00009vhz-A-B",
+      "antigen_nodes": 162,
+      "antibody_nodes": 62,
+      "positive_antigen_nodes": 17,
+      "positive_contacts": 47
+    },
+    {
+      "id": "pdb_00009vl2-C-B",
+      "antigen_nodes": 199,
+      "antibody_nodes": 57,
+      "positive_antigen_nodes": 9,
+      "positive_contacts": 25
+    },
+    {
+      "id": "pdb_00009vnp-C-A",
+      "antigen_nodes": 96,
+      "antibody_nodes": 62,
+      "positive_antigen_nodes": 12,
+      "positive_contacts": 29
+    },
+    {
+      "id": "pdb_00009vp0-H-L",
+      "antigen_nodes": 105,
+      "antibody_nodes": 56,
+      "positive_antigen_nodes": 19,
+      "positive_contacts": 52
+    },
+    {
+      "id": "pdb_00009wfx-B-C",
+      "antigen_nodes": 75,
+      "antibody_nodes": 61,
+      "positive_antigen_nodes": 18,
+      "positive_contacts": 44
+    },
+    {
+      "id": "pdb_00009xar-B-C",
+      "antigen_nodes": 261,
+      "antibody_nodes": 63,
+      "positive_antigen_nodes": 16,
+      "positive_contacts": 39
+    },
+    {
+      "id": "pdb_00009xaw-E-F",
+      "antigen_nodes": 249,
+      "antibody_nodes": 55,
+      "positive_antigen_nodes": 21,
+      "positive_contacts": 63
+    },
+    {
+      "id": "pdb_00009xf9-H-L",
+      "antigen_nodes": 210,
+      "antibody_nodes": 61,
+      "positive_antigen_nodes": 14,
+      "positive_contacts": 50
+    },
+    {
+      "id": "pdb_00009xsx-B-C",
+      "antigen_nodes": 215,
+      "antibody_nodes": 63,
+      "positive_antigen_nodes": 18,
+      "positive_contacts": 43
+    },
+    {
+      "id": "pdb_00009xth-B-C",
+      "antigen_nodes": 206,
+      "antibody_nodes": 64,
+      "positive_antigen_nodes": 23,
+      "positive_contacts": 44
+    },
+    {
+      "id": "pdb_00009xyb-H-L",
+      "antigen_nodes": 206,
+      "antibody_nodes": 63,
+      "positive_antigen_nodes": 16,
+      "positive_contacts": 45
+    },
+    {
+      "id": "pdb_00009y0e-A-B",
+      "antigen_nodes": 152,
+      "antibody_nodes": 66,
+      "positive_antigen_nodes": 16,
+      "positive_contacts": 31
+    },
+    {
+      "id": "pdb_00009y3x-H-L",
+      "antigen_nodes": 304,
+      "antibody_nodes": 62,
+      "positive_antigen_nodes": 21,
+      "positive_contacts": 42
+    },
+    {
+      "id": "pdb_00009y41-A-B",
+      "antigen_nodes": 191,
+      "antibody_nodes": 65,
+      "positive_antigen_nodes": 23,
+      "positive_contacts": 51
+    },
+    {
+      "id": "pdb_00009ybg-E-F",
+      "antigen_nodes": 92,
+      "antibody_nodes": 74,
+      "positive_antigen_nodes": 18,
+      "positive_contacts": 43
+    },
+    {
+      "id": "pdb_00009ybh-H-L",
+      "antigen_nodes": 93,
+      "antibody_nodes": 62,
+      "positive_antigen_nodes": 17,
+      "positive_contacts": 51
+    },
+    {
+      "id": "pdb_00009yxw-H-L",
+      "antigen_nodes": 262,
+      "antibody_nodes": 73,
+      "positive_antigen_nodes": 15,
+      "positive_contacts": 28
+    },
+    {
+      "id": "pdb_00009z9f-C-D",
+      "antigen_nodes": 571,
+      "antibody_nodes": 68,
+      "positive_antigen_nodes": 21,
+      "positive_contacts": 57
+    },
+    {
+      "id": "pdb_00009zbw-A-B",
+      "antigen_nodes": 175,
+      "antibody_nodes": 60,
+      "positive_antigen_nodes": 20,
+      "positive_contacts": 56
+    },
+    {
+      "id": "pdb_00009zbx-A-B",
+      "antigen_nodes": 179,
+      "antibody_nodes": 60,
+      "positive_antigen_nodes": 19,
+      "positive_contacts": 54
+    },
+    {
+      "id": "pdb_00009zby-A-B",
+      "antigen_nodes": 177,
+      "antibody_nodes": 60,
+      "positive_antigen_nodes": 19,
+      "positive_contacts": 51
+    },
+    {
+      "id": "pdb_00009zdu-H-L",
+      "antigen_nodes": 180,
+      "antibody_nodes": 68,
+      "positive_antigen_nodes": 21,
+      "positive_contacts": 43
+    },
+    {
+      "id": "pdb_00009zmq-H-L",
+      "antigen_nodes": 429,
+      "antibody_nodes": 58,
+      "positive_antigen_nodes": 16,
+      "positive_contacts": 42
+    },
+    {
+      "id": "pdb_00009zrm-H-L",
+      "antigen_nodes": 96,
+      "antibody_nodes": 64,
+      "positive_antigen_nodes": 16,
+      "positive_contacts": 44
+    },
+    {
+      "id": "pdb_00009zrn-H-L",
+      "antigen_nodes": 96,
+      "antibody_nodes": 64,
+      "positive_antigen_nodes": 16,
+      "positive_contacts": 30
+    },
+    {
+      "id": "pdb_00009zro-A-B",
+      "antigen_nodes": 94,
+      "antibody_nodes": 56,
+      "positive_antigen_nodes": 12,
+      "positive_contacts": 37
+    },
+    {
+      "id": "pdb_00009zrp-A-B",
+      "antigen_nodes": 96,
+      "antibody_nodes": 65,
+      "positive_antigen_nodes": 15,
+      "positive_contacts": 36
+    }
+  ]
+}

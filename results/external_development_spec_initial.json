@@ -1,0 +1,7 @@
+[
+  {"family": "geometry", "run_file": "results/geometry_grouped_validation_7.json"},
+  {"family": "rank", "run_file": "results/rank_surface_grouped_7.json"},
+  {"family": "link", "run_file": "results/link_surface_grouped_long_7.json"},
+  {"family": "link", "run_file": "results/link_surface_grouped_long_17.json"},
+  {"family": "propagation", "run_file": "results/propagation_surface_grouped_7.json"}
+]

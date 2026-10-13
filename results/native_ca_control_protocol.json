@@ -1,0 +1,79 @@
+{
+  "protocol": "Predeclared single-thread compact native/PLM paired graph diagnostic; development only",
+  "prepared_utc": "2026-10-13T03:01:18.759818+00:00",
+  "config": {
+    "cells": [
+      "hybrid_control:7",
+      "plm_graph:7",
+      "hybrid_graph:7",
+      "plm_graph:17",
+      "hybrid_graph:17",
+      "plm_graph:27",
+      "hybrid_graph:27"
+    ],
+    "split": "C:\\Users\\Qasim\\Desktop\\Projects\\Antibody-Antigen-Prediction-Project\\results\\asep_inner_antigen_split.json",
+    "epochs": 12,
+    "dim": 64,
+    "layers": 2,
+    "batch_size": 8,
+    "eval_every": 2,
+    "torch_threads": 1,
+    "ranking_weight": 1.0,
+    "temperature": 0.2,
+    "lr": 0.001,
+    "weight_decay": 0.001,
+    "output": "C:\\Users\\Qasim\\Desktop\\Projects\\Antibody-Antigen-Prediction-Project\\results\\native_ca_control_replications.json",
+    "checkpoint_dir": "C:\\Users\\Qasim\\Desktop\\Projects\\Antibody-Antigen-Prediction-Project\\results\\checkpoints\\native_ca_control_replications"
+  },
+  "cells": [
+    {
+      "variant": "hybrid_control",
+      "seed": 7
+    },
+    {
+      "variant": "plm_graph",
+      "seed": 7
+    },
+    {
+      "variant": "hybrid_graph",
+      "seed": 7
+    },
+    {
+      "variant": "plm_graph",
+      "seed": 17
+    },
+    {
+      "variant": "hybrid_graph",
+      "seed": 17
+    },
+    {
+      "variant": "plm_graph",
+      "seed": 27
+    },
+    {
+      "variant": "hybrid_graph",
+      "seed": 27
+    }
+  ],
+  "split_sha256": "a26cc8d75e9990943be27c3b460542a78ec5e87c8aa171cf76d8347f53fdac3d",
+  "dataset_cache_sha256": "576d4e9040a4f0a092785bcd065cf40581225b823d63a412f1f45e73726f5bf0",
+  "hashes": {
+    "src/gnn_extensions/native_ca_control_experiment.py": "12516e7dcc3662cd753502ccc68354d922eeb5c956d2236a1fd7fc7bbc26bbef",
+    "src/gnn_extensions/native_ca_control.py": "6bfca4234af090277fc9a4f8028bdfa2bc57d7734f066ddc2a7629689f341e9f",
+    "src/gnn_extensions/native_ca.py": "e3981c0e194ceafd15e4d71a873cb01b0dbe76f49cb10662e3f208007d0f33ad",
+    "src/gnn_extensions/native_ca_experiment.py": "74207010a962944cb6ba46de171c2d897f8b1199e5e60b30ed3bcd201a6ef3a1",
+    "src/gnn_extensions/asep_batch.py": "07e3ab0fc66571932932f72ebc8b07998556f5c1319af54a3525297962ffbb41",
+    "src/gnn_extensions/residue_fusion.py": "35f6d5dafdddc624e07f2b1bfc5abec3da797c80e685917b6c56e6e6c5528e8e",
+    "src/gnn_extensions/asep_experiment.py": "fb47492bb87186eb4f73752bc55dcb45047d62ce973921b5727922400c7d798a",
+    "src/gnn_extensions/inner_split.py": "ea55ecab317a37872a2435528374ac626c458294ab15cc9ab6111a2e6242e930",
+    "src/gnn_extensions/ranking.py": "606bf22f69add7d8d6bac9896323b8b7f2567f1d584653686a425cfb008ecc21"
+  },
+  "selection": "Best epoch by AsEP inner validation AP; thresholds by inner validation macroF1",
+  "external_confirmation_evaluated": false,
+  "limitations": [
+    "Standalone paired-residue architecture; no SurfBind surface patch encoder",
+    "Hybrid/PLM differ by6144 input projection parameters",
+    "Hybrid nodewise control exactly matches hybrid graph parameters and crossattention",
+    "Historical seed7 two-thread pilot is excluded from paired three-seed replication summary"
+  ]
+}

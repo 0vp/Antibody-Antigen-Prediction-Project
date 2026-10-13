@@ -1,0 +1,690 @@
+{
+  "protocol": "Label-blind exact full-antigen sequence groups before any split or label/prediction analysis",
+  "source_sha256": {
+    "sequence_jobs": "edc327ba3b6be2579058b9efa83c59f655c150bef5be31ad2be0973ede736e79",
+    "asep_sequence_groups": "afbfde3b55f9f1cab2627ade2b95ca36dbb33b37adff69a3ccd3d62e0f443c91"
+  },
+  "groups": {
+    "pdb_000011ha-G-K": "451cdf965eb624d31d19fa4d655eb89796dc42776e9926e22b1f63610699de7f",
+    "pdb_000011hb-G-K": "451cdf965eb624d31d19fa4d655eb89796dc42776e9926e22b1f63610699de7f",
+    "pdb_000023vf-B-A": "ee02a5024091ac24fb335bf15398ce40aac8de74d437026d203773e91026539e",
+    "pdb_000035uh-A-B": "1bf91506e815ba1d2f1dc8ca250e947694139c40c071ddb1e59084bfed4f5226",
+    "pdb_000035ui-H-L": "1bf91506e815ba1d2f1dc8ca250e947694139c40c071ddb1e59084bfed4f5226",
+    "pdb_000035uj-H-L": "1bf91506e815ba1d2f1dc8ca250e947694139c40c071ddb1e59084bfed4f5226",
+    "pdb_000045ic-C-A": "bb85a1449dc36fa551eb1588abd5504b7ee1ca057747398a0392b53208e044e0",
+    "pdb_00008rmx-B-C": "1eb382bae536c09b499455e7a8f2fb656db878b60a71dd78da4397e1c3f239d5",
+    "pdb_00008rmy-B-C": "1eb382bae536c09b499455e7a8f2fb656db878b60a71dd78da4397e1c3f239d5",
+    "pdb_00008vkx-H-L": "2749bfd0adf8278847dc6ed9bd652022bf6035d489d18af1e48f44b0d9323fb9",
+    "pdb_00008vtd-B-A": "08898f38f985aa2290b3d33a7ad29d686df281f89d5347e732e4516e17967aef",
+    "pdb_00008vte-B-A": "08898f38f985aa2290b3d33a7ad29d686df281f89d5347e732e4516e17967aef",
+    "pdb_00008ykt-H-L": "60cd6e8453bdae75d4c13ae0146d965294924c513995e2dbb473b6974f19a032",
+    "pdb_00008yub-A-B": "892903ad078ec0e37b81f8e67442025aa62b01e968525caaa295d79af8374847",
+    "pdb_00008z2e-H-L": "15f5146ef334d78d1dfbe531e6537bbd89abbeaf556d28035f9e8f11fe3ed348",
+    "pdb_00008zh7-B-C": "444dbb886aa586cf46a52af1edf2b4f74cba8211a5afd233b274fe64bf1689c9",
+    "pdb_00008zpq-A-B": "3f01d913b92749990632a1367814006abf0d4dbf72f12a8daf179975f9e89160",
+    "pdb_00008zu9-B-A": "97564140a7e15f992616de8d2e26fe150170cb12e300e17e2bae64c634d6d929",
+    "pdb_00008zyf-H-D": "4dfef6277e7f98d88e84c30703970066508aff02cce80d04562b979b105e19ba",
+    "pdb_00009avo-B-D": "6dcc6f968e8bed6b4e4b96862006a7eebc1f56e10ab0794537a860f6f2d7176c",
+    "pdb_00009awe-B-D": "0421e9d490051249601997af28f0bb7efbd0f8c97dcdaa2a4987de2374bd4bc3",
+    "pdb_00009azr-H-L": "56dcb12687a43825e9aa761bed946f69c4c0a319e6e3050d8dd29e9a3b9aad59",
+    "pdb_00009azv-H-L": "058bb5b12e33a28735d054646a115d67bfa420489d834cccfa09da0d61bc56bf",
+    "pdb_00009bdh-H-L": "a91aa59fa636a13bad7eb80e2d060a7f60a3475811023d03f85370e981e821ae",
+    "pdb_00009bdi-C-D": "4d9b79fb277592e267f80d7158f30ddc1c47d414d4cd493fbe71ccc12f1707c0",
+    "pdb_00009bjg-H-L": "1a5277e22301eba3124ff6685b7c7cd519c6bc6626d31a0c22f84cbf1ab72d52",
+    "pdb_00009bjh-H-L": "1a5277e22301eba3124ff6685b7c7cd519c6bc6626d31a0c22f84cbf1ab72d52",
+    "pdb_00009bt5-C-D": "019e13cc6d2c6dac795f8a71b0a8ebd674c72f1c2bb658fdacc0d91e938fccb4",
+    "pdb_00009c6y-A-B": "509fe01b3eaa25558114dcd6c5c5adfc2d68b30818760c68fde1617975f8cc96",
+    "pdb_00009cds-E-D": "7f7d9f8f5e947ac8525539b17363c9fe9d92b16390ca23ff4dd2b3f09bce73e4",
+    "pdb_00009cf6-H-L": "8636196c606819adabdbf023fb578d3974c49539860bac163f448744be409d4a",
+    "pdb_00009cmc-C-D": "d09d86fa9d150330f2b61d4a1807f3b009c48683ca455b5027d0b83e3fe92e61",
+    "pdb_00009cpp-H-L": "f0b02c9c7479e7635b40aeae601c4cb7b0d9e7f158e020a81311a9f40fad03ee",
+    "pdb_00009cpr-H-L": "f0b02c9c7479e7635b40aeae601c4cb7b0d9e7f158e020a81311a9f40fad03ee",
+    "pdb_00009cps-H-L": "f0b02c9c7479e7635b40aeae601c4cb7b0d9e7f158e020a81311a9f40fad03ee",
+    "pdb_00009cpu-F-G": "f0b02c9c7479e7635b40aeae601c4cb7b0d9e7f158e020a81311a9f40fad03ee",
+    "pdb_00009cpv-C-D": "f0b02c9c7479e7635b40aeae601c4cb7b0d9e7f158e020a81311a9f40fad03ee",
+    "pdb_00009cpw-C-D": "f0b02c9c7479e7635b40aeae601c4cb7b0d9e7f158e020a81311a9f40fad03ee",
+    "pdb_00009cpx-C-D": "f0b02c9c7479e7635b40aeae601c4cb7b0d9e7f158e020a81311a9f40fad03ee",
+    "pdb_00009cpy-C-D": "f0b02c9c7479e7635b40aeae601c4cb7b0d9e7f158e020a81311a9f40fad03ee",
+    "pdb_00009d3j-E-F": "fe9227c9e09d57c345af90cc055f694544e4f3baa4a3e99872d17db5ab9fb9eb",
+    "pdb_00009dbo-H-L": "f45414d2eb4b97f686095b4099e7982d2927c1ee5ab99f9ef07aa0d4d7d65091",
+    "pdb_00009dl0-A-Y": "b757617dd380a582ac6a16e3e0cd350a3d58cf20e23f4007eb240a1559d5086b",
+    "pdb_00009dq3-H-L": "2d7541d4e44939f804a18c2df044bb0373ed4d7c905743f474bb22cd6a338a1a",
+    "pdb_00009dq5-H-L": "dd92016b0c6389fc2bca330e22117b6d02c16297da1266ad54262e165698cd37",
+    "pdb_00009eht-B-A": "c29a0af3a79c20833c2145c12ab9eacfa056fc6e8e93ad9a0e61c679e33198e9",
+    "pdb_00009eti-H-L": "cd29d865b7dcbd7018225e8f1ed40d1deb0c50208688ffb611063b04b096bc44",
+    "pdb_00009eze-B-C": "b75324c25b0a0ee37eae38670d3b83f74d9c5bbc195ea4c8a3f8486886932af3",
+    "pdb_00009f90-A-B": "9501079414460ceeafe291836c7ff1706e15a1a2387d352b67f1b65dd51080b8",
+    "pdb_00009f91-A-B": "3ac37543b39057d227ba6d1092dc3823d58ee574ec47f3b8e6805a5b8e31a98f",
+    "pdb_00009hk1-H-L": "942e19c3854f9501ab46bf0637c658c05d278086dbda64ee86b46d99ba315aa0",
+    "pdb_00009iw2-H-L": "418cf8e4ca4a52506374f817c4d26d79155a3d0b94254451e89117ebc58bc4c5",
+    "pdb_00009jno-D-B": "663ee331e05feebd346c6f9510f6dbce4c47b0455f4d6defad5ecc2a9686ef96",
+    "pdb_00009jqv-C-D": "196e24a6a3452a8c019ca8df90ea255bba2c4dbd3eba78f6806d36aabfedb6ff",
+    "pdb_00009k6j-A-B": "e8dea33afb89b836273354fa185926f34492933740569a4debef89f4ec6c1494",
+    "pdb_00009kef-H-L": "914cb7cfc93514c08d4702f71b74acb8579f08164d7a6555c278b7b2e1535d64",
+    "pdb_00009l9y-A-B": "7c6f955fa27e8b5b5ee7ceee62386c72433af29370629a25e66bb2c3c0f1b1ff",
+    "pdb_00009lf4-D-E": "4eb0453431bded56c30a170db4c61e26983d55e86a2ccffb42328baa8d1c1b28",
+    "pdb_00009lf5-C-D": "a17c1e2f063acff89e296dd344b9a51397c738026fc5ab61bf2df1966d1bf062",
+    "pdb_00009lf8-D-C": "224ec42c2f5fac86a8135e0e20d7b07068184d0a717f07258074bac716437bbd",
+    "pdb_00009lfp-E-C": "af5ee94d7b888059635fa1e91fc810f86583974e810182490d1b44808b68055a",
+    "pdb_00009lrf-H-L": "71ec07903bb3a2092d8cae4ffb74c9cbfb0b771b563e925f8f132ef27d142e59",
+    "pdb_00009mic-H-L": "67c0c0fe9acfe6288e6aea654acdcbc6197cf070fabc889c6f56b4bbf164cefc",
+    "pdb_00009mif-H-L": "67c0c0fe9acfe6288e6aea654acdcbc6197cf070fabc889c6f56b4bbf164cefc",
+    "pdb_00009mj3-H-L": "67c0c0fe9acfe6288e6aea654acdcbc6197cf070fabc889c6f56b4bbf164cefc",
+    "pdb_00009ml8-E-F": "0d0a7618e46356b597a479e5c97ef750550e723d2feea055cacfd6db19d7e2ff",
+    "pdb_00009mns-H-L": "deb233a853e6dfd9bc6897a6538465f50b6aa0650cf0bc3ddabdef90edaaa89e",
+    "pdb_00009mnu-h-l": "2c38687f891a149c1b034da4311af605ca2b077261d3b24f8c7ed7690616cf24",
+    "pdb_00009myl-A-B": "cb27a3298d8f32794d4cbac7645a0a00970df9e2bc8a3e966983f4607ef454ef",
+    "pdb_00009nhv-A-B": "b22bc8a868824d53e4667b83f803182e7828351c786f26e2ff3f0c1305de7591",
+    "pdb_00009niw-H-L": "b22bc8a868824d53e4667b83f803182e7828351c786f26e2ff3f0c1305de7591",
+    "pdb_00009niy-H-L": "b22bc8a868824d53e4667b83f803182e7828351c786f26e2ff3f0c1305de7591",
+    "pdb_00009npg-A-B": "643749fc42eeea0807771b72f274e5c0bbea7e2954fdf096173f8ab2d45cb802",
+    "pdb_00009o18-A-B": "b22bc8a868824d53e4667b83f803182e7828351c786f26e2ff3f0c1305de7591",
+    "pdb_00009o8o-H-L": "b22bc8a868824d53e4667b83f803182e7828351c786f26e2ff3f0c1305de7591",
+    "pdb_00009oao-H-L": "8636196c606819adabdbf023fb578d3974c49539860bac163f448744be409d4a",
+    "pdb_00009oap-H-L": "8636196c606819adabdbf023fb578d3974c49539860bac163f448744be409d4a",
+    "pdb_00009oar-B-D": "8636196c606819adabdbf023fb578d3974c49539860bac163f448744be409d4a",
+    "pdb_00009oj4-B-A": "20b2f189be53dfc579f242aa546fe0d41b5f312dd86fc78a98a91f2545b4fe3e",
+    "pdb_00009osx-B-C": "d22883f4407ee0ac69476c78a81451ad4c527e5ad3f584970ac8962ad883f6a7",
+    "pdb_00009piu-H-L": "134db669190ff2fc814d0ed74f2f2cf28f09513d057ac3c62b4b6320e1b45aa7",
+    "pdb_00009piw-A-B": "134db669190ff2fc814d0ed74f2f2cf28f09513d057ac3c62b4b6320e1b45aa7",
+    "pdb_00009pmt-H-L": "00062831384459509aaff52cbc6ca17a36bfed7525bfa5ec49a40b273f432558",
+    "pdb_00009pru-F-E": "4bb9eca85ff31b58d6a5ec480dd9d0e7c3452397cbb82fbe5637253c9d29abfb",
+    "pdb_00009pso-H-L": "98b305c5501bd1098d3998bb320f17dbd10f8ef82ec1e4c1bb4a291fc2319fac",
+    "pdb_00009pzi-F-E": "5f7e76c4f1fe609999c2ce8083265f14cff246894081513afbc4620de984c509",
+    "pdb_00009q5t-H-L": "34097cde3bdfd954b17073cabde5039ce046738d813d1426b05993af19e79c7f",
+    "pdb_00009q68-E-F": "34097cde3bdfd954b17073cabde5039ce046738d813d1426b05993af19e79c7f",
+    "pdb_00009qt3-B-C": "f83db6a15e338a4dadc854a9be3e9b057c2d89ccf6dec516eb8f1c327ab787fe",
+    "pdb_00009rwi-H-L": "8398c90dd48eae0a2fdf92428435b05722ae2fbd80372a3f97eb79a82916abd6",
+    "pdb_00009s8w-H-L": "a2fd60ba028ce7f5f75c619b90749544c904b8841f35a4925735b6ed076ac019",
+    "pdb_00009sat-H-L": "ebe3a56e812b11a0fffb625d8f72e8ce44e31e3718e30d72c9a97eb9158b231f",
+    "pdb_00009sg2-H-L": "e6bd42713e11e6e33b2c163f6316fb939210e118362cdfd2d1e60ca698ad62a5",
+    "pdb_00009shd-H-L": "f83db6a15e338a4dadc854a9be3e9b057c2d89ccf6dec516eb8f1c327ab787fe",
+    "pdb_00009ssm-H-K": "4637bda588d0e42ebf1f13241a1ae00fab6e9800fbc6b523192568d6cde509c0",
+    "pdb_00009tuw-B-C": "6dc0554dc22e6577243b3ec9cb39b800c89757e93164dbd1aea87f9897d95fff",
+    "pdb_00009tux-B-A": "e65683e17c1c8c1d5c4895e38bf76bf8e7cbcf645968411eaa48dde3958650d5",
+    "pdb_00009tvr-B-A": "c21b15caa7958c29ba079cc0be45c06dc934b307bad533f60f4d607daff07f5f",
+    "pdb_00009tvt-C-D": "5e90e1fb5a901ee9e19e39f57da3ac9853c2f4b58274274ceb98007434455de8",
+    "pdb_00009tvz-H-L": "181ce7d5a8969bbf1ed53d9786c13f7013888a7cc14389619cb808a6f9bed306",
+    "pdb_00009tw7-I-M": "c21b15caa7958c29ba079cc0be45c06dc934b307bad533f60f4d607daff07f5f",
+    "pdb_00009udq-F-A": "c10412fde17c6381142aa00fa620cbd626ba384cefabde71fe8218fcb5148a73",
+    "pdb_00009uk5-H-L": "7fbd884124845130353125b61e27f318e3ad29d511bc2029cf6009c4986d6ae7",
+    "pdb_00009utf-H-L": "c667d4d12637abc502e7f008cc462d6e5e6ca8a835e66bfc830d2ada85c9f8cb",
+    "pdb_00009uza-C-D": "3fbea5d4e638a94a58a8816396f14eafddd6697829f9195b4426b861e3834b7e",
+    "pdb_00009uzb-H-L": "928b60d1a39e3b87bc7ff5c75feacd4b81876f72e5d1970516b8358721652ab6",
+    "pdb_00009uzc-H-L": "5554548bf4ae8446c396ed786dc5a3e6a8c2aba692eabaf737d3273c74570e54",
+    "pdb_00009uzd-H-L": "2f2cc5f733235dcda668ff6fc140689ffb451dfdbcb590f8ae4aefd4fcb18af1",
+    "pdb_00009uze-H-L": "5375bc66ce3f05f31a344c7f8dab8dc6e2ce278c6a80464eb2554a75786818f7",
+    "pdb_00009uzf-H-L": "0d7d8d09778ff998f6a73cceff3ca960b00e27a7afa38d1e8bc31900fc38f495",
+    "pdb_00009uzg-H-L": "5554548bf4ae8446c396ed786dc5a3e6a8c2aba692eabaf737d3273c74570e54",
+    "pdb_00009uzh-H-L": "5554548bf4ae8446c396ed786dc5a3e6a8c2aba692eabaf737d3273c74570e54",
+    "pdb_00009uzi-H-L": "5554548bf4ae8446c396ed786dc5a3e6a8c2aba692eabaf737d3273c74570e54",
+    "pdb_00009vdy-C-D": "2631b6b562c2789468f3957f9ba65f8ca1695ab30ea916cb21c276f50d023fb0",
+    "pdb_00009vdz-A-B": "2631b6b562c2789468f3957f9ba65f8ca1695ab30ea916cb21c276f50d023fb0",
+    "pdb_00009ve0-H-L": "2631b6b562c2789468f3957f9ba65f8ca1695ab30ea916cb21c276f50d023fb0",
+    "pdb_00009vhz-A-B": "224ec42c2f5fac86a8135e0e20d7b07068184d0a717f07258074bac716437bbd",
+    "pdb_00009vl2-C-B": "868ac7aaa2c32141f6bc75146d0caca46954158739194107923f211a5446a784",
+    "pdb_00009vnp-C-A": "45b8dd4592d5c0dbd3c2d0b5d99bb0855e8e433b0143787e5ac87abab0e0d96d",
+    "pdb_00009vp0-H-L": "7fbd884124845130353125b61e27f318e3ad29d511bc2029cf6009c4986d6ae7",
+    "pdb_00009wfx-B-C": "c10412fde17c6381142aa00fa620cbd626ba384cefabde71fe8218fcb5148a73",
+    "pdb_00009xar-B-C": "b42311f3d1e82713cbd2b4cd18c83845ade768de99a16091012b7afccac8067d",
+    "pdb_00009xaw-E-F": "b42311f3d1e82713cbd2b4cd18c83845ade768de99a16091012b7afccac8067d",
+    "pdb_00009xf9-H-L": "5554548bf4ae8446c396ed786dc5a3e6a8c2aba692eabaf737d3273c74570e54",
+    "pdb_00009xsx-B-C": "e059ae43da32cd69b5c59382e63a32a9599804e18abbf095526dcd0525d6405f",
+    "pdb_00009xth-B-C": "e059ae43da32cd69b5c59382e63a32a9599804e18abbf095526dcd0525d6405f",
+    "pdb_00009xyb-H-L": "3f5d6b8de29c5fa1afd2ddaa5cebcb3133f968e4a9caccb78d070a2405bad4d9",
+    "pdb_00009y0e-A-B": "f00ff34a042f4f245901bdc48f70eb5c866ce36601daaa58f26d3346b27baab5",
+    "pdb_00009y3x-H-L": "08fe990f262b211943588eca947e038e3615a873415aa7bc2beb8c60bc2cd23f",
+    "pdb_00009y41-A-B": "fdecd4e56262787a1cb20525b01fd255ccf28f6b62932786dc9483b8fb303e89",
+    "pdb_00009ybg-E-F": "b71a76ca7b8162285c2ec6627673012df53d669dea4fb0b94031be69885b621e",
+    "pdb_00009ybh-H-L": "34097cde3bdfd954b17073cabde5039ce046738d813d1426b05993af19e79c7f",
+    "pdb_00009yxw-H-L": "e9393e9bc6e5884d3a788e9a516fc53e7616123197b4ebdf80ea549eb5ffeb44",
+    "pdb_00009z9f-C-D": "67cc112e081f6f9b31a4e30a103130857942abd0ae47f48d5de1aa4cf4dbf932",
+    "pdb_00009zbw-A-B": "f0b02c9c7479e7635b40aeae601c4cb7b0d9e7f158e020a81311a9f40fad03ee",
+    "pdb_00009zbx-A-B": "f0b02c9c7479e7635b40aeae601c4cb7b0d9e7f158e020a81311a9f40fad03ee",
+    "pdb_00009zby-A-B": "6fdbdcd181bc19d70ff14904d013be4c0e1156b9194ec8e80b68f178bf23a31a",
+    "pdb_00009zdu-H-L": "0d0a7618e46356b597a479e5c97ef750550e723d2feea055cacfd6db19d7e2ff",
+    "pdb_00009zmq-H-L": "32eab755c54def29f478bb6fd3107597d228cb0615361ccd154718798e74a659",
+    "pdb_00009zrm-H-L": "9328cc06afa3d082a83e3fb4ab2fe629bf508c06eeede12b228e9a67305fe245",
+    "pdb_00009zrn-H-L": "9328cc06afa3d082a83e3fb4ab2fe629bf508c06eeede12b228e9a67305fe245",
+    "pdb_00009zro-A-B": "9328cc06afa3d082a83e3fb4ab2fe629bf508c06eeede12b228e9a67305fe245",
+    "pdb_00009zrp-A-B": "9328cc06afa3d082a83e3fb4ab2fe629bf508c06eeede12b228e9a67305fe245"
+  },
+  "group_members": {
+    "451cdf965eb624d31d19fa4d655eb89796dc42776e9926e22b1f63610699de7f": [
+      "pdb_000011ha-G-K",
+      "pdb_000011hb-G-K"
+    ],
+    "ee02a5024091ac24fb335bf15398ce40aac8de74d437026d203773e91026539e": [
+      "pdb_000023vf-B-A"
+    ],
+    "1bf91506e815ba1d2f1dc8ca250e947694139c40c071ddb1e59084bfed4f5226": [
+      "pdb_000035uh-A-B",
+      "pdb_000035ui-H-L",
+      "pdb_000035uj-H-L"
+    ],
+    "bb85a1449dc36fa551eb1588abd5504b7ee1ca057747398a0392b53208e044e0": [
+      "pdb_000045ic-C-A"
+    ],
+    "1eb382bae536c09b499455e7a8f2fb656db878b60a71dd78da4397e1c3f239d5": [
+      "pdb_00008rmx-B-C",
+      "pdb_00008rmy-B-C"
+    ],
+    "2749bfd0adf8278847dc6ed9bd652022bf6035d489d18af1e48f44b0d9323fb9": [
+      "pdb_00008vkx-H-L"
+    ],
+    "08898f38f985aa2290b3d33a7ad29d686df281f89d5347e732e4516e17967aef": [
+      "pdb_00008vtd-B-A",
+      "pdb_00008vte-B-A"
+    ],
+    "60cd6e8453bdae75d4c13ae0146d965294924c513995e2dbb473b6974f19a032": [
+      "pdb_00008ykt-H-L"
+    ],
+    "892903ad078ec0e37b81f8e67442025aa62b01e968525caaa295d79af8374847": [
+      "pdb_00008yub-A-B"
+    ],
+    "15f5146ef334d78d1dfbe531e6537bbd89abbeaf556d28035f9e8f11fe3ed348": [
+      "pdb_00008z2e-H-L"
+    ],
+    "444dbb886aa586cf46a52af1edf2b4f74cba8211a5afd233b274fe64bf1689c9": [
+      "pdb_00008zh7-B-C"
+    ],
+    "3f01d913b92749990632a1367814006abf0d4dbf72f12a8daf179975f9e89160": [
+      "pdb_00008zpq-A-B"
+    ],
+    "97564140a7e15f992616de8d2e26fe150170cb12e300e17e2bae64c634d6d929": [
+      "pdb_00008zu9-B-A"
+    ],
+    "4dfef6277e7f98d88e84c30703970066508aff02cce80d04562b979b105e19ba": [
+      "pdb_00008zyf-H-D"
+    ],
+    "6dcc6f968e8bed6b4e4b96862006a7eebc1f56e10ab0794537a860f6f2d7176c": [
+      "pdb_00009avo-B-D"
+    ],
+    "0421e9d490051249601997af28f0bb7efbd0f8c97dcdaa2a4987de2374bd4bc3": [
+      "pdb_00009awe-B-D"
+    ],
+    "56dcb12687a43825e9aa761bed946f69c4c0a319e6e3050d8dd29e9a3b9aad59": [
+      "pdb_00009azr-H-L"
+    ],
+    "058bb5b12e33a28735d054646a115d67bfa420489d834cccfa09da0d61bc56bf": [
+      "pdb_00009azv-H-L"
+    ],
+    "a91aa59fa636a13bad7eb80e2d060a7f60a3475811023d03f85370e981e821ae": [
+      "pdb_00009bdh-H-L"
+    ],
+    "4d9b79fb277592e267f80d7158f30ddc1c47d414d4cd493fbe71ccc12f1707c0": [
+      "pdb_00009bdi-C-D"
+    ],
+    "1a5277e22301eba3124ff6685b7c7cd519c6bc6626d31a0c22f84cbf1ab72d52": [
+      "pdb_00009bjg-H-L",
+      "pdb_00009bjh-H-L"
+    ],
+    "019e13cc6d2c6dac795f8a71b0a8ebd674c72f1c2bb658fdacc0d91e938fccb4": [
+      "pdb_00009bt5-C-D"
+    ],
+    "509fe01b3eaa25558114dcd6c5c5adfc2d68b30818760c68fde1617975f8cc96": [
+      "pdb_00009c6y-A-B"
+    ],
+    "7f7d9f8f5e947ac8525539b17363c9fe9d92b16390ca23ff4dd2b3f09bce73e4": [
+      "pdb_00009cds-E-D"
+    ],
+    "8636196c606819adabdbf023fb578d3974c49539860bac163f448744be409d4a": [
+      "pdb_00009cf6-H-L",
+      "pdb_00009oao-H-L",
+      "pdb_00009oap-H-L",
+      "pdb_00009oar-B-D"
+    ],
+    "d09d86fa9d150330f2b61d4a1807f3b009c48683ca455b5027d0b83e3fe92e61": [
+      "pdb_00009cmc-C-D"
+    ],
+    "f0b02c9c7479e7635b40aeae601c4cb7b0d9e7f158e020a81311a9f40fad03ee": [
+      "pdb_00009cpp-H-L",
+      "pdb_00009cpr-H-L",
+      "pdb_00009cps-H-L",
+      "pdb_00009cpu-F-G",
+      "pdb_00009cpv-C-D",
+      "pdb_00009cpw-C-D",
+      "pdb_00009cpx-C-D",
+      "pdb_00009cpy-C-D",
+      "pdb_00009zbw-A-B",
+      "pdb_00009zbx-A-B"
+    ],
+    "fe9227c9e09d57c345af90cc055f694544e4f3baa4a3e99872d17db5ab9fb9eb": [
+      "pdb_00009d3j-E-F"
+    ],
+    "f45414d2eb4b97f686095b4099e7982d2927c1ee5ab99f9ef07aa0d4d7d65091": [
+      "pdb_00009dbo-H-L"
+    ],
+    "b757617dd380a582ac6a16e3e0cd350a3d58cf20e23f4007eb240a1559d5086b": [
+      "pdb_00009dl0-A-Y"
+    ],
+    "2d7541d4e44939f804a18c2df044bb0373ed4d7c905743f474bb22cd6a338a1a": [
+      "pdb_00009dq3-H-L"
+    ],
+    "dd92016b0c6389fc2bca330e22117b6d02c16297da1266ad54262e165698cd37": [
+      "pdb_00009dq5-H-L"
+    ],
+    "c29a0af3a79c20833c2145c12ab9eacfa056fc6e8e93ad9a0e61c679e33198e9": [
+      "pdb_00009eht-B-A"
+    ],
+    "cd29d865b7dcbd7018225e8f1ed40d1deb0c50208688ffb611063b04b096bc44": [
+      "pdb_00009eti-H-L"
+    ],
+    "b75324c25b0a0ee37eae38670d3b83f74d9c5bbc195ea4c8a3f8486886932af3": [
+      "pdb_00009eze-B-C"
+    ],
+    "9501079414460ceeafe291836c7ff1706e15a1a2387d352b67f1b65dd51080b8": [
+      "pdb_00009f90-A-B"
+    ],
+    "3ac37543b39057d227ba6d1092dc3823d58ee574ec47f3b8e6805a5b8e31a98f": [
+      "pdb_00009f91-A-B"
+    ],
+    "942e19c3854f9501ab46bf0637c658c05d278086dbda64ee86b46d99ba315aa0": [
+      "pdb_00009hk1-H-L"
+    ],
+    "418cf8e4ca4a52506374f817c4d26d79155a3d0b94254451e89117ebc58bc4c5": [
+      "pdb_00009iw2-H-L"
+    ],
+    "663ee331e05feebd346c6f9510f6dbce4c47b0455f4d6defad5ecc2a9686ef96": [
+      "pdb_00009jno-D-B"
+    ],
+    "196e24a6a3452a8c019ca8df90ea255bba2c4dbd3eba78f6806d36aabfedb6ff": [
+      "pdb_00009jqv-C-D"
+    ],
+    "e8dea33afb89b836273354fa185926f34492933740569a4debef89f4ec6c1494": [
+      "pdb_00009k6j-A-B"
+    ],
+    "914cb7cfc93514c08d4702f71b74acb8579f08164d7a6555c278b7b2e1535d64": [
+      "pdb_00009kef-H-L"
+    ],
+    "7c6f955fa27e8b5b5ee7ceee62386c72433af29370629a25e66bb2c3c0f1b1ff": [
+      "pdb_00009l9y-A-B"
+    ],
+    "4eb0453431bded56c30a170db4c61e26983d55e86a2ccffb42328baa8d1c1b28": [
+      "pdb_00009lf4-D-E"
+    ],
+    "a17c1e2f063acff89e296dd344b9a51397c738026fc5ab61bf2df1966d1bf062": [
+      "pdb_00009lf5-C-D"
+    ],
+    "224ec42c2f5fac86a8135e0e20d7b07068184d0a717f07258074bac716437bbd": [
+      "pdb_00009lf8-D-C",
+      "pdb_00009vhz-A-B"
+    ],
+    "af5ee94d7b888059635fa1e91fc810f86583974e810182490d1b44808b68055a": [
+      "pdb_00009lfp-E-C"
+    ],
+    "71ec07903bb3a2092d8cae4ffb74c9cbfb0b771b563e925f8f132ef27d142e59": [
+      "pdb_00009lrf-H-L"
+    ],
+    "67c0c0fe9acfe6288e6aea654acdcbc6197cf070fabc889c6f56b4bbf164cefc": [
+      "pdb_00009mic-H-L",
+      "pdb_00009mif-H-L",
+      "pdb_00009mj3-H-L"
+    ],
+    "0d0a7618e46356b597a479e5c97ef750550e723d2feea055cacfd6db19d7e2ff": [
+      "pdb_00009ml8-E-F",
+      "pdb_00009zdu-H-L"
+    ],
+    "deb233a853e6dfd9bc6897a6538465f50b6aa0650cf0bc3ddabdef90edaaa89e": [
+      "pdb_00009mns-H-L"
+    ],
+    "2c38687f891a149c1b034da4311af605ca2b077261d3b24f8c7ed7690616cf24": [
+      "pdb_00009mnu-h-l"
+    ],
+    "cb27a3298d8f32794d4cbac7645a0a00970df9e2bc8a3e966983f4607ef454ef": [
+      "pdb_00009myl-A-B"
+    ],
+    "b22bc8a868824d53e4667b83f803182e7828351c786f26e2ff3f0c1305de7591": [
+      "pdb_00009nhv-A-B",
+      "pdb_00009niw-H-L",
+      "pdb_00009niy-H-L",
+      "pdb_00009o18-A-B",
+      "pdb_00009o8o-H-L"
+    ],
+    "643749fc42eeea0807771b72f274e5c0bbea7e2954fdf096173f8ab2d45cb802": [
+      "pdb_00009npg-A-B"
+    ],
+    "20b2f189be53dfc579f242aa546fe0d41b5f312dd86fc78a98a91f2545b4fe3e": [
+      "pdb_00009oj4-B-A"
+    ],
+    "d22883f4407ee0ac69476c78a81451ad4c527e5ad3f584970ac8962ad883f6a7": [
+      "pdb_00009osx-B-C"
+    ],
+    "134db669190ff2fc814d0ed74f2f2cf28f09513d057ac3c62b4b6320e1b45aa7": [
+      "pdb_00009piu-H-L",
+      "pdb_00009piw-A-B"
+    ],
+    "00062831384459509aaff52cbc6ca17a36bfed7525bfa5ec49a40b273f432558": [
+      "pdb_00009pmt-H-L"
+    ],
+    "4bb9eca85ff31b58d6a5ec480dd9d0e7c3452397cbb82fbe5637253c9d29abfb": [
+      "pdb_00009pru-F-E"
+    ],
+    "98b305c5501bd1098d3998bb320f17dbd10f8ef82ec1e4c1bb4a291fc2319fac": [
+      "pdb_00009pso-H-L"
+    ],
+    "5f7e76c4f1fe609999c2ce8083265f14cff246894081513afbc4620de984c509": [
+      "pdb_00009pzi-F-E"
+    ],
+    "34097cde3bdfd954b17073cabde5039ce046738d813d1426b05993af19e79c7f": [
+      "pdb_00009q5t-H-L",
+      "pdb_00009q68-E-F",
+      "pdb_00009ybh-H-L"
+    ],
+    "f83db6a15e338a4dadc854a9be3e9b057c2d89ccf6dec516eb8f1c327ab787fe": [
+      "pdb_00009qt3-B-C",
+      "pdb_00009shd-H-L"
+    ],
+    "8398c90dd48eae0a2fdf92428435b05722ae2fbd80372a3f97eb79a82916abd6": [
+      "pdb_00009rwi-H-L"
+    ],
+    "a2fd60ba028ce7f5f75c619b90749544c904b8841f35a4925735b6ed076ac019": [
+      "pdb_00009s8w-H-L"
+    ],
+    "ebe3a56e812b11a0fffb625d8f72e8ce44e31e3718e30d72c9a97eb9158b231f": [
+      "pdb_00009sat-H-L"
+    ],
+    "e6bd42713e11e6e33b2c163f6316fb939210e118362cdfd2d1e60ca698ad62a5": [
+      "pdb_00009sg2-H-L"
+    ],
+    "4637bda588d0e42ebf1f13241a1ae00fab6e9800fbc6b523192568d6cde509c0": [
+      "pdb_00009ssm-H-K"
+    ],
+    "6dc0554dc22e6577243b3ec9cb39b800c89757e93164dbd1aea87f9897d95fff": [
+      "pdb_00009tuw-B-C"
+    ],
+    "e65683e17c1c8c1d5c4895e38bf76bf8e7cbcf645968411eaa48dde3958650d5": [
+      "pdb_00009tux-B-A"
+    ],
+    "c21b15caa7958c29ba079cc0be45c06dc934b307bad533f60f4d607daff07f5f": [
+      "pdb_00009tvr-B-A",
+      "pdb_00009tw7-I-M"
+    ],
+    "5e90e1fb5a901ee9e19e39f57da3ac9853c2f4b58274274ceb98007434455de8": [
+      "pdb_00009tvt-C-D"
+    ],
+    "181ce7d5a8969bbf1ed53d9786c13f7013888a7cc14389619cb808a6f9bed306": [
+      "pdb_00009tvz-H-L"
+    ],
+    "c10412fde17c6381142aa00fa620cbd626ba384cefabde71fe8218fcb5148a73": [
+      "pdb_00009udq-F-A",
+      "pdb_00009wfx-B-C"
+    ],
+    "7fbd884124845130353125b61e27f318e3ad29d511bc2029cf6009c4986d6ae7": [
+      "pdb_00009uk5-H-L",
+      "pdb_00009vp0-H-L"
+    ],
+    "c667d4d12637abc502e7f008cc462d6e5e6ca8a835e66bfc830d2ada85c9f8cb": [
+      "pdb_00009utf-H-L"
+    ],
+    "3fbea5d4e638a94a58a8816396f14eafddd6697829f9195b4426b861e3834b7e": [
+      "pdb_00009uza-C-D"
+    ],
+    "928b60d1a39e3b87bc7ff5c75feacd4b81876f72e5d1970516b8358721652ab6": [
+      "pdb_00009uzb-H-L"
+    ],
+    "5554548bf4ae8446c396ed786dc5a3e6a8c2aba692eabaf737d3273c74570e54": [
+      "pdb_00009uzc-H-L",
+      "pdb_00009uzg-H-L",
+      "pdb_00009uzh-H-L",
+      "pdb_00009uzi-H-L",
+      "pdb_00009xf9-H-L"
+    ],
+    "2f2cc5f733235dcda668ff6fc140689ffb451dfdbcb590f8ae4aefd4fcb18af1": [
+      "pdb_00009uzd-H-L"
+    ],
+    "5375bc66ce3f05f31a344c7f8dab8dc6e2ce278c6a80464eb2554a75786818f7": [
+      "pdb_00009uze-H-L"
+    ],
+    "0d7d8d09778ff998f6a73cceff3ca960b00e27a7afa38d1e8bc31900fc38f495": [
+      "pdb_00009uzf-H-L"
+    ],
+    "2631b6b562c2789468f3957f9ba65f8ca1695ab30ea916cb21c276f50d023fb0": [
+      "pdb_00009vdy-C-D",
+      "pdb_00009vdz-A-B",
+      "pdb_00009ve0-H-L"
+    ],
+    "868ac7aaa2c32141f6bc75146d0caca46954158739194107923f211a5446a784": [
+      "pdb_00009vl2-C-B"
+    ],
+    "45b8dd4592d5c0dbd3c2d0b5d99bb0855e8e433b0143787e5ac87abab0e0d96d": [
+      "pdb_00009vnp-C-A"
+    ],
+    "b42311f3d1e82713cbd2b4cd18c83845ade768de99a16091012b7afccac8067d": [
+      "pdb_00009xar-B-C",
+      "pdb_00009xaw-E-F"
+    ],
+    "e059ae43da32cd69b5c59382e63a32a9599804e18abbf095526dcd0525d6405f": [
+      "pdb_00009xsx-B-C",
+      "pdb_00009xth-B-C"
+    ],
+    "3f5d6b8de29c5fa1afd2ddaa5cebcb3133f968e4a9caccb78d070a2405bad4d9": [
+      "pdb_00009xyb-H-L"
+    ],
+    "f00ff34a042f4f245901bdc48f70eb5c866ce36601daaa58f26d3346b27baab5": [
+      "pdb_00009y0e-A-B"
+    ],
+    "08fe990f262b211943588eca947e038e3615a873415aa7bc2beb8c60bc2cd23f": [
+      "pdb_00009y3x-H-L"
+    ],
+    "fdecd4e56262787a1cb20525b01fd255ccf28f6b62932786dc9483b8fb303e89": [
+      "pdb_00009y41-A-B"
+    ],
+    "b71a76ca7b8162285c2ec6627673012df53d669dea4fb0b94031be69885b621e": [
+      "pdb_00009ybg-E-F"
+    ],
+    "e9393e9bc6e5884d3a788e9a516fc53e7616123197b4ebdf80ea549eb5ffeb44": [
+      "pdb_00009yxw-H-L"
+    ],
+    "67cc112e081f6f9b31a4e30a103130857942abd0ae47f48d5de1aa4cf4dbf932": [
+      "pdb_00009z9f-C-D"
+    ],
+    "6fdbdcd181bc19d70ff14904d013be4c0e1156b9194ec8e80b68f178bf23a31a": [
+      "pdb_00009zby-A-B"
+    ],
+    "32eab755c54def29f478bb6fd3107597d228cb0615361ccd154718798e74a659": [
+      "pdb_00009zmq-H-L"
+    ],
+    "9328cc06afa3d082a83e3fb4ab2fe629bf508c06eeede12b228e9a67305fe245": [
+      "pdb_00009zrm-H-L",
+      "pdb_00009zrn-H-L",
+      "pdb_00009zro-A-B",
+      "pdb_00009zrp-A-B"
+    ]
+  },
+  "counts": {
+    "mapping_eligible_candidates": 144,
+    "canonical_sequence_eligible": 143,
+    "noncanonical_full_sequence_exclusions": 1,
+    "unique_exact_full_antigens": 99,
+    "exact_antigens_shared_with_any_AsEP": 1,
+    "complexes_shared_exact_antigen_with_any_AsEP": 1
+  },
+  "cross_asep_overlap": {
+    "a17c1e2f063acff89e296dd344b9a51397c738026fc5ab61bf2df1966d1bf062": {
+      "fresh": [
+        "pdb_00009lf5-C-D"
+      ],
+      "asep": [
+        "6xdg_1P",
+        "7chs_0P",
+        "7e5y_1P",
+        "7e8f_2P",
+        "7e3c_0P",
+        "7e8f_1P",
+        "7cdj_0P",
+        "7x7t_1P",
+        "6xdg_0P",
+        "7x7t_0P",
+        "7che_0P",
+        "7e3b_0P",
+        "7cdi_0P",
+        "7f3q_0P",
+        "7cho_1P",
+        "7e7y_1P",
+        "7dx4_0P",
+        "7e39_0P"
+      ]
+    }
+  },
+  "sequence_lengths": {
+    "pdb_000011ha-G-K": 311,
+    "pdb_000011hb-G-K": 311,
+    "pdb_000023vf-B-A": 110,
+    "pdb_000035uh-A-B": 71,
+    "pdb_000035ui-H-L": 71,
+    "pdb_000035uj-H-L": 71,
+    "pdb_000045ic-C-A": 194,
+    "pdb_00008rmx-B-C": 464,
+    "pdb_00008rmy-B-C": 464,
+    "pdb_00008vkx-H-L": 306,
+    "pdb_00008vtd-B-A": 122,
+    "pdb_00008vte-B-A": 122,
+    "pdb_00008ykt-H-L": 239,
+    "pdb_00008yub-A-B": 197,
+    "pdb_00008z2e-H-L": 217,
+    "pdb_00008zh7-B-C": 384,
+    "pdb_00008zpq-A-B": 223,
+    "pdb_00008zu9-B-A": 187,
+    "pdb_00008zyf-H-D": 195,
+    "pdb_00009avo-B-D": 164,
+    "pdb_00009awe-B-D": 161,
+    "pdb_00009azr-H-L": 224,
+    "pdb_00009azv-H-L": 224,
+    "pdb_00009bdh-H-L": 153,
+    "pdb_00009bdi-C-D": 153,
+    "pdb_00009bjg-H-L": 347,
+    "pdb_00009bjh-H-L": 347,
+    "pdb_00009bt5-C-D": 217,
+    "pdb_00009c6y-A-B": 216,
+    "pdb_00009cds-E-D": 290,
+    "pdb_00009cf6-H-L": 183,
+    "pdb_00009cmc-C-D": 140,
+    "pdb_00009cpp-H-L": 205,
+    "pdb_00009cpr-H-L": 205,
+    "pdb_00009cps-H-L": 205,
+    "pdb_00009cpu-F-G": 205,
+    "pdb_00009cpv-C-D": 205,
+    "pdb_00009cpw-C-D": 205,
+    "pdb_00009cpx-C-D": 205,
+    "pdb_00009cpy-C-D": 205,
+    "pdb_00009d3j-E-F": 64,
+    "pdb_00009dbo-H-L": 93,
+    "pdb_00009dl0-A-Y": 98,
+    "pdb_00009dq3-H-L": 125,
+    "pdb_00009dq5-H-L": 135,
+    "pdb_00009eht-B-A": 125,
+    "pdb_00009eti-H-L": 207,
+    "pdb_00009eze-B-C": 300,
+    "pdb_00009f90-A-B": 134,
+    "pdb_00009f91-A-B": 97,
+    "pdb_00009hk1-H-L": 129,
+    "pdb_00009iw2-H-L": 406,
+    "pdb_00009jno-D-B": 242,
+    "pdb_00009jqv-C-D": 325,
+    "pdb_00009k6j-A-B": 271,
+    "pdb_00009kef-H-L": 439,
+    "pdb_00009l9y-A-B": 148,
+    "pdb_00009lf4-D-E": 194,
+    "pdb_00009lf5-C-D": 194,
+    "pdb_00009lf8-D-C": 181,
+    "pdb_00009lfp-E-C": 223,
+    "pdb_00009lrf-H-L": 210,
+    "pdb_00009mic-H-L": 183,
+    "pdb_00009mif-H-L": 183,
+    "pdb_00009mj3-H-L": 183,
+    "pdb_00009ml8-E-F": 212,
+    "pdb_00009mns-H-L": 231,
+    "pdb_00009mnu-h-l": 189,
+    "pdb_00009myl-A-B": 238,
+    "pdb_00009nhv-A-B": 73,
+    "pdb_00009niw-H-L": 73,
+    "pdb_00009niy-H-L": 73,
+    "pdb_00009npg-A-B": 148,
+    "pdb_00009o18-A-B": 73,
+    "pdb_00009o8o-H-L": 73,
+    "pdb_00009oao-H-L": 183,
+    "pdb_00009oap-H-L": 183,
+    "pdb_00009oar-B-D": 183,
+    "pdb_00009oj4-B-A": 458,
+    "pdb_00009osx-B-C": 131,
+    "pdb_00009piu-H-L": 92,
+    "pdb_00009piw-A-B": 92,
+    "pdb_00009pmt-H-L": 136,
+    "pdb_00009pru-F-E": 175,
+    "pdb_00009pso-H-L": 209,
+    "pdb_00009pzi-F-E": 134,
+    "pdb_00009q5t-H-L": 115,
+    "pdb_00009q68-E-F": 115,
+    "pdb_00009qt3-B-C": 457,
+    "pdb_00009rwi-H-L": 275,
+    "pdb_00009s8w-H-L": 386,
+    "pdb_00009sat-H-L": 266,
+    "pdb_00009sg2-H-L": 138,
+    "pdb_00009shd-H-L": 457,
+    "pdb_00009ssm-H-K": 249,
+    "pdb_00009tuw-B-C": 343,
+    "pdb_00009tux-B-A": 231,
+    "pdb_00009tvr-B-A": 114,
+    "pdb_00009tvt-C-D": 231,
+    "pdb_00009tvz-H-L": 107,
+    "pdb_00009tw7-I-M": 114,
+    "pdb_00009udq-F-A": 124,
+    "pdb_00009uk5-H-L": 144,
+    "pdb_00009utf-H-L": 271,
+    "pdb_00009uza-C-D": 319,
+    "pdb_00009uzb-H-L": 295,
+    "pdb_00009uzc-H-L": 300,
+    "pdb_00009uzd-H-L": 300,
+    "pdb_00009uze-H-L": 300,
+    "pdb_00009uzf-H-L": 300,
+    "pdb_00009uzg-H-L": 300,
+    "pdb_00009uzh-H-L": 300,
+    "pdb_00009uzi-H-L": 300,
+    "pdb_00009vdy-C-D": 338,
+    "pdb_00009vdz-A-B": 338,
+    "pdb_00009ve0-H-L": 338,
+    "pdb_00009vhz-A-B": 181,
+    "pdb_00009vl2-C-B": 214,
+    "pdb_00009vnp-C-A": 192,
+    "pdb_00009vp0-H-L": 144,
+    "pdb_00009wfx-B-C": 124,
+    "pdb_00009xar-B-C": 298,
+    "pdb_00009xaw-E-F": 298,
+    "pdb_00009xf9-H-L": 300,
+    "pdb_00009xsx-B-C": 240,
+    "pdb_00009xth-B-C": 240,
+    "pdb_00009xyb-H-L": 277,
+    "pdb_00009y0e-A-B": 160,
+    "pdb_00009y3x-H-L": 327,
+    "pdb_00009y41-A-B": 223,
+    "pdb_00009ybg-E-F": 116,
+    "pdb_00009ybh-H-L": 115,
+    "pdb_00009yxw-H-L": 305,
+    "pdb_00009z9f-C-D": 625,
+    "pdb_00009zbw-A-B": 205,
+    "pdb_00009zbx-A-B": 205,
+    "pdb_00009zby-A-B": 205,
+    "pdb_00009zdu-H-L": 212,
+    "pdb_00009zmq-H-L": 482,
+    "pdb_00009zrm-H-L": 102,
+    "pdb_00009zrn-H-L": 102,
+    "pdb_00009zro-A-B": 102,
+    "pdb_00009zrp-A-B": 102
+  },
+  "exclusions": [
+    {
+      "id": "pdb_00009hi4-K-L",
+      "noncanonical_full_sequence_characters": {
+        "Ag": [
+          "(",
+          ")"
+        ]
+      }
+    }
+  ],
+  "limits": [
+    "Exact sequence grouping does not establish homology independence.",
+    "Sequence IDs and canonicality only; no contacts or label prevalence inspected."
+  ]
+}

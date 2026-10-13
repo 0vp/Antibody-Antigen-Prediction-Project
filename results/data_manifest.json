@@ -1,0 +1,654 @@
+{
+  "included": [
+    {
+      "pdb": "1mlc",
+      "antigen_chain": "E",
+      "antibody_chains": [
+        "A",
+        "B"
+      ],
+      "antigen_sequence": "KVFGRCELAAAMKRHGLDNYRGYSLGNWVCAAKFESNFNTQATNRNTDGSTDYGILQINSRWWCNDGRTPGSRNLCNIPCSALLSSDITASVNCAKKIVSDGNGMNAWVAWRNRCKGTDVQAWIRGCRL",
+      "exposed_residues": 93,
+      "positive_exposed_residues": 14,
+      "source": "https://files.rcsb.org/download/1MLC.pdb",
+      "sha256": "a93936ffa0a90d4eec6516d0969a8b8557037717dbdb3465fa7c374f595eb5c3"
+    },
+    {
+      "pdb": "1n8z",
+      "antigen_chain": "C",
+      "antibody_chains": [
+        "A",
+        "B"
+      ],
+      "antigen_sequence": "TQVCTGTDMKLRLPASPETHLDMLRHLYQGCQVVQGNLELTYLPTNASLSFLQDIQEVQGYVLIAHNQVRQVPLQRLRIVRGTQLFEDNYALAVLDNGDPLSPGGLRELQLRSLTEILKGGVLIQRNPQLCYQDTILWKDIFHKNNQLALTLIDTNRSRACHPCSPMCKGSRCWGESSEDCQSLTRTVCAGGCARCKGPLPTDCCHEQCAAGCTGPKHSDCLACLHFNHSGICELHCPALVTYNTDTFESMPNPEGRYTFGASCVTACPYNYLSTDVGSCTLVCPLHNQEVTATQRCEKCSKPCARVCYGLGMEHLREVRAVTSANIQEFAGCKKIFGSLAFLPESFDSNTAPLQPEQLQVFETLEEITGYLYISAWPDSLPDLSVFQNLQVIRGRILHNGAYSLTLQGLGISWLGLRSLRELGSGLALIHHNTHLCFVHTVPWDQLFRNPHQALLHTANRPEDECVGEGLACHQLCARGHCWGPGPTQCVNCSQFLRGQECVEECRVLQGLPREYVNARHCLPCHPECQPQNGSVTCFGPEADQCVACAHYKDPPFCVARCPSIWKFPDEEGACQPCPIN",
+      "exposed_residues": 230,
+      "positive_exposed_residues": 11,
+      "source": "https://files.rcsb.org/download/1N8Z.pdb",
+      "sha256": "90ed521113bd3cd8fb14966ed1842d22156919d2aef64328ce310f83990b1928"
+    },
+    {
+      "pdb": "1ahw",
+      "antigen_chain": "F",
+      "antibody_chains": [
+        "A",
+        "E"
+      ],
+      "antigen_sequence": "TNTVAAYNLTWKSTNFKTILEWEPKPVNQVYTVQISTKSGDWKSKCFYTTDTECDLTDEIVKDVKQTYLARVFSYPAGNEPLYENSPEFTPYLETNLGQPTIQSFEQVGTKVNVTVEDERTLVRRNNTFLSLRDVFGKDLIYTLYYWKSSSSGKKTAKTNTNEFLIDVDKGENYCFSVQAVIPSRTVNRKSTDSPVECMG",
+      "exposed_residues": 132,
+      "positive_exposed_residues": 21,
+      "source": "https://files.rcsb.org/download/1AHW.pdb",
+      "sha256": "c0f985b1cb89f9227758a25a5e68eb6fd17f0f203ba551c6f88e5277927143e0"
+    },
+    {
+      "pdb": "1jrh",
+      "antigen_chain": "I",
+      "antibody_chains": [
+        "L",
+        "H"
+      ],
+      "antigen_sequence": "SVPTPTNVTIESYNMNPIVYWEYQIMPQVPVFTVEVKNYGVKNSEWIDACINISHHYCNISDHVGDPSNSLWVRVKARVGQKESAYAKSEEFAVS",
+      "exposed_residues": 77,
+      "positive_exposed_residues": 14,
+      "source": "https://files.rcsb.org/download/1JRH.pdb",
+      "sha256": "9462b771ef13f626323503bc4987b7cf1692a73615afcbc9c069cd066b975af5"
+    },
+    {
+      "pdb": "1fbi",
+      "antigen_chain": "X",
+      "antibody_chains": [
+        "L",
+        "H"
+      ],
+      "antigen_sequence": "KVFGRCELAAAMKRHGLDNYRGYSLGNWVCAAKFESNFNSQATNRNTDGSTDYGVLQINSRWWCNDGRTPGSRNLCNIPCSALQSSDITATANCAKKIVSDGNGMNAWVAWRKHCKGTDVRVWIKGCRL",
+      "exposed_residues": 95,
+      "positive_exposed_residues": 15,
+      "source": "https://files.rcsb.org/download/1FBI.pdb",
+      "sha256": "448c34f27b6d02fc390bfa23f0db62e763da0fdf3239de5b78a0cdc803d890da"
+    },
+    {
+      "pdb": "1vfb",
+      "antigen_chain": "C",
+      "antibody_chains": [
+        "A",
+        "B"
+      ],
+      "antigen_sequence": "KVFGRCELAAAMKRHGLDNYRGYSLGNWVCAAKFESNFNTQATNRNTDGSTDYGILQINSRWWCNDGRTPGSRNLCNIPCSALLSSDITASVNCAKKIVSDGNGMNAWVAWRNRCKGTDVQAWIRGCRL",
+      "exposed_residues": 91,
+      "positive_exposed_residues": 12,
+      "source": "https://files.rcsb.org/download/1VFB.pdb",
+      "sha256": "c8b593359245ac5527c82eb9b8ca7479af67a2a0216532d1a10fefcac29acda2"
+    },
+    {
+      "pdb": "1wej",
+      "antigen_chain": "F",
+      "antibody_chains": [
+        "L",
+        "H"
+      ],
+      "antigen_sequence": "GDVEKGKKIFVQKCAQCHTVEKGGKHKTGPNLHGLFGRKTGQAPGFTYTDANKNKGITWKEETLMEYLENPKKYIPGTKMIFAGIKKKTEREDLIAYLKKATNE",
+      "exposed_residues": 84,
+      "positive_exposed_residues": 10,
+      "source": "https://files.rcsb.org/download/1WEJ.pdb",
+      "sha256": "48ff8fc6bbd3d8497b3f40d0e51c89c380d4f0fb365b17090b7ddff0a3139bd5"
+    },
+    {
+      "pdb": "1dqj",
+      "antigen_chain": "C",
+      "antibody_chains": [
+        "A",
+        "B"
+      ],
+      "antigen_sequence": "KVFGRCELAAAMKRHGLDNYRGYSLGNWVCAAKFESNFNTQATNRNTDGSTDYGILQINSRWWCNDGRTPGSRNLCNIPCSALLSSDITASVNCAKKIVSDGNGMNAWVAWRNRCKGTDVQAWIRGCRL",
+      "exposed_residues": 94,
+      "positive_exposed_residues": 20,
+      "source": "https://files.rcsb.org/download/1DQJ.pdb",
+      "sha256": "1b34d79c0c302b6c40f15b6f206f8791b3226cf088d730795e5d528a8f15a633"
+    },
+    {
+      "pdb": "1e6j",
+      "antigen_chain": "P",
+      "antibody_chains": [
+        "H",
+        "L"
+      ],
+      "antigen_sequence": "VHQAISPRTLNAWVKVVEEKAFSPEVIPMFSALSEGATPQDLNTMLNTVGGHQAAMQMLKETINEEAAEWDRVHPVHAGPIAPGQMREPRGSDIAGTTSTLQEQIGWMTNNPPIPVGEIYKRWIILGLNKIVRMYSPTSILDIRQGPKEPFRDYVDRFYKTLRAEQASQEVKNWMTETLLVQNANPDCKTILKALGPAATLEEMMTACQG",
+      "exposed_residues": 144,
+      "positive_exposed_residues": 11,
+      "source": "https://files.rcsb.org/download/1E6J.pdb",
+      "sha256": "ac4ba88567dcf42737be6fda2750b527f214b95d85352ae6a42486ca225226ec"
+    },
+    {
+      "pdb": "1egj",
+      "antigen_chain": "A",
+      "antibody_chains": [
+        "L",
+        "H"
+      ],
+      "antigen_sequence": "IQMAPPSLNVTKDGDSYSLRWETMKMRYEHIDHTFEIQYRKDTATWKDSKTETLQNAHSMALPALEPSTRYWARVRVRTSRTGYNGIWSEWSEARSWDTES",
+      "exposed_residues": 82,
+      "positive_exposed_residues": 11,
+      "source": "https://files.rcsb.org/download/1EGJ.pdb",
+      "sha256": "1f3429d73b2329fb0af977f26dc67cdee9bcf20e4427f8fffc8f58ada5bad101"
+    },
+    {
+      "pdb": "1fj1",
+      "antigen_chain": "F",
+      "antibody_chains": [
+        "A",
+        "B"
+      ],
+      "antigen_sequence": "SLDEKNSVSVDLPGEMKVLVSKEKNKDGKYDLIATVDKLELKGTSDKNNGSGVLEGVKADKCKVKLTISDDLGQTTLEVFKEDGKTLVSKKVTSKDKSSTEEKFNEKGEVSEKIITRADGTRLEYTGIKSDGSGKAKEVLKGYVLEGTLTAEKTTLVVKEGTVTLSKNISKSGEVSVELNDTDSSAATKKTAAWNSGTSTLTITVNSKKTKDLVFTKENTITVQQYDSNGTKLEGSAVEITKLDEIKNALK",
+      "exposed_residues": 163,
+      "positive_exposed_residues": 15,
+      "source": "https://files.rcsb.org/download/1FJ1.pdb",
+      "sha256": "c9191e68cce3179b25a5607b0c479d6ef3e73fa5c5ca64a90bdc8d413d8075a8"
+    },
+    {
+      "pdb": "1jps",
+      "antigen_chain": "T",
+      "antibody_chains": [
+        "L",
+        "H"
+      ],
+      "antigen_sequence": "NTVAAYNLTWKSTNFKTILEWEPKPVNQVYTVQISTKSGDWKSKCFYTTDTECDLTDEIVKDVKQTYLARVFSYPAGNVEPLYENSPEFTPYLETNLGQPTIQSFEQVGTKVNVTVEDERTLVRRNNTFLSLRDVFGKDLIYTLYYWKSSSSGKKTAKTNTNEFLIDVDKGENYCFSVQAVIPSRTVNRKSTDSPVECMG",
+      "exposed_residues": 131,
+      "positive_exposed_residues": 19,
+      "source": "https://files.rcsb.org/download/1JPS.pdb",
+      "sha256": "7a7f798e7dacef5608f86e9b6f8bd206c35ea2051ae227100de45ab7c1804896"
+    },
+    {
+      "pdb": "1nca",
+      "antigen_chain": "N",
+      "antibody_chains": [
+        "L",
+        "H"
+      ],
+      "antigen_sequence": "IRDFNNLTKGLCTINSWHIYGKDNAVRIGEDSDVLVTREPYVSCDPDECRFYALSQGTTIRGKHSNGTIHDRSQYRALISWPLSSPPTVYNSRVECIGWSSTSCHDGKTRMSICISGPNNNASAVIWYNRRPVTEINTWARNILRTQESECVCHNGVCPVVFTDGSATGPAETRIYYFKEGKILKWEPLAGTAKHIEECSCYGERAEITCTCRDNWQGSNRPVIRIDPVAMTHTSQYICSPVLTDNPRPNDPTVGKCNDPYPGNNNNGVKGFSYLDGVNTWLGRTISIASRSGYEMLKVPNALTDDKSKPTQGQTIVLNTDWSGYSGSFMDYWAEGECYRACFYVELIRGRPKEDKVWWTSNSIVSMCSSTEFLGQWDWPDGAKIEYFL",
+      "exposed_residues": 171,
+      "positive_exposed_residues": 15,
+      "source": "https://files.rcsb.org/download/1NCA.pdb",
+      "sha256": "aa10b7e4baeb7b667a821467dfa9af54df921ca07e2b9161cfbf3b67bcee2db6"
+    },
+    {
+      "pdb": "1osp",
+      "antigen_chain": "O",
+      "antibody_chains": [
+        "L",
+        "H"
+      ],
+      "antigen_sequence": "SLDEKNSVSVDLPGEMKVLVSKEKNKDGKYDLIATVDKLELKGTSDKNNGSGVLEGVKADKCKVKLTISDDLGQTTLEVFKEDGKTLVSKKVTSKDKSSTEEKFNEKGEVSEKIITRADGTRLEYTGIKSDGSGKAKEVLKGYVLEGTLTAEKTTLVVKEGTVTLSKNISKSGEVSVELNDTDSSAATKKTAAWNSGTSTLTITVNSKKTKDLVFTKENTITVQQYDSNGTKLEGSAVEITKLDEIKNALK",
+      "exposed_residues": 160,
+      "positive_exposed_residues": 14,
+      "source": "https://files.rcsb.org/download/1OSP.pdb",
+      "sha256": "5ea0773ba9be4a123511f41f51bc1cd461ca6091d4207556d60bb3e5e1a2cd33"
+    },
+    {
+      "pdb": "1qfu",
+      "antigen_chain": "A",
+      "antibody_chains": [
+        "L",
+        "H"
+      ],
+      "antigen_sequence": "STATLCLGHHAVPNGTLVKTITDDQIEVTNATELVQSSSTGKICNNPHRILDGIDCTLIDALLGDPHCDVFQNETWDLFVERSKAFSNCYPYDVPDYASLRSLVASSGTLEFITEGFTWTGVTQNGGSNACKRGPGSGFFSRLNWLTKSGSTYPVLNVTMPNNDNFDKLYIWGIHHPSTNQEQTSLYVQASGRVTVSTRRSQQTIIPNIGSRPWVRGLSSRISIYWTIVKPGDVLVINSNGNLIAPRGYFKMRTGKSSIMRSDAPIDTCISECITPNGSIPNDKPFQNVNKITYGACPKYVKQNTLKLATGMRNVPE",
+      "exposed_residues": 172,
+      "positive_exposed_residues": 15,
+      "source": "https://files.rcsb.org/download/1QFU.pdb",
+      "sha256": "9f22f6f1dc95c6a31fd14d6088a33c401c31a2227f2da3371521e5702d3eda65"
+    },
+    {
+      "pdb": "1rzj",
+      "antigen_chain": "G",
+      "antibody_chains": [
+        "L",
+        "H"
+      ],
+      "antigen_sequence": "EVVLVNVTENFNMWKNDMVEQMHEDIISLWDQSLKPCVKLTPLCVGAGSCNTSVITQACPKVSFEPIPIHYCAPAGFAILKCNNKTFNGTGPCTNVSTVQCTHGIRPVVSTQLLLNGSLAEEEVVIRSVNFTDNAKTIIVQLNTSVEINCTGAGHCNISRAKWNNTLKQIASKLREQFGNNKTIIFKQSSGGDPEIVTHSFNCGGEFFYCNSTQLFNSTWFNGSDTITLPCRIKQIINMWQKVGKAMYAPPISGQIRCSSNITGLLLTRDGGNSNNESEIFRPGGGDMRDNWRSELYKYKVVKIE",
+      "exposed_residues": 176,
+      "positive_exposed_residues": 10,
+      "source": "https://files.rcsb.org/download/1RZJ.pdb",
+      "sha256": "71fd75df9e913ae3d80777b756d2614a6366ec0c532501fb027a3ebdb3ac87ab"
+    },
+    {
+      "pdb": "1tqb",
+      "antigen_chain": "A",
+      "antibody_chains": [
+        "B",
+        "C"
+      ],
+      "antigen_sequence": "GLGGYMLGSVMSRPLIHFGNDYEDRYYRENMYRYPNQVYYRPVDQYSNQNNFVHDCVNITVKQHTVTTTTKGENFTETDIKIMERVVEQMCITQYQRESQAY",
+      "exposed_residues": 82,
+      "positive_exposed_residues": 17,
+      "source": "https://files.rcsb.org/download/1TQB.pdb",
+      "sha256": "32b0ea63f92ed286e1854ac7f66cfdd1bf8355d9d565146a2b0cf62d90faacf4"
+    },
+    {
+      "pdb": "1uj3",
+      "antigen_chain": "C",
+      "antibody_chains": [
+        "A",
+        "B"
+      ],
+      "antigen_sequence": "TVAAYNLTWKSTNFKTILEWEPKPVNQVYTVQISTKSGDWKSKCFYTTDTECDLTDEIVKDVKQTYLARVFSYPAGNVESTGSAGEPLYENSPEFTPYLETNLGQPTIQSFEQVGTKVNVTVEDERTLVRRNNTFLSLRDVFGKDLIYTLYYWKSSSSGKKTAKTNTNEFLIDVDKGENYCFSVQAVIPSRTVNRKSTDSPVECM",
+      "exposed_residues": 135,
+      "positive_exposed_residues": 15,
+      "source": "https://files.rcsb.org/download/1UJ3.pdb",
+      "sha256": "99505e83ceee7b668094a91d229951a21cdcbed3e239f05538cae18f6fcec8b7"
+    },
+    {
+      "pdb": "1w72",
+      "antigen_chain": "A",
+      "antibody_chains": [
+        "H",
+        "L"
+      ],
+      "antigen_sequence": "GSHSMRYFFTSVSRPGRGEPRFIAVGYVDDTQFVRFDSDAASQKMEPRAPWIEQEGPEYWDQETRNMKAHSQTDRANLGTLRGYYNQSEDGSHTIQIMYGCDVGPDGRFLRGYRQDAYDGKDYIALNEDLRSWTAADMAAQITKRKWEAVHAAEQRRVYLEGRCVDGLRRYLENGKETLQRTDPPKTHMTHHPISDHEATLRCWALGFYPAEITLTWQRDGEDQTQDTELVETRPAGDGTFQKWAAVVVPSGEEQRYTCHVQHEGLPKPLTLRW",
+      "exposed_residues": 166,
+      "positive_exposed_residues": 13,
+      "source": "https://files.rcsb.org/download/1W72.pdb",
+      "sha256": "d5de79476d96285f404ab09755b148d0fe88e7bad438dfff43200a82a5124ab4"
+    },
+    {
+      "pdb": "1yyl",
+      "antigen_chain": "P",
+      "antibody_chains": [
+        "Q",
+        "R"
+      ],
+      "antigen_sequence": "EVKLENVTENFNMWKNNMVEQMHEDIISLWDQSLKPCVKLTPLCVGAGSCNTSVITQACPKVSFEPIPIHYCAPAGFAILKCNDKKFNGTGPCTNVSTVQCTHGIRPVVSTQLLLNGSLAEEEIVIRSENFTNNAKTIIVQLNESVVINCTGAGHCNLSKTQWENTLEQIAIKLKEQFGNNKTIIFNPSSGGDPEIVTHSFNCGGEFFYCNSTQLFTWNDRNITLPCRIKQIINMWQEVGKAMYAPPIRGQIRCSSNITGLLLTRDGGKDTNGTEIFRPGGGDMRDNWRSELYKYKVVKIE",
+      "exposed_residues": 182,
+      "positive_exposed_residues": 12,
+      "source": "https://files.rcsb.org/download/1YYL.pdb",
+      "sha256": "4c24777966f238cc09bf24842a19bbb336f5428d352f693f4d671c622d041760"
+    },
+    {
+      "pdb": "2ny7",
+      "antigen_chain": "G",
+      "antibody_chains": [
+        "H",
+        "L"
+      ],
+      "antigen_sequence": "EVVLVNVTENFNWCKNDMVEQMHEDICSLWDQSLKPCVACPKVSFEPIPIHYCAPAGFAILKCNNKTFNGTGPCTNVSTVQCTHGIRPVVSSQLLLNGSLAEEEVVIRSCNFTDNAKTIIVQLNTSVEINCTGAGHCNIARAKWNNTLKQIASKLREQFGNNKTIIFKQSSGGDPEIVTHWFNCGGEFFYCNSTQLFNSTWFNSTWSGSDTITLPCRIKQIINMWCKVGKMMYAPPISGQIRCSSNITGLLLTRDGGNSNNESEIFRPGGGDMRDNWRSELYKYKVVKIE",
+      "exposed_residues": 176,
+      "positive_exposed_residues": 19,
+      "source": "https://files.rcsb.org/download/2NY7.pdb",
+      "sha256": "c2eef550013f8bd43b3daabaaff200ea0bc2d6efbd5ab34f49c8fd1082b75610"
+    },
+    {
+      "pdb": "2r29",
+      "antigen_chain": "A",
+      "antibody_chains": [
+        "H",
+        "L"
+      ],
+      "antigen_sequence": "SYSMCTGKFKVVKEIAETQHGTIVIRVQYEGDGSPCKIPFEIMDLEKRHVLGRLITVNPIVTEKDSPVNIEAEPPFGDSYIIIGVEPGQLKLNWFKK",
+      "exposed_residues": 79,
+      "positive_exposed_residues": 15,
+      "source": "https://files.rcsb.org/download/2R29.pdb",
+      "sha256": "b23caad8b3fe5e3f2b22fe864f47a47c3526024052e13f1d517ff3c7429e4af4"
+    },
+    {
+      "pdb": "2vxt",
+      "antigen_chain": "I",
+      "antibody_chains": [
+        "H",
+        "L"
+      ],
+      "antigen_sequence": "YFGKLESKLSVIRNLNDQVLFIDQGNRPLFEDMTDSDARDNAPRTIFIISMYKDSQPRGMAVTISVKAEKISTLSAENKIISFKEMNPPDNIKDTKSDIIFFQRSVPGHDNKMQFESSSYEGYFLAAEKERDLFKLILKKEDELGDRSIMFTVQNE",
+      "exposed_residues": 110,
+      "positive_exposed_residues": 16,
+      "source": "https://files.rcsb.org/download/2VXT.pdb",
+      "sha256": "c6b3f9be17af92cc3f37c8ecebcbb96e5cbb132d5e402ecea198b9975158fb9a"
+    },
+    {
+      "pdb": "2w9e",
+      "antigen_chain": "A",
+      "antibody_chains": [
+        "H",
+        "L"
+      ],
+      "antigen_sequence": "LGGYMLGSAMSRPIIHFGSDYEDRYYRENMHRYPNQVYYRPMDEYSNQNNFVHDCVNITIKQHTVTTTTKGENFTETDVKMMERVVEQMCITQYERESQ",
+      "exposed_residues": 76,
+      "positive_exposed_residues": 14,
+      "source": "https://files.rcsb.org/download/2W9E.pdb",
+      "sha256": "64dd21d1c197126dbf0125167ae488d13c415ba5b10ad9c0bb3c8751dc39852c"
+    },
+    {
+      "pdb": "3b2u",
+      "antigen_chain": "S",
+      "antibody_chains": [
+        "U",
+        "T"
+      ],
+      "antigen_sequence": "EKKVCNGIGIGEFKDSLSINATNIKHFKNCTSISGDLHILPVAFRGDSFTHTPPLDPQELDILKTVKEITGFLLIQAWPENRTDLHAFENLEIIRGRTKQHGQFSLAVVSLNITSLGLRSLKEISDGDVIISGNKNLCYANTINWKKLFGTSGQKTKIISNRGENSCKATGQVCHALCSPEGCWGPEPRDCVSC",
+      "exposed_residues": 120,
+      "positive_exposed_residues": 17,
+      "source": "https://files.rcsb.org/download/3B2U.pdb",
+      "sha256": "f73d07bf6b092c4026c7040de32116216441559c58956ae6cd5ffaf8a255a91f"
+    },
+    {
+      "pdb": "3d85",
+      "antigen_chain": "C",
+      "antibody_chains": [
+        "A",
+        "B"
+      ],
+      "antigen_sequence": "PAWTQCQQLSQKLCTLAWSAHPLVDVPHIQCGDGCDPQGLRDNSQFCLQRIHQGLIFYEKLLGSDIFTGEPSLLPDSPVGQLHASLLGLSQLLQPLSPSQPWQRLLLRFKILRSLQAFVAVAARVFAHGAATL",
+      "exposed_residues": 94,
+      "positive_exposed_residues": 15,
+      "source": "https://files.rcsb.org/download/3D85.pdb",
+      "sha256": "180a1ca39b3c601dff18f870f15fb5ac04574c84a9fb79c62a3b2f4439b5b27a"
+    },
+    {
+      "pdb": "3g6d",
+      "antigen_chain": "A",
+      "antibody_chains": [
+        "L",
+        "H"
+      ],
+      "antigen_sequence": "VPPSTALRELIEELVNITQNQKAPLCNGSMVWSINLTAGMYCAALESLINVSGCSAIEKTQRMLSGFCPHKVSAGQFSSLHVRDTKIEVAQFVKDLLLHLKKLFRE",
+      "exposed_residues": 84,
+      "positive_exposed_residues": 13,
+      "source": "https://files.rcsb.org/download/3G6D.pdb",
+      "sha256": "702f1855f87547b687537982c3d5c7511aa21aa2d926fab385ee3dc0a24dca69"
+    },
+    {
+      "pdb": "3h42",
+      "antigen_chain": "B",
+      "antibody_chains": [
+        "L",
+        "H"
+      ],
+      "antigen_sequence": "SIPWNLERITPPRYYLVEVYLLDTSIQSDHREIEGRVMVTDFENVPEEDGTRFHRQASKCDSHGTHLAGVVSGRDAGVAKGASMRSLRVLNCQGKGTVSGTLIGLEFIRKSQLVQPVGPLVVLLPLAGGYSRVLNAACQRLARAGVVLVTAAGNFRDDACLYSPASAPEVITVGATNAQDQPVTLGTLGTNFGRCVDLFAPGEDIIGASSDCSTCFVSQSGTSQAAAHVAGIAAMMLSAEPELTLAELRQRLIHFSAKDVINEAWFPEDQRVLTPNLVAALPPSTHWQLFCRTVWSAHSGPTRMATAIARCAPDEELLSCSSFSRSGKRRGERMEAQGGKLVCRAHNAFGGEGVYAIARCCLLPQAACSVHTAPPAEASMGTRVHCHQQGHVLTGCSSHWEVEDLPNQCVGHREASIHASCCHAPGLECKVKEHGIPAPQGQVTVACEEGWTLTGCSALPGTSHVLGAYAVDNTCVVRSRAVTAVAICCRSR",
+      "exposed_residues": 199,
+      "positive_exposed_residues": 16,
+      "source": "https://files.rcsb.org/download/3H42.pdb",
+      "sha256": "899249677728f8e12771260aca4800a2c91fb23fae2836256c547812455b13d1"
+    },
+    {
+      "pdb": "3hfm",
+      "antigen_chain": "Y",
+      "antibody_chains": [
+        "L",
+        "H"
+      ],
+      "antigen_sequence": "KVFGRCELAAAMKRHGLDNYRGYSLGNWVCAAKFESNFNTQATNRNTDGSTDYGILQINSRWWCNDGRTPGSRNLCNIPCSALLSSDITASVNCAKKIVSDGNGMNAWVAWRNRCKGTDVQAWIRGCRL",
+      "exposed_residues": 89,
+      "positive_exposed_residues": 16,
+      "source": "https://files.rcsb.org/download/3HFM.pdb",
+      "sha256": "92e652ba664827076d679ab553e75eca64a1e25423d3360100901215a06f46d2"
+    },
+    {
+      "pdb": "3l5w",
+      "antigen_chain": "I",
+      "antibody_chains": [
+        "L",
+        "H"
+      ],
+      "antigen_sequence": "STALRELIEELVNITQAPLCNGSMVWSINLTAGMYCAALESLINVSGCSAIEKTQRMLSGFCPHKVSAGQFSSLHVRDTKIEVAQFVKDLLLHLKKLFREG",
+      "exposed_residues": 78,
+      "positive_exposed_residues": 10,
+      "source": "https://files.rcsb.org/download/3L5W.pdb",
+      "sha256": "fd316651867166a2a556d952913f9577ec29f72cf11b715554f5bd5aab6ee091"
+    },
+    {
+      "pdb": "3mxw",
+      "antigen_chain": "A",
+      "antibody_chains": [
+        "L",
+        "H"
+      ],
+      "antigen_sequence": "LTPLAYKQFIPNVAEKTLGASGRYEGKISRNSERFKELTPNYNPDIIFKDEENTGADRLMTQRCKDKLNALAISVMNQWPGVKLRVTEGWDEDGHHSEESLHYEGRAVDITTSDRDRSKYGMLARLAVEAGFDWVYYESKAHIHCSVKAENSV",
+      "exposed_residues": 105,
+      "positive_exposed_residues": 18,
+      "source": "https://files.rcsb.org/download/3MXW.pdb",
+      "sha256": "837d41fb0f1669c3ed276a1be22f90dc053f0ff47599496b64a7f043951beec0"
+    },
+    {
+      "pdb": "3n85",
+      "antigen_chain": "A",
+      "antibody_chains": [
+        "L",
+        "H"
+      ],
+      "antigen_sequence": "TQVCTGTDMKLRLPASPETHLDMLRHLYQGCQVVQGNLELTYLPTNASLSFLQDIQEVQGYVLIAHNQVRQVPLQRLRIVRGTQLFEDNYALAVLDNGDPSPGGLRELQLRSLTEILKGGVLIQRNPQLCYQDTILWKDIFHKNNQLALTLIDTNRSRACHPCSPMCKGSRCWGESSEDCQSLTRTVCAGGCARCKGPLPTDCCHEQCAAGCTGPKHSDCLACLHFNHSGICELHCPNTDTFESMPNPEGRYTFGASCVTACPYNYLSTDVGSCTLVCPLHNQEVTAEDGTQRCEKCSKPCARVCYGLGMEHLREVRAVTSANIQEFAGCKKIFGSLAFLPESFDGDPASNTAPLQPEQLQVFETLEEITGYLYISAWPDSLPDLSVFQNLQVIRGRILHNGAYSLTLQGLGISWLGLRSLRELGSGLALIHHNTHLCFVHTVPWDQLFRNPHQALLHTANRPEDECVGEGLACHQLCARGHCWGPGPTQCVNCSQFLRGQECVEECRVLQGLPREYVNARHCLPCHPECQPQNGSVTCFGPEADQCVACAHYKDPPFCVARCPSGVKPDLSYMPIWKFPDEEGACQPCPINCTHSCVDLDDKGC",
+      "exposed_residues": 231,
+      "positive_exposed_residues": 12,
+      "source": "https://files.rcsb.org/download/3N85.pdb",
+      "sha256": "70329f2a6e1c4be89ec195401805dc584eba50733960d83b0d4a15ec665710d8"
+    },
+    {
+      "pdb": "3nps",
+      "antigen_chain": "A",
+      "antibody_chains": [
+        "B",
+        "C"
+      ],
+      "antigen_sequence": "VVGGTDADEGEWPWQVSLHALGQGHICGASLISPNWLVSAAHCYIDDRGFRYSDPTQWTAFLGLHDQSQRSAPGVQERRLKRIISHPFFNDFTFDYDIALLELEKPAEYSSMVRPISLPDASHVFPAGKAIWVTGWGHTQYGGTGALILQKGEIRVINQTTCENLLPQQITPRMMCVGFLSGGVDSCQGDSGGPLSSVEADGRIFQAGVVSWGDGCAQRNKPGVYTRLPLFRDWIKENTGV",
+      "exposed_residues": 139,
+      "positive_exposed_residues": 17,
+      "source": "https://files.rcsb.org/download/3NPS.pdb",
+      "sha256": "7e8f99afcedc651887e8badb4e741dae7defa339a75a93047fb3b2310f49e65c"
+    },
+    {
+      "pdb": "3p0y",
+      "antigen_chain": "A",
+      "antibody_chains": [
+        "H",
+        "L"
+      ],
+      "antigen_sequence": "RKVCNGIGIGEFKDSLSINATNIKHFKNCTSISGDLHILPVAFRGDSFTHTPPLDPQELDILKTVKEITGFLLIQAWPENRTDLHAFENLEIIRGRTKQHGQFSLAVVSLNITSLGLRSLKEISDGDVIISGNKNLCYANTINWKKLFGTSGQKTKIISNRGENSCKATGQVCHALCSPEGCWGPEPRDCVSCR",
+      "exposed_residues": 116,
+      "positive_exposed_residues": 13,
+      "source": "https://files.rcsb.org/download/3P0Y.pdb",
+      "sha256": "6320fa3c5030529df4b1f7fa3f4a833e16e9afb79e0c32e758af894796114747"
+    },
+    {
+      "pdb": "3rhw",
+      "antigen_chain": "D",
+      "antibody_chains": [
+        "I",
+        "O"
+      ],
+      "antigen_sequence": "SDSKILAHLFTSGYDFRVRPPTDNGGPVVVSVNMLLRTISKIDVVNMEYSAQLTLRESWIDKRLSYGVKGDGQPDFVILTVGHQIWMPDTFFPNEKQAYKHTIDKPNVLIRIHNDGTVLYSVRISLVLSCPMYLQYYPMDVQQCSIDLASYAYTTKDIEYLWKEHSPLQLKVGLSSSLPSFQLTNTSTTYCTSVTNTGIYSCLRTTIQLKREFSFYLLQLYIPSCMLVIVSWVSFWFDRTAIPARVTLGVTTLLTMTAQSAGINSQLPPVSYIKAIDVWIGACMTFIFCALLEFALVNHIANAGTTEWNDISKRVDLISRALFPVLFFVFNILYWSRFGH",
+      "exposed_residues": 192,
+      "positive_exposed_residues": 12,
+      "source": "https://files.rcsb.org/download/3RHW.pdb",
+      "sha256": "b2ceaed718662357725613939e0fe6d19e024edcef1efd4c413e3d54ffd373c7"
+    },
+    {
+      "pdb": "3rvv",
+      "antigen_chain": "A",
+      "antibody_chains": [
+        "C",
+        "D"
+      ],
+      "antigen_sequence": "TSACRINSVNVPSELDLRSLRTVTPIRMQGGCGSCWAFSGVAATESAYLAYRNTSLDLSEQELVDCASQHGCHGDTIPRGIEYIQQNGVVEERSYPYVAREQRCRRPNSQHYGISNYCQIYPPDVKQIREALTQTHTAIAVIIGIKDLRAFQHYDGRTIIQHDNGYQPNYHAVNIVGYGSTQGDDYWIVRNSWDTTWGDSGYGYFQAGNNLMMIEQYPYVVIM",
+      "exposed_residues": 128,
+      "positive_exposed_residues": 13,
+      "source": "https://files.rcsb.org/download/3RVV.pdb",
+      "sha256": "be2c21ac3bc6ef50a7df5b2841481d8b4ab2fae91d2b31044ec24798f288ba28"
+    },
+    {
+      "pdb": "3s35",
+      "antigen_chain": "X",
+      "antibody_chains": [
+        "H",
+        "L"
+      ],
+      "antigen_sequence": "PGYRIYDVVLSPSHGIELSVGEKLVLNCTARTELNVGIDFNWEYPSSKHQHKKLVNRDLKTQSGSEMKKFLSTLTIDGVTRSDQGLYTCAASSGLMTKKNSTFVRVHEKPFV",
+      "exposed_residues": 82,
+      "positive_exposed_residues": 16,
+      "source": "https://files.rcsb.org/download/3S35.pdb",
+      "sha256": "269b966df8262ba505b88dd3f73b3bca9e113922197ddf8007fa4e12cb06bb4a"
+    },
+    {
+      "pdb": "3u7y",
+      "antigen_chain": "G",
+      "antibody_chains": [
+        "H",
+        "L"
+      ],
+      "antigen_sequence": "VWKDADTTLFCASDAKAHETECHNVWATHACVPTDPNPQEIHLENVTENFNMWKNNMVEQMQEDVISLWDQCLQPCVKLTGGSVIKQACPKISFDPIPIHYCTPAGYVILKCNDKNFNGTGPCKNVSSVQCTHGIKPVVSTQLLLNGSLAEEEIIIRSENLTNNAKTIIVHLNKSVEINCTRPSNDIRKAYCEINGTKWNKVLKQVTEKLKEHFNNKTIIFQPPSGGDLEITMHHFNCRGEFFYCNTTQLFNNTCIGCNGTITLPCKIKQIINMWQGTGQAMYAPPIDGKINCVSNITGILLTRDGGANNTSNETFRPGGGNIKDNWRSELYKYKVVQIE",
+      "exposed_residues": 185,
+      "positive_exposed_residues": 26,
+      "source": "https://files.rcsb.org/download/3U7Y.pdb",
+      "sha256": "cc0308a36cba7d05cee676f8372d7a89765c643b340c69106381a054d19c9960"
+    },
+    {
+      "pdb": "4d9q",
+      "antigen_chain": "B",
+      "antibody_chains": [
+        "D",
+        "E"
+      ],
+      "antigen_sequence": "ILGGREAEAHARPYMASVQVNGEHLCGGVLVAEQWVLSAAHCLEDAADGKVQVLLGAHSLSQPEPSKRLYDVLRAVPHPDSRPDTIDHDLLLLQLSEKATLGPAVRPLPWQRVDRDVEPGTLCDVAGWGIVSHAGRRPDRLQHVLLPVLDRATCNRRTHHDGAITQRMMCAESNRRDSCKGDSGGPLVCGGVLEGVVTSGSRVCGNRKKPGIYTRVASYAAWIDSVLA",
+      "exposed_residues": 124,
+      "positive_exposed_residues": 14,
+      "source": "https://files.rcsb.org/download/4D9Q.pdb",
+      "sha256": "09bd1716da2ad318d861b766a327d9b277b4b78de176ed4d750a9394f7aaffa1"
+    },
+    {
+      "pdb": "4h88",
+      "antigen_chain": "A",
+      "antibody_chains": [
+        "H",
+        "L"
+      ],
+      "antigen_sequence": "LGGYMLGSAMSRPMIHFGNDWEDRYYRENMYRYPNQVYYRPVDQYSNQNNFVHDCVNITIKQHTVVTTTKGENFTETDVKMMERVVEQMCVTQYQKESQAYY",
+      "exposed_residues": 83,
+      "positive_exposed_residues": 10,
+      "source": "https://files.rcsb.org/download/4H88.pdb",
+      "sha256": "de5c4e7a9abde743c4d1ee5477884eeda3bea62b64117ea5ce39949dd29d050f"
+    },
+    {
+      "pdb": "4jpv",
+      "antigen_chain": "G",
+      "antibody_chains": [
+        "H",
+        "L"
+      ],
+      "antigen_sequence": "VWKDADTTLFCASDAKAHETEVHNVWATHACVPTDPNPQEIHLENVTENFNMWKNNMVEQMQEDVISLWDQSLQPCVKLTGGSVIKQACPKISFDPIPIHYCTPAGYVILKCNDKNFNGTGPCKNVSSVQCTHGIKPVVSTQLLLNGSLAEEEIIIRTENITDNAKTIIVHLNKSVEINCTRPSNGGDIRKAYCEINGTKWNKVLKQVTEKLKEHFNNKTIIFQPPSGGDLEITMHHFNCRGEFFYCNTTQLFNNTCIKGCNGTITLPCKIKQIINMWQGTGQAMYAPPIDGKINCVSNITGILLTRDGGENNSTEIFRPGGGNIKDNWRSELYKYKVVQIE",
+      "exposed_residues": 180,
+      "positive_exposed_residues": 17,
+      "source": "https://files.rcsb.org/download/4JPV.pdb",
+      "sha256": "366c76d123c8508bd5e1b2ff7a89a9fbb9436dd75606ce68f513deb88b9be6cc"
+    },
+    {
+      "pdb": "4k3j",
+      "antigen_chain": "B",
+      "antibody_chains": [
+        "H",
+        "L"
+      ],
+      "antigen_sequence": "MKYQLPNFTAETPIQNVILHEHHIFLGATNYIYVLNEEDLQKVAEYKTGPVLEHPDCFPCQDCSSKANLSGGVWKDNINMALVVDTYYDDQLISCGSVNRGTCQRHVFPHNHTADIQSEVHCIFSPQIEEPSQCPDCVVSALGAKVLSSVKDRFINFFVGNTINSSYFPDHPLHSISVRRLKETKDGFMFLTDQSYIDVLPEFRDSYPIKYVHAFESNNFIYFLTVQRETLDAQTFHTRIIRFCSINSGLHSYMEMPLECILTKEVFNILQAAYVSKPGAQLARQIGASLNDDILFGVFAQSKPDSAEPMDRSAMCAFPIKYVNDFFNKIVNKNNVRCLQHFYGPNHEHCEYRTEFTTALQRVDLFMGQFSEVLLTSISTFIKGDLTIANLGTSEGRFMQVVVSRSGPSTPHVNFLLDSHPVSPEVIVEHTLNNGYTLVITGKKITKIPLNGLGCRHFQSCSQCLSAPPFVQCGWCHDKCVRSEECLSGTWTQQICLPA",
+      "exposed_residues": 210,
+      "positive_exposed_residues": 11,
+      "source": "https://files.rcsb.org/download/4K3J.pdb",
+      "sha256": "82976c5403e84541384b69b2d13990cb281a1a91bb982b9ef2365aa8b631f610"
+    },
+    {
+      "pdb": "4k24",
+      "antigen_chain": "U",
+      "antibody_chains": [
+        "H",
+        "L"
+      ],
+      "antigen_sequence": "LRCMQCKTNGDCRVEECALGQDLCRTTIVRLWEEGEELELVEKSCTHSEKTNRTLSYRTGLKITSLTEVVCGLDLCNQGNSGVTYSRSRYLECISCGSSDMSCERGRHQSLQCRSPEEQCLDVVTHWIQEGEEGRPKDDRHLRGCGYLPGCPGSNGFHNNDTFHFLKCCNTTKCNEGPILELENLPQNGRQCYSCKGNSTHGCSSEETFLIDCRGPMNQCLVATGTHEPKNQSYMVRGCATASMCQHAHLGDAFSMNHIDVSCCTKSGCNHPD",
+      "exposed_residues": 161,
+      "positive_exposed_residues": 9,
+      "source": "https://files.rcsb.org/download/4K24.pdb",
+      "sha256": "7a8a4a379df7d3b6e36734051e02b56af4f8a3ac176b2cab44fee83ab00f07fe"
+    },
+    {
+      "pdb": "4lu5",
+      "antigen_chain": "A",
+      "antibody_chains": [
+        "I",
+        "M"
+      ],
+      "antigen_sequence": "ESCNGLYYQGSCYILHSDYQMFSDAAANCTAESSTLPNKSDVMITWLIDYVEDTWGSDGNPITKTTSDQDSDVSQEVRKYFCVKTMN",
+      "exposed_residues": 70,
+      "positive_exposed_residues": 14,
+      "source": "https://files.rcsb.org/download/4LU5.pdb",
+      "sha256": "b26e27991c117f64ffc8350ae0dc643390829a06147023737eae94acccfc1204"
+    },
+    {
+      "pdb": "4m5z",
+      "antigen_chain": "A",
+      "antibody_chains": [
+        "H",
+        "L"
+      ],
+      "antigen_sequence": "GVAPLHLGKCNIAGWILGNPECETASSWSYIVETSDNGTCYPGDFIDYEELREQLSSVSSFERFEIFPKTSSWPNHDSNKGVTAACPHAGAKSFYKNLIWLVKKGNSYPKLSKSYINDKGKEVLVLWGIHHPSTSADQQSLYQNADAYVFVGSSRYSKKFKPEIAIRPKVRDQEGRMNYYWTLVEPGDKITFEATGNLVVPRYAFAMERN",
+      "exposed_residues": 128,
+      "positive_exposed_residues": 12,
+      "source": "https://files.rcsb.org/download/4M5Z.pdb",
+      "sha256": "cd985c3fb6ca9054e1c21b95a865a2b54acb7f352cbc2ca495fc97e80ca464e7"
+    },
+    {
+      "pdb": "4o58",
+      "antigen_chain": "A",
+      "antibody_chains": [
+        "L",
+        "H"
+      ],
+      "antigen_sequence": "PGATLCLGHHAVPNGTLVKTITNDQIEVTNATELVQSSSTGKICNNPHRILDGINCTLIDALLGDPHCDGFQNEKWDLFVERSKAFSNCYPYDVPDYASLRSLVASSGTLEFINEGFNWTGVTQNGGSSACKRGPDSGFFSRLNWLYKSGSTYPVQNVTMPNNDNSDKLYIWGVHHPSTDKEQTNLYVQASGKVTVSTKRSQQTIIPNVGSRPWVRGLSSRISIYWTIVKPGDILVINSNGNLIAPRGYFKMRTGKSSIMRSDAPIGTCSSECITPNGSIPNDKPFQNVNKITYGACPKYVKQNTLKLATGMRNVPE",
+      "exposed_residues": 177,
+      "positive_exposed_residues": 10,
+      "source": "https://files.rcsb.org/download/4O58.pdb",
+      "sha256": "b376c2357ca49eb36a615f2d6bfb34b8dc607b98eb6172f41cb220092d5c74af"
+    },
+    {
+      "pdb": "4qci",
+      "antigen_chain": "C",
+      "antibody_chains": [
+        "L",
+        "H"
+      ],
+      "antigen_sequence": "PAMIAECKTRTEVFEISRRLIDRTNANFLVWPPCVEVQRCSGCCNNRNVQCRPTQVQLRPVQVRKIEIVRKKPIFKKATVTLEDHLACKCET",
+      "exposed_residues": 81,
+      "positive_exposed_residues": 14,
+      "source": "https://files.rcsb.org/download/4QCI.pdb",
+      "sha256": "800d82e3229d8103dc3216a3950d6982b67f2584067655e5c7765fe3f7efbc5b"
+    },
+    {
+      "pdb": "4qnp",
+      "antigen_chain": "B",
+      "antibody_chains": [
+        "L",
+        "E"
+      ],
+      "antigen_sequence": "SVKLAGNSSLCPVSGWAIYSKDNSVRIGSKGDVFVIREPFISCSPLECRTFFLTQGALLNDKHSNGTIKDRSPYRTLMSCPIGEVPSPYNSRFESVAWSASACHDGINWLTIGISGPDNGAVAVLKYNGIITDTIKSWRNNILRTQESECACVNGSCFTVMTDGPSNGQASYKIFRIEKGKIVKSVEMNAPNYHYEECSCYPDSSEITCVCRDNWHGSNRPWVSFNQNLEYQIGYICSGIFGDNPRPNDKTGSCGPVSSNGANGVKGFSFKYGNGVWIGRTKSISSRNGFEMIWDPNGWTGTDNNFSIKQDIVGINEWSGYSGSFVQHPELTGLDCIRPCFWVELIRGRPKENTIWTSGSSISFCGVNSDTVGWSWPDGAELPFTI",
+      "exposed_residues": 174,
+      "positive_exposed_residues": 15,
+      "source": "https://files.rcsb.org/download/4QNP.pdb",
+      "sha256": "b82ed0ee52be4697dd19945913a89d1ea9148b0a971e3248465dccdcf1241083"
+    }
+  ],
+  "rejected": [
+    {
+      "pdb": "1bgx",
+      "reason": "COMPND does not identify both protein antigen and antibody"
+    },
+    {
+      "pdb": "2hfg",
+      "reason": "no antigen chain with 4 A heavy-atom interface meeting size checks"
+    },
+    {
+      "pdb": "2i25",
+      "reason": "COMPND does not identify both protein antigen and antibody"
+    },
+    {
+      "pdb": "3eo9",
+      "reason": "COMPND does not identify both protein antigen and antibody"
+    },
+    {
+      "pdb": "4g6a",
+      "reason": "no antigen chain with 4 A heavy-atom interface meeting size checks"
+    },
+    {
+      "pdb": "4hpo",
+      "reason": "no antigen chain with 4 A heavy-atom interface meeting size checks"
+    }
+  ]
+}

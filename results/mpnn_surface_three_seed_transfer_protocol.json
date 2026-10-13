@@ -1,0 +1,28 @@
+{
+  "protocol": "Freeze all pretrained and random structure-feature transfer arms for three seeds before any corresponding fits or predictions. Baseline/capacity fits are completed independent controls.",
+  "seeds": [
+    7,
+    17,
+    27
+  ],
+  "variants": [
+    "random",
+    "pretrained"
+  ],
+  "epochs": 12,
+  "threads": 1,
+  "inner_split": "results/asep_inner_antigen_split.json",
+  "feature_cache_sha256": "016a27e1013270d17f038e64f0c9a57f778ceaeec1540275763b446316c5b138",
+  "source_sha256": {
+    "src\\gnn_extensions\\mpnn_surface.py": "79c2884dca0c45f85d2ed337d9ebb833a2104642268e37c5a00b224e373cb7cc",
+    "src\\gnn_extensions\\mpnn_surface_experiment.py": "d4cb59fb45757ed843d5a98f0734d3910b0b4c1e309b7cc724b85e8357118198"
+  },
+  "external_use": "41DEVELOPMENT only; confirmation102 not evaluated.",
+  "comparisons": [
+    "pretrained-minus-baseline",
+    "pretrained-minus-capacity",
+    "pretrained-minus-random"
+  ],
+  "practical_selection_reference": 0.02,
+  "replication": "Allthree selected seeds will finish, including unfavorable outcomes."
+}

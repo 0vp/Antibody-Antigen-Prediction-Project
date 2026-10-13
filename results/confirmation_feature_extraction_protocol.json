@@ -1,0 +1,30 @@
+{
+  "protocol": "Fixed label-free confirmation input extraction, no task inference or model selection",
+  "external_cache_sha256": "474c58b054e65e7448cc3c95462de4d568940bce463dff93c8f05fcca0a39a9e",
+  "external_split_sha256": "08c657d25b61c3e3fa85a0cc8ac1abd344a7127a25aba85e99cadabf5ce524f9",
+  "sources": {
+    "C:\\Users\\Qasim\\Desktop\\Projects\\Antibody-Antigen-Prediction-Project\\src\\gnn_extensions\\confirmation_feature_cache.py": "42afe74eb96061c5c22c0cca73aa92dd1538fd402c1709d8e57175a6bc160549",
+    "C:\\Users\\Qasim\\Desktop\\Projects\\Antibody-Antigen-Prediction-Project\\src\\gnn_extensions\\mpnn_features.py": "5cf4b69097847170b8fe20d3e5447db2de83c96a231d70f45af03e1c8e4e250c",
+    "C:\\Users\\Qasim\\Desktop\\Projects\\Antibody-Antigen-Prediction-Project\\src\\gnn_extensions\\protein_backbone_cache.py": "39b2b4789006b012ce10516316c624855082d2331dbfc2f8bd22eb319a482de4",
+    "C:\\Users\\Qasim\\Desktop\\Projects\\Antibody-Antigen-Prediction-Project\\src\\gnn_extensions\\asep_surface_data.py": "ee883559b1cfb3079edfdc282f722653318bc90f6a1455e4d90297f01f9eee93",
+    "C:\\Users\\Qasim\\Desktop\\Projects\\Antibody-Antigen-Prediction-Project\\src\\gnn_extensions\\sabdab_temporal_surface.py": "98ca649b577ccc89602e36d1969da900eea62553b82a6ed241f139d40c091846",
+    "C:\\Users\\Qasim\\Desktop\\Projects\\Antibody-Antigen-Prediction-Project\\src\\gnn_extensions\\data.py": "1f105037ccd788dcade7227253f9b29fd60fac3878a0d3cefc14382a4f85de73",
+    "C:\\Users\\Qasim\\Desktop\\Projects\\Antibody-Antigen-Prediction-Project\\tmp\\reference-proteinmpnn\\protein_mpnn_utils.py": "a6fe8e0bcaf31b2f4ea89263a30e66508778105ac9bd216aaa42afd6722c32d4",
+    "C:\\Users\\Qasim\\Desktop\\Projects\\Antibody-Antigen-Prediction-Project\\tmp\\reference-proteinmpnn\\vanilla_model_weights\\v_48_020.pt": "c9cb4a671d79604111231f8dbfc7c590e06f1197453b7a6854ac6661a642f5bd",
+    "C:\\Users\\Qasim\\Desktop\\Projects\\Antibody-Antigen-Prediction-Project\\results\\sabdab_temporal_candidates.json": "48ea8f2f94e49ad0e312f0728351c9e7fb9d9d3b8c06756595b9e3d0c3e27b7a",
+    "C:\\Users\\Qasim\\Desktop\\Projects\\Antibody-Antigen-Prediction-Project\\results\\sabdab_temporal_mapping_audit.json": "0f9d756160be2447a88e63e419ad3a74946f99f8c91f7dfb042fc32f0ba33cb7",
+    "C:\\Users\\Qasim\\Desktop\\Projects\\Antibody-Antigen-Prediction-Project\\data\\processed\\sabdab_temporal_sequence_jobs.json": "edc327ba3b6be2579058b9efa83c59f655c150bef5be31ad2be0973ede736e79",
+    "C:\\Users\\Qasim\\Desktop\\Projects\\Antibody-Antigen-Prediction-Project\\results\\sabdab_temporal_sequence_groups.json": "847c930badfa6ed1b1d3c80042c6eebfdc5505651a4facca9f27baddc39bcfe5",
+    "C:\\Users\\Qasim\\Desktop\\Projects\\Antibody-Antigen-Prediction-Project\\results\\sabdab_temporal_split.json": "08c657d25b61c3e3fa85a0cc8ac1abd344a7127a25aba85e99cadabf5ce524f9"
+  },
+  "threads": 1,
+  "expected_count": 102,
+  "encoder": "Official ProteinMPNN v_48_020 antigen-only N/CA/C/O encoder",
+  "random_encoder_seed": 20261013,
+  "feature_dimension": 129,
+  "missing_backbone": "zero encoder vector and presenceflag0; never exclude an example",
+  "includes_labels": false,
+  "includes_antibody_coordinates": false,
+  "task_predictions": false,
+  "selection": "No task checkpoint is selected by this extraction; fixed method matches inner/development cache"
+}

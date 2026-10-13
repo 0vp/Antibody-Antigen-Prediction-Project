@@ -1,0 +1,16 @@
+{
+  "protocol": "TRAIN-only original AsEP ESM2-t12 feature versus frozen PST None feature parity; no labels, task predictions or validation/DEV statistics",
+  "train_complexes": 898,
+  "nodes": 231566,
+  "mean_protein_absolute_error": 3.686450347478708e-07,
+  "worst_protein_mean_absolute_error": 2.788881147353095e-06,
+  "global_max_absolute_error": 3.0994415283203125e-05,
+  "mean_protein_cosine": 1.0,
+  "minimum_node_cosine": 0.9999992847442627,
+  "provenance": {
+    "feature_manifest_sha256": "4c5cb9bd45b238944ff3e9daba04e34ea0f617753d7d0379c50aea21b52ae091",
+    "training_cache_sha256": "576d4e9040a4f0a092785bcd065cf40581225b823d63a412f1f45e73726f5bf0",
+    "inner_split_sha256": "a26cc8d75e9990943be27c3b460542a78ec5e87c8aa171cf76d8347f53fdac3d"
+  },
+  "limitation": "Near-identical inputs do not guarantee identical optimization trajectories or downstream AP; PST uses different attention implementation with floating-point differences. Strong raw-ESM24 reference is retained separately."
+}

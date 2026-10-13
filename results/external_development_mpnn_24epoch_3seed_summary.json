@@ -1,0 +1,307 @@
+{
+  "protocol": "Exploratory external-development summary after model selection; not untouched confirmation",
+  "family": "mpnn",
+  "variants": [
+    "baseline",
+    "capacity",
+    "random",
+    "pretrained"
+  ],
+  "seeds": [
+    7,
+    17,
+    27
+  ],
+  "baseline": "baseline",
+  "development_complexes": 41,
+  "evaluable_complexes": 41,
+  "exact_antigen_sequence_clusters": 30,
+  "external_confirmation_evaluated": false,
+  "mean_ap": {
+    "baseline": 0.4275773123737794,
+    "capacity": 0.42582818850342363,
+    "random": 0.4295519873976969,
+    "pretrained": 0.45874163029417
+  },
+  "per_seed_ap": {
+    "baseline": {
+      "7": 0.46476208402101615,
+      "17": 0.393062585193515,
+      "27": 0.4249072679068072
+    },
+    "capacity": {
+      "7": 0.4348649485589084,
+      "17": 0.3935921139066163,
+      "27": 0.4490275030447462
+    },
+    "random": {
+      "7": 0.43289462842261994,
+      "17": 0.40941307478539746,
+      "27": 0.4463482589850735
+    },
+    "pretrained": {
+      "7": 0.48317989263015354,
+      "17": 0.44559658385133294,
+      "27": 0.4474484144010236
+    }
+  },
+  "paired_comparisons": {
+    "capacity_minus_baseline": {
+      "delta": -0.0017491238703558742,
+      "ci95": [
+        -0.02957416757495735,
+        0.025190772207436735
+      ],
+      "seed_deltas": {
+        "7": -0.02989713546210776,
+        "17": 0.0005295287131013016,
+        "27": 0.024120235137938983
+      }
+    },
+    "random_minus_baseline": {
+      "delta": 0.001974675023917492,
+      "ci95": [
+        -0.027456404001362213,
+        0.03495003202087502
+      ],
+      "seed_deltas": {
+        "7": -0.03186745559839621,
+        "17": 0.016350489591882456,
+        "27": 0.021440991078266303
+      }
+    },
+    "pretrained_minus_baseline": {
+      "delta": 0.03116431792039059,
+      "ci95": [
+        -0.005800952754576049,
+        0.06048110909456897
+      ],
+      "seed_deltas": {
+        "7": 0.018417808609137387,
+        "17": 0.05253399865781794,
+        "27": 0.022541146494216402
+      }
+    },
+    "pretrained_minus_capacity": {
+      "delta": 0.03291344179074646,
+      "ci95": [
+        -0.0009746939400644354,
+        0.059648466080730225
+      ],
+      "seed_deltas": {
+        "7": 0.04831494407124515,
+        "17": 0.052004469944716636,
+        "27": -0.0015790886437225815
+      }
+    },
+    "pretrained_minus_random": {
+      "delta": 0.029189642896473095,
+      "ci95": [
+        -0.013467539513540107,
+        0.0641718833619523
+      ],
+      "seed_deltas": {
+        "7": 0.0502852642075336,
+        "17": 0.03618350906593548,
+        "27": 0.0011001554159500992
+      }
+    }
+  },
+  "method": "Average seed AP within each complex; paired differences; resample explicit exact-full-antigen sequence clusters with replacement10000times(seed1904), retaining member complexes and macro-complex weighting",
+  "bootstrap_draws": 10000,
+  "limitations": [
+    "Development results informed subsequent selection and are optimistic estimates.",
+    "Intervals resample antigen groups after averaging seeds; they do not include seed estimation uncertainty.",
+    "Exact identity groups do not establish homology independence.",
+    "No adaptive-search or multiple-comparison correction is claimed."
+  ],
+  "training_budget_epochs": 24,
+  "parameter_counts": {
+    "baseline": 199723,
+    "capacity": 220654,
+    "random": 220654,
+    "pretrained": 220654
+  },
+  "inner_validation": {
+    "complexes": 253,
+    "variants": {
+      "baseline": {
+        "mean_best_ap_24": 0.39876866152865387,
+        "mean_best_ap_12": 0.383952000445473,
+        "per_seed_24": {
+          "7": 0.40024867868717845,
+          "17": 0.3997166380652127,
+          "27": 0.3963406678335704
+        },
+        "per_seed_12": {
+          "7": 0.38299999557052095,
+          "17": 0.38960712713127876,
+          "27": 0.37924887863461937
+        },
+        "mean_inner_ap_change_24_minus_12": 0.014816661083180823
+      },
+      "capacity": {
+        "mean_best_ap_24": 0.40492983939727517,
+        "mean_best_ap_12": 0.38254743155855125,
+        "per_seed_24": {
+          "7": 0.4043741213626246,
+          "17": 0.40414100884819126,
+          "27": 0.4062743879810099
+        },
+        "per_seed_12": {
+          "7": 0.38337040901633057,
+          "17": 0.3837139924905025,
+          "27": 0.38055789316882077
+        },
+        "mean_inner_ap_change_24_minus_12": 0.022382407838723972
+      },
+      "random": {
+        "mean_best_ap_24": 0.4130934537950251,
+        "mean_best_ap_12": 0.3957169002540208,
+        "per_seed_24": {
+          "7": 0.41883967589355,
+          "17": 0.4122041432116744,
+          "27": 0.4082365422798509
+        },
+        "per_seed_12": {
+          "7": 0.40366141654571736,
+          "17": 0.4034505938517461,
+          "27": 0.380038690364599
+        },
+        "mean_inner_ap_change_24_minus_12": 0.017376553541004296
+      },
+      "pretrained": {
+        "mean_best_ap_24": 0.4227342356159333,
+        "mean_best_ap_12": 0.4110940576865636,
+        "per_seed_24": {
+          "7": 0.4224862023050027,
+          "17": 0.42251382791023384,
+          "27": 0.4232026766325635
+        },
+        "per_seed_12": {
+          "7": 0.41765927753826837,
+          "17": 0.4093530407249028,
+          "27": 0.4062698547965196
+        },
+        "mean_inner_ap_change_24_minus_12": 0.011640177929369758
+      }
+    },
+    "trajectory_prefix_checks": [
+      {
+        "variant": "baseline",
+        "seed": 7,
+        "full_recorded_history_through12_bitwise_equal": true,
+        "selected_inner_ap_12": 0.38299999557052095,
+        "selected_inner_ap_24": 0.40024867868717845,
+        "best_epoch_24": 16
+      },
+      {
+        "variant": "capacity",
+        "seed": 7,
+        "full_recorded_history_through12_bitwise_equal": true,
+        "selected_inner_ap_12": 0.38337040901633057,
+        "selected_inner_ap_24": 0.4043741213626246,
+        "best_epoch_24": 22
+      },
+      {
+        "variant": "random",
+        "seed": 7,
+        "full_recorded_history_through12_bitwise_equal": true,
+        "selected_inner_ap_12": 0.40366141654571736,
+        "selected_inner_ap_24": 0.41883967589355,
+        "best_epoch_24": 22
+      },
+      {
+        "variant": "pretrained",
+        "seed": 7,
+        "full_recorded_history_through12_bitwise_equal": true,
+        "selected_inner_ap_12": 0.41765927753826837,
+        "selected_inner_ap_24": 0.4224862023050027,
+        "best_epoch_24": 22
+      },
+      {
+        "variant": "baseline",
+        "seed": 17,
+        "full_recorded_history_through12_bitwise_equal": true,
+        "selected_inner_ap_12": 0.38960712713127876,
+        "selected_inner_ap_24": 0.3997166380652127,
+        "best_epoch_24": 22
+      },
+      {
+        "variant": "capacity",
+        "seed": 17,
+        "full_recorded_history_through12_bitwise_equal": true,
+        "selected_inner_ap_12": 0.3837139924905025,
+        "selected_inner_ap_24": 0.40414100884819126,
+        "best_epoch_24": 24
+      },
+      {
+        "variant": "random",
+        "seed": 17,
+        "full_recorded_history_through12_bitwise_equal": true,
+        "selected_inner_ap_12": 0.4034505938517461,
+        "selected_inner_ap_24": 0.4122041432116744,
+        "best_epoch_24": 20
+      },
+      {
+        "variant": "pretrained",
+        "seed": 17,
+        "full_recorded_history_through12_bitwise_equal": true,
+        "selected_inner_ap_12": 0.4093530407249028,
+        "selected_inner_ap_24": 0.42251382791023384,
+        "best_epoch_24": 20
+      },
+      {
+        "variant": "baseline",
+        "seed": 27,
+        "full_recorded_history_through12_bitwise_equal": true,
+        "selected_inner_ap_12": 0.37924887863461937,
+        "selected_inner_ap_24": 0.3963406678335704,
+        "best_epoch_24": 22
+      },
+      {
+        "variant": "capacity",
+        "seed": 27,
+        "full_recorded_history_through12_bitwise_equal": true,
+        "selected_inner_ap_12": 0.38055789316882077,
+        "selected_inner_ap_24": 0.4062743879810099,
+        "best_epoch_24": 20
+      },
+      {
+        "variant": "random",
+        "seed": 27,
+        "full_recorded_history_through12_bitwise_equal": true,
+        "selected_inner_ap_12": 0.380038690364599,
+        "selected_inner_ap_24": 0.4082365422798509,
+        "best_epoch_24": 24
+      },
+      {
+        "variant": "pretrained",
+        "seed": 27,
+        "full_recorded_history_through12_bitwise_equal": true,
+        "selected_inner_ap_12": 0.4062698547965196,
+        "selected_inner_ap_24": 0.4232026766325635,
+        "best_epoch_24": 24
+      }
+    ],
+    "all_recorded12epoch_prefixes_bitwise_equal": true,
+    "selection_scope": "Checkpoint and training-budget decisions may use INNER253validation only. External DEV metrics below are exploratory and are not used for this selection."
+  },
+  "provenance": {
+    "input_artifact_sha256": {
+      "C:\\Users\\Qasim\\Desktop\\Projects\\Antibody-Antigen-Prediction-Project\\results\\mpnn_surface_long_7.json": "f555abc678383b9af2046d810e47403aeb15a67880d8fe51fd6c19c44cab6a20",
+      "C:\\Users\\Qasim\\Desktop\\Projects\\Antibody-Antigen-Prediction-Project\\results\\mpnn_surface_long_17.json": "5bfa91a238880a08dfd414fcb106a2eca92daad804c6a24801a4c5f8cfb2a1e9",
+      "C:\\Users\\Qasim\\Desktop\\Projects\\Antibody-Antigen-Prediction-Project\\results\\mpnn_surface_long_27.json": "ca04e2c2075d30877e18d1a5e63eef64a6fbc70f786bc37aecbd4e367dafb973"
+    },
+    "groups_sha256": "847c930badfa6ed1b1d3c80042c6eebfdc5505651a4facca9f27baddc39bcfe5",
+    "external_split_sha256": "08c657d25b61c3e3fa85a0cc8ac1abd344a7127a25aba85e99cadabf5ce524f9",
+    "inner_split_sha256": "a26cc8d75e9990943be27c3b460542a78ec5e87c8aa171cf76d8347f53fdac3d",
+    "budget_protocol_sha256": "eb357371604f64dc1f1d5fcb79019cd3186be7bc1d54613458ee96027806074c",
+    "reference12_artifact_sha256": "9833bd570214bf5fa6861663f2eee9148ec6ad62277663de377372b48f54d23f",
+    "feature_cache_sha256": "016a27e1013270d17f038e64f0c9a57f778ceaeec1540275763b446316c5b138",
+    "dataset_cache_sha256": "576d4e9040a4f0a092785bcd065cf40581225b823d63a412f1f45e73726f5bf0",
+    "normalizer_sha256": "d7505e803ddd80208d3453d78f3c98a0edd122272b0c0d0775fc252a3323f2fc",
+    "summary_utility_sha256": "081f62d79319ab900347cb0e81a02e36d928a4fb96ec2c0b5dfc5be45427540e",
+    "normalized_artifact_sha256": "fbcdfb4f805f0cd15165bb0ae893590610004871316c051e99a5604baf709355"
+  }
+}

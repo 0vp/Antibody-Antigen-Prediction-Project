@@ -1,0 +1,171 @@
+{
+  "protocol": "Independent claims/caveats review using source and sequence metadata only; no confirmation feature tensors, probabilities, labels, metrics or summary inspected",
+  "frozen_protocol_sha256": "79329d5db0f0384f71a2abafd0ef2d27b5030cf16efbc5e6983cf4a131682d4d",
+  "data_overlap": {
+    "development_complexes": 41,
+    "development_exact_antigen_groups": 30,
+    "confirmation_complexes": 102,
+    "confirmation_exact_antigen_groups": 69,
+    "development_confirmation_exact_group_overlap": [],
+    "confirmation_exact_full_antigen_AsEP_overlap": [
+      {
+        "confirmation_id": "pdb_00009lf5-C-D",
+        "exact_full_antigen_sha256": "a17c1e2f063acff89e296dd344b9a51397c738026fc5ab61bf2df1966d1bf062",
+        "matching_AsEP_ids": [
+          "6xdg_0P",
+          "6xdg_1P",
+          "7cdi_0P",
+          "7cdj_0P",
+          "7che_0P",
+          "7cho_1P",
+          "7chs_0P",
+          "7dx4_0P",
+          "7e39_0P",
+          "7e3b_0P",
+          "7e3c_0P",
+          "7e5y_1P",
+          "7e7y_1P",
+          "7e8f_1P",
+          "7e8f_2P",
+          "7f3q_0P",
+          "7x7t_0P",
+          "7x7t_1P"
+        ],
+        "matching_inner_train_ids": [
+          "6xdg_0P",
+          "6xdg_1P",
+          "7cdi_0P",
+          "7cdj_0P",
+          "7cho_1P",
+          "7chs_0P",
+          "7dx4_0P",
+          "7e39_0P",
+          "7e3b_0P",
+          "7e3c_0P",
+          "7e7y_1P",
+          "7f3q_0P",
+          "7x7t_0P",
+          "7x7t_1P"
+        ],
+        "matching_inner_val_ids": []
+      }
+    ],
+    "primary_cohort_policy": "Retain all102 frozen primary examples. Any exclusion of the sole exact-antigen overlap is an explicitly labeled post hoc sensitivity, not replacement of the primary result.",
+    "limits": "Exact-full-sequence grouping does not establish antigen-homology independence, unseen antibody sequences or independence from foundation-model pretraining."
+  },
+  "statistical_scope": {
+    "predeclared_variants": 7,
+    "selected_training_seeds": [
+      7,
+      17,
+      27
+    ],
+    "checkpoint_evaluations": 21,
+    "predeclared_AP_contrasts": 6,
+    "bootstrap_draws": 5000,
+    "bootstrap_seed": 1904,
+    "nominal_alpha": 0.05,
+    "family_marginal_confidence": 0.9916666666666667,
+    "practical_AP_reference": 0.02,
+    "interpretation": "Average selected-seed AP within each complex, then resample whole exact-antigen groups while retaining macro-complex weighting. This is not probability ensembling or21independent datasets. Bonferroni percentile intervals are nominal bootstrap approximations, conditional on these selected seeds/models."
+  },
+  "wording_checks": [
+    {
+      "topic": "Reproduction scope",
+      "use": "Portable approximate-surface component study using curated AsEP training and a fresh temporal SAbDab complex cohort.",
+      "avoid": "Full SurfBind reproduction, reproduction of the paper headline score, or state-of-the-art epitope prediction.",
+      "reason": "Surface sampling, point/patch counts, native feature construction, training width/budget and data eligibility differ. Original attention code reuse does not reproduce the complete learned native surface pipeline."
+    },
+    {
+      "topic": "Freshness and overlap",
+      "use": "New PDB antibody-antigen complexes, grouped by exact full antigen sequence, with the one exact-AsEP-antigen overlap disclosed.",
+      "avoid": "All antigens are unseen; no train-test protein overlap; independent antigen families; unseen pretraining proteins.",
+      "reason": "pdb_00009lf5-C-D shares its full antigen sequence with18AsEPcomplexes including14INNERTRAIN examples. Homology and foundation-pretraining overlap were not removed."
+    },
+    {
+      "topic": "Foundation pretraining",
+      "use": "Frozen inverse-folding or structure-aware language-model transfer without epitope-label pretraining.",
+      "avoid": "Training from scratch, label-free means no prior protein exposure, or temporal PDB filtering proves unseen structures.",
+      "reason": "ProteinMPNN can have historical structure overlap; PST uses AlphaFold SwissProt structures and ESM sequence pretraining, which can already contain proteins appearing in2025+complexes. The current PST checkpoint file SHA does not authenticate its training date."
+    },
+    {
+      "topic": "Input geometry",
+      "use": "Each partner contributes its own structure and independently constructed surface; crosspartner contacts enter supervision only.",
+      "avoid": "Unbound experimental validation, purely sequence-based prediction, or true antibody-antigen contact edges supplied to the GNN.",
+      "reason": "Own structures originate from bound complexes. Independent centering removes relative pose but not binding-induced conformations. ProteinMPNN/PST graphs are intramolecular antigen graphs."
+    },
+    {
+      "topic": "Surface coverage",
+      "use": "Dense frozen structural features supplement a sparse surface-patch representation.",
+      "avoid": "Unsampled residues are invisible or have no geometry; the baseline discards all buried context.",
+      "reason": "Every selected residue already has a dense PLM feature and own CA interpolation position. Full-partner atoms also affect independent surface visibility. TRAIN898omits only7.95%of complete observed backbone nodes, though these fill10.03%of selected nodes nearest48neighbor slots."
+    },
+    {
+      "topic": "Body-context mechanism",
+      "use": "The gain may reflect richer dense geometry and pretrained structural representations; mechanism is not established by ownership subgroups.",
+      "avoid": "Missing buried context caused baseline errors, or the proposed model improves because it sees buried residues.",
+      "reason": "Ownership masks and packing counts are descriptive. A full-versus-selected-backbone ablation can test conditional contextual-node availability but also changes a graph-trained encoder input distribution. It cannot establish a biological causal mechanism."
+    },
+    {
+      "topic": "PST topology control",
+      "use": "Graph-versus-empty removes neighbor aggregation while retaining the same frozen graph-trained unary adapter and structural projections.",
+      "avoid": "Clean causal isolation of useful spatial topology or proof that graph edges alone cause the entire gain.",
+      "reason": "Empty retains GIN self terms, MLPs and graph-trained BatchNorm statistics; it is not an optimized unary model. A rewired-graph control is absent. Graph-versus-None additionally activates frozen adapter capacity."
+    },
+    {
+      "topic": "PST sequence baseline",
+      "use": "PST None uses identical common ESM weight tensors with structural branches disabled; compare both None and the strong original baseline.",
+      "avoid": "None is bitwise identical to the original cached ESM baseline or has an identical training trajectory.",
+      "reason": "Official PST uses a different attention implementation. Benchmark max feature discrepancy is about1.1e-5. Small feature/kernel differences can amplify during training; both baseline contrasts were therefore frozen."
+    },
+    {
+      "topic": "MPNN controls",
+      "use": "Compare pretrained features with the same-head capacity control and an identical frozen random encoder on the same geometry.",
+      "avoid": "Equal parameter count proves all functional capacity or random-feature uncertainty is matched.",
+      "reason": "Trainable head size/init are controlled, but representations naturally differ. The frozen random encoder uses one predeclared encoder seed; three downstream training seeds do not sample multiple random encoders."
+    },
+    {
+      "topic": "Generalization estimate",
+      "use": "Report the fixed102complex confirmation result separately from exploratory DEV41results.",
+      "avoid": "DEV gains are unbiased confirmation, all historical test sets were untouched, or a future model evaluated again on102is independently confirmed.",
+      "reason": "Development guided adaptive research and earlier AsEP/pilot tests were retired. After this matrix is inspected,102is no longer an untouched cohort for newly selected candidates."
+    },
+    {
+      "topic": "Uncertainty and practical size",
+      "use": "Report observed macro-AP change, seed variation, nominal and six-contrast family intervals, with the +0.02 practical reference stated separately.",
+      "avoid": "Guaranteed at least2APpoints from a point estimate>=0.02; exact95%coverage; universal seed or homology generalization.",
+      "reason": "Family intervals are approximate99.1667%marginal percentile intervals. Cluster resampling averages the same3seeds and omits training/model-selection uncertainty. Evidence for a practical lower bound would require the interval lower limit above0.02; even that is a confidence statement, not a guarantee."
+    },
+    {
+      "topic": "Transfer preprocessing",
+      "use": "Disclose portable own-chain Shrake-Rupley SASA and Martin/AbM conversion as close protocol adaptations.",
+      "avoid": "Fresh preprocessing is universally identical to legacy AsEP DSSP/AbDb processing.",
+      "reason": "TRAIN100Martin/AbM audit matches98exact masks; two differ by one boundary residue. DSSP-versus-portable SASA and antibody variable-domain context also differ."
+    },
+    {
+      "topic": "Metrics and smoke tests",
+      "use": "Distinguish held-out macro average precision from software smoke-test pass counts; label F1/AUC as secondary metrics unless separately prespecified.",
+      "avoid": "Passing smoke tests proves predictive gains or AP is classification accuracy.",
+      "reason": "Tests establish implementation behavior. AP measures ranking under imbalanced labels, is averaged per complex and then across selected training seeds, and differs from thresholded accuracy/F1."
+    },
+    {
+      "topic": "Contribution claim",
+      "use": "Two controlled graph-based representation adaptations tested at different points in the portable pipeline, if the frozen results support both.",
+      "avoid": "Invented ProteinMPNN/PST architectures, proved two independent biological failure mechanisms, or an RL improvement.",
+      "reason": "The foundation GNN architectures are existing research. Project contributions are adaptation, matched controls, data/provenance checks and empirical analyses. No RL improvement is tested here."
+    }
+  ],
+  "source_sha256": {
+    "results\\structure_transfer_frozen_protocol.json": "79329d5db0f0384f71a2abafd0ef2d27b5030cf16efbc5e6983cf4a131682d4d",
+    "results\\sabdab_temporal_split.json": "08c657d25b61c3e3fa85a0cc8ac1abd344a7127a25aba85e99cadabf5ce524f9",
+    "results\\sabdab_temporal_sequence_groups.json": "847c930badfa6ed1b1d3c80042c6eebfdc5505651a4facca9f27baddc39bcfe5",
+    "results\\asep_sequence_groups.json": "afbfde3b55f9f1cab2627ade2b95ca36dbb33b37adff69a3ccd3d62e0f443c91",
+    "results\\asep_inner_antigen_split.json": "a26cc8d75e9990943be27c3b460542a78ec5e87c8aa171cf76d8347f53fdac3d",
+    "src\\gnn_extensions\\confirmation_analysis.py": "b6600440ee857d0eec86ac4993cb984e919fb65b2e7702f22ee8d21e8cb47d5d",
+    "results\\mpnn_development_coverage_diagnostics.json": "eaa7098a9bd39a4ba40935c363834abc0c62a9d3aeab1fc9babfdafba9a02a30",
+    "results\\pst_independent_audit.json": "01482f1da770c5c9edea7853ca2948f276a778ca83bd10fada17e3f063e9768b",
+    "results\\pst_runtime_adapter_audit.json": "aba80b93367e40e78104b9cb12e075f8b861c8c8f34e7ac5fc56f64773c10a09"
+  },
+  "bound_files_modified": false,
+  "confirmation_features_or_results_accessed": false
+}

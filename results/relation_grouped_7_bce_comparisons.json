@@ -1,0 +1,50 @@
+{
+  "protocol": "Exploratory validation-only comparisons after checkpoint/model selection; intervals are descriptive and do not correct adaptive validation reuse or seed uncertainty",
+  "seed": 7,
+  "epochs": 12,
+  "paired_validation_comparisons": {
+    "relation_graph_minus_relation_control": {
+      "delta": 0.01949893122155735,
+      "ci95": [
+        0.004872732084881869,
+        0.03347766716480958
+      ],
+      "ci95_family_four": [
+        0.0010809427449640814,
+        0.03710848267945105
+      ],
+      "antigen_sequence_clusters": 177
+    },
+    "relation_graph_minus_baseline": {
+      "delta": 0.01414249962011034,
+      "ci95": [
+        0.0005721172874213275,
+        0.025934328421657066
+      ],
+      "ci95_family_four": [
+        -0.004137069385720242,
+        0.029340534474731228
+      ],
+      "antigen_sequence_clusters": 177
+    },
+    "relation_graph_minus_geometry_graph": {
+      "delta": 0.012556703663394014,
+      "ci95": [
+        -0.00033009004182783797,
+        0.025255478418734156
+      ],
+      "ci95_family_four": [
+        -0.0041321790880793395,
+        0.029125510003205384
+      ],
+      "antigen_sequence_clusters": 177
+    }
+  },
+  "initialization": "Relation banks copied from common geometry messages; baseline common state matches; relation_control and relation_graph both319470parameters",
+  "provenance": {
+    "relation_result_sha256": "c29d2eab368f7e1a30c47909ccd35efe11b6326cf315a47c8cd125d592474b63",
+    "geometry_result_sha256": "945bf4a3917ae6a0d600b60238aa26cbf7fc468ae868b7d72709763579b268fd",
+    "sequence_groups_sha256": "afbfde3b55f9f1cab2627ade2b95ca36dbb33b37adff69a3ccd3d62e0f443c91",
+    "paired_implementation_sha256": "fb47492bb87186eb4f73752bc55dcb45047d62ce973921b5727922400c7d798a"
+  }
+}

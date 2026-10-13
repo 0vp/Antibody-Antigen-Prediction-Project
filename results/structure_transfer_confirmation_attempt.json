@@ -1,0 +1,11 @@
+{
+  "status": "complete",
+  "protocol_sha256": "79329d5db0f0384f71a2abafd0ef2d27b5030cf16efbc5e6983cf4a131682d4d",
+  "started_at_utc": "2026-10-13T04:26:57.823855+00:00",
+  "active_variant": "pst_graph",
+  "active_seed": 27,
+  "completed_complexes_current_run": 102,
+  "finished_at_utc": "2026-10-13T04:27:25.297317+00:00",
+  "prediction_sha256": "9e1f07b5003105f5b0c431f941b1cdad5ccc6069ed444f56076c5ac761965220",
+  "summary_sha256": "89ee8efc62fb2052397d84f8e2972653cbf369abf8e7acad5a424397a0665f0e"
+}

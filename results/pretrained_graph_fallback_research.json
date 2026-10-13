@@ -1,0 +1,55 @@
+{
+  "purpose": "Primary-source fallback research; papers motivate experiments but do not establish epitope gains",
+  "date": "2026-10-12",
+  "priorities": [
+    {
+      "method": "Protein Structure Transformer (PST), pst_t12_so",
+      "paper": "https://arxiv.org/html/2401.14819v1",
+      "official_code": "https://github.com/BorgwardtLab/PST",
+      "official_checkpoint": "https://datashare.biochem.mpg.de/s/qRvDPTfExZkq38f/download",
+      "mechanism": "Two-layer GIN extracts local8A contact-graph context inside every ESM-2 attention block; separate learned structural projections add this context to Q/K/V. Structure-only masked-language pretraining keeps original ESM weights fixed.",
+      "training_evidence": "Paper uses542378 AlphaFold SwissProt structures. Its fixed-representation binding-site benchmark improves MCC .431 to .436; this modest result is not antibody epitope evidence.",
+      "distinct_hypothesis": "Existing frozen sequence representations receive no explicit antigen contact-graph information during their pretrained attention computations. A pretrained graph adapter can add that information without fitting a large new GNN on898 epitope-training complexes.",
+      "difference_from_proteinmpnn": "PST is joint sequence-plus-CA-contact graph masked-language pretraining, not backbone-to-sequence inverse folding. Intervention replaces the common480D antigen representation in both surface-owner and dense-residue paths, rather than adding a separate128D backbone encoder residual.",
+      "availability_verified": {
+        "checkpoint_bytes": 233986621,
+        "checkpoint_sha256": "4810d9c13a1c8d6c823363e6af3d8cbd12f73985b34ffb741e05d9b0bed3823f",
+        "official_repo_commit": "57d9dcd8200900504a19de459450e137867262d7",
+        "parameters": 58430457,
+        "output_dimension": 480,
+        "local_audit": "results/pst_cpu_benchmark.json"
+      },
+      "feasibility": "Executed on existing CPU torch2.14 without replacing torch. Isolated einops/omegaconf/PyYAML dependencies and a process-only native reduction compatibility shim.200-residue single-thread inference takes approximately .26-.29 seconds with GNN and .17 seconds without it.",
+      "fair_controls": ["None edge input disables the structural branch and reproduces frozen ESM-2 sequence weights exactly, with only attention arithmetic roundoff", "Empty edge tensor keeps unary structural modules active while removing neighboring-residue messages", "Every downstream arm has identical trainable199723-parameter surface baseline and coarse/fine BCE"],
+      "caveats": ["2024 preprint, not an epitope model or demonstrated epitope gain", "An empty graph is outside the frozen graph branch's pretraining distribution, including its BatchNorm statistics", "Full SEQRES including isolated missing-CA nodes differs from the official resolved-only extraction example", "No32-neighbor cap follows the paper's radius graph rather than the example library default", "60 development-input sequences exceed1022; full-context extrapolation is common across all arms"]
+    },
+    {
+      "method": "GearNet-Edge with multiview contrastive structural pretraining",
+      "paper": "https://arxiv.org/abs/2203.06125",
+      "official_code": "https://github.com/DeepGraphLearning/GearNet",
+      "official_config": "https://raw.githubusercontent.com/DeepGraphLearning/GearNet/main/config/pretrain/mc_gearnet_edge.yaml",
+      "official_weights": "https://zenodo.org/records/7723075",
+      "mechanism": "Relational residue GNN distinguishes sequential, spatial-radius and kNN edges; line-graph message passing models angles between edges. Contrastive training matches sequence-crop and spatial-crop views of the same protein.",
+      "training_evidence": "Paper reports804872 AlphaFold v1+v2 structures and EC Fmax .810 scratch GearNet-Edge versus .874 multiview pretraining. These are finetuned protein-function results, not residue-level epitope results.",
+      "distinct_hypothesis": "A scratch distance/residue GNN may lack robust local-fold priors. Contrastively pretrained relational node embeddings provide a structural alternative whose pretraining objective differs from inverse folding and masked-language modeling.",
+      "availability_verified": {
+        "record_doi": "10.5281/zenodo.7723075",
+        "checkpoint_file": "mc_gearnet_edge.pth",
+        "checkpoint_bytes": 80700937,
+        "checkpoint_md5": "c35402108f14e43f20feb475918f9c26"
+      },
+      "feasibility": "Official repo supportsCPU inference, but TorchDrug/RDKit/torch_scatter are absent from this Windows environment. Its published pretraining config uses6x512 hidden layers and concatenation; actual checkpoint tensor/config parity has not yet been inspected. Frozen extraction is plausible, but an exact tested compatibility port would be needed before task experiments.",
+      "candidate_experiment": "Encode only the isolated full antigen graph; gather aligned surface-candidate node embeddings; retain common PLMs and surface model. Compare frozen pretrained encoder against the same fixed-random encoder and a common-feature capacity control, fitting dimensional compression onTRAIN only if used.",
+      "status": "Research only, no checkpoint downloaded, no implementation or task fit"
+    }
+  ],
+  "secondary_option": {
+    "method": "ESM-IF1 frozen GVP-transformer encoder",
+    "paper": "https://proceedings.mlr.press/v162/hsu22a.html",
+    "official_api": "https://github.com/facebookresearch/esm/blob/main/examples/inverse_folding/README.md",
+    "mechanism": "Invariant N/CA/C processing via GVP followed by a transformer; get_encoder_output returnsLx512 structural representations. Paper trains on12M predicted structures.",
+    "checkpoint_bytes_head_verified": 1700450121,
+    "priority_reason": "Public and reusable but1.70GB checkpoint, heavier CPU/dependency burden, and inverse-folding objective overlaps the current ProteinMPNN candidate more than PST/GearNet. No download or implementation."
+  },
+  "scope": "No confirmation task predictions or outcomes were inspected for this research"
+}
