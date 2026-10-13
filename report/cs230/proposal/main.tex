@@ -1,0 +1,88 @@
+\documentclass{article}
+
+% CS230 project proposal template, built on the official NeurIPS 2026 style file.
+% It uses the same setup as final_report_template/ so the proposal, milestone, and
+% final report share one look. Keep the [final] option: it prints the author block
+% and omits line numbers.
+% natbib is loaded by the style file; this makes citations numeric, e.g. [1, 2].
+% Remove the next line for author-year citations, e.g. (Vaswani et al., 2017).
+\PassOptionsToPackage{numbers,compress}{natbib}
+\usepackage[final]{neurips_2026}
+
+% to avoid loading the natbib package, add option nonatbib:
+%    \usepackage[final,nonatbib]{neurips_2026}
+
+\usepackage[utf8]{inputenc} % allow utf-8 input
+\usepackage[T1]{fontenc}    % use 8-bit T1 fonts
+\usepackage{hyperref}       % hyperlinks
+\usepackage{url}            % simple URL typesetting
+\usepackage{booktabs}       % professional-quality tables
+\usepackage{amsfonts}       % blackboard math symbols
+\usepackage{nicefrac}       % compact symbols for 1/2, etc.
+\usepackage{microtype}      % microtypography
+\usepackage{xcolor}         % colors
+\usepackage{graphicx}       % figures
+% Page limit for the proposal, used in the text below. Update it here only.
+\newcommand{\pagelimit}{2}
+
+% Put the project category in parentheses on the line below the title. Pick one of:
+% Computer Vision, Natural Language Processing, Generative Modeling,
+% Speech Recognition, Reinforcement Learning, Healthcare, Others (please specify).
+\title{Formatting instructions for CS230 project proposals \\[0.4em]
+  \large (Project Category)}
+
+% List the full name and SUNet ID of every team member.
+% Use \And between authors to let LaTeX decide where to break the line, and
+% \AND to force a line break at that point.
+\author{%
+  First Author \\
+  \texttt{sunetid1@stanford.edu} \\
+  \And
+  Second Author \\
+  \texttt{sunetid2@stanford.edu} \\
+  %% examples of more authors
+  %% \And
+  %% Third Author \\
+  %% \texttt{email} \\
+  %% \AND
+  %% Fourth Author \\
+  %% \texttt{email} \\
+}
+
+\begin{document}
+
+\maketitle
+
+\section{Problem Description}
+A summary of the problem you plan to investigate. Give the motivation on why is it interesting. Be explicit: e.g.\ ``The input to our algorithm is an \{image, text prompt, audio clip, patient record, video, etc.\}. We then use a \{CNN, transformer, diffusion model, graph neural network, etc.\} to output a predicted \{label, caption, segmentation mask, next action, etc.\}.'' The whole proposal is limited to \pagelimit~pages and should contain a 300--500 word description of what you plan to do.
+
+\section{Challenges}
+What are the challenges of this project? Think about data (size, noise, labels, class imbalance), modeling (what makes the task hard for a learning algorithm), compute (can you train it in the time available), and evaluation (is the metric well defined). Say which challenge you consider the main one and how you plan to address it.
+
+\section{Dataset}
+What dataset are you using? How do you plan to collect it? State where it comes from, roughly how many examples it has, how you will split it into training, validation, and test sets, and whether it is public or proprietary. Cite the dataset and note its license if it has one.
+
+\section{Preprocessing}
+Describe how you will turn the raw data into model inputs: cleaning, filtering, alignment, resizing or normalizing images, tokenizing text, resampling audio, discretizing time series, and any data augmentation. If you build on pretrained encoders or embeddings, say which ones and what they are applied to. If a step is itself a research question, say so. If preprocessing is not relevant for your project, you can omit this section.
+
+\section{Learning Method}
+What method or algorithm are you proposing? If there are existing implementations, will you use them and how? How do you plan to improve or modify such implementations? Give a short description of how the method works and include the relevant notation, for example the loss you will minimize or the optimizer you will use, e.g.\ Adam~\cite{kingma2015adam}. Name a baseline you will compare against. What reading will you examine to provide context and background? Cite the papers you refer to with \verb+\cite+, e.g.\ ResNet~\cite{he2016deep}, Transformer~\cite{vaswani2017attention}, etc.
+
+\section{Evaluation}
+How will you evaluate your results? Qualitatively, what kind of results do you expect (e.g.\ plots, figures, example outputs, error analysis)? Quantitatively, what kind of analysis will you use to evaluate and/or compare your results (e.g.\ what performance metrics or statistical tests)? Define your primary metric and say what number the baseline reaches, if known. If you can, state what result would make the project a success.
+
+\section*{References}
+Include the papers you cite above, the dataset, and any code or libraries you plan to build on. One example of prior research on the topic is a valuable addition.
+% Acceptable formats include MLA, APA, and IEEE; any style is fine as long as it is
+% consistent and each entry has author(s), title, venue, publisher, and year.
+
+% The list below is generated by BibTeX from references.bib; run
+% "latexmk -pdf main.tex" (or pdflatex, bibtex, pdflatex, pdflatex).
+\renewcommand{\bibsection}{}   % the "References" heading is already typeset above
+\medskip
+{\small
+\bibliographystyle{plainnat}
+\bibliography{references}
+}
+
+\end{document}
