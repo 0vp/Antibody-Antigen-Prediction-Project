@@ -54,30 +54,48 @@
 \maketitle
 
 \section{Problem Description}
-A summary of the problem you plan to investigate. Give the motivation on why is it interesting. Be explicit: e.g.\ ``The input to our algorithm is an \{image, text prompt, audio clip, patient record, video, etc.\}. We then use a \{CNN, transformer, diffusion model, graph neural network, etc.\} to output a predicted \{label, caption, segmentation mask, next action, etc.\}.'' The whole proposal is limited to \pagelimit~pages and should contain a 300--500 word description of what you plan to do.
+
+We aim to predict which residues on an antigen are contacted by a particular antibody. Accurate epitope prediction can support antibody engineering and help researchers understand molecular recognition. SurfBind addresses this task through surface representations and antibody-aware attention \cite{wu2026surfbind}. However, its representations are derived from individual structural snapshots. Proteins can change conformation, including movements of surface loops and side chains, which may alter the accessibility and chemistry of potential binding regions.
+
+We propose to investigate atomic graph representations of both antibodies and antigens. Each atom will be represented as a node, with connections describing chemical bonds and spatial relationships. We will explore self-supervised pretraining using structural reconstruction and plausible conformational variations to learn useful molecular features. The input to our model will be the structures of an antibody and an antigen. The output will be an epitope probability for each antigen residue. We will examine whether this approach improves antibody-specific prediction, while refining the learning method as the project develops.
 
 \section{Challenges}
-What are the challenges of this project? Think about data (size, noise, labels, class imbalance), modeling (what makes the task hard for a learning algorithm), compute (can you train it in the time available), and evaluation (is the metric well defined). Say which challenge you consider the main one and how you plan to address it.
+Our main challenge is making self-supervised pretraining useful for binding. Masked reconstruction on single chains may teach the model within-protein structure, such as bond geometry and side-chain packing, rather than the surface features that determine where an antibody binds~\cite{wu2026surfbind}. We do not yet know whether this happens for our model. To address it, the pretrained atomic features will be fine-tuned with a prediction head that scores contacts between antibody and antigen residues, trained jointly on contact and epitope losses, so the binding signal comes from the supervised stage. Our ablations with and without pretraining will show whether pretraining helps.
+
+A second challenge is aligning structures with sequences. Our model combines atom-level features with protein language model embeddings, which are computed from sequence, so every atom must be mapped to a sequence position. In the SAbDab2 release, 5,099 of the 6,155 protein-antigen structures (83\%) have at least one antigen chain with unresolved residues, with a median of 4.5\% of residues missing per chain~\cite{sabdab2ml2026}. These gaps must be handled consistently, or the atomic features, embeddings, and epitope labels will not line up. 
+
+Finally, compute limits how much we can pretrain. SurfBind pretrained on four 80\,GB H100 GPUs for up to 200K iterations at batch size 32 over 38,413 chain clusters~\cite{wu2026surfbind}, a scale we cannot match, so we need to plan our transfer learning carefully and use our compute wisely.
 
 \section{Dataset}
-What dataset are you using? How do you plan to collect it? State where it comes from, roughly how many examples it has, how you will split it into training, validation, and test sets, and whether it is public or proprietary. Cite the dataset and note its license if it has one.
+We will use SAbDab2, which collects experimentally determined antibody structures from the Protein Data Bank~\cite{sabdab2}. We will download its machine-learning release, which contains 15,810 curated structures from 8,796 PDB entries, 10,395 of them with a bound antigen~\cite{sabdab2ml2026}. Since epitopes are residues on a protein, we will use the 6,155 structures with a protein antigen. The release's antibody--antigen split (80:20 over all structures), which keeps similar antibodies and similar antigens on the same side, assigns 5,181 of these to training and 974 to testing~\cite{sabdab2ml2026}; we will hold out 10\% of the training set (about 520 structures) for validation.
+
+For self-supervised pretraining, we will also download re-refined crystal structures from PDB-REDO~\cite{joosten2014pdbredo}. SurfBind pretrains on the same source, which yields 38,413 protein chain clusters at 50\% sequence identity~\cite{wu2026surfbind}. Both sources are public: the SAbDab2 machine-learning release is licensed under CC BY 4.0, and PDB-REDO data are free for commercial and non-commercial use~\cite{sabdab2ml2026,pdbredoLicense}.
 
 \section{Preprocessing}
-Describe how you will turn the raw data into model inputs: cleaning, filtering, alignment, resizing or normalizing images, tokenizing text, resampling audio, discretizing time series, and any data augmentation. If you build on pretrained encoders or embeddings, say which ones and what they are applied to. If a step is itself a research question, say so. If preprocessing is not relevant for your project, you can omit this section.
+We will use antibody--antigen complexes from SAbDab2 \cite{sabdab2} and re-refined structures from PDB-REDO \cite{joosten2014pdbredo} for pretraining. We will identify the antigen and paired antibody chains, standardize structural records, and remove incomplete or unsuitable examples. We will use the release's antibody--antigen split, which controls overlap between related proteins, and hold out part of the training set for validation. All generated conformations will remain in the same split as their parent protein.
+
+We will convert each antibody and antigen into separate atomic graphs containing atom identities, three-dimensional coordinates, chemical bonds, and local spatial connections. We will prepare self-supervised examples by masking or perturbing structural information and investigate plausible alternative conformations of training molecules. The generation procedure will be selected during the project. For supervised prediction, we will derive antigen contact labels from the observed complexes using the contact definition adopted by SurfBind.
 
 \section{Learning Method}
-What method or algorithm are you proposing? If there are existing implementations, will you use them and how? How do you plan to improve or modify such implementations? Give a short description of how the method works and include the relevant notation, for example the loss you will minimize or the optimizer you will use, e.g.\ Adam~\cite{kingma2015adam}. Name a baseline you will compare against. What reading will you examine to provide context and background? Cite the papers you refer to with \verb+\cite+, e.g.\ ResNet~\cite{he2016deep}, Transformer~\cite{vaswani2017attention}, etc.
+
+We propose a self-supervised, atom-level Graph Neural Network (GNN) for antibody-specific epitope prediction, inspired by SurfBind \cite{wu2026surfbind}. Using 3D protein structures from SAbDab2, we will construct molecular graphs with atoms as nodes and chemical bonds and spatial proximity as edges.
+
+We will first pretrain the GNN by masking and reconstructing atomic features. The learned features will then be aggregated into residue-level embeddings and combined with pretrained protein language model embeddings. A prediction head will estimate contact probabilities between antibody and antigen residues, which will be used to identify potential binding sites.
+
+We will use AdamW for optimization and jointly minimize contact prediction and epitope classification losses:
+\[
+\mathcal{L} = \mathcal{L}_{contact} + \lambda \mathcal{L}_{epitope}.
+\]
+We will build on the open-source WALLE implementation \cite{liu2024asep} and investigate whether self-supervised atomic representations improve its predictions.
 
 \section{Evaluation}
-How will you evaluate your results? Qualitatively, what kind of results do you expect (e.g.\ plots, figures, example outputs, error analysis)? Quantitatively, what kind of analysis will you use to evaluate and/or compare your results (e.g.\ what performance metrics or statistical tests)? Define your primary metric and say what number the baseline reaches, if known. If you can, state what result would make the project a success.
+
+We will evaluate our model on the SAbDab2 antibody--antigen test split, using WALLE as our baseline; since its published scores are on AsEP's splits \cite{liu2024asep}, we will retrain it on our split. We will measure epitope prediction with AUPRC, F1, and MCC, and contact prediction with AUPRC.
+
+We will conduct ablation studies to assess the contributions of atom-level graph features and self-supervised pretraining. We will also visualize predicted binding sites and contact maps. Consistent improvements over WALLE, on the held-out test split, will indicate success.
+
 
 \section*{References}
-Include the papers you cite above, the dataset, and any code or libraries you plan to build on. One example of prior research on the topic is a valuable addition.
-% Acceptable formats include MLA, APA, and IEEE; any style is fine as long as it is
-% consistent and each entry has author(s), title, venue, publisher, and year.
-
-% The list below is generated by BibTeX from references.bib; run
-% "latexmk -pdf main.tex" (or pdflatex, bibtex, pdflatex, pdflatex).
 \renewcommand{\bibsection}{}   % the "References" heading is already typeset above
 \medskip
 {\small
