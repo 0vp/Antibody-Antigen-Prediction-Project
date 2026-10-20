@@ -1,0 +1,67 @@
+\documentclass{article}
+
+% CS230 project proposal template, built on the official NeurIPS 2026 style file.
+% It uses the same setup as final_report_template/ so the proposal, milestone, and
+% final report share one look. Keep the [final] option: it prints the author block
+% and omits line numbers.
+% natbib is loaded by the style file; this makes citations numeric, e.g. [1, 2].
+% Remove the next line for author-year citations, e.g. (Vaswani et al., 2017).
+\PassOptionsToPackage{numbers,compress}{natbib}
+\usepackage[final]{neurips_2026}
+
+% to avoid loading the natbib package, add option nonatbib:
+%    \usepackage[final,nonatbib]{neurips_2026}
+
+\usepackage[utf8]{inputenc} % allow utf-8 input
+\usepackage[T1]{fontenc}    % use 8-bit T1 fonts
+\usepackage{hyperref}       % hyperlinks
+\usepackage{url}            % simple URL typesetting
+\usepackage{booktabs}       % professional-quality tables
+\usepackage{amsfonts}       % blackboard math symbols
+\usepackage{nicefrac}       % compact symbols for 1/2, etc.
+\usepackage{microtype}      % microtypography
+\usepackage{xcolor}         % colors
+\usepackage{graphicx}       % figures
+% Page limit for the proposal, used in the text below. Update it here only.
+\newcommand{\pagelimit}{2}
+
+% Put the project category in parentheses on the line below the title. Pick one of:
+% Computer Vision, Natural Language Processing, Generative Modeling,
+% Speech Recognition, Reinforcement Learning, Healthcare, Others (please specify).
+\title{Self-Supervised Atomic Graph Learning for Antibody-Specific Epitope Prediction \\[0.4em]
+  \large (Other: Computational Biology)}
+
+% List the full name and SUNet ID of every team member.
+% Use \And between authors to let LaTeX decide where to break the line, and
+% \AND to force a line break at that point.
+% alphabetical last name
+\author{%
+  Qasim Li \\
+  \texttt{qas@stanford.edu} \\
+  \And
+  Yik Yu Ng \\
+  \texttt{yikyung@stanford.edu} \\
+  %% examples of more authors
+  %% \AND
+  %% Fourth Author \\
+  %% \texttt{email} \\
+}
+\begin{document}
+\maketitle
+\section{Problem Description}
+
+\section{Graph ML Techniques}
+
+\subsection{Which graph ML model are you planning to use? (Be sure to cite!)}
+\subsection{Describe the model(s) (try using figures and equations).}
+\subsection{Why is/are the model(s) appropriate for the dataset(s) you have chosen?}
+
+\section*{References}
+\renewcommand{\bibsection}{}   % the "References" heading is already typeset above
+\medskip
+{\small
+\bibliographystyle{plainnat}
+\bibliography{references}
+}
+
+\end{document}
