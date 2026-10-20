@@ -1,0 +1,58 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{baseline}{HTML}{F1F2F4}
+\definecolor{extension}{HTML}{DDECF8}
+\begin{document}
+\begin{tikzpicture}[
+  font=\small,
+  module/.style={draw=black!70, rounded corners=2pt, align=center,
+    minimum width=1.8cm, minimum height=0.75cm, inner sep=3pt},
+  existing/.style={module, fill=baseline},
+  added/.style={module, fill=extension, very thick},
+  input/.style={align=center, inner sep=2pt},
+  flow/.style={-{Stealth[length=2mm]}, semithick}
+]
+  \node[input] (surface) at (-2.2,0) {Surface\\points};
+  \node[existing] (encoder) at (0,0) {Surface\\encoder};
+  \node[added] (fusion) at (2.3,0) {Local\\fusion};
+  \node[existing] (patches) at (4.6,0) {Patch\\grouping};
+  \node[existing] (former) at (7,0) {SurfFormer++};
+  \node[existing] (decoder) at (9.4,0) {Point\\decoder};
+  \node[input] (scores) at (11.5,0) {Epitope\\scores};
+  \draw[flow] (surface) -- (encoder);
+  \draw[flow] (encoder) -- (fusion);
+  \draw[flow] (fusion) -- (patches);
+  \draw[flow] (patches) -- (former);
+  \draw[flow] (former) -- (decoder);
+  \draw[flow] (decoder) -- (scores);
+
+  \node[input] (sequence) at (2.3,1.5) {Antibody\\sequence};
+  \node[existing] (esm) at (4.6,1.5) {ESM-2};
+  \node[existing] (tokens) at (7,1.5) {Binder\\tokens};
+  \draw[flow] (sequence) -- (esm);
+  \draw[flow] (esm) -- (tokens);
+  \draw[flow] (tokens) -- (former);
+
+  \node[input] (graph) at (-2.2,-1.4) {Atomic\\graph};
+  \node[added] (gnn) at (0,-1.4) {Atomic GNN};
+  \draw[flow] (graph) -- (gnn);
+  \draw[flow] (gnn.east) -| (fusion.south);
+  \node[added, dashed] (pretrain) at (0,-2.7) {Masked-atom\\pretraining};
+  \draw[flow,dashed] (pretrain) -- node[right,font=\footnotesize]
+    {transfer weights} (gnn);
+
+  \node[existing,minimum width=0.4cm,minimum height=0.3cm,inner sep=0pt]
+    (graykey) at (5,-1.5) {};
+  \node[right=0.12cm of graykey,font=\footnotesize]
+    {Retained SurfBind module};
+  \node[added,minimum width=0.4cm,minimum height=0.3cm,inner sep=0pt]
+    (bluekey) at (5,-2.1) {};
+  \node[right=0.12cm of bluekey,font=\footnotesize]
+    {Proposed addition (thick border)};
+  \draw[flow,dashed] (4.8,-2.7) -- (5.4,-2.7);
+  \node[anchor=west,font=\footnotesize] at (5.55,-2.7)
+    {Pretraining transfer};
+\end{tikzpicture}
+\end{document}
