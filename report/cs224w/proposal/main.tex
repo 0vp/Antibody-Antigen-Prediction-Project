@@ -1,22 +1,22 @@
 \documentclass{article}
 
-% CS230 project proposal template, built on the official NeurIPS 2026 style file.
-% It uses the same setup as final_report_template/ so the proposal, milestone, and
-% final report share one look. Keep the [final] option: it prints the author block
-% and omits line numbers.
-% natbib is loaded by the style file; this makes citations numeric, e.g. [1, 2].
-% Remove the next line for author-year citations, e.g. (Vaswani et al., 2017).
+% CS224W proposal using the official NeurIPS 2022 style.
+% The final option shows authors and omits submission line numbers.
+% Keep the downloaded style unchanged and customize only the course notice here.
 \PassOptionsToPackage{numbers,compress}{natbib}
-\usepackage[final]{neurips_2026}
-
-% to avoid loading the natbib package, add option nonatbib:
-%    \usepackage[final,nonatbib]{neurips_2026}
+\usepackage[final]{neurips_2022}
+\makeatletter
+\renewcommand{\@noticestring}{%
+  CS224W: Machine Learning with Graphs, Stanford University. Project Proposal.%
+}
+\makeatother
 
 \usepackage[utf8]{inputenc} % allow utf-8 input
 \usepackage[T1]{fontenc}    % use 8-bit T1 fonts
-\usepackage{hyperref}       % hyperlinks
+\usepackage[hidelinks]{hyperref} % clickable links without colored borders
 \usepackage{url}            % simple URL typesetting
 \usepackage{booktabs}       % professional-quality tables
+\usepackage{amsmath}        % mathematical operators and aligned equations
 \usepackage{amsfonts}       % blackboard math symbols
 \usepackage{nicefrac}       % compact symbols for 1/2, etc.
 \usepackage{microtype}      % microtypography
@@ -53,8 +53,35 @@
 \section{Graph ML Techniques}
 
 \subsection{Which graph ML model are you planning to use? (Be sure to cite!)}
+We will reproduce SurfBind~\cite{wu2026surfbind} and investigate whether self-supervised atomic graph representations improve its antibody-specific epitope predictions. We will retain its quasi-geodesic surface encoder, SurfFormer++ binder-aware patch attention, and coarse-to-fine prediction framework. For its antibody-sequence pathway, we will use ESM-2, the protein language model named in the paper~\cite{wu2026surfbind,lin2023esm2}. In the extended model, we will use AbCDR-ESM2, a recent antibody-adapted ESM-2 model trained on paired heavy--light chains with CDR-focused masking~\cite{talaei2026abcdr}. Our atomic extension adds a relational geometric GNN over antibody and antigen atoms, motivated by AtomSurf's local graph--surface feature sharing~\cite{mallet2025atomsurf} and GearBind's atom-level geometric modeling and structural pretraining~\cite{cai2024gearbind}. These additions will be evaluated separately from the SurfBind reproduction. WALLE~\cite{liu2024asep} will provide an additional residue-level baseline and motivate an auxiliary contact-prediction task.
+
 \subsection{Describe the model(s) (try using figures and equations).}
+SurfBind samples molecular surfaces into point clouds, extracts local geometric and chemical features through quasi-geodesic convolution, and groups points into patches. SurfFormer++ models patch relationships and incorporates antibody information through cross-attention. Patch features are propagated back to surface points for fine-grained epitope prediction. Its surface pretraining uses vector-quantized masked autoencoding with geometric and physicochemical reconstruction objectives~\cite{wu2026surfbind}.
+
+\paragraph{Atomic--surface fusion.}
+We will construct separate heavy-atom graphs for the antibody and antigen, including resolved side-chain atoms. Node features encode atom identities and chemical properties. Edge types distinguish covalent bonds from local spatial connections. A GearBind-inspired relational message-passing encoder will aggregate neighboring features using edge types and interatomic distances. We will initially use distance-based geometric features and investigate angular features if computationally feasible. For each surface point $p$, nearby atomic embeddings $h_i$ will be aggregated and fused with its SurfBind feature $s_p$:
+\[
+ a_p=\operatorname{Mean}_{i\in\mathcal N_{\mathrm{atom}}(p)}h_i,
+ \qquad
+ \widetilde{s}_p=\operatorname{MLP}([s_p\Vert a_p]).
+\]
+\paragraph{Protein language models.}
+ESM-2 is a Transformer-based protein sequence encoder, not a text-generating model~\cite{lin2023esm2}. SurfBind projects its antibody representation through an MLP into tokens for binder-aware cross-attention~\cite{wu2026surfbind}. The paper does not specify an exact ESM-2 checkpoint, so that reproduction setting requires author clarification. For the extension, we select the public 3B-parameter AbCDR-ESM2 checkpoint (\texttt{NOC-Lab/AbCDR-ESM2}) for paired antibody sequences and ESM-2-650M (\texttt{esm2\_t33\_650M\_UR50D}) for antigen sequences~\cite{talaei2026abcdr,liu2024asep}. AbCDR-ESM2 reports strong binding-affinity prediction results, but its advantage for epitope localization remains untested. We will freeze both encoders, cache residue embeddings, and combine them with pooled structural features for contact prediction. Sequence positions will be mapped to resolved structural residues. The antibody encoder replacement will be ablated separately from atomic pretraining.
+
+\paragraph{Pretraining and interaction supervision.}
+We will first investigate masked atomic-feature reconstruction on PDB-REDO structures~\cite{joosten2014pdbredo}, then fine-tune the atomic--surface model on labeled complexes. Structural denoising, motivated by Refine-PPI~\cite{wu2025refineppi}, will be a further pretraining experiment. Reconstruction targets will not be exposed unchanged in the inputs. SurfBind's original surface-pretraining objectives will remain the reference configuration. To encourage binding-relevant features, we will also investigate predicting antibody--antigen residue contacts from the combined structural and sequence embeddings, following WALLE's bipartite formulation~\cite{liu2024asep}. The auxiliary objective will be
+\[
+ \mathcal L_{\mathrm{fine}}
+ =\mathcal L_{\mathrm{point}}
+ +\zeta\mathcal L_{\mathrm{patch}}
+ +\lambda\mathcal L_{\mathrm{contact}},
+\]
+where the first two terms retain SurfBind's epitope supervision. Contact labels will use SurfBind's $4$\,\AA{} heavy-atom threshold. As a further extension, we will investigate clash-checked side-chain conformational augmentation. Artificial denoising noise will not be treated as a physically validated conformational ensemble.
+
 \subsection{Why is/are the model(s) appropriate for the dataset(s) you have chosen?}
+SAbDab2 provides experimental antibody--antigen structures from which atomic graphs and residue-contact labels can be constructed~\cite{sabdab2}. Surface features describe exposed binding geometry, while atomic neighborhoods preserve side-chain arrangements and local chemical environments. Spatial graph edges connect residues that are distant in sequence but adjacent in the folded structure, making them relevant to conformational epitopes. SurfBind's binder-aware attention retains partner-specific conditioning, while auxiliary contact supervision may help align reconstructed structural features with recognition.
+
+PDB-REDO supplies unlabeled structures for pretraining without requiring epitope annotations~\cite{joosten2014pdbredo}. However, neither atomic detail nor pretraining guarantees improvement. We will compare SurfBind, SurfBind with an unpretrained atomic branch, and the same atomic--surface architecture with pretraining, then separately test language model embeddings, contact supervision, and conformational augmentation. All matched comparisons will use identical splits, contact definitions, and residue-level evaluation, with epitope AUPRC, F1, and MCC and contact AUPRC where applicable. This separates the effects of representation, pretraining, and additional supervision.
 
 \section*{References}
 \renewcommand{\bibsection}{}   % the "References" heading is already typeset above
