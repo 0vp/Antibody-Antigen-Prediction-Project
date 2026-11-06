@@ -7,10 +7,18 @@ name = "atomic-epitope"
 version = "0.1.0"
 description = "Atomic graph data pipeline for antibody-specific epitope prediction"
 requires-python = ">=3.12,<3.13"
-dependencies = ["biopython>=1.85,<2", "numpy>=2.2,<3", "scipy>=1.15,<2"]
+dependencies = [
+    "biopython>=1.85,<2",
+    "freesasa>=2.2.1",
+    "gemmi>=0.7.5",
+    "numpy>=2.2,<3",
+    "pyarrow>=26.0.1",
+    "scipy>=1.15,<2",
+]
 
 [project.scripts]
 epitope-data = "data.cli:main"
+pdbredo-data = "data.acquisition.pdb_redo.cli:main"
 
 [dependency-groups]
 dev = [
