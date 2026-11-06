@@ -14,10 +14,20 @@ Use separate files for encoders and heads to reduce merge conflicts. Coordinate 
 `codex/data-preprocessing`, `codex/atomic-encoder`, and `codex/interaction-head`.
 This layout supports parallel development; model implementations are not included yet.
 
-## Shared contract (v1 draft)
+## Data preprocessing
+
+Use `src/data/preprocessing/` for split preparation, structure parsing, annotations,
+sequence features, and independent release validation. Its `sabdab2/`, `pdb_redo/`,
+`structures/`, `annotations/`, `features/`, and `validation/` packages separate those
+responsibilities. `src/graphs/construction.py` builds framework-independent atom graphs;
+`src/data/packaging/` owns sharding, readers, allowlisted exports, and publication.
+
+## Shared contract (v1)
 
 `graphs.schema` defines NumPy-based `ProteinGraph`, `ResidueKey`, and
-`ComplexExample`. Model code may convert these arrays to Torch/PyG at its boundary;
+`ComplexExample` as minimal typed views. The complete serialized contract is described
+in `src/data/packaging/templates/SCHEMA.md`; `ReleaseReader` returns dictionaries.
+Model code may convert these compact NumPy arrays to Torch/PyG at its boundary;
 preprocessing does not import a model framework. Encoders consume each partner graph
 independently and pool atoms using `atom_to_residue`. Heads consume residue embeddings.
 The embedding width belongs to model configuration, not the dataset schema.
@@ -32,18 +42,26 @@ Keep `label_asym_id`, `label_seq_id`, author numbering and insertion codes disti
 The mmCIF polymer position is 1-based and must be verified against the polymer sequence
 before using it to index PLM embeddings. Do not assume PDB residue numbering is contiguous.
 
-This is a draft integration boundary, not a claim that full preprocessing is implemented.
-Node chemistry features, bond perception, sequence sidecars, serialization, and batching
-still need implementation and agreement. The current validation checks shapes and bounds.
+The pipeline includes CCD template chemistry, explicit connectivity, conservative disulfide
+inference with uncertainty annotations, spatial edges, full-sequence correspondence, CDR
+masks, isolated-partner SASA, and frozen ESM-2 baseline embeddings. Observe quality flags
+and label masks when selecting examples. No AlphaFold structures, physical conformational
+augmentations, or true surface point clouds are present. Model batching and training remain
+the model owners' responsibility; batching offsets for atoms and residues differ.
 
 ## External artifacts
 
 Use `PROJECT_DATA_ROOT` (each teammate chooses an existing storage directory):
 
-- `raw/sabdab2/0.2.0/`: verified archive, provenance and extracted release; leave unchanged.
-- `processed/sabdab2/0.2.0/`: future filtered tables, sequence mappings, split manifests.
-- `graphs/sabdab2/0.2.0/`: future graph artifacts, separated by preprocessing config/version.
-- `embeddings/`, `checkpoints/`, `runs/`: later modeling work.
+- `raw/sabdab2/0.2.0/`: verified archive, extraction and exact-case source overrides.
+- `raw/pdb_redo/snapshot-2026-11-05/`: current coordinate mirror and historical split metadata.
+- `releases/<release-id>/`: build artifacts, canonical sharded components, indices and reports.
+- `exports/<release-id>/`: independently materialized, validated publication allowlist.
+- `checkpoints/`, `runs/`: later modeling work.
+
+Use the shared `source_file(raw, instance)` resolver for SAbDab2. Its logical IDs can differ
+only in case, which ordinary paths cannot represent reliably on ExFAT. Output directories
+and TAR member prefixes use hashes while manifests preserve exact case-sensitive IDs.
 
 Store relative artifact paths and stable example IDs in manifests, not the local SSD path.
 Record filters, source version, feature settings, seeds and schema version alongside outputs.
@@ -53,13 +71,20 @@ modify raw files or a published graph version in place. Use direct smoke checks 
 ## November 10 acceptance checklist
 
 - [x] Download and verify SAbDab2 v0.2.0; inspect release README and metadata.
-- [ ] Identify protein-antigen examples and preserve official `abag_split.csv` membership.
-- [ ] Establish a group-aware validation split from training; do not use row-random splitting.
-- [ ] Standardize chains, alternate conformers and missing atoms with an explicit filter log.
-- [ ] Construct separate heavy-atom graphs with chemical bonds and spatial neighbors.
-- [ ] Align resolved residues with full sequences and retain missing-residue masks.
-- [ ] Generate experimental contact/epitope labels with the proposals' 4 Angstrom definition.
-- [ ] Validate and export a small real-data batch that teammates can load independently.
+- [x] Identify protein-antigen examples and preserve official `abag_split.csv` membership.
+- [x] Establish a group-aware validation split from training; do not use row-random splitting.
+- [x] Select observed chains, alternate conformers and supported atoms with explicit provenance.
+- [x] Construct separate heavy-atom graphs with chemical bonds and spatial neighbors.
+- [x] Align resolved residues with full sequences and retain missing-residue masks.
+- [x] Generate experimental contact/epitope labels with the proposals' 4 Angstrom definition.
+- [x] Export independently loadable graph, mapping, label, CDR and embedding components.
 
-AlphaFold prediction generation and large PDB-REDO pretraining downloads are outside this
-initial setup. They can be added later without changing the raw SAbDab2 release.
+Publication readiness is determined by the independent scientific audit, complete-file
+inventories, remote checks, and the final `release.json` marker. A build directory or this
+implementation checklist alone is not a ready release.
+
+The user has now authorized a full coordinates-only PDB-REDO mirror for pretraining.
+See `docs/research/preprocessing/proposal.md` for proposed downstream processing and
+AlphaFold experiments. PDB-REDO indexing, decontamination, and graph export are implemented;
+measured completion and exclusions belong to the release reports. AlphaFold inference is
+not part of the current data deliverable.
