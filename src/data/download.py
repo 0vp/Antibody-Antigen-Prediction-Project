@@ -99,6 +99,10 @@ def extract(archive: Path) -> Path:
     target = archive.parent / "extracted"
     marker = target / ".complete"
     if marker.exists():
+        # Native filenames can collide on ExFAT/default macOS filesystems.
+        from data.preprocessing.sabdab2.sources import ensure_case_safe_sources
+
+        ensure_case_safe_sources(archive.parents[3])
         return target
     staging = archive.parent / "extracted.partial"
     staging.mkdir(exist_ok=True)
@@ -110,4 +114,7 @@ def extract(archive: Path) -> Path:
             stream.extract(member, staging, filter="data")
     (staging / ".complete").write_text(MD5 + "\n")
     staging.rename(target)
+    from data.preprocessing.sabdab2.sources import ensure_case_safe_sources
+
+    ensure_case_safe_sources(archive.parents[3])
     return target
