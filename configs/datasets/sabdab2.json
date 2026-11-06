@@ -1,0 +1,12 @@
+{
+  "name": "sabdab2",
+  "version": "0.2.0",
+  "doi": "10.5281/zenodo.22019991",
+  "record_url": "https://zenodo.org/records/22019991",
+  "url": "https://zenodo.org/api/records/22019991/files/splits.tar.gz/content",
+  "filename": "splits.tar.gz",
+  "size_bytes": 889347536,
+  "md5": "ada2fdd573418877d7eaa87afe92044e",
+  "license": "CC-BY-4.0",
+  "split": "abag_split.csv"
+}
