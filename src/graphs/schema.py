@@ -1,7 +1,9 @@
 """Framework-independent interfaces shared by preprocessing and model code.
 
 Arrays use zero-based indices. Protein graphs never contain partner-contact edges.
-This v1 contract covers geometry and mappings; chemistry encodings remain configurable.
+These minimal typed views cover geometry and mappings. The complete NPZ/JSON wire
+format, chemistry features and uncertainty annotations are documented in the release
+SCHEMA.md and returned as dictionaries by data.packaging.reader.ReleaseReader.
 """
 
 from dataclasses import dataclass
@@ -29,10 +31,10 @@ class ProteinGraph:
     """One partner's resolved heavy atoms, independently usable by any encoder."""
 
     positions: NDArray[np.float32]  # [N, 3], Angstrom
-    atomic_numbers: NDArray[np.int64]  # [N]
-    edge_index: NDArray[np.int64]  # [2, E], directed, both directions
-    edge_type: NDArray[np.int64]  # [E], 0=covalent, 1=nonbonded spatial
-    atom_to_residue: NDArray[np.int64]  # [N], indexes residues below
+    atomic_numbers: NDArray[np.int16]  # [N]
+    edge_index: NDArray[np.int32]  # [2, E], directed, both directions
+    edge_type: NDArray[np.int8]  # [E], 0=covalent, 1=nonbonded spatial
+    atom_to_residue: NDArray[np.int32]  # [N], indexes residues below
     residues: tuple[ResidueKey, ...]  # R resolved residues, deterministic chain/sequence order
 
     def validate(self) -> None:
@@ -68,5 +70,5 @@ class ComplexExample:
     split: Literal["train", "validation", "test"]
     antibody: ProteinGraph
     antigen: ProteinGraph
-    contact_pairs: NDArray[np.int64]  # [2, K], sparse positive residue pairs
+    contact_pairs: NDArray[np.int32]  # [2, K], sparse positive residue pairs
     epitope_labels: NDArray[np.bool_]  # [R_ag]

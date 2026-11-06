@@ -5,6 +5,7 @@ from collections import Counter
 from pathlib import Path
 
 from data.download import VERSION
+from data.preprocessing.sabdab2.sources import source_file
 
 
 def inspect_release(root: Path) -> dict:
@@ -22,7 +23,7 @@ def inspect_release(root: Path) -> dict:
             if identifier in identifiers:
                 raise ValueError(f"Duplicate instance: {identifier}")
             identifiers.add(identifier)
-            if not (directory / f"{identifier}.cif").is_file():
+            if not source_file(directory, identifier).is_file():
                 missing.append(identifier)
             counts["structures"] += 1
             if "PROTEIN" in row["agtypes"].split("/"):
