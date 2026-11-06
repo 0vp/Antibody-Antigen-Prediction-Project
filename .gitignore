@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.env
+.DS_Store
+# Data and generated artifacts belong outside the repository.
+/data/
+/artifacts/
+/outputs/
+*.pt
+*.pth
+*.ckpt
+*.npz
+*.tar.gz
