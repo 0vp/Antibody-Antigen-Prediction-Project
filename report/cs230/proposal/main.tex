@@ -28,31 +28,29 @@
 % Put the project category in parentheses on the line below the title. Pick one of:
 % Computer Vision, Natural Language Processing, Generative Modeling,
 % Speech Recognition, Reinforcement Learning, Healthcare, Others (please specify).
-\title{Formatting instructions for CS230 project proposals \\[0.4em]
-  \large (Project Category)}
+\title{Self-Supervised Atomic Graph Learning for Antibody-Specific Epitope Prediction \\[0.4em]
+  \large (Other: Computational Biology)}
 
 % List the full name and SUNet ID of every team member.
 % Use \And between authors to let LaTeX decide where to break the line, and
 % \AND to force a line break at that point.
+% alphabetical last name
 \author{%
-  First Author \\
-  \texttt{sunetid1@stanford.edu} \\
+  Qasim Li \\
+  \texttt{qas@stanford.edu} \\
   \And
-  Second Author \\
-  \texttt{sunetid2@stanford.edu} \\
+  Yik Yu Ng \\
+  \texttt{yikyung@stanford.edu} \\
   %% examples of more authors
-  %% \And
-  %% Third Author \\
-  %% \texttt{email} \\
+  \And
+  Qianzhou Yin \\
+  \texttt{qianzhou@stanford.edu} \\
   %% \AND
   %% Fourth Author \\
   %% \texttt{email} \\
 }
-
 \begin{document}
-
 \maketitle
-
 \section{Problem Description}
 
 We aim to predict which residues on an antigen are contacted by a particular antibody. Accurate epitope prediction can support antibody engineering and help researchers understand molecular recognition. SurfBind addresses this task through surface representations and antibody-aware attention \cite{wu2026surfbind}. However, its representations are derived from individual structural snapshots. Proteins can change conformation, including movements of surface loops and side chains, which may alter the accessibility and chemistry of potential binding regions.
@@ -78,22 +76,19 @@ We will convert each antibody and antigen into separate atomic graphs containing
 
 \section{Learning Method}
 
-We propose a self-supervised, atom-level Graph Neural Network (GNN) for antibody-specific epitope prediction, inspired by SurfBind \cite{wu2026surfbind}. Using 3D protein structures from SAbDab2, we will construct molecular graphs with atoms as nodes and chemical bonds and spatial proximity as edges.
+We propose a self-supervised, atom-level graph neural network (GNN) for antibody-specific epitope prediction, inspired by SurfBind \cite{wu2026surfbind}. We will use PDB-REDO protein structures for pretraining and SAbDab2 antibody--antigen complexes for downstream training. Atoms will serve as graph nodes, with chemical bonds and spatial proximity defining the edges.
 
-We will first pretrain the GNN by masking and reconstructing atomic features. The learned features will then be aggregated into residue-level embeddings and combined with pretrained protein language model embeddings. A prediction head will estimate contact probabilities between antibody and antigen residues, which will be used to identify potential binding sites.
-
-We will use AdamW for optimization and jointly minimize contact prediction and epitope classification losses:
+We will pretrain the GNN by masking and reconstructing atomic features. The learned representations will be pooled into residue-level embeddings and combined with pretrained protein language model embeddings. A prediction head will estimate antibody--antigen residue contact probabilities and antigen epitope labels. We will use AdamW to optimize a joint loss:
 \[
-\mathcal{L} = \mathcal{L}_{contact} + \lambda \mathcal{L}_{epitope}.
+\mathcal{L} = \mathcal{L}_{\mathrm{contact}} + \lambda\mathcal{L}_{\mathrm{epitope}}.
 \]
-We will build on the open-source WALLE implementation \cite{liu2024asep} and investigate whether self-supervised atomic representations improve its predictions.
+We will adapt the open-source WALLE model \cite{liu2024asep} to test whether atom-level self-supervised learning improves its predictions.
 
 \section{Evaluation}
 
-We will evaluate our model on the SAbDab2 antibody--antigen test split, using WALLE as our baseline; since its published scores are on AsEP's splits \cite{liu2024asep}, we will retrain it on our split. We will measure epitope prediction with AUPRC, F1, and MCC, and contact prediction with AUPRC.
+We will evaluate on SAbDab2 using its antigen-aware sequence-based split, with a validation set drawn from the training data. Our primary metric is area under the precision--recall curve (AUPRC) for epitope prediction, which is suitable for imbalanced binding labels. SurfBind reports a WALLE baseline AUPRC of 0.1805 on an earlier SAbDab benchmark \cite{wu2026surfbind}. We will retrain WALLE on our SAbDab2 split for a directly comparable baseline.
 
-We will conduct ablation studies to assess the contributions of atom-level graph features and self-supervised pretraining. We will also visualize predicted binding sites and contact maps. Consistent improvements over WALLE, on the held-out test split, will indicate success.
-
+We will also report F1 and MCC for epitope prediction and AUPRC for residue-level contact prediction. Ablation studies will examine the contributions of atom-level graph features and self-supervised pretraining. Finally, we will visualize predicted binding sites and contact maps. We will consider improvements in held-out AUPRC over retrained WALLE our primary evidence of success.
 
 \section*{References}
 \renewcommand{\bibsection}{}   % the "References" heading is already typeset above

@@ -8,51 +8,80 @@
 \begin{tikzpicture}[
   font=\small,
   module/.style={draw=black!70, rounded corners=2pt, align=center,
-    minimum width=1.8cm, minimum height=0.75cm, inner sep=3pt},
+    minimum width=1.9cm, minimum height=0.75cm, inner sep=3pt},
   existing/.style={module, fill=baseline},
   added/.style={module, fill=extension, very thick},
   input/.style={align=center, inner sep=2pt},
-  flow/.style={-{Stealth[length=2mm]}, semithick}
+  flow/.style={-{Stealth[length=2mm]}, semithick},
+  crossing/.style={preaction={draw=white,line width=3pt}},
+  transfer/.style={flow,dashed,draw=blue!60!black}
 ]
-  \node[input] (surface) at (-2.2,0) {Surface\\points};
-  \node[existing] (encoder) at (0,0) {Surface\\encoder};
-  \node[added] (fusion) at (2.3,0) {Local\\fusion};
-  \node[existing] (patches) at (4.6,0) {Patch\\grouping};
-  \node[existing] (former) at (7,0) {SurfFormer++};
-  \node[existing] (decoder) at (9.4,0) {Point\\decoder};
-  \node[input] (scores) at (11.5,0) {Epitope\\scores};
-  \draw[flow] (surface) -- (encoder);
+  % Antigen path: retain both prediction scales and the point-feature skip.
+  \node[input] (antigen) at (0,0) {Antigen\\structure};
+  \node[existing] (encoder) at (2.4,0)
+    {Surface generation\\+ point cloud\\network};
+  \node[added] (fusion) at (5,0) {Local atomic--\\surface fusion};
+  \node[existing] (patches) at (7.6,0)
+    {FPS + kNN\\Morton ordering};
+  \node[existing] (former) at (10.2,0) {SurfFormer++};
+  \node[existing] (decoder) at (12.8,0)
+    {Feature propagation\\+ point-level MLP};
+  \node[input] (scores) at (16.2,0) {Point-level\\predictions};
+  \node[existing] (patchhead) at (12.8,1.5) {Patch-level\\MLP};
+  \node[input] (patchscores) at (16.2,1.5) {Patch-level\\predictions};
+  \draw[flow] (antigen) -- (encoder);
   \draw[flow] (encoder) -- (fusion);
   \draw[flow] (fusion) -- (patches);
-  \draw[flow] (patches) -- (former);
+  \draw[flow] (patches) -- node[above,font=\footnotesize] {Q} (former);
   \draw[flow] (former) -- (decoder);
   \draw[flow] (decoder) -- (scores);
+  \draw[flow] (former.north) |- (patchhead.west);
+  \draw[flow] (patchhead) -- (patchscores);
+  \draw[flow] (encoder.south) -- (2.4,-0.85)
+    -- node[above,font=\footnotesize,pos=0.3] {Skip-linked point features}
+    (12.8,-0.85) -- (decoder.south);
 
-  \node[input] (sequence) at (2.3,1.5) {Antibody\\sequence};
-  \node[existing] (esm) at (4.6,1.5) {ESM-2};
-  \node[existing] (tokens) at (7,1.5) {Binder\\tokens};
+  \node[input] (aggraph) at (0,1.5) {Antigen\\atomic graph};
+  \node[added] (aggnn) at (2.4,1.5) {3D atomic GNN};
+  \node[added,dashed] (agpretrain) at (2.4,2.7)
+    {Masked-atom\\pretraining};
+  \draw[flow] (aggraph) -- (aggnn);
+  \draw[flow] (aggnn.east) -| (fusion.north);
+  \draw[transfer] (agpretrain) -- (aggnn);
+
+  % Antibody context: sequence tokens plus proposed atomic structural tokens.
+  \node[input] (sequence) at (0,-1.8) {Antibody\\sequence};
+  \node[existing] (esm) at (2.4,-1.8) {ESM-2};
+  \node[existing] (seqtokens) at (5,-1.8)
+    {MLP + reshape\\to patch vectors};
+  \node[added] (concat) at (7.6,-1.8) {Concatenate\\binder tokens};
   \draw[flow] (sequence) -- (esm);
-  \draw[flow] (esm) -- (tokens);
-  \draw[flow] (tokens) -- (former);
-
-  \node[input] (graph) at (-2.2,-1.4) {Atomic\\graph};
-  \node[added] (gnn) at (0,-1.4) {Atomic GNN};
-  \draw[flow] (graph) -- (gnn);
-  \draw[flow] (gnn.east) -| (fusion.south);
-  \node[added, dashed] (pretrain) at (0,-2.7) {Masked-atom\\pretraining};
-  \draw[flow,dashed] (pretrain) -- node[right,font=\footnotesize]
-    {transfer weights} (gnn);
-
+  \draw[flow] (esm) -- (seqtokens);
+  \draw[flow] (seqtokens) -- (concat);
+  \draw[flow,crossing] (concat.east) -| (former.south);
+  \node[anchor=west,align=left,font=\footnotesize] at (10.45,-1.6)
+    {Antibody representation\\(K,V)};
+  \node[input] (abgraph) at (0,-3.1) {Antibody\\atomic graph};
+  \node[added] (abgnn) at (2.4,-3.1) {3D atomic GNN};
+  \node[added] (structtokens) at (5,-3.1)
+    {Residue pooling\\+ projection};
+  \node[added,dashed] (abpretrain) at (2.4,-4.3)
+    {Masked-atom\\pretraining};
+  \draw[flow] (abgraph) -- (abgnn);
+  \draw[flow] (abgnn) -- (structtokens);
+  \draw[flow] (structtokens.east) -| (concat.south);
+  \draw[transfer] (abpretrain) -- (abgnn);
+  % Semantic keys also distinguish modules in grayscale.
   \node[existing,minimum width=0.4cm,minimum height=0.3cm,inner sep=0pt]
-    (graykey) at (5,-1.5) {};
+    (graykey) at (9,-2.8) {};
   \node[right=0.12cm of graykey,font=\footnotesize]
     {Retained SurfBind module};
   \node[added,minimum width=0.4cm,minimum height=0.3cm,inner sep=0pt]
-    (bluekey) at (5,-2.1) {};
+    (bluekey) at (9,-3.4) {};
   \node[right=0.12cm of bluekey,font=\footnotesize]
     {Proposed addition (thick border)};
-  \draw[flow,dashed] (4.8,-2.7) -- (5.4,-2.7);
-  \node[anchor=west,font=\footnotesize] at (5.55,-2.7)
-    {Pretraining transfer};
+  \draw[transfer] (8.8,-4) -- (9.4,-4);
+  \node[anchor=west,font=\footnotesize] at (9.55,-4)
+    {Pretrained-weight transfer};
 \end{tikzpicture}
 \end{document}
