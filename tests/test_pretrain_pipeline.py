@@ -39,6 +39,44 @@ def test_forward_produces_every_term_and_all_are_finite():
         assert math.isfinite(values[name]), name
 
 
+def test_forward_runs_under_autocast_on_every_supported_precision():
+    """A full step must survive mixed precision, which is how every GPU run executes.
+
+    Autocast leaves ``LayerNorm`` output in float32 while the linear layers emit
+    reduced precision, so any accumulator allocated from the wrong operand raises
+    ``index_add_(): self and source must have the same scalar type``. CPU autocast
+    reproduces that mismatch exactly, so this runs everywhere instead of only where a
+    GPU is present -- the gap that let a float32-only test suite pass while the
+    configured default precision crashed at the first step.
+    """
+    for dtype in (torch.bfloat16, torch.float16):
+        torch.manual_seed(0)
+        batch = build_batch(2)
+        model = DualEncoderPretrainer(TEST_CONFIG, chemistry_channels=2)
+        with torch.autocast("cpu", dtype=dtype):
+            record = model(batch, torch.Generator().manual_seed(0))
+        assert math.isfinite(float(record.total.detach())), dtype
+        record.total.backward()
+        grads = [p.grad for p in model.atomic_encoder.parameters() if p.grad is not None]
+        assert grads, f"no gradient reached the atomic encoder under {dtype}"
+        assert all(torch.isfinite(g).all() for g in grads), dtype
+
+
+@pytest.mark.skipif(not torch.cuda.is_available(), reason="needs a CUDA device")
+def test_forward_runs_on_cuda_under_the_configured_default_precision():
+    """The shipped default precision must work on the device the run will use."""
+    from pretrain.train import autocast_dtype
+
+    device = torch.device("cuda")
+    dtype = autocast_dtype(TEST_CONFIG, device)
+    torch.manual_seed(0)
+    batch = build_batch(2).to(device)
+    model = DualEncoderPretrainer(TEST_CONFIG, chemistry_channels=2).to(device)
+    with torch.autocast("cuda", dtype=dtype):
+        record = model(batch, torch.Generator().manual_seed(0))
+    assert math.isfinite(float(record.total.detach()))
+
+
 def test_initial_losses_sit_at_their_chance_values():
     """At initialisation each objective must read as uninformative, not as learned.
 

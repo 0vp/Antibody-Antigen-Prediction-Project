@@ -1,0 +1,821 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+
+\definecolor{codebg}{gray}{0.96}
+\definecolor{okgreen}{rgb}{0.0,0.45,0.0}
+\definecolor{warnred}{rgb}{0.70,0.0,0.0}
+\definecolor{warnamber}{rgb}{0.72,0.45,0.0}
+\lstset{
+  basicstyle=\ttfamily\small,
+  columns=fullflexible,
+  keepspaces=true,
+  breaklines=true,
+  backgroundcolor=\color{codebg},
+  frame=none,
+  xleftmargin=0.5em,
+  showstringspaces=false,
+  aboveskip=0.6em,
+  belowskip=0.6em,
+}
+\newcommand{\co}[1]{\lstinline|#1|}
+\newcommand{\ok}{\textcolor{okgreen}{\textbf{done}}}
+\newcommand{\open}{\textcolor{warnred}{\textbf{open}}}
+
+\titleformat{\section}{\large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+
+\title{\textbf{Surface-Conditioned Atomic Pretraining}\\[2pt]
+\large Implementation Report and Handoff Status}
+\author{Epitope-Prediction Project --- Pretraining Stage}
+\date{2026-11-09}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+This report states what the pretraining stage actually implements, what it was
+measured to do, and what remains before the supervised stage can be attached. It is
+the companion to \texttt{docs/research/pretrain\_design.md} (the specification) and
+\texttt{docs/research/pretrain\_deviations.md} (the six justified departures from it).
+Every number quoted here was measured on this machine against the real release, not
+estimated; the command that produced each one is named so it can be reproduced or
+challenged. Three conclusions matter most. First, the stage pretrains on
+\textbf{general unlabeled protein structures}, not on antibodies --- no label, no
+antibody, and no language-model embedding is read at any point. Second, the code is
+functionally complete and demonstrably learns, but it had \textbf{never been executed
+on a GPU} until this review, and two defects that made it crash on the first GPU step
+have been fixed. Third, one defect remains open: the surface transformer allocates
+memory quadratic in the number of surface patches, with no bound, and the dataset
+contains chains large enough to exhaust any single GPU.
+\end{abstract}
+
+\tableofcontents
+
+\section{Executive summary}
+
+\begin{longtable}{@{}p{0.34\textwidth}p{0.14\textwidth}p{0.46\textwidth}@{}}
+\toprule
+\textbf{Item} & \textbf{Status} & \textbf{Note} \\
+\midrule
+\endhead
+Pretraining package (\co{src/pretrain/}) & \ok & 3{,}585 lines; every module in the specification's layout exists. \\
+Test suite & \ok & 157 tests pass; \co{ruff check} and \co{ruff format} clean. \\
+Surface precompute & running & 42\% cached; 52\,GB projected. \\
+\quad --- three stalled tasks & \open & Tasks 16/23/24 run 9$\times$ slow and will be killed mid-shard, costing $\approx$7.5\,\% of the corpus; \S\ref{sec:slowtasks}. \\
+Training job survives preemption & \open & Signal never reaches the trainer \emph{and} a requeue crashes on the existing run directory. \\
+Independent audit & \ok & 52 findings upheld, 31 refuted; \S\ref{sec:audit}. \\
+End-to-end pipeline on CPU & \ok & Cache $\rightarrow$ train $\rightarrow$ export verified. \\
+End-to-end pipeline on GPU & \ok & Only after the two fixes in \S\ref{sec:defects}; it crashed at step 1 before them. \\
+Objective actually learns & \ok & 4{,}000-step run on real data; \S\ref{sec:learns}. \\
+Export contract $[R,D]$ & \ok & Verified on real metadata, single- and multi-chain; \S\ref{sec:handoff}. \\
+Unbounded patch memory (OOM) & \open & \S\ref{sec:oom}. Blocks the full run. Decision required. \\
+\co{export_head} never trained & \open & \S\ref{sec:exporthead}. Harmless but misdocumented. \\
+Validation data availability & \open & Unavailable until the precompute finishes; \S\ref{sec:validation}. \\
+Real pretraining run & not started & $\approx$13.7 GPU-hours once unblocked. \\
+Supervised stage & absent & Not written, and its data is not downloaded; \S\ref{sec:supervised}. \\
+\bottomrule
+\end{longtable}
+
+\section{What we are pretraining on}
+\label{sec:corpus}
+
+This is the question with the most consequence for interpreting the stage, so it is
+answered precisely.
+
+\subsection{The dataset has four components; we downloaded one}
+
+The release \texttt{triad/atomic-epitope-structures} \texttt{v0.1.0} (data revision
+\texttt{e30be49d}) advertises four components. Only one is on disk:
+
+\begin{center}
+\begin{tabular}{@{}llrrl@{}}
+\toprule
+Component & Contents & Records & Size & On disk? \\
+\midrule
+\texttt{pdb\_redo} & unlabeled atomic graphs & 294{,}801 & 56.1\,GB & \textbf{yes} \\
+\texttt{sabdab2} & antibody--antigen complexes \emph{with labels} & 6{,}150 & 2.29\,GB & no \\
+\texttt{embeddings} & per-residue ESM2 rows & 6{,}090 & 6.66\,GB & no \\
+\texttt{augmentation} & side-chain augmented training copies & 9{,}314 & 1.65\,GB & no \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{So the pretraining corpus is general protein structure}
+
+\texttt{pdb\_redo} is a re-refinement of the whole Protein Data Bank. Its chains are
+ordinary proteins --- enzymes, transporters, structural proteins --- and they are
+\textbf{not antibodies and not antigens}. The split counts are train 280{,}222,
+validation 1{,}668, test 12{,}911. The stage reads \textbf{train and validation only}
+(281{,}890 chains); \co{READABLE_SPLITS} in \co{config.py} excludes \texttt{test} by
+construction, so it cannot be read by accident.
+
+Concretely, during pretraining the code reads exactly two artifacts per chain: the
+atomic graph NPZ (positions, atomic numbers, bonds, spatial edges) and the metadata
+JSON (the residue table). It reads \textbf{no} epitope label, \textbf{no} contact map,
+\textbf{no} CDR annotation, \textbf{no} ESM2 embedding and \textbf{nothing} from
+\texttt{sabdab2}. The objective is entirely self-supervised: the supervision signal is
+manufactured from the molecule's own geometry by generating a solvent-accessible
+surface from the atoms and then asking the model to predict that surface from the
+atoms.
+
+\subsection{Why that is the right corpus, and what it does not give you}
+
+The intent is transfer: a 281{,}890-chain corpus teaches the atomic encoder the
+general relationship between local atomic arrangement and the molecular surface that
+arrangement produces, which is chemistry shared by all proteins including antigens.
+The labeled set is only 6{,}150 complexes, far too small to learn that relationship
+from scratch.
+
+What this does \emph{not} give you is any antibody-specific or epitope-specific
+knowledge. The pretrained encoder knows about surfaces; it knows nothing about
+binding, paratopes, or which surface patches are epitopes. All of that must come from
+the supervised stage. A useful way to state the contract: pretraining supplies a
+better \emph{description of each residue's structural environment}, and the supervised
+model decides what that description implies about binding.
+
+\subsection{Decontamination}
+
+The splits ship pre-screened. The release's own provenance records that
+\texttt{pdb\_redo} was MMseqs2-screened against the supervised test set before
+publication, and the stage consumes those splits as given rather than re-deriving
+them. The \texttt{test} split is never opened.
+
+\section{What was implemented}
+
+\subsection{Package layout}
+
+Every module named in the specification exists, at \co{src/pretrain/} rather than the
+specification's \co{overlay/src/pretrain/} (deviation 6: no \co{overlay/} tree exists
+in this repository).
+
+\begin{lstlisting}
+src/pretrain/
+  config.py              PretrainConfig, SurfaceConfig  (frozen; every tunable)
+  data/   reader.py  graph.py  dataset.py  collate.py
+  surface/ generate.py  chemistry.py  patches.py  correspond.py
+  encoders/ geometry.py  atomic.py  surface.py
+  objectives/ masking.py  vq.py  contrastive.py  reconstruct.py  losses.py
+  model.py               DualEncoderPretrainer
+  train.py               loop: AMP, grad-clip, checkpoint, deterministic resume
+  export.py              residue_features(...)  <-- THE contract function
+scripts/pretrain/
+  download_pdb_redo.py   prepare_pretrain_surfaces.py   pretrain_surface.py
+  probe_pretrain.py      env.sh  download_job.sh  surfaces_job.sh  train_job.sh  smoke_job.sh
+tests/                   8 modules, 157 tests
+\end{lstlisting}
+
+\subsection{Conformance against the specification}
+
+Items that are easy to skip were checked individually rather than assumed.
+
+\begin{center}
+\begin{tabular}{@{}llp{0.46\textwidth}@{}}
+\toprule
+Specified item & Status & Evidence \\
+\midrule
+SDF surface generation & \ok & With the radius correction of deviation 1. \\
+Curvature from normal variation & \ok & Analytic sphere oracle in tests. \\
+Per-point chemistry (hydropathy, H-bond) & \ok & $C=2$ channels. \\
+FPS patch centres & \ok & \co{farthest_point_sample}. \\
+\textbf{Morton (Z-order) patch ordering} & \ok & \co{morton_code}; genuinely computed and used, not FPS order. \\
+Atom-region correspondence & \ok & \co{atom_neighborhoods}, $R_{\mathrm{region}}=8.0$\,\AA. \\
+SE(3)-invariant atomic encoder & \ok & Distances recomputed from coordinates; invariance asserted in tests. \\
+\quad --- its ``relative orientation'' term & \open & Absent. Edge features are distance basis $+$ type embedding $+$ bond order only, and \co{geometry.py} builds no local frames. The encoder is invariant, but strictly weaker than specified. \\
+Quasi-geodesic point convolution & \ok & \co{QuasiGeodesicLayer}. \\
+SurfFormer over patches & \ok & \co{SurfFormerLayer}, geometric attention bias. See \S\ref{sec:oom}. \\
+Objective A (symmetric InfoNCE) & \ok & Reaches $\log M$ at init, falls below it when trained. \\
+Vector quantiser + straight-through & \ok & Commitment $\beta=0.25$. \\
+Objective B (masked reconstruction) & \ok & Decoder takes visible patches \emph{and} the masked patch's atomic region, as specified. \\
+Chamfer + curvature + chemistry terms & \ok & Symmetric squared Chamfer; targets patch-centred. \\
+Joint single-step optimisation & \ok & $\mathcal{L}=\lambda_1 A+\lambda_2 B+\lambda_{\mathrm{vq}}\mathrm{VQ}$. \\
+AMP / grad-clip / deterministic resume & \ok & bfloat16 default, clip 5.0, RNG+optimiser+epoch restored. \\
+\co{--out} must not exist & \ok & \co{mkdir(exist_ok=False)}. \\
+\co{inputs.sha256}, \co{config.json} provenance & \ok & Chains, source tree and config all hashed. \\
+Non-finite loss rejected & \ok & \co{LossRecord.validate()} raises every step. \\
+Export in \co{residues[]} order & \ok & \S\ref{sec:handoff}. \\
+\co{ExportHead} as a trained head & \open & It is never trained; \S\ref{sec:exporthead}. \\
+Patch-count bound & \open & None exists; \S\ref{sec:oom}. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The appendix defaults are reproduced exactly in \co{config.py} with one exception,
+\co{sdf_sigma} (1.0 $\rightarrow$ 0.3), which is deviation 2 and was forced by
+measurement. Each field carries a \co{[spec]}, \co{[tuned]} or \co{[impl]} tag naming
+the origin of its value.
+
+\section{The three defects found by running it}
+\label{sec:defects}
+
+The test suite runs on CPU. \co{autocast_dtype} returns \co{None} when the device is
+not CUDA, so \textbf{no test had ever exercised mixed precision}, which is how every
+GPU run executes. The pipeline had therefore never run on a GPU at all. It crashed at
+the first step, twice, for independent reasons.
+
+\subsection{Defect 1 --- autocast dtype mismatch (fixed)}
+
+\co{encoders/atomic.py}. The message accumulator was allocated with
+\co{torch.zeros_like(features)}. Under autocast the linear layers emit
+\texttt{bfloat16} while \co{features}, coming from \co{LayerNorm}, stays
+\texttt{float32}; \co{index_add_} rejects the mismatch:
+
+\begin{lstlisting}
+RuntimeError: index_add_(): self (Float) and source (BFloat16) must have the same scalar type
+\end{lstlisting}
+
+Fixed by taking the accumulator's dtype from the messages it sums. \co{torch.cat} and
+\co{+} promote to float32 automatically, so nothing downstream changed.
+
+\subsection{Defect 2 --- generator device mismatch (fixed)}
+
+\co{objectives/masking.py}. \co{torch.randperm} was asked to draw on the batch's
+device using the trainer's CPU generator:
+
+\begin{lstlisting}
+RuntimeError: Expected a 'cuda' device type for generator but found 'cpu'
+\end{lstlisting}
+
+Fixed by drawing on the generator's own device and moving the chosen indices. This
+also makes the mask \emph{identical} on CPU and GPU, which strengthens the
+determinism guarantee \co{train.py} advertises rather than merely restoring it.
+
+\subsection{The regression test that now covers both}
+
+A full forward and backward pass under \co{torch.autocast} was added, for both
+\texttt{bfloat16} and \texttt{float16}. CPU autocast reproduces the dtype mismatch
+exactly, so \textbf{this test runs in CI without a GPU}; a second, GPU-gated test
+exercises the configured default precision on CUDA. The absence of any autocast test
+was the root cause, not the two lines themselves.
+
+\subsection{Defect 3 --- unbounded patch memory (open)}
+
+Described in \S\ref{sec:oom}.
+
+\section{The OOM: analysis and recommendation}
+\label{sec:oom}
+
+\subsection{Mechanism}
+
+\co{encoders/surface.py} builds the SurfFormer's geometric attention bias as a dense
+tensor over every pair of patches in a padded batch:
+
+\begin{lstlisting}
+separation = torch.cdist(centers, centers)                               # [G, M, M]
+bias = self.patch_basis(separation.reshape(-1)).view(*separation.shape, -1)  # [G, M, M, bins]
+\end{lstlisting}
+
+With $G$ graphs per batch and \co{rbf_bins}$=16$ this is $256\,G M^2$ bytes, and
+nothing bounds $M$. Batches are padded to their longest member, so one large chain
+sets the cost for all $G$. The patch count follows the surface point count, which
+follows the atom count: measured at $M \approx 5.24$ patches per residue.
+
+\subsection{Measured memory, forward and backward}
+
+Peak allocation for the SurfFormer stack on an A100-80GB:
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$M$ & $\approx$ residues & $G{=}1$ & $G{=}2$ & $G{=}4$ \\
+\midrule
+2{,}048  & 391   & 0.8\,GiB  & 1.5\,GiB  & 3.1\,GiB \\
+4{,}096  & 782   & 3.1\,GiB  & 6.1\,GiB  & 12.3\,GiB \\
+6{,}144  & 1{,}173 & 6.9\,GiB  & 13.8\,GiB & 27.6\,GiB \\
+8{,}192  & 1{,}563 & 12.3\,GiB & 24.5\,GiB & 49.0\,GiB \\
+12{,}288 & 2{,}345 & 27.6\,GiB & 55.1\,GiB & OOM \\
+16{,}384 & 3{,}127 & 49.0\,GiB & OOM       & OOM \\
+18{,}081 & 3{,}451 & 59.7\,GiB & OOM       & OOM \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The largest chain in the corpus is 3{,}450 residues, i.e. $M\approx18{,}078$, needing
+\textbf{59.7\,GiB for one chain on one GPU}.
+
+\paragraph{The full model costs about twice this.} The table above measures the
+SurfFormer stack alone. \co{MaskedPatchDecoder.decode} builds a \emph{second}
+$[G,M,M,\mathrm{bins}]$ bias over the same patches, with \co{decoder_layers}$=2$, so
+the real figure roughly doubles. Measured independently by running the actual
+\co{DualEncoderPretrainer} forward and backward under bf16 autocast on real batches
+assembled from the cache (one large chain padded with three median chains, $G=4$, on
+an A100-80GB):
+
+\begin{center}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+chain & residues & $M$ & peak \\
+\midrule
+\texttt{1q16:A} & 1{,}247 & 4{,}170 & 24.6\,GB \\
+\texttt{1k83:B} & 1{,}224 & 5{,}313 & 37.3\,GB \\
+\texttt{4ziq:A} & 1{,}450 & 6{,}367 & 52.3\,GB \\
+\texttt{4r04:A} & 1{,}793 & 7{,}820 & \textbf{OOM} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+These agree with the SurfFormer-only table doubled, which is the expected factor. The
+practical ceiling at \co{graphs_per_batch = 4} on an 80\,GB card is therefore
+$M \approx 6{,}400$, around 1{,}400--1{,}800 residues --- considerably lower than the
+SurfFormer measurement alone suggests.
+
+\subsection{Why more GPUs do not fix it}
+
+Data-parallel training replicates the model and splits the \emph{batch}; each GPU
+still processes whole chains. Four cards give four independent ceilings, not one
+pooled ceiling. Splitting a single sample's activation across devices requires tensor
+parallelism, which is a large amount of machinery for one tensor.
+
+A caution on GPU naming on this cluster, because the two Ampere GRES names differ by
+a factor of two in memory:
+
+\begin{center}
+\begin{tabular}{@{}llr@{}}
+\toprule
+GRES & memory & nodes on \texttt{long} \\
+\midrule
+\texttt{a100}  & \textbf{40\,GB} & 6 \\
+\texttt{a100l} & \textbf{80\,GB} & 31 \\
+\texttt{l40s}  & 48\,GB & 92 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Requesting \texttt{a100} yields 40\,GB, which is \emph{worse} than the \texttt{l40s}
+the job script currently asks for. The 80\,GB part is \texttt{a100l}.
+
+Multiple GPUs do, however, help indirectly: under DDP with one chain per GPU the
+per-GPU $M$ budget is the $G{=}1$ column rather than $G{=}4$, which permits a far
+higher cap. The cost is that objective A draws its negatives from the batch, so
+preserving cross-chain negatives under DDP would require an \co{all_gather} of patch
+embeddings --- real added complexity, and a change to the objective's semantics.
+
+\subsection{Why a cap is the right answer, and why it costs almost nothing}
+
+Patch centres are chosen by farthest-point sampling. FPS is greedy, so its output is a
+\emph{prefix sequence}: the first $n$ centres of a longer run are exactly the centres a
+run of length $n$ would produce. This was verified on a real chain --- capping
+reproduced the prefix exactly for every $n$ tested, and the coverage radius degraded
+smoothly (1.80\,\AA{} at $M{=}1024$, 2.00\,\AA{} uncapped at $M{=}849$). Therefore
+\textbf{a cap produces a uniformly coarser cover of the entire surface, never a crop}:
+no region is dropped.
+
+The cost of each candidate cap, over the real 281{,}890-chain distribution:
+
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+cap $M$ & $\approx$ res. & \textbf{full model}, $G{=}4$ & chains capped & \% of corpus & patches retained \\
+\midrule
+2{,}048  & 391     & $\approx$6\,GB   & 53{,}483 & 18.973\,\% & 90.095\,\% \\
+4{,}096  & 782     & 24.6\,GB         & 3{,}767  & 1.336\,\%  & 99.082\,\% \\
+\textbf{6{,}144} & \textbf{1{,}173} & \textbf{$\approx$50\,GB} & \textbf{367} & \textbf{0.130\,\%} & \textbf{99.883\,\%} \\
+8{,}192  & 1{,}563 & \textbf{OOM}     & 58       & 0.021\,\%  & 99.972\,\% \\
+12{,}288 & 2{,}345 & \textbf{OOM}     & 7        & 0.002\,\%  & 99.996\,\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The last column is the fraction of all patches in the corpus that survive, which is
+the honest measure of what a cap costs. At the recommended 6{,}144 it is 99.883\,\%,
+and only 367 chains of 281{,}890 are coarsened at all, so the worry that a cap would
+``limit it too much'' is unfounded there. The same column rules out an aggressive cap:
+2{,}048 discards almost 10\,\% of the corpus's patches and coarsens nearly a fifth of
+its chains, which is a real loss. The memory column is the measured full-model figure,
+not the SurfFormer stack alone, which is what makes 8{,}192 unavailable despite being
+attractive on coverage grounds.
+
+\subsection{Recommendation}
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=3pt]
+  \item Add \co{max_patches} to \co{PretrainConfig} and apply it in
+  \co{build_patches} as one additional term in the existing \co{min}, with a
+  \co{warnings.warn} naming the chain whenever the cap binds. This is a config field
+  plus one line; no new machinery, and the FPS prefix property means no special-casing.
+  \item Set \co{max_patches = 6144} and run on a single \texttt{a100l} (80\,GB) with
+  \co{graphs_per_batch = 4} unchanged. Measured against the \emph{full} model this sits
+  near 50\,GB, inside an 80\,GB card with sensible headroom, and it caps only
+  \textbf{367 chains of 281{,}890 (0.130\,\%)} while retaining \textbf{99.883\,\%} of
+  all patches in the corpus. It also leaves objective A's in-batch negatives exactly as
+  they are today. An earlier draft of this report recommended 8{,}192 on the strength
+  of the SurfFormer-only measurement; the full-model figures above show that would still
+  OOM, so 6{,}144 supersedes it. If headroom proves tighter than expected once
+  optimiser state is included, 4{,}096 costs 24.6\,GB and still retains 99.08\,\% of
+  patches.
+  \item Do \emph{not} reach for multi-GPU to solve memory. It does not raise the
+  per-sample ceiling, and the run is only $\approx$13.7 GPU-hours, so there is no
+  throughput argument either.
+\end{enumerate}
+
+A reasonable refinement, if the handful of giant chains ever matters: bucket chains by
+size so that $G \cdot M_{\max}^2$ stays under a fixed budget, trading a variable batch
+size for full retention. It is not needed for this run.
+
+\section{Evidence that the objective actually learns}
+\label{sec:learns}
+
+A 4{,}000-step run on real cached chains (A100, \co{graphs_per_batch=2}). $M$ varies
+per batch, so chance level $\log M$ is quoted alongside.
+
+\begin{center}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+step & $\mathcal{L}_A$ & $\log M$ (chance) & alignment & $\times$chance & $\mathcal{L}_B$ & VQ \\
+\midrule
+250   & 8.067 & 8.07 & 0.031\,\% & 1.0 & 8.517 & 0.997 \\
+500   & 7.842 & 7.85 & 0.078\,\% & 2.0 & 4.961 & 0.184 \\
+1{,}000 & 7.163 & 7.95 & 0.141\,\% & 4.0 & 3.125 & 0.240 \\
+1{,}750 & 6.795 & 7.97 & 0.930\,\% & 27  & 3.016 & 0.194 \\
+3{,}250 & 5.741 & 7.40 & 2.387\,\% & 39  & 2.939 & 0.133 \\
+4{,}000 & 5.907 & 7.62 & 1.718\,\% & 35  & 2.840 & 0.120 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Objective A begins exactly at chance and ends $1.7$ nats below it, with patch-to-region
+alignment at $35\times$ chance. Objective B falls from 8.52 to 2.84; its curvature term
+falls from 0.027 to 0.010 and its chemistry term from 0.113 to 0.053. The quantiser
+settles near 0.12 with perplexity around 60 of 1{,}024 codes.
+
+A caution on reading short runs: at 200 steps objective A sits at exactly $\log M$ and
+looks dead. It is not --- it simply needs on the order of $10^3$ steps to move. Any
+early-stopping judgement made before $\sim$1{,}000 steps would be wrong.
+
+\subsection{Throughput}
+
+Measured on one A100 with five dataloader workers: \textbf{0.493\,s/step} at
+\co{graphs_per_batch=4}. The configured \co{max_steps=100000} is therefore
+$\approx$\textbf{13.7 GPU-hours}, and corresponds to $400{,}000$ chain visits, or
+$1.42$ epochs over the 281{,}890-chain corpus. One epoch alone is 9.6\,h. The step is
+dataloader-bound, not GPU-bound.
+
+\section{The handoff contract}
+\label{sec:handoff}
+
+\subsection{What the supervised side receives}
+
+\begin{lstlisting}
+from pretrain.export import residue_features, residue_identity
+
+F = residue_features(ckpt_dir, graph_npz, metadata, device="cuda")  # float32 [R, D]
+# D == 128 == config.json["feature_dim"];  set the fusion layer's gnn_dim = D
+\end{lstlisting}
+
+Row $k$ describes \co{metadata["residues"][k]}. The supervised \co{gather} builds its
+ESM2 matrix by walking the same list in the same order and indexing
+\co{embeddings[chain_id][sequence_index]}, so the two matrices are row-aligned and
+\co{gnn.shape[0] == plm.shape[0]} holds.
+
+\subsection{What was verified, on real data}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item Shape $[154,128]$ for a 154-residue chain; \co{R == len(metadata["residues"])}.
+  \item \texttt{float32}, all finite, standard deviation $1.0$ --- the export ends in a
+  \co{LayerNorm}, so magnitudes suit the downstream additive gated fusion
+  $x = \mathrm{plm\_proj}(plm) + \sigma(g)\cdot\mathrm{gnn\_proj}(gnn)$ without rescaling.
+  \item Bit-identical across repeated calls (evaluation mode, no dropout).
+  \item Independent of batch composition.
+  \item \textbf{Multi-chain works.} Two chains assembled into one complex exported
+  $317 = 154+163$ rows with two distinct chain identifiers, and the first chain's block
+  matched its standalone export to $1.1\times10^{-6}$.
+  \item The checkpoint contains \emph{only} the atomic encoder and export head; the
+  surface encoder, quantiser and decoder are provably absent, by construction in
+  \co{export_state()}.
+\end{itemize}
+
+\subsection{Things to know before calling it}
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=3pt]
+  \item \textbf{Run export on a GPU.} Measured 0.0031\,s per chain on an A100 versus
+  \textbf{3.42\,s} on six CPU threads --- a factor of 1{,}100. The docstring's claim
+  that export is "cheap enough to run inside a downstream training loop" holds on GPU
+  and is false on CPU. For 10{,}000 chains that is 30 seconds versus 9.5 hours.
+  Precomputing the features once and caching them is the safer pattern regardless.
+  \item \textbf{Assembling a multi-chain input is the caller's job and is fiddly.} You
+  must concatenate per-atom, per-residue and per-edge arrays and offset
+  \co{atom_to_residue}, \co{edge_index} and \co{polymer_break_pairs}. Getting this
+  wrong raises a clear \co{ValueError} rather than producing silent garbage --- the
+  first attempt during this review failed exactly that way --- but a helper does not
+  yet exist.
+  \item \textbf{A residue with no atoms is rejected, not zero-filled.} \co{AtomicGraph.validate}
+  raises if any residue in the metadata table owns no atom. This is deliberate (no
+  silent fallback) but means a supervised example whose metadata lists unresolved
+  residues will raise rather than return a shorter matrix. A shorter matrix would
+  silently break row alignment, so the loud failure is the correct trade --- but the
+  supervised loader must be prepared to catch it.
+  \item \textbf{\co{gnn_dim} must be read from \co{config.json}}, not hard-coded, so a
+  future change to \co{feature_dim} cannot silently misalign the fusion layer.
+\end{enumerate}
+
+\subsection{\texttt{export\_head} is never trained}
+\label{sec:exporthead}
+
+Nothing in the pretraining objective reads per-residue features, so \co{export_head}
+receives no gradient at all. This was confirmed directly: after a full backward pass,
+all four of its parameters have \co{grad = None}, while the atomic encoder, surface
+encoder, quantiser and decoder all have non-zero gradient sums.
+
+The practical impact is small. The head is \co{Linear(128,128)} followed by
+\co{LayerNorm}; a random square linear map is almost surely invertible, so no
+information is destroyed, the \co{LayerNorm} supplies the useful scale guarantee, and
+the downstream \co{gnn_proj} can absorb the random rotation. But the docstring in
+\co{model.py} describes it as "trained only indirectly", which overstates the case ---
+it is not trained at all. Either drop the untrained \co{Linear} and keep the
+\co{LayerNorm}, or correct the documentation. The first is simpler and is recommended.
+
+\section{Can you drop in supervised code and start training?}
+\label{sec:supervised}
+
+Not immediately. Four things stand between here and a supervised run.
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=4pt]
+  \item \textbf{The supervised data is not downloaded.} \texttt{sabdab2} (2.29\,GB,
+  6{,}150 labeled complexes) and \texttt{embeddings} (6.66\,GB of ESM2 rows) are both
+  absent; \texttt{augmentation} (1.65\,GB) too if you intend to use it. About 10.6\,GB
+  in total, and the download script exists only for \texttt{pdb\_redo}.
+  \item \textbf{The supervised code does not exist in this repository.}
+  \co{src/models}, \co{src/training} and \co{src/evaluation} contain only empty
+  \co{__init__.py} files. The specification's Part A documents
+  \co{interaction_head.py}, \co{interaction_numpy.py},
+  \co{prepare_interaction_data.py} and \co{test_reference.py} as read-only existing
+  code, but no \co{overlay/} tree is present on this machine. Pretraining was written
+  against the fusion contract exactly as Part A reproduces it, and that contract is
+  satisfied --- but it has never been executed against the real head.
+  \item \textbf{There is no pretrained checkpoint yet.} The run has not been launched;
+  it is blocked on the surface precompute and on the OOM decision.
+  \item \textbf{The handoff is a function call you must wire up.} Your supervised model
+  must call \co{residue_features}, set \co{gnn_dim} from \co{config.json}, and pass the
+  result as \co{ag_gnn} (and optionally \co{ab_gnn}).
+\end{enumerate}
+
+So the honest answer is: the pretraining side of the contract is finished and verified,
+and dropping in supervised code is a wiring exercise rather than a redesign --- but it
+needs the two missing data components, a finished pretraining run, and an integration
+test that exercises the real head, because nothing has yet tested our output against
+their code.
+
+\section{Operational state and remaining risks}
+
+\subsection{Surface precompute}
+\label{sec:validation}
+
+SLURM array 11603649, 32 tasks of 8 workers on \texttt{long-cpu}. At the time of
+writing: 118{,}526 of 281{,}890 chains cached (42\%), 23\,GB on disk, 52\,GB projected,
+ETA roughly 12 hours. Zero chains excluded. Preemption is frequent on \texttt{long-cpu}
+and is \emph{mostly} handled --- a preempted task requeues and skips the chains already
+in its part manifest --- but not cleanly: the precompute installs no \texttt{SIGTERM}
+handler, so the shard open at the moment of preemption is discarded entirely rather
+than closed. Shards are 256\,MiB, so each preemption throws away up to roughly a
+thousand chains of finished work; task 0 has already lost about 950 this way. The work
+is recomputed on resume, so nothing is permanently missing, but the cost is real and
+recurring.
+
+\textbf{Validation chains will not be usable until the precompute finishes.} Each part
+holds only about 52 validation chains, far below a shard's capacity, so every part's
+\texttt{validation-0000} shard is still a \texttt{.partial} file. The cache reader
+deliberately refuses chains whose shard is unpublished, so a training job launched now
+reports \texttt{no cached validation chains} and \textbf{runs the entire job blind,
+with no held-out signal}, because records are collected once at startup. Launch after
+the precompute completes.
+
+\subsection{Other items worth knowing}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=3pt]
+  \item \textbf{Resume replays expensively.} \co{train.py} skips consumed batches with
+  \co{if index < skip: continue} \emph{after} the dataloader has already built them.
+  Resuming at step $n$ therefore re-runs $n$ batches of surface and patch construction.
+  At 0.49\,s/step a resume halfway through an epoch costs hours. Skipping at the record
+  level inside \co{PretrainChains} would make it free. Low priority given a 13.7-hour
+  run, but it matters if preemption is frequent.
+  \item \textbf{The preemption signal never reaches the trainer.} \co{train_job.sh}
+  declares \co{#SBATCH --signal=B:TERM@300}. The \co{B:} prefix tells Slurm to signal
+  the \emph{batch shell only}, not the job steps; the trainer runs as an \co{srun} step
+  and the script installs no \co{trap} to forward it. So the \co{Interruption} handler
+  in \co{train.py} --- which is correctly written and does latch \texttt{SIGTERM} --- is
+  never actually invoked on preemption or at the wall clock, contrary to the script's
+  own comment. The consequence is bounded rather than severe: \co{checkpoint_every} is
+  1{,}000 steps, so at most about eight minutes of work is lost. The fix is to drop the
+  \co{B:} prefix, giving \co{--signal=TERM@300}, so the step receives the signal.
+
+  \item \textbf{An automatic requeue of the training job is guaranteed to crash.}
+  \co{train_job.sh} derives its run directory from \co{SLURM_JOB_ID}, which is
+  unchanged across a requeue, and passes \co{--resume} only when \co{RESUME} is set in
+  the environment. On requeue the directory therefore already exists, \co{Trainer}
+  executes \co{mkdir(exist_ok=False)}, and the job dies with \co{FileExistsError}. The
+  anti-overwrite rule is doing exactly what it should; the job script simply never
+  tells it this is a continuation. Combined with the signal defect above, a preempted
+  training run does not resume --- it ends. Fix: set \co{--resume} automatically when
+  \co{SLURM_RESTART_COUNT} is non-zero.
+
+  \item \textbf{\co{train_job.sh} is oversized and uses the wrong GPU.} It requests five
+  days on one \texttt{l40s}; the run needs $\approx$14 GPU-hours and, per
+  \S\ref{sec:oom}, an \texttt{a100l}. A shorter request schedules far sooner.
+  \item \textbf{A requeued array task overwrites its own log}, because \co{--output}
+  resolves to the same path. The work resumes correctly but the earlier log is lost.
+  \item \textbf{Patch regions overlap substantially.} Neighbouring patches share a
+  median Jaccard of 0.41 of their atoms (measured, $R_{\mathrm{region}}=8$\,\AA,
+  centre spacing 2.3\,\AA). Objective A still learns, so this is not a defect, but it
+  explains why A converges slowly and why its floor is above zero.
+  \item \textbf{Warnings are informative.} The precompute emits per-chain warnings
+  naming the chain, e.g. \texttt{1ko3:A: 2 polar atoms have no covalent neighbour},
+  which is what makes a 281{,}890-chain run auditable.
+\end{itemize}
+
+\section{Findings from the independent audit}
+\label{sec:audit}
+
+A seven-dimension audit with adversarial verification of every finding returned
+\textbf{52 upheld} and 31 refuted. Two were rated blockers; both are covered above
+(\S\ref{sec:oom} and \S\ref{sec:slowtasks}). The remainder that change how the stage
+should be run or interpreted are collected here. Items already described elsewhere in
+this report are not repeated.
+
+\subsection{Scientific}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=4pt]
+  \item \textbf{Objective B's target leaks through overlapping patches.}
+  Patches are not disjoint --- neighbouring patches share a median 0.41 Jaccard of
+  their atoms --- so hiding a patch's \emph{embedding} does not hide its
+  \emph{content}. A masked patch's geometry and chemistry remain largely recoverable
+  from the visible patches that overlap it, without consulting the atomic region at
+  all. The objective still trains (the measured curves fall), but part of what it
+  rewards is surface-to-surface interpolation rather than the atoms-to-surface
+  operator the design intends. The masking module's docstring in the specification
+  layout calls it ``overlap-aware''; the implementation is plain per-chain random
+  masking. Making it genuinely overlap-aware --- masking spatially contiguous blocks of
+  patches, as Point-MAE does --- would close the leak.
+  \item \textbf{The VQ codebook starts far outside the latent distribution.}
+  \co{vq.py} initialises the codebook uniformly on $\pm 1/K = \pm 0.00098$ while the
+  projected latents have order-one magnitude, so the codebook sits roughly three orders
+  of magnitude inside the latent cloud. The consequence is visible in the measured
+  logs: $\mathcal{L}_{\mathrm{vq}}$ starts near 25, an order of magnitude above the
+  other terms, and is dominated by bulk translation of the codebook rather than by
+  quantisation; perplexity settles near 60 of 1{,}024, so most of the codebook is never
+  used, and there is no EMA update and no dead-code restart to recover it. This does
+  \emph{not} corrupt the exported encoder --- the quantiser's gradient into the atomic
+  encoder was measured at exactly zero --- but it means objective B's code
+  classification is a much easier problem than $K=1024$ suggests. Data-dependent
+  initialisation, or EMA as in the original VQ-VAE, is the standard remedy.
+  \item \textbf{$\mathcal{L}_{\mathrm{chem}}$ is halved relative to the
+  specification.} \co{reconstruct.py} computes the chemistry term with
+  \co{F.mse_loss} over a $[|\Omega|, C]$ tensor, whose default reduction averages over
+  $|\Omega| \cdot C$ elements. The specification defines
+  $\frac{1}{|\Omega|}\sum_{m}\lVert \hat{c}_m - c_m\rVert_2^2$, i.e. a denominator of
+  $|\Omega|$ alone. With $C=2$ the implemented term is exactly half the specified one,
+  which is equivalent to running with $\alpha_{\mathrm{chem}} = 0.5$. The curvature
+  term, being one-dimensional, is unaffected.
+  \item \textbf{\co{point_to_atom} uses the nearest atom \emph{centre}.} The level set
+  is defined by distance to the nearest van der Waals \emph{sphere}, so for
+  neighbouring atoms of different radii the nearest centre is not always the atom that
+  generated the surface point. This mis-assigns a minority of points' chemistry.
+\end{itemize}
+
+\subsection{Monitoring and reproducibility}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=4pt]
+  \item \textbf{The trainer silently accepts a partial cache.} \co{collect_records}
+  intersects the release manifest with the cache and returns whatever it finds, without
+  comparing the two. Launched today it would train on roughly a third of the corpus and
+  say nothing beyond a chain count; the uncached-chain count is computed internally and
+  never reported. Combined with the validation shard problem (\S\ref{sec:validation}),
+  the failure mode is a run that looks healthy and is quietly using a fraction of the
+  data. A coverage check that raises below a configured threshold, and a logged
+  cached/total ratio, would make this impossible to miss.
+  \item \textbf{Nothing checks the cache was built with the current
+  \co{SurfaceConfig}.} Changing \co{sdf_sigma} or \co{probe_radius} and re-running
+  would silently mix surfaces generated under different geometries.
+  \item \textbf{Validation always scores the same few chains.} The validation loader
+  runs with \co{shuffle=False} and stops after \co{validation_batches}, so every
+  validation step evaluates the same $\approx$32 chains from the first shards. The
+  curve is therefore a measure of those chains, not of the validation split.
+  \item \textbf{Resume is weaker than documented.} It does not verify that the inputs
+  or the configuration are unchanged, and it overwrites \co{inputs.sha256} immediately,
+  destroying the evidence of what the run originally consumed. Data order depends on
+  \co{--workers}, which is not recorded in \co{state.pt}, so resuming with a different
+  worker count silently changes the sequence. Combined with \co{--set} being accepted
+  alongside \co{--resume}, hyperparameters can change mid-run and the sidecar will be
+  rewritten to match, leaving no trace.
+  \item \textbf{Metrics are too thin to diagnose a long run.} There is no throughput,
+  no cumulative wall time, no per-step $M_{\max}$ (which is what would have predicted
+  the OOM), and no alarm condition on codebook collapse or a stalled objective.
+  \item \textbf{An epoch yielding zero batches spins forever} with no progress check,
+  which is reachable if the cache is empty or every chain fails to load.
+  \item \textbf{Export ignores the checkpoint's \co{status} string}, so features can be
+  exported from a run marked \texttt{interrupted} as readily as from a complete one.
+\end{itemize}
+
+\subsection{What the audit cleared}
+
+Thirty-one findings were refuted on verification. Worth recording: the dataloader's
+worker sharding is correct (disjoint interleaved slices, no chain seen twice per
+epoch); \co{segment_mean} is dtype- and padding-safe; the InfoNCE excludes invalid
+rows from both anchors and negatives; the Morton ordering and the masked-patch
+decoder's use of the atomic region match the specification; and non-finite losses are
+rejected every step rather than being allowed to corrupt the weights.
+
+\section{The surface precompute is losing three tasks}
+\label{sec:slowtasks}
+
+Array tasks 16, 23 and 24 are running roughly nine times slower than their peers and
+will be killed by the 24-hour wall clock before finishing.
+
+Measured live over a 90-second window: part-23 advanced 2 chains (80 chains/h) while
+part-21 advanced 18 (720 chains/h). Cumulative counts agree --- after about eight
+hours, parts 16, 23 and 24 hold 557, 468 and 476 chains against 2{,}840--6{,}100 for
+every other part. All three are on \texttt{cn-m002}, but so is part-21, which is fast,
+so the node alone is not the explanation. Their allocations are identical (8 CPUs,
+24\,GB, same time limit, started within 11 minutes of one another) and their workloads
+are indistinguishable: 195--197\,KB cached per chain against 196--199 for the fast
+parts, and the interleaved slices have the same length distribution (mean 275--276
+residues). The cause is therefore core placement or contention invisible from outside
+the node, not data and not configuration.
+
+At 80 chains/h each task needs about 110 hours for its 8{,}809 chains. Each will be
+cancelled at its 24-hour limit having cached roughly 1{,}500--1{,}750, i.e. about 20\,\%
+of its slice. A \texttt{TimeLimit} cancellation is \emph{not} a requeue, so nothing
+restarts them. The result is a cache missing on the order of 21{,}000 chains ---
+roughly 7.5\,\% of the corpus --- which, per \S\ref{sec:audit}, the trainer would then
+consume without comment.
+
+\paragraph{Fix, and the care it needs.} The precompute is resumable, so cancelling
+and resubmitting those three indices costs nothing already computed. The partitioning
+is \co{records[shard_index::shard_count]}, and \co{surfaces_job.sh} supplies
+\co{--shard-count "${SLURM_ARRAY_TASK_COUNT}"} --- the number of tasks in the array,
+which is 32 only for the original \co{--array=0-31}.
+
+A resubmission of \co{--array=16,23,24} sets that variable to \textbf{3}, so each task
+would be asked for \co{shard_index} 16, 23 or 24 out of 3. That specific case is
+\emph{safe}: \co{prepare_pretrain_surfaces.py} validates
+\co{0 <= shard_index < shard_count} and exits with
+\co{shard-index must lie in [0, shard-count)}. Verified by running it. The three tasks
+would simply fail immediately; nothing is corrupted.
+
+The case that \emph{would} corrupt is a resubmission that is internally consistent but
+disagrees with the original partitioning --- \co{--array=0-2}, say, which passes
+validation and then slices the corpus into \co{records[0::3]} and writes those chains
+into \co{part-0}, \co{part-1} and \co{part-2}, directories that already hold chains
+from the 32-way split. The two partitionings would be mixed with no error.
+
+So the guard makes the obvious mistake loud and only the non-obvious one dangerous.
+Either way the shard count must be pinned to 32 for a partial resubmission. The
+cleanest change is to make it an explicit input,
+\co{--shard-count "${SHARD_COUNT:-$SLURM_ARRAY_TASK_COUNT}"}, and submit with
+\co{SHARD_COUNT=32}, so the array size and the partitioning are no longer coupled.
+
+\section{Recommended order of work}
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=3pt]
+  \item \textbf{Rescue the three stalled precompute tasks} (\S\ref{sec:slowtasks})
+  before they are cancelled at their 24-hour limit --- make \co{--shard-count}
+  explicit first, or the resubmission will re-partition the corpus.
+  \item Implement \co{max_patches} (\S\ref{sec:oom}), default 6{,}144, with a warning
+  when the cap binds and a test that capped centres remain an FPS prefix.
+  \item Make \co{train_job.sh} survivable: drop the \co{B:} from \co{--signal}, and set
+  \co{--resume} when \co{SLURM_RESTART_COUNT} is non-zero. Without both, a preempted
+  training run ends rather than resuming.
+  \item Resolve \co{export_head} (\S\ref{sec:exporthead}): drop the untrained linear or
+  correct the docstring.
+  \item Wait for the surface precompute to publish its validation shards.
+  \item Verify the cache: chain counts per split, and that \co{collect_records} returns
+  a non-empty validation set.
+  \item Launch the run on one \texttt{a100l} with \co{--validate-every}, and watch
+  \co{alignment_accuracy} (must exceed chance by $\sim$1{,}000 steps),
+  \co{vq_perplexity} (collapse shows as a fall toward 1) and the per-term losses.
+  \item Run \co{probe_pretrain.py} against the finished checkpoint as an independent
+  gate.
+  \item Precompute exported features on GPU for the supervised corpus, once
+  \texttt{sabdab2} and \texttt{embeddings} are downloaded.
+  \item Write an integration test that feeds a real $[R,D]$ export into the real fusion
+  layer, which is the one part of the contract never yet executed end to end.
+\end{enumerate}
+
+\section*{Appendix: how each number was obtained}
+\addcontentsline{toc}{section}{Appendix: how each number was obtained}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item Throughput, loss trajectories: \co{scripts/pretrain/pretrain_surface.py} on an
+  A100-80GB against the live surface cache, 200 and 4{,}000 step runs, reading
+  \co{metrics.jsonl}.
+  \item Memory table: forward and backward through \co{SurfaceEncoder.surface_layers}
+  with \co{torch.cuda.max_memory_allocated()}, sweeping $M$ and $G$.
+  \item Chain-length distribution and cap impact: streaming
+  \co{manifests/pdb_redo.jsonl}, \co{split in (train, validation)} and
+  \co{status == complete}, with the measured 5.24 patches per residue.
+  \item Export timings, shapes, determinism, multi-chain: \co{pretrain.export} against
+  real artifacts read through \co{ReleaseReader}.
+  \item FPS prefix property and coverage radii: \co{farthest_point_sample} on a real
+  chain's surface, compared with \co{scipy.spatial.cKDTree}.
+  \item \co{export_head} gradient: full backward pass, inspecting \co{p.grad} per module.
+  \item Cluster facts: \co{sinfo}, \co{scontrol show node}, \co{sacct}, \co{squeue}.
+\end{itemize}
+
+\end{document}

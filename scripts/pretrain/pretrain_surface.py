@@ -22,7 +22,7 @@ from pathlib import Path
 import torch
 
 from pretrain.config import PretrainConfig, SurfaceConfig
-from pretrain.data.reader import collect_records
+from pretrain.data.reader import cache_coverage, collect_records
 from pretrain.train import Trainer
 
 
@@ -61,6 +61,19 @@ def main() -> None:
     parser.add_argument("--validate-every", type=int, default=0, help="Steps between validations")
     parser.add_argument("--validation-batches", type=int, default=8)
     parser.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
+    parser.add_argument(
+        "--min-coverage",
+        type=float,
+        default=0.95,
+        help="Minimum cached fraction of the train split; below this the run refuses "
+        "to start rather than silently training on part of the corpus",
+    )
+    parser.add_argument(
+        "--allow-no-validation",
+        action="store_true",
+        help="Proceed even when no validation surface is cached; without this a run "
+        "that would have no held-out signal at all refuses to start",
+    )
     parser.add_argument("--set", action="append", default=[], metavar="NAME=VALUE")
     args = parser.parse_args()
     if args.workers < 0:
@@ -70,15 +83,31 @@ def main() -> None:
     surface_config = SurfaceConfig()
     release, cache = Path(args.release), Path(args.cache)
 
-    train_records = collect_records(release, cache, ("train",))
+    train_records = collect_records(release, cache, ("train",), min_coverage=args.min_coverage)
     try:
         validation_records = collect_records(release, cache, ("validation",))
-    except ValueError:
+    except ValueError as error:
+        if not args.allow_no_validation:
+            raise ValueError(
+                f"{error}\n\nNo validation surface is cached, so this run would have no "
+                "held-out signal for its entire duration. Validation shards are only "
+                "published once a precompute task closes them, so this is expected "
+                "while the precompute is still running. Wait for it, or pass "
+                "--allow-no-validation to proceed deliberately."
+            ) from None
         validation_records = []
-        print("no cached validation chains; running without validation", flush=True)
+        print("no cached validation chains; proceeding without validation", flush=True)
 
+    cached_train, eligible_train = cache_coverage(release, cache, ("train",))
     print(
-        f"{len(train_records)} training chains, {len(validation_records)} validation chains",
+        json.dumps(
+            {
+                "train_chains": len(train_records),
+                "validation_chains": len(validation_records),
+                "train_coverage": round(cached_train / max(eligible_train, 1), 4),
+                "train_eligible": eligible_train,
+            }
+        ),
         flush=True,
     )
     trainer = Trainer(

@@ -61,8 +61,12 @@ def mask_patches(
         hidden = max(1, min(hidden, count - 1)) if count > 1 else 0
         if hidden == 0:
             continue
-        order = torch.randperm(count, generator=generator, device=rows.device)
-        masked[rows[order[:hidden]]] = True
+        # Draw on the generator's own device, then move the chosen indices. A
+        # generator can only drive ``randperm`` on its own device, and keeping the
+        # draw on the seeded CPU generator makes the mask identical whether the batch
+        # lives on CPU or GPU, which is what the run's determinism claim rests on.
+        order = torch.randperm(count, generator=generator, device=generator.device)
+        masked[rows[order[:hidden].to(rows.device)]] = True
     mask = PatchMask(masked=masked, visible=~masked)
     mask.validate()
     return mask

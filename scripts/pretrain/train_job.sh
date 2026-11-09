@@ -7,22 +7,30 @@
 # The run directory must not already exist unless RESUME=1, which is what stops a
 # resubmission from overwriting a finished run's results.
 #
-# Partition choice: main gives 2 GPUs, 8 CPUs and 48G for up to 5 days and outranks
-# long in preemption. One L40S is enough here - the model is small and the step is
-# dominated by dataloading - so a single GPU with as many loader workers as the
-# partition allows is the right shape. long would give more resources but is
-# preemptible; this job handles preemption anyway, so either works.
+# Partition and GPU. long allows 7 days and carries 31 a100l nodes (80 GB) alongside
+# 92 l40s (48 GB). The 80 GB part is what the batch size needs: patch attention costs
+# roughly G * M^2, so at max_patches = 4096 a batch of 8 chains peaks near 47 GB, which
+# fits an a100l and does not fit an l40s. Objective A draws its negatives from the
+# batch, so the larger batch is a direct quality gain, not just throughput.
+#
+# Note the GRES names differ in memory: a100l is 80 GB, plain a100 is only 40 GB.
+#
+# long is preemptible, which this script now handles properly: --signal (without the
+# B: prefix, so it reaches the srun step rather than the batch shell) lets the trainer
+# checkpoint, and a requeued job passes --resume so it continues instead of dying on
+# its own anti-overwrite rule.
 #SBATCH --job-name=pretrain-surface
-#SBATCH --partition=main
+#SBATCH --partition=long
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=8
-#SBATCH --gpus-per-task=l40s:1
-#SBATCH --mem=48G
-#SBATCH --time=5-00:00:00
+#SBATCH --gpus-per-task=a100l:1
+#SBATCH --mem=64G
+#SBATCH --time=2-00:00:00
 #SBATCH --requeue
 # Ask for SIGTERM five minutes before the wall clock expires, so the loop can
-# checkpoint. The trainer latches the signal and saves at the next step boundary.
-#SBATCH --signal=B:TERM@300
+# checkpoint. No B: prefix: with it Slurm signals only the batch shell, which does not
+# forward to the srun step, and the trainer's handler would never run.
+#SBATCH --signal=TERM@300
 #SBATCH --output=/network/scratch/n/ngy/CS230-224W-Final-Project/logs/%x-%j.out
 #SBATCH --error=/network/scratch/n/ngy/CS230-224W-Final-Project/logs/%x-%j.out
 
@@ -44,6 +52,15 @@ export MKL_NUM_THREADS=1
 
 RUN="${RUN:-pretrain-${SLURM_JOB_ID}}"
 OUT="$PRETRAIN_RUNS/$RUN"
+
+# A requeue re-enters this script with the same job id, so the run directory already
+# exists. Without --resume the trainer would refuse it (mkdir(exist_ok=False)) and the
+# job would die permanently at the first preemption. Resume on any restart, or when a
+# directory is already there and the operator asked for it.
+if [ "${SLURM_RESTART_COUNT:-0}" -gt 0 ] || [ -f "$OUT/state.pt" ]; then
+  RESUME=1
+fi
+echo "Run dir: $OUT (resume=${RESUME:-0}, restart=${SLURM_RESTART_COUNT:-0})"
 
 srun uv run python scripts/pretrain/pretrain_surface.py \
   --release "$PRETRAIN_RELEASE" \

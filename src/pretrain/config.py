@@ -191,6 +191,24 @@ class PretrainConfig:
     """``R_region``: atoms within this distance of a patch centre form its atomic
     region."""
 
+    max_patches: int = 4096
+    """[impl] Hard ceiling on patches per chain, bounding the SurfFormer's memory.
+
+    Patch attention builds a dense ``[G, M, M, rbf_bins]`` bias, so peak memory grows
+    as ``G * M^2`` with nothing in the data to bound it: the corpus reaches 3,450
+    residues, i.e. ``M ~ 18,000``, which needs over 100 GB for a single chain and
+    exhausts any single GPU. Measured peak for the full model at ``graphs_per_batch=4``
+    is 24.6 GB at ``M=4,170`` and 52.3 GB at ``M=6,367``, with ``M=7,820`` out of
+    memory on an 80 GB card.
+
+    Capping costs little because farthest-point sampling is greedy: the first ``n``
+    centres of a longer run are exactly the centres a run of length ``n`` would have
+    produced, so a cap yields a uniformly coarser cover of the *whole* surface rather
+    than a crop of part of it. At 4,096 only 1.34% of chains are capped and 99.08% of
+    all patches in the corpus survive; the ceiling is what makes a larger
+    ``graphs_per_batch`` affordable, which objective A benefits from directly.
+    """
+
     # -- Objectives -----------------------------------------------------------------
     mask_ratio: float = 0.5
     """``delta``: fraction of patches masked for reconstruction."""
@@ -239,7 +257,18 @@ class PretrainConfig:
     grad_clip: float = 5.0
     warmup_steps: int = 500
     max_steps: int = 100_000
-    graphs_per_batch: int = 4
+
+    graphs_per_batch: int = 8
+    """[impl] Chains per optimisation step.
+
+    Objective A draws its negatives from the batch, so this is a quality parameter and
+    not only a throughput one: doubling it doubles the number of patches each patch is
+    told apart from. The ceiling is memory, since patch attention costs about
+    ``graphs_per_batch * max_patches^2``. Measured for the full model: 23.7 GB at
+    ``(4, 4096)`` and 47.5 GB at ``(8, 4096)``, so 8 fits an 80 GB a100l and 4 is the
+    most a 48 GB l40s will take. Raised from the specification's implicit 4 because the
+    job now requests an a100l.
+    """
     checkpoint_every: int = 1_000
     log_every: int = 50
     seed: int = 230224
@@ -256,6 +285,7 @@ class PretrainConfig:
             "surface_layers": self.surface_layers,
             "surface_heads": self.surface_heads,
             "patch_size": self.patch_size,
+            "max_patches": self.max_patches,
             "codebook_size": self.codebook_size,
             "code_dim": self.code_dim,
             "decoder_layers": self.decoder_layers,

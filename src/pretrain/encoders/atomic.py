@@ -59,7 +59,10 @@ class AtomicMessageLayer(nn.Module):
         messages = self.message(
             torch.cat([features[source], features[target], edge_features], dim=1)
         )
-        gathered = torch.zeros_like(features)
+        # The accumulator takes its dtype from the messages it sums, not from
+        # ``features``: under autocast the linear layers emit reduced precision while
+        # ``features`` stays float32, and ``index_add_`` rejects a dtype mismatch.
+        gathered = messages.new_zeros((features.shape[0], messages.shape[1]))
         # Edges are stored in both directions, so summing into the source aggregates
         # each atom's full neighbourhood exactly once per direction.
         gathered.index_add_(0, source, messages)

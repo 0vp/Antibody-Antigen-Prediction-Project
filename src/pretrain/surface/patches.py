@@ -106,13 +106,17 @@ def farthest_point_sample(points: NDArray[np.float64], count: int) -> NDArray[np
     return chosen
 
 
-def build_patches(points: NDArray[np.float32], config: PretrainConfig) -> Patches:
+def build_patches(points: NDArray[np.float32], config: PretrainConfig, label: str = "") -> Patches:
     """Sample patch centres, gather their neighbourhoods and order them along a curve.
 
-    Input: ``[P, 3]`` surface points and the pretraining configuration. Output: validated
-    ``Patches`` with ``M = max(1, round(rho * P))`` rows in Morton order. When a cloud
-    holds fewer than ``patch_size`` points the patches repeat points to stay rectangular,
-    and a warning is raised rather than the shortfall being hidden.
+    Input: ``[P, 3]`` surface points, the pretraining configuration, and an optional
+    chain label used only in warnings. Output: validated ``Patches`` with
+    ``M = min(max(1, round(rho * P)), max_patches)`` rows in Morton order.
+
+    Two shortfalls are warned about rather than hidden: a cloud holding fewer than
+    ``patch_size`` points makes patch membership repeat points, and a chain large
+    enough to exceed ``max_patches`` has its centre count capped. The cap keeps the
+    farthest-point prefix, so the surface stays fully covered, only more coarsely.
     """
     coordinates = np.asarray(points, dtype=np.float64)
     if coordinates.ndim != 2 or coordinates.shape[1] != 3:
@@ -121,7 +125,15 @@ def build_patches(points: NDArray[np.float32], config: PretrainConfig) -> Patche
     if total == 0:
         raise ValueError("cannot build patches from an empty cloud")
 
-    count = max(1, min(total, int(round(config.downsample_ratio * total))))
+    requested = max(1, min(total, int(round(config.downsample_ratio * total))))
+    count = min(requested, config.max_patches)
+    if count < requested:
+        warnings.warn(
+            f"{label or 'chain'}: patch count capped at {count} of {requested} "
+            f"({total} surface points); the farthest-point prefix still covers the "
+            "whole surface, at a coarser spacing",
+            stacklevel=2,
+        )
     centre_rows = farthest_point_sample(coordinates, count)
 
     size = config.patch_size

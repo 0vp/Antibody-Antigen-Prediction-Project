@@ -16,9 +16,14 @@
 # and writes its own self-contained part directory, so tasks never contend for a shard
 # or a manifest. Safe to resubmit: finished chains are skipped.
 #
-# The part layout depends on the array size: changing --array means starting a fresh
-# output directory, or chains already cached under one partitioning would be rebuilt
-# into a different part.
+# The part layout depends on the partitioning, which is records[shard_index::shard_count].
+# By default shard_count is the array size, so a FULL resubmission of --array=0-31 is
+# self-consistent. To resubmit only some tasks, pin the partitioning explicitly:
+#
+#   sbatch --array=16,23,24 --export=ALL,SHARD_COUNT=32 scripts/pretrain/surfaces_job.sh
+#
+# Without SHARD_COUNT the array size would become the stride and the tasks would own a
+# different set of chains than the part directories they write into.
 #SBATCH --job-name=pretrain-surfaces
 #SBATCH --partition=long-cpu
 #SBATCH --array=0-31
@@ -50,7 +55,7 @@ srun uv run python scripts/pretrain/prepare_pretrain_surfaces.py \
   --release "$PRETRAIN_RELEASE" \
   --out "$OUT" \
   --workers "${SLURM_CPUS_PER_TASK}" \
-  --shard-count "${SLURM_ARRAY_TASK_COUNT}" \
+  --shard-count "${SHARD_COUNT:-$SLURM_ARRAY_TASK_COUNT}" \
   --shard-index "${SLURM_ARRAY_TASK_ID}" \
   ${LIMIT:+--limit "$LIMIT"}
 
