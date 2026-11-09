@@ -1,0 +1,325 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+
+\definecolor{codebg}{gray}{0.96}
+\definecolor{okgreen}{rgb}{0.0,0.45,0.0}
+\definecolor{warnred}{rgb}{0.70,0.0,0.0}
+\definecolor{warnamber}{rgb}{0.72,0.45,0.0}
+\lstset{
+  basicstyle=\ttfamily\small, columns=fullflexible, keepspaces=true, breaklines=true,
+  backgroundcolor=\color{codebg}, frame=none, xleftmargin=0.5em,
+  showstringspaces=false, aboveskip=0.6em, belowskip=0.6em,
+}
+\newcommand{\co}[1]{\lstinline|#1|}
+\newcommand{\ok}{\textcolor{okgreen}{\textbf{done}}}
+\newcommand{\runs}{\textcolor{warnamber}{\textbf{running}}}
+\newcommand{\open}{\textcolor{warnred}{\textbf{open}}}
+
+\titleformat{\section}{\large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+
+\title{\textbf{Surface-Conditioned Atomic Pretraining}\\[2pt]
+\large Status: what is running, what is left, what is next}
+\author{Epitope-Prediction Project --- Pretraining Stage}
+\date{2026-11-09, 17:39 EST}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+A point-in-time status note, written at the moment the work was committed to the
+\texttt{Pretrain} branch. It records exactly what is executing on the cluster right
+now, what changed in this session, what still blocks the real pretraining run, and the
+order the remaining work should happen in. The full technical analysis behind these
+decisions is in \texttt{docs/research/pretrain\_report.tex}; the specification is
+\texttt{docs/research/pretrain\_design.md} and the justified departures from it are in
+\texttt{docs/research/pretrain\_deviations.md}. Nothing here supersedes those; this is
+the operational picture.
+\end{abstract}
+
+\section{Running right now}
+
+\subsection{Surface precompute --- the critical path}
+
+Two Slurm arrays are building the molecular-surface cache that the pretraining run
+consumes. No model is training; this is data preparation only.
+
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Job & Tasks & State & Note \\
+\midrule
+\texttt{11603649} & 29 & \runs & Original array, tasks 0--31 minus the three below. \\
+\texttt{11612865} & 3 & pending & Rescue of tasks 16, 23, 24; starts 18:19. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Chains cached & 144{,}231 of 281{,}890 (51.2\,\%) \\
+On disk & 28\,GB (52\,GB projected) \\
+Healthy-task ETA & $\approx$03:30, 10 Nov \\
+Rescued-task ETA & a few hours later; they restart from $\approx$500 chains each \\
+Chains excluded & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Why three tasks were resubmitted.} Tasks 16, 23 and 24 were running about
+nine times slower than their peers --- measured live, 80 chains/h against 720 for a
+task on the same node --- and would have been killed by the 24-hour wall at roughly
+20\,\% of their slice, leaving the cache short by about 22{,}000 chains (7.5\,\% of the
+corpus). Their allocations and workloads were indistinguishable from the fast tasks
+(8 CPUs, 24\,GB, 195--197\,KB cached per chain, same length distribution), so the cause
+was core placement inside the node, not data or configuration. They were cancelled and
+resubmitted with \co{--exclude=cn-m002}, the node all three shared, and with the stride
+pinned (below).
+
+Cancelling was safe because \co{resume_state} retains a manifest row \emph{only} if its
+shard tar exists on disk; rows pointing at a still-open \texttt{.partial} shard are
+dropped and those chains rebuilt. The cost was about 1{,}500 chains of recompute.
+
+\subsection{Nothing is training}
+
+\co{runs/} is empty. No pretraining run has ever been created. The four short runs
+under \co{bench/} from this session were throwaway measurements --- they produced the
+throughput, memory and learning-curve numbers quoted in the main report --- and can be
+deleted; nothing depends on them.
+
+\section{What changed in this commit}
+
+\subsection{Two defects that made the model crash on any GPU}
+
+The test suite runs on CPU, where \co{autocast_dtype} returns \co{None}, so no test had
+ever exercised mixed precision. The pipeline had therefore never run on a GPU at all,
+and crashed at the first step for two independent reasons.
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=3pt]
+  \item \co{encoders/atomic.py} allocated the message accumulator from \co{features}
+  (float32 under autocast) while the messages are bfloat16, so \co{index_add_} rejected
+  the dtype mismatch. The accumulator now takes its dtype from the messages.
+  \item \co{objectives/masking.py} asked \co{torch.randperm} to draw on the batch's
+  device using the trainer's CPU generator. It now draws on the generator's own device
+  and moves the chosen indices, which also makes the mask identical on CPU and GPU and
+  so strengthens the determinism guarantee rather than merely restoring it.
+\end{enumerate}
+
+A regression test runs a full forward and backward under \co{torch.autocast} for both
+bfloat16 and float16. CPU autocast reproduces the dtype mismatch exactly, so this runs
+in CI without a GPU; a second, GPU-gated test covers the configured default precision
+on CUDA. The missing autocast test was the root cause, not the two lines.
+
+\subsection{A memory bound, so the run cannot die halfway}
+
+Patch attention builds a dense $[G, M, M, \mathrm{bins}]$ bias and nothing bounded $M$,
+which follows chain size. The corpus reaches 3{,}450 residues ($M \approx 18{,}000$),
+needing over 100\,GB for a single chain. Measured peak for the full model at
+$G=4$: 24.6\,GB at $M=4{,}170$, 52.3\,GB at $M=6{,}367$, out of memory at $M=7{,}820$
+on an 80\,GB card.
+
+\co{max_patches = 4096} is now a configuration field, applied in \co{build_patches}
+with a warning naming the chain whenever it binds. It costs very little because
+farthest-point sampling is greedy: the first $n$ centres of a longer run are exactly
+the centres a run of length $n$ produces, so a cap gives a uniformly coarser cover of
+the \emph{whole} surface rather than a crop of part of it. At 4{,}096 only 1.34\,\% of
+chains are capped and 99.08\,\% of all patches corpus-wide survive. Three tests lock
+this, including that capped centres are a strict subset of the uncapped sampling.
+
+\subsection{A batch size the memory bound pays for}
+
+\co{graphs_per_batch} is raised from 4 to \textbf{8}. Objective A draws its negatives
+from the batch, so this is a quality parameter and not only a throughput one. Measured
+full-model peak is 23.7\,GB at $(4, 4096)$ and 47.5\,GB at $(8, 4096)$, so 8 fits an
+80\,GB \texttt{a100l} and 4 is the most a 48\,GB \texttt{l40s} will take.
+
+\subsection{A training job that survives preemption}
+
+\co{train_job.sh} had three independent defects, each of which alone would have ended a
+preempted run:
+
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \co{--signal=B:TERM@300} signals the \emph{batch shell only}; the trainer runs
+  as an \co{srun} step and no \co{trap} forwarded it, so the \co{Interruption} handler
+  --- correctly written --- was dead code. The \co{B:} prefix is removed.
+  \item A requeue re-entered the script with the same \co{SLURM_JOB_ID}, so the run
+  directory already existed and \co{mkdir(exist_ok=False)} killed the job permanently.
+  \co{--resume} is now set automatically when \co{SLURM_RESTART_COUNT} is non-zero or
+  \co{state.pt} is present.
+  \item The job asked for a 48\,GB \texttt{l40s} for five days. It now asks for an
+  80\,GB \texttt{a100l} on \texttt{long} for two days, which the batch size requires and
+  the $\approx$25-hour run fits inside.
+\end{itemize}
+
+Note for anyone editing this script: on this cluster \texttt{a100l} is 80\,GB while
+plain \texttt{a100} is only \textbf{40\,GB}, less than the \texttt{l40s} it would
+replace.
+
+\subsection{A cache that can no longer be used silently}
+
+\co{collect_records} previously returned whatever fraction of the corpus happened to be
+cached, reporting only a chain count. Launched today that would have trained on half
+the data with nothing in the logs to say so. It now takes \co{min_coverage} (default
+0.95 through \co{--min-coverage}) and refuses below it, and a companion
+\co{cache_coverage} reports the ratio. Verified against the live half-built cache:
+
+\begin{lstlisting}
+ValueError: Surface cache covers 43.5% of the 280222 eligible chains in splits
+('train',) (121889 of 280222), below the required 95.0%. Finish the precompute, or
+lower --min-coverage deliberately to train on a subset.
+\end{lstlisting}
+
+A second guard covers validation. Validation shards stay \texttt{.partial} until a
+precompute task closes them, so no validation chain is readable while the precompute
+runs; a launch would silently have had no held-out signal for its entire duration. The
+run now refuses unless \co{--allow-no-validation} is passed deliberately.
+
+\subsection{A partial array resubmission that cannot mis-partition}
+
+The precompute splits the corpus as \co{records[shard_index::shard_count]} and took
+\co{shard_count} from the array size, so resubmitting a subset of tasks would change
+the stride. \co{surfaces_job.sh} now reads
+\co{--shard-count "${SHARD_COUNT:-$SLURM_ARRAY_TASK_COUNT}"}, and the header documents
+the partial-resubmission command. For the record, the obvious mistake was already safe:
+\co{--array=16,23,24} sets the count to 3, and \co{prepare_pretrain_surfaces.py}
+rejects \co{shard_index} 16 of 3 with \co{shard-index must lie in [0, shard-count)}. The
+dangerous case was an internally consistent but different partitioning, such as
+\co{--array=0-2}, which passes validation and then writes a 3-way split into part
+directories holding a 32-way one.
+
+\subsection{Verification}
+
+161 tests pass. \co{ruff check} and \co{ruff format} are clean. Four new tests were
+added: autocast forward/backward on CPU and CUDA, the patch cap and its prefix
+property, and the cache-coverage guard.
+
+\section{What is left}
+
+\subsection{Blocking the real run}
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=3pt]
+  \item \textbf{The precompute must finish}, including the three rescued tasks. This is
+  the only remaining hard dependency and it is on the critical path.
+  \item \textbf{The cache must be verified} once it does: coverage above the threshold
+  for \texttt{train}, and a non-empty \texttt{validation} set. Both are now enforced by
+  the launcher rather than left to the operator.
+\end{enumerate}
+
+\subsection{Decisions still open}
+
+Three one-line changes affect training dynamics, so they are better applied before the
+run than after. None is a defect that stops the run; all were found by the independent
+audit and confirmed by reading the code.
+
+\begin{center}
+\begin{tabular}{@{}llp{0.42\textwidth}@{}}
+\toprule
+Item & Where & Effect if left alone \\
+\midrule
+$\mathcal{L}_{\mathrm{chem}}$ denominator & \co{reconstruct.py} &
+\co{F.mse_loss} averages over $|\Omega| \cdot C$ where the specification divides by
+$|\Omega|$; with $C=2$ the term runs at exactly half weight. \\
+VQ codebook initialisation & \co{vq.py} &
+Initialised on $\pm 1/K$ while latents are order one, so the codebook starts three
+orders of magnitude inside the latent cloud; perplexity settles near 60 of 1{,}024 and
+most codes are never used. No EMA, no dead-code restart. \\
+\co{export_head} & \co{model.py} &
+Receives zero gradient --- confirmed, all four parameters \co{grad = None} --- so the
+deliverable ships a randomly initialised projection. Harmless, since a random square
+map is invertible and the \co{LayerNorm} supplies the scale, but the docstring claims
+it is ``trained only indirectly''. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Known and deliberately deferred}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=3pt]
+  \item \textbf{Objective B's targets leak through overlapping patches.} Patches share a
+  median 0.41 Jaccard of their atoms, so hiding a patch's embedding does not hide its
+  content: much of a masked patch is recoverable from the visible patches overlapping
+  it, without consulting the atomic region. The objective still trains, but part of
+  what it rewards is surface-to-surface interpolation rather than the
+  atoms-to-surface operator intended. Fixing it properly means contiguous block
+  masking, which is a deliberate change rather than a one-liner.
+  \item \textbf{Resume replays an epoch expensively}, re-building every already-consumed
+  batch before discarding it. Low priority at a 25-hour run length.
+  \item \textbf{Validation scores the same $\approx$32 chains} every time
+  (\co{shuffle=False} plus a batch cap), so the curve measures those chains rather than
+  the split.
+  \item \textbf{Multi-GPU is not implemented.} There is no \co{DistributedDataParallel},
+  no process group and no rank-aware sharding. Naive DDP would also \emph{not} enlarge
+  objective A's negative set, since each rank computes its own loss over its own
+  sub-batch; that needs an \co{all_gather} of patch embeddings on top. The larger batch
+  this session delivers was obtained on a single GPU instead.
+\end{itemize}
+
+\subsection{Not started: the supervised stage}
+
+Out of scope for pretraining, but it is what the stage exists to serve, and none of it
+is in place: \texttt{sabdab2} (2.29\,GB, 6{,}150 labeled complexes) and
+\texttt{embeddings} (6.66\,GB of ESM2 rows) are not downloaded, \co{src/models},
+\co{src/training} and \co{src/evaluation} are empty, and no test has ever fed a real
+$[R, D]$ export into the real fusion head.
+
+\section{Next steps, in order}
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=4pt]
+  \item \textbf{Overnight:} let the precompute finish. Check in the morning that all 32
+  parts are complete and that the three rescued tasks are progressing at a healthy rate
+  rather than having landed on another slow placement.
+  \item \textbf{Decide the three one-liners} in \S3.2. They change training dynamics, so
+  applying them after launch means the run does not reflect them.
+  \item \textbf{Verify the cache:} coverage for \texttt{train}, and a non-empty
+  \texttt{validation} set. The launcher enforces both, so in practice this is simply
+  running it and reading the startup JSON.
+  \item \textbf{Launch:} \co{sbatch scripts/pretrain/train_job.sh}. One
+  \texttt{a100l} on \texttt{long}, \co{graphs_per_batch = 8}, \co{max_patches = 4096},
+  100{,}000 steps $\approx$ 2.8 epochs $\approx$ 25 hours.
+  \item \textbf{Monitor.} The three signals that matter: \co{alignment_accuracy} must
+  rise above chance within about 1{,}000 steps (it reached $35\times$ chance by step
+  4{,}000 in the diagnostic run); \co{vq_perplexity} falling toward 1 means codebook
+  collapse; and any per-term loss going flat early means that objective has stalled.
+  Note that objective A sits at exactly $\log M$ for the first few hundred steps and
+  looks dead --- judging it before $\sim$1{,}000 steps would be wrong.
+  \item \textbf{Gate the result} with \co{probe_pretrain.py} against the finished
+  checkpoint, which scores held-out reconstruction of externally defined targets rather
+  than anything the model chose.
+  \item \textbf{Then the handoff:} download \texttt{sabdab2} and \texttt{embeddings},
+  precompute exported features \emph{on GPU} (0.0031\,s/chain against 3.42\,s on CPU),
+  and write the integration test that feeds a real export into the real fusion layer.
+\end{enumerate}
+
+\section*{Appendix: current commands}
+\addcontentsline{toc}{section}{Appendix: current commands}
+
+\begin{lstlisting}
+# environment (always first)
+source scripts/pretrain/env.sh
+
+# watch the precompute
+squeue -u $USER
+cat $PRETRAIN_CACHE/surfaces-v1/part-*/manifest.jsonl | wc -l   # of 281,890
+
+# resubmit a subset of precompute tasks (stride MUST be pinned)
+sbatch --array=16,23,24 --export=ALL,SHARD_COUNT=32 scripts/pretrain/surfaces_job.sh
+
+# launch pretraining (refuses on an incomplete cache or absent validation)
+sbatch scripts/pretrain/train_job.sh
+
+# export per-residue features for the supervised stage
+python -c "from pretrain.export import residue_features"   # device='cuda'
+\end{lstlisting}
+
+\end{document}

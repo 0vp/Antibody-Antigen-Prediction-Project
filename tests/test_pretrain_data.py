@@ -22,6 +22,7 @@ from pretrain.data.graph import AtomicGraph
 from pretrain.data.reader import (
     ChainLoader,
     ChainRecord,
+    cache_coverage,
     collect_records,
     read_cache_records,
     read_release_records,
@@ -461,3 +462,32 @@ def test_loader_reads_a_real_chain_end_to_end():
     assert sample.patches.n_patches >= 1
     batch = collate([sample])
     batch.validate()
+
+
+def _release_with_cached_fraction(tmp_path: Path, total: int, cached: int):
+    """A release of ``total`` train chains whose cache holds only the first ``cached``."""
+    release, cache = tmp_path / "release", tmp_path / "cache"
+    chains = [f"c{i:03d}:A" for i in range(total)]
+    write_manifest(release / "manifests/pdb_redo.jsonl", [release_row(c, "train") for c in chains])
+    write_cache_part(cache / "part-0", chains[:cached])
+    return release, cache
+
+
+def test_collect_records_refuses_a_cache_that_covers_too_little(tmp_path):
+    """A half-built cache must stop a run, not silently shrink the corpus.
+
+    This is the failure the guard exists for: without it a launch against a precompute
+    that is still running reports a plausible chain count and trains on whatever
+    fraction happens to exist, with nothing in the logs to say so.
+    """
+    release, cache = _release_with_cached_fraction(tmp_path, total=10, cached=4)
+
+    # Permissive: the caller accepts a partial corpus and gets exactly what is cached.
+    records = collect_records(release, cache, ("train",), min_coverage=0.0)
+    assert len(records) == 4
+
+    # Strict: the same cache is refused, and the message states the real coverage.
+    with pytest.raises(ValueError, match="covers 40.0% of the 10 eligible"):
+        collect_records(release, cache, ("train",), min_coverage=0.95)
+
+    assert cache_coverage(release, cache, ("train",)) == (4, 10)

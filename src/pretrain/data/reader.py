@@ -153,16 +153,25 @@ def read_cache_records(cache: Path) -> dict[str, tuple[Path, dict]]:
 
 
 def collect_records(
-    release: Path, cache: Path | None, splits: tuple[str, ...], require_cache: bool = True
+    release: Path,
+    cache: Path | None,
+    splits: tuple[str, ...],
+    require_cache: bool = True,
+    min_coverage: float = 0.0,
 ) -> list[ChainRecord]:
     """Join the release manifest with the surface cache.
 
-    Input: the release root, an optional surface-cache root, and the splits to read.
-    Output: one ``ChainRecord`` per usable chain, ordered by shard then chain so that
-    iteration reads each tar sequentially.
+    Input: the release root, an optional surface-cache root, the splits to read, and
+    the minimum cached fraction the caller is willing to train on. Output: one
+    ``ChainRecord`` per usable chain, ordered by shard then chain so that iteration
+    reads each tar sequentially.
 
-    With ``require_cache`` the result contains only chains whose surface is cached, and
-    the count of uncached chains is reported by ``ValueError`` if none are available.
+    With ``require_cache`` the result contains only chains whose surface is cached.
+    Coverage -- the cached fraction of the eligible chains -- is always reported
+    through :func:`cache_coverage`, and a coverage below ``min_coverage`` raises rather
+    than silently training on part of the corpus. That silence is the failure this
+    guard exists to prevent: a half-built cache otherwise yields a run that looks
+    healthy and has seen a fraction of the data.
     """
     forbidden = sorted(set(splits) - set(READABLE_SPLITS))
     if forbidden:
@@ -201,10 +210,33 @@ def collect_records(
     if not records:
         raise ValueError(
             f"No usable chains: {eligible} complete in the release for splits {splits}, "
-            f"{len(cached)} cached. Run scripts/pretrain/prepare_pretrain_surfaces.py first."
+            f"{len(cached)} cached, 0 of them in these splits with a published shard. "
+            "Run scripts/pretrain/prepare_pretrain_surfaces.py first, and note that a "
+            "shard still being written is deliberately not offered."
+        )
+    coverage = len(records) / eligible if eligible else 0.0
+    if coverage < min_coverage:
+        raise ValueError(
+            f"Surface cache covers {coverage:.1%} of the {eligible} eligible chains in "
+            f"splits {splits} ({len(records)} of {eligible}), below the required "
+            f"{min_coverage:.1%}. Finish the precompute, or lower --min-coverage "
+            "deliberately to train on a subset."
         )
     records.sort(key=lambda record: (record.shard_key, record.chain_id))
     return records
+
+
+def cache_coverage(release: Path, cache: Path | None, splits: tuple[str, ...]) -> tuple[int, int]:
+    """Report how much of a split the surface cache actually holds.
+
+    Output: ``(cached, eligible)`` for the given splits. ``eligible`` counts the chains
+    the release marks complete; ``cached`` counts those whose surface shard is
+    published and therefore readable. Chains in a shard that is still being written are
+    not counted, which is the same rule the loader applies.
+    """
+    records = collect_records(release, cache, splits, require_cache=True)
+    everything = collect_records(release, None, splits, require_cache=False)
+    return len(records), len(everything)
 
 
 def chain_seed(chain_id: str, base: int) -> int:
@@ -338,7 +370,7 @@ class ChainLoader:
         """
         graph = self.load_graph(record)
         surface, chemistry = self.load_surface(record, graph)
-        patches = build_patches(surface.points, self.config)
+        patches = build_patches(surface.points, self.config, label=record.chain_id)
         correspondence = atom_neighborhoods(patches.centers, graph.positions, self.config)
         sample = ChainSample(
             chain_id=record.chain_id,

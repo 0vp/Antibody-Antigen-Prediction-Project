@@ -6,6 +6,7 @@ import warnings
 
 import numpy as np
 import pytest
+from scipy.spatial import cKDTree
 
 from pretrain.config import PretrainConfig, SurfaceConfig
 from pretrain.data.graph import AtomicGraph
@@ -339,3 +340,58 @@ def test_patch_centres_have_regions_on_a_realistic_cluster():
         warnings.simplefilter("error")
         correspondence = atom_neighborhoods(patches.centers, positions, PretrainConfig())
     assert int(correspondence.counts.min()) > 0
+
+
+def _sphere_cloud(n: int = 3000, seed: int = 0) -> np.ndarray:
+    """A closed surface with no preferred direction, so coverage is easy to reason about."""
+    rng = np.random.default_rng(seed)
+    v = rng.normal(size=(n, 3))
+    return (12.0 * v / np.linalg.norm(v, axis=1, keepdims=True)).astype(np.float32)
+
+
+def test_patch_count_is_capped_and_the_cap_is_announced():
+    """A chain past the ceiling must be capped, and must say so naming the chain."""
+    points = _sphere_cloud()
+    config = dataclasses.replace(PretrainConfig(), downsample_ratio=1.0, max_patches=128)
+    with pytest.warns(UserWarning, match="capped at 128"):
+        patches = build_patches(points, config, label="9xyz:A")
+    assert patches.n_patches == 128
+
+    uncapped = dataclasses.replace(config, max_patches=10_000)
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        assert build_patches(points, uncapped).n_patches == len(points)
+
+
+def test_capped_centres_are_the_prefix_of_the_uncapped_sampling():
+    """The cap must coarsen the whole surface, never crop part of it.
+
+    Farthest-point sampling is greedy, so the first ``n`` centres of a longer run are
+    exactly the centres a run of length ``n`` produces. That property is the entire
+    justification for capping: coverage degrades uniformly instead of a region being
+    dropped. Asserted on the centre indices themselves, not on a proxy.
+    """
+    points = _sphere_cloud()
+    base = dataclasses.replace(PretrainConfig(), downsample_ratio=1.0, max_patches=512)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        full = build_patches(points, base)
+        half = build_patches(points, dataclasses.replace(base, max_patches=128))
+
+    # Morton ordering permutes rows, so compare the centre index sets, not row order.
+    assert set(half.center_index.tolist()) <= set(full.center_index.tolist())
+
+    # Coverage stays global: every surface point keeps a centre nearby, just farther.
+    radius_full = cKDTree(points[full.center_index]).query(points)[0].max()
+    radius_half = cKDTree(points[half.center_index]).query(points)[0].max()
+    assert radius_half > radius_full
+    assert radius_half < 4.0 * radius_full
+
+
+def test_capping_bounds_the_attention_memory_it_exists_to_bound():
+    """The cap must hold for a cloud of any size, which is what keeps memory finite."""
+    config = dataclasses.replace(PretrainConfig(), downsample_ratio=0.2, max_patches=64)
+    for n in (1000, 4000, 16000):
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            assert build_patches(_sphere_cloud(n, seed=n), config).n_patches == 64
