@@ -14,6 +14,7 @@ dependencies = [
     "numpy>=2.2,<3",
     "pyarrow>=26.0.1",
     "scipy>=1.15,<2",
+    "torch>=2.7,<3",
 ]
 
 [project.scripts]
@@ -23,10 +24,18 @@ pdbredo-data = "data.acquisition.pdb_redo.cli:main"
 [dependency-groups]
 dev = [
  "ruff>=0.11,<1",
+ "pytest>=8,<9",
 ]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/data", "src/graphs", "src/models", "src/training", "src/evaluation"]
+packages = [
+    "src/data",
+    "src/graphs",
+    "src/models",
+    "src/pretrain",
+    "src/training",
+    "src/evaluation",
+]
 
 [tool.ruff]
 line-length = 100
@@ -34,4 +43,12 @@ target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+filterwarnings = ["error::DeprecationWarning"]
+# Run everything with `uv run pytest`; skip the minute-scale ones with
+# `uv run pytest -m "not slow"` while iterating.
+markers = ["slow: exercises real release data or a subprocess; takes minutes"]
 
