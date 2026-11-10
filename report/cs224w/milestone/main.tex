@@ -30,7 +30,6 @@
 \usepackage{microtype}      % microtypography
 \usepackage{xcolor}         % colors
 \usepackage{graphicx}       % figures
-\usepackage{placeins}       % keep data figures within their section
 
 % Placeholder marker for text still to be written. Search for \todo before submitting.
 \newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
@@ -60,14 +59,35 @@
 \todo{Problem, motivation, and task definition.}
 
 % =====================================================================================
-\section{Course Contributions}
-% Required by project_guidelines.md, Section 4.6, for the milestone and final report.
-\todo{Identify the work done for CS224W and the work done for CS230. Explain which data and infrastructure are used by both courses.}
-
-% =====================================================================================
 \section{Dataset Description and Processing}
 % Completed data contribution; other sections remain with their respective authors.
 \input{sections/data.tex}
+
+\subsection{Graph Construction}
+% - What nodes, edges, and node/edge features represent.
+% - Graph statistics (e.g., nodes/edges per graph, feature dimensions).
+\todo{Node, edge, and feature definitions; graph statistics.}
+
+\subsection{Processing Pipeline}
+% - Cleaning, filtering, labeling, and any augmentation.
+% - Status: what is implemented and done vs. still in progress.
+\todo{Processing steps and current status.}
+
+% A table of dataset/graph statistics goes well here.
+% \begin{table}[h]
+%   \centering
+%   \begin{tabular}{lccc}
+%     \toprule
+%     Split & \# graphs & Avg.\ \# nodes & Avg.\ \# edges \\
+%     \midrule
+%     Train &  &  &  \\
+%     Val   &  &  &  \\
+%     Test  &  &  &  \\
+%     \bottomrule
+%   \end{tabular}
+%   \caption{Dataset statistics.}
+%   \label{tab:data}
+% \end{table}
 
 % =====================================================================================
 \section{Model Design}
