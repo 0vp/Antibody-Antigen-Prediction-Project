@@ -14,3 +14,4 @@ __pycache__/
 *.ckpt
 *.npz
 *.tar.gz
+/report/p
