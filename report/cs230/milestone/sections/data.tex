@@ -12,8 +12,7 @@ complexes share PDB entries with distinct training complexes. Excluding them giv
 a 516-example PDB-disjoint validation subset. Processing and audits:
 \href{https://huggingface.co/datasets/triad/atomic-epitope-structures/tree/v0.1.0}{release v0.1.0}.}
 For structural pretraining, we prepare PDB-REDO chains \cite{joosten2014pdbredo}, as in
-SurfBind \cite{wu2026surfbind}. Selection excludes held-out PDB entries and matching
-sequence clusters under the recorded screening rules.
+SurfBind \cite{wu2026surfbind}.
 
 \begin{table}[ht]
   \caption{Processed data by split. Augmented examples are derived training copies.}
@@ -38,7 +37,7 @@ and 3D position. Covalent edges follow residue templates, peptide bonds and sour
 links. Each atom selects up to 32 nearest nonbonded neighbors within 5\,\AA.
 The union of these lists is made bidirectional, so final spatial degrees can exceed 32.
 Atom-to-residue and residue-to-sequence indices align frozen, 1,280-dimensional
-ESM-2 650M embeddings \cite{lin2023esm2}. Masks identify unresolved sequence positions.
+ESM-2 650M embeddings \cite{lin2023esm2}. We mark residues with missing structural coordinates so they can be excluded from structural supervision.
 
 \paragraph{Contact labels.}
 A resolved antigen residue $r$ is positive if an observed heavy atom in $A_r$ contacts an
@@ -68,7 +67,7 @@ structures are unchanged.
   residues. Dotted contacts give the matrix in (c). A column containing a contact has
   epitope label 1 (Eq.~\ref{eq:label}). (b) Representative atom fragments have separate
   orientations. Solid edges are covalent and dashed edges are spatial. A faded atom
-  belongs to another residue. No input edge crosses between partners.}
+  belongs to another residue.}
   \label{fig:atomic-graphs}
 \end{figure}
 \FloatBarrier

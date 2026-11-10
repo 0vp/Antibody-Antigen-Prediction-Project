@@ -11,7 +11,7 @@ complexes share PDB entries with distinct training complexes. A secondary PDB-di
 validation subset excludes them and has 516 examples. Processing and audits:
 \href{https://huggingface.co/datasets/triad/atomic-epitope-structures/tree/v0.1.0}{release v0.1.0}.}
 PDB-REDO supplies pretraining chains \cite{joosten2014pdbredo}, as in SurfBind
-\cite{wu2026surfbind}. We exclude held-out PDB entries and matching sequence clusters.
+\cite{wu2026surfbind}.
 
 \begin{table}[ht]
   \caption{Data for supervised learning and structural pretraining. Copies are training-only.}
@@ -68,7 +68,7 @@ Spatial edges are recomputed (Eq.~\ref{eq:spatial}). Validation and test stay un
   \includegraphics[width=\linewidth]{figures/atomic_graphs.pdf}
   \caption{(a) Native residue contacts yield (c) the contact matrix and epitope vector.
   (b) Independently oriented atom graphs have covalent (solid) and spatial (dashed)
-  edges. The faded atom belongs to another residue. Contacts supply labels only.}
+  edges. The faded atom belongs to another residue.}
   \label{fig:atomic-graphs}
 \end{figure}
 \FloatBarrier
