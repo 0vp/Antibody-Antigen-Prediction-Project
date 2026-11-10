@@ -1,130 +1,167 @@
 \documentclass{article}
 
-% CS230 project milestone template, built on the official NeurIPS 2026 style file.
-% It uses the same setup as proposal_template/ and final_report_template/ so the
-% proposal, milestone, and final report share one look. Keep the [final] option: it
-% prints the author block and omits line numbers.
-% natbib is loaded by the style file; this makes citations numeric, e.g. [1, 2].
-% Remove the next line for author-year citations, e.g. (Vaswani et al., 2017).
+% CS224W project milestone (Project type 1: real-world application of GNNs).
+% Layout follows rubrics/project_guidelines.md, Section 1.4 "Project Milestone".
+%   - Worth 6.67% of the project grade (2% of the course grade), graded credit/no credit.
+%   - Full credit if the submission shows substantial work by the deadline; not every
+%     deliverable listed below is required.
+%   - Possible deliverables: code (dataset processing, model training/evaluation, other
+%     programs) and a report draft (problem description/motivation, dataset description
+%     and processing, model design and metrics).
+% The milestone feeds into the final blog post, which is graded on: motivation & data/task,
+% appropriateness & explanation of model(s), insights + results, figures, and code snippets.
+% Writing these sections well now means the text can be reused later.
 \PassOptionsToPackage{numbers,compress}{natbib}
 \usepackage[final]{neurips_2026}
-
-% to avoid loading the natbib package, add option nonatbib:
-%    \usepackage[final,nonatbib]{neurips_2026}
+\makeatletter
+\renewcommand{\@noticestring}{%
+  CS224W: Machine Learning with Graphs, Stanford University. Project Milestone.%
+}
+\makeatother
 
 \usepackage[utf8]{inputenc} % allow utf-8 input
 \usepackage[T1]{fontenc}    % use 8-bit T1 fonts
-\usepackage{hyperref}       % hyperlinks
+\usepackage[hidelinks]{hyperref} % clickable links without colored borders
 \usepackage{url}            % simple URL typesetting
 \usepackage{booktabs}       % professional-quality tables
+\usepackage{amsmath}        % mathematical operators and aligned equations
 \usepackage{amsfonts}       % blackboard math symbols
 \usepackage{nicefrac}       % compact symbols for 1/2, etc.
 \usepackage{microtype}      % microtypography
 \usepackage{xcolor}         % colors
 \usepackage{graphicx}       % figures
-% Page limit for the milestone, used in the text below. Update it here only.
-\newcommand{\pagelimit}{3}
 
-% Submission: upload this PDF on Gradescope.
+% Placeholder marker for text still to be written. Search for \todo before submitting.
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
 
-% State the full title of your project. Keep the same title across the milestone and
-% the final report where possible.
-\title{Formatting instructions for CS230 project milestones}
+\title{Self-Supervised Atomic Graph Learning for Antibody-Specific Epitope Prediction}
 
-% List the full name and SUNet ID of every team member.
-% Use \And between authors to let LaTeX decide where to break the line, and
-% \AND to force a line break at that point.
+% alphabetical last name
 \author{%
-  First Author \\
-  \texttt{sunetid1@stanford.edu} \\
+  Qasim Li \\
+  \texttt{qas@stanford.edu} \\
   \And
-  Second Author \\
-  \texttt{sunetid2@stanford.edu} \\
-  %% examples of more authors
-  %% \And
-  %% Third Author \\
-  %% \texttt{email} \\
-  %% \AND
-  %% Fourth Author \\
-  %% \texttt{email} \\
+  Yik Yu Ng \\
+  \texttt{yikyung@stanford.edu} \\
 }
 
 \begin{document}
-
 \maketitle
 
-\section{Introduction}
-The milestone is limited to \pagelimit~pages, excluding references. Write it as an
-early draft of your final report so that you can reuse most of the text later. The
-intended audience is the course staff, so do not spend space explaining standard
-material. Explain the problem and why it is important or interesting, and be explicit
-about the input and output: ``The input to our algorithm is an \{image, text prompt,
-audio clip, patient record, video, etc.\}. We then use a \{CNN, transformer, diffusion
-model, graph neural network, etc.\} to output a predicted \{label, caption, segmentation
-mask, next action, etc.\}.'' Your final report must be on the same topic as this
-milestone, so if the project has changed since your proposal, say what changed and why.
+% =====================================================================================
+\section{Problem Description and Motivation}
+% Rubric: "Report draft - Problem description/motivation."
+% Final rubric: "Motivation & explanation of data/task."
+% - What real-world problem is being solved, and why it matters.
+% - Why a graph formulation and GNNs suit it.
+% - The prediction task: input, output, and level (node / edge / graph).
+% - Any changes since the proposal, and why.
+\todo{Problem, motivation, and task definition.}
 
-\section{Dataset}
-Describe your dataset: where it comes from, roughly how many training, validation, and
-test examples you have, and its license if it has one. Cite the dataset if it is from
-prior work, such as ImageNet \cite{deng2009imagenet}. Say what you
-have actually downloaded, collected, cleaned, or labeled so far, and what preprocessing
-and data augmentation you have implemented, such as resizing or normalizing images,
-tokenizing text, resampling audio, or discretizing time series. If you build on
-pretrained encoders or embeddings, say which ones and what they are applied to. You may
-show a few samples from your data here.
+% =====================================================================================
+\section{Dataset Description and Processing}
+% Rubric: "Report draft - Dataset description and processing" and
+% "Code for processing the dataset."
+% Proposal requirement still applies: the dataset must be public, or made public
+% before the project is submitted.
 
-\section{Approach}
-Describe the steps you have completed so far. If you are implementing an algorithm, you
-should have started the implementation. We would like to see a model description and a training strategy (loss function for instance). Include
-the relevant notation; formulas from the lectures are fine. Name the baseline you are
-comparing against, and cite the methods you build on with \verb+\cite+, e.g.\ ResNet
-\cite{he2016deep} or the Transformer \cite{vaswani2017attention}.
+\subsection{Dataset}
+% - Source(s), with citations, and license / public availability.
+% - Size: number of samples, splits (train / val / test), and how the splits were made.
+\todo{Dataset sources, size, splits, availability.}
 
-\paragraph{Remaining work.}
-Describe precisely the remaining work you expect to complete before the final report,
-and in what order, so that the TAs can give you feedback on the plan. Be brief: a short
-paragraph or a few bullet points is enough.
+\subsection{Graph Construction}
+% - What nodes, edges, and node/edge features represent.
+% - Graph statistics (e.g., nodes/edges per graph, feature dimensions).
+\todo{Node, edge, and feature definitions; graph statistics.}
 
-\section{Partial Results}
-Report whatever you have run so far, even if preliminary: the data you have collected and
-processed, the performance of the baseline you have implemented and evaluated, and
-preliminary results of your own method, if any. State your primary metric and report it
-on held-out data rather than the training set. A small table such as
-Table~\ref{tab:results} or a single figure is enough at this stage; see the commented-out
-block below for how to include a figure. If a result is surprising or an assumption did
-not hold, say so briefly and explain what you will change.
+\subsection{Processing Pipeline}
+% - Cleaning, filtering, labeling, and any augmentation.
+% - Status: what is implemented and done vs. still in progress.
+\todo{Processing steps and current status.}
 
-\begin{table}[h]
-  \centering
-  \begin{tabular}{lc}
-    \toprule
-    Method & Validation accuracy \\
-    \midrule
-    Baseline   & 0.71 \\
-    Our method & 0.74 \\
-    \bottomrule
-  \end{tabular}
-  \caption{Example results table. Replace with your own numbers and metric.}
-  \label{tab:results}
-\end{table}
+% A table of dataset/graph statistics goes well here.
+% \begin{table}[h]
+%   \centering
+%   \begin{tabular}{lccc}
+%     \toprule
+%     Split & \# graphs & Avg.\ \# nodes & Avg.\ \# edges \\
+%     \midrule
+%     Train &  &  &  \\
+%     Val   &  &  &  \\
+%     Test  &  &  &  \\
+%     \bottomrule
+%   \end{tabular}
+%   \caption{Dataset statistics.}
+%   \label{tab:data}
+% \end{table}
 
+% =====================================================================================
+\section{Model Design}
+% Rubric: "Report draft - Model design and metrics."
+% Final rubric: "Appropriateness & explanation of model(s)": map the problem back to the
+% design of the model; the choice of model should be well motivated.
+% - Architecture, with equations (message passing / layer updates) and citations.
+% - Why each design choice fits the problem.
+% - Training objective / loss and training setup.
+% - Baselines being compared against.
+\todo{Architecture, equations, loss, baselines.}
+
+% Architecture figure (figures are graded in the final blog post).
 % \begin{figure}[h]
 %   \centering
-%   \includegraphics[width=0.6\linewidth]{training_curve.pdf}
-%   \caption{Training and validation loss per epoch for the baseline.}
-%   \label{fig:curve}
+%   \includegraphics[width=0.8\linewidth]{figures/architecture.png}
+%   \caption{Model architecture.}
+%   \label{fig:arch}
 % \end{figure}
 
-\section*{References}
-References do not count toward the page limit.
-Include the papers you cite above, the dataset, and any code or libraries you build on.
-% Acceptable formats
-% include MLA, APA, and IEEE; any style is fine as long as it is consistent and each entry
-% has author(s), title, venue, publisher, and year.
+% =====================================================================================
+\section{Evaluation Metrics}
+% Rubric: "Report draft - Model design and metrics."
+% - Primary and secondary metrics, and why they fit the task.
+% - Evaluation level and protocol (held-out split, matched comparisons).
+\todo{Metrics and evaluation protocol.}
 
-% The list below is generated by BibTeX from references.bib; run
-% "latexmk -pdf main.tex" (or pdflatex, bibtex, pdflatex, pdflatex).
+% =====================================================================================
+\section{Implementation Progress}
+% Rubric: "Code for processing the dataset / training/evaluating the model / any other
+% programs required by your project."
+% - What code exists and works, with a repository link.
+% - Which components are complete vs. in progress.
+\todo{Code completed so far and repository link.}
+
+% =====================================================================================
+\section{Preliminary Results}
+% Not strictly required, but the strongest evidence of "substantial work."
+% Final rubric: "Insights + results" (ablations, model comparisons, explainability,
+% performance across data subsets).
+% - Any baseline or early model numbers on held-out data.
+% - Anything surprising or any assumption that did not hold.
+\todo{Preliminary numbers and observations, if any.}
+
+% \begin{table}[h]
+%   \centering
+%   \begin{tabular}{lcc}
+%     \toprule
+%     Method & Metric 1 & Metric 2 \\
+%     \midrule
+%     Baseline &  &  \\
+%     Ours     &  &  \\
+%     \bottomrule
+%   \end{tabular}
+%   \caption{Preliminary results on the validation split.}
+%   \label{tab:results}
+% \end{table}
+
+% =====================================================================================
+\section{Next Steps}
+% Remaining work before the final submission (blog post + Colab), in order.
+% Final deliverables: Medium blog post (with figures and PyG code snippets),
+% Google Colab (correct, well-designed, documented code), and the Medium account name.
+\todo{Remaining work and timeline.}
+
+% =====================================================================================
+\section*{References}
 \renewcommand{\bibsection}{}   % the "References" heading is already typeset above
 \medskip
 {\small
