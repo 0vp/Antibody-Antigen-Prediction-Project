@@ -65,14 +65,37 @@ mask, next action, etc.\}.'' Your final report must be on the same topic as this
 milestone, so if the project has changed since your proposal, say what changed and why.
 
 \section{Dataset}
-Describe your dataset: where it comes from, roughly how many training, validation, and
-test examples you have, and its license if it has one. Cite the dataset if it is from
-prior work, such as ImageNet \cite{deng2009imagenet}. Say what you
-have actually downloaded, collected, cleaned, or labeled so far, and what preprocessing
-and data augmentation you have implemented, such as resizing or normalizing images,
-tokenizing text, resampling audio, or discretizing time series. If you build on
-pretrained encoders or embeddings, say which ones and what they are applied to. You may
-show a few samples from your data here.
+\subsection{Dataset}
+% - Source(s), with citations, and license.
+% - Size: number of samples, splits (train / val / test), and how the splits were made.
+TODO: Dataset sources, size, splits, license.
+
+\subsection{Graph Construction}
+% - What nodes, edges, and node/edge features represent.
+% - Pretrained encoders or embeddings used, and what they are applied to.
+% - Graph statistics (e.g., nodes/edges per graph, feature dimensions).
+TODO: Node, edge, and feature definitions; embeddings; graph statistics.
+
+\subsection{Processing Pipeline}
+% - Cleaning, filtering, labeling, and data augmentation.
+% - Status: what is implemented and done vs. still in progress.
+TODO: Processing steps, augmentation, and current status.
+
+% A table of dataset/graph statistics goes well here.
+% \begin{table}[h]
+%   \centering
+%   \begin{tabular}{lccc}
+%     \toprule
+%     Split & \# graphs & Avg.\ \# nodes & Avg.\ \# edges \\
+%     \midrule
+%     Train &  &  &  \\
+%     Val   &  &  &  \\
+%     Test  &  &  &  \\
+%     \bottomrule
+%   \end{tabular}
+%   \caption{Dataset statistics.}
+%   \label{tab:data}
+% \end{table}
 
 \section{Approach}
 Describe the steps you have completed so far. If you are implementing an algorithm, you
