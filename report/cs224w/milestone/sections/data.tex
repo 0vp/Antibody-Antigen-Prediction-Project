@@ -1,0 +1,75 @@
+% Completed data contribution, CS224W. Counts are frozen at HF v0.1.0.
+% Graph topology is implemented. The downstream relational GNN is a separate stage.
+\begingroup
+\setlength{\intextsep}{5pt}
+\setlength{\textfloatsep}{5pt}
+\paragraph{Datasets and splits.}
+Structure checks retain 6,150 of 6,155 SAbDab2 antibody--antigen complexes with protein
+antigens \cite{sabdab2ml2026,sabdab2}. We preserve the official train/test split and
+hold out approximately 10\% of training complexes as whole sequence groups for validation.\footnote{Two validation
+complexes share PDB entries with distinct training complexes. A secondary PDB-disjoint
+validation subset excludes them and has 516 examples. Processing and audits:
+\href{https://huggingface.co/datasets/triad/atomic-epitope-structures/tree/v0.1.0}{release v0.1.0}.}
+PDB-REDO supplies pretraining chains \cite{joosten2014pdbredo}, as in SurfBind
+\cite{wu2026surfbind}. We exclude held-out PDB entries and matching sequence clusters.
+
+\begin{table}[ht]
+  \caption{Data for supervised learning and structural pretraining. Copies are training-only.}
+  \label{tab:data}
+  \centering
+  \small
+  \begin{tabular}{llrrr}
+    \toprule
+    Data (unit) & Purpose & Train & Val & Test \\
+    \midrule
+    SAbDab2 (complexes) & Supervised learning & 4,659 & 518 & 973 \\
+    PDB-REDO (chains) & Structural pretraining & 280,222 & 1,668 & 12,911 \\
+    Augmented SAbDab2 (copies) & Supervised learning & 9,314 & -- & -- \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Graph construction.}
+Each partner $p\in\{\mathrm{Ab},\mathrm{Ag}\}$ has a heavy-atom graph
+$G_p=(V_p,\mathcal E_p^{\mathrm{cov}}\cup\mathcal E_p^{\mathrm{sp}})$
+(Figure~\ref{fig:atomic-graphs}). Nodes store element, charge, aromaticity and 3D
+position. Covalent edges follow residue templates, peptide bonds and source links.
+Let $\mathcal N_p(i)$ contain up to 32 nearest nonbonded atoms within 5\,\AA{} of
+atom $i$, in the same partner. We form the symmetric union
+\begin{equation}
+  \mathcal E_p^{\mathrm{sp}}=
+  \{(i,j)\in V_p^2 : j\in\mathcal N_p(i)\ \lor\ i\in\mathcal N_p(j)\}.
+  \label{eq:spatial}
+\end{equation}
+Final degrees can exceed 32. Atom--residue--sequence mappings align frozen,
+1,280-dimensional ESM-2 650M features \cite{lin2023esm2} and mask unresolved positions.
+
+\paragraph{Residue labels.}
+For a resolved antigen residue $r$ with observed heavy atoms $A_r$, the label is
+\begin{equation}
+  y_r=\mathbf{1}\!\left[
+    \min_{i\in A_r,\ j\in V_{\mathrm{Ab}}}
+    \left\lVert\mathbf{x}^{\mathrm{nat}}_i-\mathbf{x}^{\mathrm{nat}}_j\right\rVert_2
+    \leq4\,\text{\AA}\right],
+  \label{eq:label}
+\end{equation}
+following SurfBind \cite{wu2026surfbind}. Here $\mathbf{x}^{\mathrm{nat}}$ denotes native
+complex coordinates. Input graphs are independently centered and rotated, with no
+cross-partner edges.
+
+\paragraph{Training augmentation.}
+One variant per partner per training complex perturbs $\chi_1$ by
+$2^\circ$--$15^\circ$ in either direction, preserving backbone geometry. Of 9,318
+requested copies, 9,314 pass clash checks and preserve the native contact matrix.
+Spatial edges are recomputed (Eq.~\ref{eq:spatial}). Validation and test stay unchanged.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\linewidth]{figures/atomic_graphs.pdf}
+  \caption{(a) Native residue contacts yield (c) the contact matrix and epitope vector.
+  (b) Independently oriented atom graphs have covalent (solid) and spatial (dashed)
+  edges. The faded atom belongs to another residue. Contacts supply labels only.}
+  \label{fig:atomic-graphs}
+\end{figure}
+\FloatBarrier
+\endgroup

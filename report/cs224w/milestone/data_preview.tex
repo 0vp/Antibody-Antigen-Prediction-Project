@@ -1,0 +1,19 @@
+% Compile from this milestone directory: latexmk -pdf data_preview.tex
+\documentclass{article}
+\PassOptionsToPackage{numbers,compress}{natbib}
+\usepackage[final]{neurips_2026}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[hidelinks]{hyperref}
+\usepackage{booktabs,amsmath,amsfonts,microtype,graphicx,placeins}
+\providecommand{\PreviewCourse}{CS224W}
+\begin{document}
+\noindent\textbf{\PreviewCourse: dataset section preview}\par
+\section{Dataset and Processing}
+\input{sections/data.tex}
+\clearpage
+\section*{References}
+\renewcommand{\bibsection}{}
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}
