@@ -61,6 +61,7 @@ class RunConfig:
     use_cdr: bool = True
     pdb_disjoint_validation: bool = False
     pretrained_encoder: str | None = None
+    cohort: str | None = None
     esm_only: bool = False
     atomic_config: dict | None = None
     random_atomic_config: str | None = None
@@ -159,6 +160,7 @@ def build_model(config: RunConfig) -> EpitopeModel:
 def build_loader(config: RunConfig, split: str, shuffle: bool) -> DataLoader:
     data_config = DataConfig(
         root=Path(config.data_root),
+        cohort=config.cohort,
         split=split,
         label_policy=config.label_policy,
         use_augmentation=config.use_augmentation and split == "train",
@@ -337,6 +339,7 @@ def evaluate_checkpoint(config: RunConfig, checkpoint: str, split: str) -> dict[
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--cohort", help="frozen example IDs by release split")
     parser.add_argument("--data-root", required=True, help="downloaded release root")
     parser.add_argument("--run-dir", required=True)
     parser.add_argument("--epochs", type=int, default=20)

@@ -44,6 +44,7 @@ class DataConfig:
     use_cdr: bool = True
     pdb_disjoint_validation: bool = False
     limit: int | None = None
+    cohort: str | None = None
 
 
 class ReleaseDataset(Dataset):
@@ -67,6 +68,12 @@ class ReleaseDataset(Dataset):
             augmented = root / "manifests" / "augmentations.jsonl"
             if augmented.exists():
                 records += [r for r in read_jsonl(augmented) if r["status"] == "complete"]
+        if config.cohort:
+            ids = json.loads(Path(config.cohort).read_text())["ids"][config.split]
+            allowed = set(ids)
+            records = [r for r in records if r["example_id"] in allowed]
+            if len(ids) != len(allowed) or {r["example_id"] for r in records} != allowed:
+                raise ValueError(f"cohort does not match release split {config.split}")
         records.sort(key=lambda record: record["example_id"])
         if config.limit:
             records = records[: config.limit]
