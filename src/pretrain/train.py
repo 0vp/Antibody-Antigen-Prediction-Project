@@ -17,10 +17,13 @@ sees exactly what an uninterrupted run would have seen.
 
 import hashlib
 import json
+import os
 import signal
 import time
+import warnings
 from collections.abc import Iterator
 from dataclasses import asdict
+from datetime import UTC, datetime
 from pathlib import Path
 from types import FrameType
 
@@ -96,6 +99,7 @@ def digest_inputs(records: list[ChainRecord], config: PretrainConfig) -> dict[st
     for record in sorted(records, key=lambda r: r.chain_id):
         chains.update(record.chain_id.encode())
         chains.update(record.graph_ref["sha256"].encode())
+        chains.update(record.metadata_ref["sha256"].encode())
         if record.surface_ref is not None:
             chains.update(record.surface_ref["sha256"].encode())
     import pretrain
@@ -126,16 +130,31 @@ def autocast_dtype(config: PretrainConfig, device: torch.device) -> torch.dtype 
     return {"bfloat16": torch.bfloat16, "float16": torch.float16}[config.amp_dtype]
 
 
-def batches(dataset: PretrainChains, config: PretrainConfig, workers: int) -> Iterator:
+def batches(
+    dataset: PretrainChains, config: PretrainConfig, workers: int, *, drop_last: bool = True
+) -> Iterator:
     """Build a dataloader over the dataset for one epoch."""
     return DataLoader(
         dataset,
         batch_size=config.graphs_per_batch,
         num_workers=workers,
         collate_fn=collate,
-        drop_last=True,
+        drop_last=drop_last,
         persistent_workers=False,
     )
+
+
+def atomic_save(payload: dict, path: Path) -> None:
+    """Publish a complete checkpoint while retaining the prior file on failure."""
+    temporary = path.with_suffix(path.suffix + ".tmp")
+    try:
+        with temporary.open("wb") as stream:
+            torch.save(payload, stream)
+            stream.flush()
+            os.fsync(stream.fileno())
+        temporary.replace(path)
+    finally:
+        temporary.unlink(missing_ok=True)
 
 
 class Trainer:
@@ -185,6 +204,15 @@ class Trainer:
         self.step = 0
         self.epoch = 0
         self.steps_this_epoch = 0
+        self.input_digests = digest_inputs(self.train_records, self.config)
+        self.contract = {
+            "config": asdict(config),
+            "surface_config": asdict(surface_config),
+            "train": self.input_digests,
+            "validation": digest_inputs(validation_records, config),
+            "workers": workers,
+        }
+        self.best_validation = float("inf")
         if resume:
             self.load_state()
 
@@ -196,6 +224,8 @@ class Trainer:
             json.dumps(
                 {
                     "status": status,
+                    "updated_at": datetime.now(UTC).isoformat(),
+                    "workers": self.workers,
                     "pretrain_config": asdict(self.config),
                     "surface_config": asdict(self.surface_config),
                     "feature_dim": self.config.feature_dim,
@@ -211,16 +241,18 @@ class Trainer:
             )
             + "\n"
         )
-        digests = digest_inputs(self.train_records, self.config)
+        digests = self.input_digests
         (self.out / DIGEST_FILE).write_text(
             "".join(f"{value}  {name}\n" for name, value in sorted(digests.items()))
         )
 
     def save(self, status: str) -> None:
         """Write the exported weights, the resumable state and the sidecars."""
-        torch.save(self.model.export_state(), self.out / MODEL_FILE)
-        torch.save(
+        atomic_save(self.model.export_state(), self.out / MODEL_FILE)
+        atomic_save(
             {
+                "contract": self.contract,
+                "best_validation": self.best_validation,
                 "model": self.model.state_dict(),
                 "optimizer": self.optimizer.state_dict(),
                 "scaler": self.scaler.state_dict(),
@@ -236,19 +268,42 @@ class Trainer:
     def load_state(self) -> None:
         """Restore a previous run's exact state."""
         state = torch.load(self.out / STATE_FILE, map_location=self.device, weights_only=False)
+        if state.get("contract") != self.contract:
+            raise ValueError(
+                "Resume contract differs or is missing: verify code, configuration, "
+                "train/validation inputs and worker count; use a new run for legacy states."
+            )
+        self.best_validation = state.get("best_validation", float("inf"))
         self.model.load_state_dict(state["model"])
         self.optimizer.load_state_dict(state["optimizer"])
         self.scaler.load_state_dict(state["scaler"])
-        self.mask_generator.set_state(state["mask_generator"])
+        self.mask_generator.set_state(state["mask_generator"].cpu())
         self.step = int(state["step"])
         self.epoch = int(state["epoch"])
         self.steps_this_epoch = int(state["steps_this_epoch"])
+        # Remove metrics newer than the last durable checkpoint before replay.
+        metrics_path = self.out / METRICS_FILE
+        if metrics_path.exists():
+            retained = []
+            for line in metrics_path.read_text().splitlines():
+                try:
+                    row = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                if row.get("step", 0) <= self.step:
+                    retained.append(json.dumps(row) + "\n")
+            temporary = metrics_path.with_suffix(".tmp")
+            temporary.write_text("".join(retained))
+            temporary.replace(metrics_path)
         print(f"resumed at step {self.step}, epoch {self.epoch}", flush=True)
 
     def log(self, record: dict) -> None:
         """Append one metrics record."""
         with (self.out / METRICS_FILE).open("a") as stream:
-            stream.write(json.dumps(record) + "\n")
+            stream.write(
+                json.dumps({"timestamp": datetime.now(UTC).isoformat(), **record}, allow_nan=False)
+                + "\n"
+            )
 
     # -- optimisation ------------------------------------------------------------------
 
@@ -256,6 +311,7 @@ class Trainer:
         """Run and apply one optimisation step; return its metrics."""
         for group in self.optimizer.param_groups:
             group["lr"] = learning_rate_at(self.step, self.config)
+        started = time.monotonic()
         self.optimizer.zero_grad(set_to_none=True)
         context = (
             torch.autocast(self.device.type, dtype=self.dtype)
@@ -266,12 +322,35 @@ class Trainer:
             record = self.model(batch.to(self.device), self.mask_generator)
         self.scaler.scale(record.total).backward()
         self.scaler.unscale_(self.optimizer)
-        norm = torch.nn.utils.clip_grad_norm_(self.model.parameters(), self.config.grad_clip)
+        component_metrics = {}
+        if self.step == 0 or (self.step + 1) % self.config.log_every == 0:
+            for name in ("atomic_encoder", "surface_encoder", "quantizer", "decoder"):
+                module = getattr(self.model, name)
+                gradients = [
+                    p.grad.detach().float().norm()
+                    for p in module.parameters()
+                    if p.grad is not None
+                ]
+                component_metrics[f"grad_norm_{name}"] = (
+                    float(torch.stack(gradients).norm()) if gradients else 0.0
+                )
+                component_metrics[f"parameter_norm_{name}"] = float(
+                    torch.stack([p.detach().float().norm() for p in module.parameters()]).norm()
+                )
+        norm = torch.nn.utils.clip_grad_norm_(
+            self.model.parameters(), self.config.grad_clip, error_if_nonfinite=True
+        )
         self.scaler.step(self.optimizer)
         self.scaler.update()
         metrics = record.detached()
+        metrics.update(component_metrics)
         metrics["grad_norm"] = float(norm)
+        metrics["gradient_clip_scale"] = min(1.0, self.config.grad_clip / (float(norm) + 1e-6))
         metrics["learning_rate"] = self.optimizer.param_groups[0]["lr"]
+        metrics["step_seconds"] = time.monotonic() - started
+        metrics["graphs_per_second"] = batch.n_chains / metrics["step_seconds"]
+        if self.device.type == "cuda":
+            metrics["peak_gpu_gib"] = torch.cuda.max_memory_allocated(self.device) / 1024**3
         return metrics
 
     @torch.no_grad()
@@ -286,7 +365,7 @@ class Trainer:
         generator = torch.Generator(device="cpu").manual_seed(self.config.seed)
         totals: dict[str, float] = {}
         seen = 0
-        for batch in batches(dataset, self.config, self.workers):
+        for batch in batches(dataset, self.config, self.workers, drop_last=False):
             record = self.model(batch.to(self.device), generator).detached()
             for name, value in record.items():
                 totals[name] = totals.get(name, 0.0) + value
@@ -294,7 +373,11 @@ class Trainer:
             if seen >= max_batches:
                 break
         self.model.train()
-        return {f"val_{name}": value / max(seen, 1) for name, value in totals.items()}
+        if not seen:
+            raise ValueError("Validation yielded no usable batches")
+        scores = {f"val_{name}": value / seen for name, value in totals.items()}
+        scores["val_batches"] = seen
+        return scores
 
     def run(self, validate_every: int = 0, validation_batches: int = 8) -> None:
         """Train until ``max_steps``, checkpointing and honouring preemption.
@@ -303,8 +386,11 @@ class Trainer:
         ``max_steps`` is reached; an interrupted run is left marked ``interrupted`` so
         a later reader cannot mistake it for a finished one.
         """
+        warnings.filterwarnings("error", message="skipping .*", category=UserWarning)
         self.model.train()
         self.save("running")
+        if validate_every and self.step == 0:
+            self.log({"step": 0, **self.validate(validation_batches)})
         start = time.monotonic()
         with Interruption() as interruption:
             while self.step < self.config.max_steps:
@@ -312,14 +398,20 @@ class Trainer:
                     self.train_records, self.config, self.surface_config, epoch=self.epoch
                 )
                 skip = self.steps_this_epoch
+                yielded = 0
+                fetch_started = time.monotonic()
                 for index, batch in enumerate(batches(dataset, self.config, self.workers)):
+                    data_wait = time.monotonic() - fetch_started
+                    yielded += 1
                     # Replay this epoch's order and drop what the previous run consumed.
                     if index < skip:
+                        fetch_started = time.monotonic()
                         continue
                     metrics = self.step_batch(batch)
+                    metrics["data_wait_seconds"] = data_wait
                     self.step += 1
                     self.steps_this_epoch = index + 1
-                    if self.step % self.config.log_every == 0:
+                    if self.step == 1 or self.step % self.config.log_every == 0:
                         metrics.update(
                             step=self.step, epoch=self.epoch, seconds=time.monotonic() - start
                         )
@@ -334,11 +426,19 @@ class Trainer:
                         scores = self.validate(validation_batches)
                         if scores:
                             self.log({"step": self.step, **scores})
+                            if scores["val_total"] < self.best_validation:
+                                self.best_validation = scores["val_total"]
+                                atomic_save(self.model.export_state(), self.out / "best-model.pt")
                             print(f"step {self.step} validation {scores}", flush=True)
                     if self.step % self.config.checkpoint_every == 0:
                         self.save("running")
                     if interruption.requested or self.step >= self.config.max_steps:
                         break
+                    fetch_started = time.monotonic()
+                if not yielded:
+                    raise ValueError(
+                        "Training yielded no complete batches; check data and batch size"
+                    )
                 if interruption.requested:
                     self.save("interrupted")
                     print("checkpointed after interruption", flush=True)

@@ -134,6 +134,9 @@ class SurfaceConfig:
 class PretrainConfig:
     """Encoders, objectives and optimisation of the pretraining run."""
 
+    export_projection: str = "identity"
+    """Export pooled atomic features; linear_norm supports legacy checkpoints."""
+
     feature_dim: int = 128
     """``D``: width of every encoder output and of the exported per-residue feature."""
 
@@ -275,6 +278,8 @@ class PretrainConfig:
 
     def __post_init__(self) -> None:
         """Reject configurations that cannot form a well-defined objective."""
+        if self.export_projection not in ("identity", "linear_norm"):
+            raise ValueError("Unknown export_projection")
         positive_ints = {
             "feature_dim": self.feature_dim,
             "atom_layers": self.atom_layers,

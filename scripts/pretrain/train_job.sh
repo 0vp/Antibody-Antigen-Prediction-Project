@@ -62,12 +62,15 @@ if [ "${SLURM_RESTART_COUNT:-0}" -gt 0 ] || [ -f "$OUT/state.pt" ]; then
 fi
 echo "Run dir: $OUT (resume=${RESUME:-0}, restart=${SLURM_RESTART_COUNT:-0})"
 
+resume_args=()
+if [ "${RESUME:-0}" = 1 ]; then resume_args=(--resume); fi
+
 srun uv run python scripts/pretrain/pretrain_surface.py \
   --release "$PRETRAIN_RELEASE" \
   --cache "$PRETRAIN_CACHE/surfaces-v1" \
   --out "$OUT" \
   --workers "$((SLURM_CPUS_PER_TASK - 1))" \
-  --validate-every 2000 \
-  ${RESUME:+--resume}
+  --validate-every "${VALIDATE_EVERY:-500}" --validation-batches "${VALIDATION_BATCHES:-32}" \
+  "${resume_args[@]}" "$@"
 
 echo "Finished: $(date)"

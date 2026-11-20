@@ -47,7 +47,7 @@ uv run python scripts/pretrain/prepare_pretrain_surfaces.py \
 echo "=== 2/3 training for $STEPS steps"
 uv run python scripts/pretrain/pretrain_surface.py \
   --release "$PRETRAIN_RELEASE" --cache "$WORK/cache" --out "$WORK/run" \
-  --workers 0 --device cpu \
+  --workers 0 --device cpu --min-coverage 0 --allow-no-validation \
   --set "max_steps=$STEPS" --set warmup_steps=2 --set log_every=1 \
   --set "checkpoint_every=$STEPS" --set graphs_per_batch=2
 

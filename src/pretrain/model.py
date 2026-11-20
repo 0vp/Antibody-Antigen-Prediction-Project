@@ -31,10 +31,8 @@ from pretrain.objectives.vq import VectorQuantizer
 class DualEncoderPretrainer(nn.Module):
     """Atomic encoder plus the scaffold that teaches it the surface.
 
-    ``export_head`` is the small map from a pooled residue feature to the exported
-    row. It is trained only indirectly - nothing in pretraining reads residues - so it
-    is deliberately shallow: a linear map and a norm, which cannot undo what the
-    atomic encoder learned.
+    New runs export mean-pooled atomic features directly. The optional legacy
+    projection preserves the feature contract of older checkpoints.
     """
 
     def __init__(self, config: PretrainConfig, chemistry_channels: int):
@@ -45,10 +43,12 @@ class DualEncoderPretrainer(nn.Module):
         self.surface_encoder = SurfaceEncoder(config, chemistry_channels)
         self.quantizer = VectorQuantizer(config)
         self.decoder = MaskedPatchDecoder(config, chemistry_channels)
-        self.export_head = nn.Sequential(
-            nn.Linear(config.feature_dim, config.feature_dim),
-            nn.LayerNorm(config.feature_dim),
-        )
+        self.export_head = nn.Identity()
+        if config.export_projection == "linear_norm":
+            self.export_head = nn.Sequential(
+                nn.Linear(config.feature_dim, config.feature_dim),
+                nn.LayerNorm(config.feature_dim),
+            )
 
     def residue_features(self, batch: PretrainBatch) -> Tensor:
         """The deliverable: ``[R, feature_dim]`` rows, one per residue, in batch order.
@@ -94,7 +94,15 @@ class DualEncoderPretrainer(nn.Module):
             patch_features, region_features, quantized.indices, masked, batch
         )
 
+        valid_count = region_valid.sum().float()
+        code_counts = torch.bincount(quantized.indices, minlength=self.config.codebook_size)
         diagnostics = {
+            "active_codes": (code_counts > 0).sum().float(),
+            "dominant_code_fraction": code_counts.max().float() / code_counts.sum(),
+            "alignment_chance": valid_count.reciprocal(),
+            "contrastive_chance": valid_count.log(),
+            "valid_patches": valid_count,
+            "codebook_utilization": quantized.perplexity / self.config.codebook_size,
             "vq_perplexity": quantized.perplexity,
             "alignment_accuracy": alignment_accuracy(patch_features, region_features, region_valid),
             "masked_patches": torch.tensor(float(int(masked.sum())), device=masked.device),
