@@ -13,3 +13,6 @@ jobs:
       - run: uv sync --locked --python 3.12
       - run: uv run ruff check .
       - run: uv run ruff format --check .
+      # Tests marked `slow` need the downloaded release, which CI does not have; the
+      # real-data tests skip themselves there in any case.
+      - run: uv run pytest -m "not slow"

@@ -10,6 +10,8 @@ depends only on :class:`ResidueEncoder` returning ``[R_total, width]``.
 
 from __future__ import annotations
 
+from types import SimpleNamespace
+
 import torch
 from torch import Tensor, nn
 
@@ -19,6 +21,8 @@ from models.features import (
     EDGE_FEATURE_DIM,
     RESIDUE_FEATURE_DIM,
 )
+from pretrain.config import PretrainConfig
+from pretrain.encoders.atomic import AtomicEncoder
 
 
 def _mlp(sizes: list[int], dropout: float = 0.0) -> nn.Sequential:
@@ -114,30 +118,57 @@ class ResidueEncoder(nn.Module):
         dropout: float = 0.0,
         plm_dim: int | None = 1280,
         use_cdr: bool = True,
+        atomic_config: PretrainConfig | None = None,
     ):
         super().__init__()
         self.width = width
         self.use_cdr = use_cdr
-        self.atoms = AtomEncoder(width, layers, dropout)
+        self.atomic_config = atomic_config
+        self.atoms = (
+            AtomicEncoder(atomic_config) if atomic_config else AtomEncoder(width, layers, dropout)
+        )
+        atom_width = atomic_config.feature_dim if atomic_config else width
+        self.export_head = nn.Identity()
+        if atomic_config and atomic_config.export_projection == "linear_norm":
+            self.export_head = nn.Sequential(
+                nn.Linear(atom_width, atom_width), nn.LayerNorm(atom_width)
+            )
         extra = RESIDUE_FEATURE_DIM + (CDR_CLASSES + 1 if use_cdr else 0)
         self.plm = (
             nn.Sequential(nn.LayerNorm(plm_dim), nn.Linear(plm_dim, width)) if plm_dim else None
         )
-        fused = width + extra + (width if plm_dim else 0)
+        fused = atom_width + extra + (width if plm_dim else 0)
         self.fuse = _mlp([fused, width, width], dropout)
         self.norm = nn.LayerNorm(width)
 
     def forward(self, partner: dict[str, Tensor]) -> Tensor:
-        atoms = self.atoms(
-            partner["atom_feats"],
-            partner["edge_index"],
-            partner["edge_feats"],
-            partner["edge_type"],
-        )
-        pooled = pool_atoms(atoms, partner["atom_to_residue"], partner["residue_feats"].shape[0])
+        if self.atomic_config:
+            graph = SimpleNamespace(**partner, total_residues=partner["residue_feats"].shape[0])
+            pooled = self.export_head(AtomicEncoder.pool_residues(self.atoms(graph), graph))
+        else:
+            atoms = self.atoms(
+                partner["atom_feats"],
+                partner["edge_index"],
+                partner["edge_feats"],
+                partner["edge_type"],
+            )
+            pooled = pool_atoms(
+                atoms, partner["atom_to_residue"], partner["residue_feats"].shape[0]
+            )
         blocks = [pooled, partner["residue_feats"]]
         if self.use_cdr:
             blocks.append(partner["cdr_feats"])
         if self.plm is not None:
             blocks.append(self.plm(partner["plm_feats"]))
         return self.norm(self.fuse(torch.cat(blocks, dim=1)))
+
+
+class SequenceEncoder(nn.Module):
+    """Project only the frozen ESM residue embeddings for the sequence control."""
+
+    def __init__(self, width: int):
+        super().__init__()
+        self.project = nn.Sequential(nn.LayerNorm(1280), nn.Linear(1280, width))
+
+    def forward(self, partner: dict[str, Tensor]) -> Tensor:
+        return self.project(partner["plm_feats"])

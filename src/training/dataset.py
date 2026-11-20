@@ -133,6 +133,11 @@ class ReleaseDataset(Dataset):
     def _partner(self, graph: dict, metadata: dict, cdr: dict | None) -> dict[str, np.ndarray]:
         residue_count = len(metadata["residues"])
         return {
+            "positions": np.asarray(graph["positions"], dtype=np.float32),
+            "atomic_numbers": np.asarray(graph["atomic_numbers"], dtype=np.int64),
+            "formal_charge": np.asarray(graph["formal_charge"], dtype=np.float32),
+            "aromatic": np.asarray(graph["aromatic"], dtype=np.float32),
+            "bond_order": np.asarray(graph["bond_order"], dtype=np.float32),
             "atom_feats": feat.atom_features(graph),
             "edge_index": np.asarray(graph["edge_index"], dtype=np.int64),
             "edge_feats": feat.edge_features(graph),
@@ -204,6 +209,8 @@ def _stack_partner(items: list[dict], key: str, use_plm: bool) -> dict[str, torc
         "residue_batch": torch.from_numpy(np.concatenate(residue_batch)),
         "residue_counts": torch.tensor([p["residue_count"] for p in parts], dtype=torch.int64),
     }
+    for name in ("positions", "atomic_numbers", "formal_charge", "aromatic", "bond_order"):
+        out[name] = torch.from_numpy(np.concatenate([p[name] for p in parts]))
     if use_plm:
         out["plm_feats"] = torch.from_numpy(np.concatenate([p["plm_feats"] for p in parts]))
     else:

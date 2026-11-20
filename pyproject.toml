@@ -20,7 +20,7 @@ dependencies = [
 # Model training only. Preprocessing and packaging stay framework free, so
 # install this extra explicitly:  uv sync --locked --extra model
 model = [
-    "torch>=2.5,<3",
+    "torch>=2.7,<3",
 ]
 
 [project.scripts]
@@ -29,11 +29,20 @@ pdbredo-data = "data.acquisition.pdb_redo.cli:main"
 
 [dependency-groups]
 dev = [
+ "torch>=2.7,<3",
  "ruff>=0.11,<1",
+ "pytest>=8,<9",
 ]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/data", "src/graphs", "src/models", "src/training", "src/evaluation"]
+packages = [
+    "src/data",
+    "src/graphs",
+    "src/models",
+    "src/pretrain",
+    "src/training",
+    "src/evaluation",
+]
 
 [tool.ruff]
 line-length = 100
@@ -41,4 +50,12 @@ target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+filterwarnings = ["error::DeprecationWarning"]
+# Run everything with `uv run pytest`; skip the minute-scale ones with
+# `uv run pytest -m "not slow"` while iterating.
+markers = ["slow: exercises real release data or a subprocess; takes minutes"]
 
