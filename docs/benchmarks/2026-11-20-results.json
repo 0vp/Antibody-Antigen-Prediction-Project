@@ -1,0 +1,166 @@
+{
+  "test_metrics": {
+    "surface-pretrained": {
+      "epitope_auprc": 0.2196473015775503,
+      "epitope_f1": 0.2745709828393136,
+      "epitope_mcc": 0.20217974502549288,
+      "epitope_threshold": 0.4923853576183319,
+      "epitope_auprc_per_example": 0.29067136817580097,
+      "epitope_auprc_coverage": 1.0,
+      "epitope_examples": 48.0,
+      "epitope_residues": 8134.0,
+      "epitope_positives": 735.0,
+      "epitope_positive_rate": 0.09036144578313253
+    },
+    "surface": {
+      "epitope_auprc": 0.21152820940615577,
+      "epitope_f1": 0.2853315472203617,
+      "epitope_mcc": 0.2133560298071353,
+      "epitope_threshold": 0.493405282497406,
+      "epitope_auprc_per_example": 0.28283831004576937,
+      "epitope_auprc_coverage": 1.0,
+      "epitope_examples": 48.0,
+      "epitope_residues": 8134.0,
+      "epitope_positives": 735.0,
+      "epitope_positive_rate": 0.09036144578313253
+    },
+    "atomic-100k": {
+      "epitope_auprc": 0.202002,
+      "epitope_f1": 0.258716,
+      "epitope_mcc": 0.198553,
+      "epitope_threshold": 0.30229,
+      "epitope_auprc_per_example": 0.260612,
+      "epitope_auprc_coverage": 1.0,
+      "epitope_examples": 48.0,
+      "epitope_residues": 8134.0,
+      "epitope_positives": 735.0,
+      "epitope_positive_rate": 0.090361,
+      "contact_auprc": 0.018246,
+      "contact_f1": 0.042988,
+      "contact_mcc": 0.073596,
+      "contact_threshold": 0.527433,
+      "contact_auprc_per_example": 0.028683,
+      "contact_auprc_coverage": 1.0,
+      "contact_examples": 48.0,
+      "contact_residues": 1859286.0,
+      "contact_positives": 1549.0,
+      "contact_positive_rate": 0.000833
+    },
+    "atomic-10k": {
+      "epitope_auprc": 0.201254,
+      "epitope_f1": 0.2726,
+      "epitope_mcc": 0.207428,
+      "epitope_threshold": 0.353596,
+      "epitope_auprc_per_example": 0.25285,
+      "epitope_auprc_coverage": 1.0,
+      "epitope_examples": 48.0,
+      "epitope_residues": 8134.0,
+      "epitope_positives": 735.0,
+      "epitope_positive_rate": 0.090361,
+      "contact_auprc": 0.019084,
+      "contact_f1": 0.031873,
+      "contact_mcc": 0.086241,
+      "contact_threshold": 0.234298,
+      "contact_auprc_per_example": 0.029249,
+      "contact_auprc_coverage": 1.0,
+      "contact_examples": 48.0,
+      "contact_residues": 1859286.0,
+      "contact_positives": 1549.0,
+      "contact_positive_rate": 0.000833
+    },
+    "atomic-random": {
+      "epitope_auprc": 0.189364,
+      "epitope_f1": 0.271223,
+      "epitope_mcc": 0.189991,
+      "epitope_threshold": 0.484237,
+      "epitope_auprc_per_example": 0.254659,
+      "epitope_auprc_coverage": 1.0,
+      "epitope_examples": 48.0,
+      "epitope_residues": 8134.0,
+      "epitope_positives": 735.0,
+      "epitope_positive_rate": 0.090361,
+      "contact_auprc": 0.016507,
+      "contact_f1": 0.042268,
+      "contact_mcc": 0.067453,
+      "contact_threshold": 0.545336,
+      "contact_auprc_per_example": 0.027474,
+      "contact_auprc_coverage": 1.0,
+      "contact_examples": 48.0,
+      "contact_residues": 1859286.0,
+      "contact_positives": 1549.0,
+      "contact_positive_rate": 0.000833
+    },
+    "esm-only": {
+      "epitope_auprc": 0.172665,
+      "epitope_f1": 0.24322,
+      "epitope_mcc": 0.150322,
+      "epitope_threshold": 0.599959,
+      "epitope_auprc_per_example": 0.229062,
+      "epitope_auprc_coverage": 1.0,
+      "epitope_examples": 48.0,
+      "epitope_residues": 8134.0,
+      "epitope_positives": 735.0,
+      "epitope_positive_rate": 0.090361,
+      "contact_auprc": 0.013922,
+      "contact_f1": 0.037116,
+      "contact_mcc": 0.061115,
+      "contact_threshold": 0.565121,
+      "contact_auprc_per_example": 0.022772,
+      "contact_auprc_coverage": 1.0,
+      "contact_examples": 48.0,
+      "contact_residues": 1859286.0,
+      "contact_positives": 1549.0,
+      "contact_positive_rate": 0.000833
+    }
+  },
+  "paired_macro_ap": {
+    "complexes": 48,
+    "groups": 26,
+    "resamples": 5000,
+    "versus_pretrained_surface": {
+      "surface": {
+        "delta": -0.007833058130031604,
+        "low": -0.025956687698912562,
+        "high": 0.006472440169562402
+      },
+      "atomic-10k": {
+        "delta": -0.03782125041733626,
+        "low": -0.06352083241209783,
+        "high": -0.011242555698955886
+      },
+      "atomic-100k": {
+        "delta": -0.030058960032560963,
+        "low": -0.058945012480939946,
+        "high": -0.0007348950307844394
+      },
+      "atomic-random": {
+        "delta": -0.036012041012977634,
+        "low": -0.06329545265313485,
+        "high": -0.011284967293824671
+      },
+      "esm-only": {
+        "delta": -0.061609223460832675,
+        "low": -0.08498507677841272,
+        "high": -0.033536231936391374
+      }
+    },
+    "versus_random_atomic": {
+      "atomic-10k": {
+        "delta": -0.001809209404358629,
+        "low": -0.012930572381895085,
+        "high": 0.011976078651947221
+      },
+      "atomic-100k": {
+        "delta": 0.005953080980416668,
+        "low": -0.009654343269657412,
+        "high": 0.021251582006910935
+      }
+    }
+  },
+  "jobs": {
+    "five_arm_array": 11807568,
+    "pretrained_surface": 11807611,
+    "paired_scoring": 11807661,
+    "full_test_suite": 11807616
+  }
+}
