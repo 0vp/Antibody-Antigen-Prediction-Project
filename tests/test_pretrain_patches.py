@@ -395,3 +395,16 @@ def test_capping_bounds_the_attention_memory_it_exists_to_bound():
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
             assert build_patches(_sphere_cloud(n, seed=n), config).n_patches == 64
+
+
+def test_farthest_point_matches_reference_on_ties_and_large_cloud():
+    rng = np.random.default_rng(7)
+    for points in (rng.integers(-3, 4, size=(120, 3)), rng.normal(size=(2000, 3))):
+        points = points.astype(np.float64)
+        distance = np.linalg.norm(points - points[0], axis=1)
+        expected = [0]
+        for _ in range(127 if len(points) > 127 else 100):
+            pick = int(np.argmax(distance))
+            expected.append(pick)
+            distance = np.minimum(distance, np.linalg.norm(points - points[pick], axis=1))
+        np.testing.assert_array_equal(farthest_point_sample(points, len(expected)), expected)

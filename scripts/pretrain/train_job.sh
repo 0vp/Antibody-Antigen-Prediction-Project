@@ -56,7 +56,7 @@ OUT="$PRETRAIN_RUNS/$RUN"
 # exists. Without --resume the trainer would refuse it (mkdir(exist_ok=False)) and the
 # job would die permanently at the first preemption. Resume on any restart, or when a
 # directory is already there and the operator asked for it.
-if [ "${SLURM_RESTART_COUNT:-0}" -gt 0 ] || [ -f "$OUT/state.pt" ]; then
+if [ "${SLURM_RESTART_COUNT:-0}" -gt 0 ] && [ -f "$OUT/state.pt" ]; then
   RESUME=1
 fi
 echo "Run dir: $OUT (resume=${RESUME:-0}, restart=${SLURM_RESTART_COUNT:-0})"
@@ -72,4 +72,9 @@ srun uv run python scripts/pretrain/pretrain_surface.py \
   --validate-every "${VALIDATE_EVERY:-500}" --validation-batches "${VALIDATION_BATCHES:-32}" \
   "${resume_args[@]}" "$@"
 
-echo "Finished: $(date)"
+status=$(uv run python -c 'import json, sys; print(json.load(open(sys.argv[1]))["status"])' "$OUT/config.json")
+case "$status" in
+  complete) echo "Finished: $(date)" ;;
+  interrupted) scontrol requeue "$SLURM_JOB_ID" ;;
+  *) echo "Unexpected trainer status: $status" >&2; exit 1 ;;
+esac
