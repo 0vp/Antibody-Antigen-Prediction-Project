@@ -12,6 +12,7 @@ from dataclasses import dataclass
 import numpy as np
 from numpy.typing import NDArray
 from scipy.spatial import cKDTree
+from scipy.spatial.distance import cdist
 
 from pretrain.config import PretrainConfig
 
@@ -98,11 +99,13 @@ def farthest_point_sample(points: NDArray[np.float64], count: int) -> NDArray[np
         raise ValueError("cannot sample more centres than points")
     chosen = np.empty(count, dtype=np.int64)
     chosen[0] = 0
-    distances = np.linalg.norm(points - points[0], axis=1)
+    distances = cdist(points[:1], points)
+    candidate = np.empty_like(distances)
     for step in range(1, count):
         pick = int(np.argmax(distances))
         chosen[step] = pick
-        np.minimum(distances, np.linalg.norm(points - points[pick], axis=1), out=distances)
+        cdist(points[pick : pick + 1], points, out=candidate)
+        np.minimum(distances, candidate, out=distances)
     return chosen
 
 
