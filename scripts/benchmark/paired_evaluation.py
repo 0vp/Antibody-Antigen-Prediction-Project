@@ -38,6 +38,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("root", "resources", "first_run", "pretrained_run", "out"):
         parser.add_argument(name, type=Path)
+    parser.add_argument("--no-code-run", type=Path)
     args = parser.parse_args()
     source = args.resources / "surfformer_v1.py"
     reference = "surface-pretrained"
@@ -46,6 +47,8 @@ def main():
         for name in ("surface", "atomic-10k", "atomic-100k", "atomic-random", "esm-only")
     }
     paths[reference] = args.pretrained_run / reference
+    if args.no_code_run:
+        paths["atomic-no-code-100k"] = args.no_code_run
     models = {
         name: (
             load_surface(p / "best.pt", source, name == reference)
@@ -105,6 +108,11 @@ def main():
         },
         "per_complex": rows,
     }
+    if args.no_code_run:
+        result["no_code_ablation"] = {
+            name: paired("atomic-no-code-100k", name)
+            for name in ("atomic-100k", "atomic-random", reference)
+        }
     args.out.write_text(json.dumps(result, indent=2) + "\n")
     print("paired evaluation complete", len(values), len(unique))
 
