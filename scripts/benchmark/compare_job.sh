@@ -1,9 +1,10 @@
 #!/bin/bash
 #SBATCH --job-name=surface-comparison
 #SBATCH --partition=main
-#SBATCH --array=0-4%2
+#SBATCH --array=0-5%2
 #SBATCH --ntasks=1
-#SBATCH --gpus-per-task=l40s:1
+#SBATCH --gpus-per-task=1
+#SBATCH --constraint=ampere|lovelace|turing
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=20G
 #SBATCH --time=01:30:00
@@ -18,6 +19,7 @@ pretrain="$base/runs/full-11710024"
 mkdir -p "$run"
 case "$SLURM_ARRAY_TASK_ID" in
     0) exec "$py" -u scripts/benchmark/surface_baseline.py "$release" "$resources/cohort.json" "$resources/surfformer_v1.py" "$run/surface" ;;
+    5) exec "$py" -u scripts/benchmark/surface_baseline.py "$release" "$resources/cohort.json" "$resources/surfformer_v1.py" "$run/surface-pretrained" --author-weights "$resources/light_pretrain.pt" ;;
     1) name=atomic-10k; flags=(--freeze-encoder --pretrained-encoder "$pretrain/best-model.pt") ;;
     2) name=atomic-100k; flags=(--freeze-encoder --pretrained-encoder "$pretrain/model.pt") ;;
     3) name=atomic-random; flags=(--freeze-encoder --random-atomic-config "$pretrain") ;;

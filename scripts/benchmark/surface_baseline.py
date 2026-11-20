@@ -5,6 +5,7 @@ import ast
 import hashlib
 import json
 import math
+from collections import OrderedDict
 from pathlib import Path
 
 import numpy as np
@@ -72,13 +73,15 @@ def partner_features(part):
 
 
 class SurfaceHead(nn.Module):
-    def __init__(self, encoder, width=64):
+    def __init__(self, encoder, width=64, heads=4, layers=1):
         super().__init__()
         self.sequence = nn.Sequential(nn.LayerNorm(1280), nn.Linear(1280, width))
         self.points = nn.Sequential(
             nn.Linear(width + 11, width), nn.SiLU(), nn.Linear(width, width)
         )
-        self.encoder = encoder(width, width, 4, 0.1, partner="surface")
+        self.blocks = nn.ModuleList(
+            encoder(width, width, heads, 0.1, partner="surface") for _ in range(layers)
+        )
         self.coarse = nn.Linear(width, 1)
         self.fine = nn.Sequential(nn.Linear(width * 2, width), nn.SiLU(), nn.Linear(width, 1))
 
@@ -91,7 +94,11 @@ class SurfaceHead(nn.Module):
         binder, _ = self.tokens(ab)
         antigen, seq = self.tokens(ag)
         centers = ag["centers"][None]
-        patches = self.encoder(antigen, binder, torch.cdist(centers, centers))[0]
+        distance = torch.cdist(centers, centers)
+        patches = antigen
+        for block in self.blocks:
+            patches = block(patches, binder, distance)
+        patches = patches[0]
         context = (patches[ag["near"]] * ag["weight"][:, :, None]).sum(1)
         return self.fine(torch.cat([seq, context], -1)).flatten(), self.coarse(patches).flatten()
 
@@ -110,6 +117,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("root", "cohort", "source", "out"):
         parser.add_argument(name, type=Path)
+    parser.add_argument("--author-weights", type=Path)
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=False)
     cfg = RunConfig(str(args.root), str(args.out), epochs=5, warmup_steps=10, seed=230224)
@@ -133,7 +141,24 @@ def main():
             )
         data[split] = samples
         print(split, len(samples), flush=True)
-    model = SurfaceHead(author_encoder(args.source)).to(device)
+    encoder = author_encoder(args.source)
+    if args.author_weights:
+        path = args.author_weights
+        if (
+            hashlib.sha256(path.read_bytes()).hexdigest()
+            != "1f4348daa6e2ddafdf3fb39d20dfb382f1132be90c916eb26b7bbbbab52c5afb"
+        ):
+            raise ValueError("upstream pretraining weights differ from pinned release")
+        with torch.serialization.safe_globals([(OrderedDict, "easydict.EasyDict")]):
+            state = torch.load(path, map_location="cpu", weights_only=True)["model"]
+        model = SurfaceHead(encoder, width=16, heads=8, layers=3)
+        model.blocks.load_state_dict(
+            {k.removeprefix("blocks."): v for k, v in state.items() if k.startswith("blocks.")},
+            strict=True,
+        )
+    else:
+        model = SurfaceHead(encoder)
+    model = model.to(device)
     optim = torch.optim.AdamW(
         model.parameters(), lr=cfg.learning_rate, weight_decay=cfg.weight_decay
     )
