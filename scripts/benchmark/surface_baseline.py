@@ -5,7 +5,10 @@ import ast
 import hashlib
 import json
 import math
+import os
+import tempfile
 from collections import OrderedDict
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
@@ -72,6 +75,45 @@ def partner_features(part):
     )
 
 
+def cached_partner(part, graph_sha, cache):
+    """Cache geometry independently of embeddings, with atomic writes across jobs."""
+    path = cache / f"{graph_sha}.pt"
+    if path.exists():
+        result = torch.load(path, map_location="cpu", weights_only=True)
+    else:
+        result = partner_features(part)
+        result.pop("plm")
+        with tempfile.NamedTemporaryFile(dir=cache, delete=False) as stream:
+            temporary = Path(stream.name)
+        try:
+            torch.save(result, temporary)
+            temporary.replace(path)
+        finally:
+            temporary.unlink(missing_ok=True)
+    return {**result, "plm": torch.from_numpy(part["plm_feats"])}
+
+
+def prepared_examples(dataset, cache):
+    """Read each archive serially and construct independent surfaces on worker threads."""
+    cache.mkdir(parents=True, exist_ok=True)
+    workers = max(1, min(4, int(os.environ.get("SLURM_CPUS_PER_TASK", "1"))))
+
+    def prepare(pair):
+        record, item = pair
+        return item, [
+            cached_partner(item[p], record["artifacts"][p]["sha256"], cache)
+            for p in ("antibody", "antigen")
+        ]
+
+    with ThreadPoolExecutor(workers) as pool:
+        for first in range(0, len(dataset), workers):
+            batch = [
+                (dataset.records[i], dataset[i])
+                for i in range(first, min(first + workers, len(dataset)))
+            ]
+            yield from pool.map(prepare, batch)
+
+
 class SurfaceHead(nn.Module):
     def __init__(self, encoder, width=64, heads=4, layers=1):
         super().__init__()
@@ -127,11 +169,10 @@ def main():
     for split in ("train", "validation", "test"):
         dataset = ReleaseDataset(DataConfig(args.root, split, cohort=str(args.cohort)))
         samples = []
-        for item in dataset:
-            partners = [
-                {k: v.to(device) for k, v in partner_features(item[p]).items()}
-                for p in ("antibody", "antigen")
-            ]
+        for item, cpu_partners in prepared_examples(
+            dataset, args.source.parent / "surface-features-v1"
+        ):
+            partners = [{k: v.to(device) for k, v in part.items()} for part in cpu_partners]
             samples.append(
                 (
                     *partners,

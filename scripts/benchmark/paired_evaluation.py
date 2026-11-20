@@ -6,7 +6,7 @@ from pathlib import Path
 
 import numpy as np
 import torch
-from surface_baseline import SurfaceHead, author_encoder, partner_features
+from surface_baseline import SurfaceHead, author_encoder, prepared_examples
 
 from evaluation.metrics import average_precision
 from training.dataset import DataConfig, ReleaseDataset, collate, move_to_device
@@ -58,12 +58,10 @@ def main():
         DataConfig(args.root, "test", cohort=str(args.resources / "cohort.json"))
     )
     rows = []
-    for record, item in zip(dataset.records, dataset, strict=True):
+    prepared = prepared_examples(dataset, args.resources / "surface-features-v1")
+    for record, (item, cpu_partners) in zip(dataset.records, prepared, strict=True):
         batch = move_to_device(collate([item]), torch.device("cuda"))
-        partners = [
-            {k: v.cuda() for k, v in partner_features(item[side]).items()}
-            for side in ("antibody", "antigen")
-        ]
+        partners = [{k: v.cuda() for k, v in part.items()} for part in cpu_partners]
         y = item["epitope_labels"]
         mask = item["epitope_mask"]
         scores = {}
