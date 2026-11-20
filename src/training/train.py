@@ -18,7 +18,7 @@ import json
 import math
 import random
 import time
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from functools import partial
 from pathlib import Path
 
@@ -27,9 +27,11 @@ import torch
 from torch.utils.data import DataLoader, WeightedRandomSampler
 
 from evaluation.metrics import ScoreCollector
-from models.encoder import ResidueEncoder
+from models.encoder import ResidueEncoder, SequenceEncoder
 from models.heads import EpitopeModel, InteractionHead
 from models.losses import LossConfig, joint_loss
+from pretrain.config import PretrainConfig
+from pretrain.export import load_config
 from training.dataset import DataConfig, ReleaseDataset, collate, move_to_device
 
 
@@ -59,6 +61,9 @@ class RunConfig:
     use_cdr: bool = True
     pdb_disjoint_validation: bool = False
     pretrained_encoder: str | None = None
+    esm_only: bool = False
+    atomic_config: dict | None = None
+    random_atomic_config: str | None = None
     freeze_encoder: bool = False
     seed: int = 0
     num_workers: int = 0
@@ -85,22 +90,62 @@ def set_seed(seed: int) -> None:
     torch.cuda.manual_seed_all(seed)
 
 
-def build_model(config: RunConfig) -> EpitopeModel:
+def build_encoder(config: RunConfig) -> torch.nn.Module:
+    if config.esm_only:
+        if (
+            not config.use_plm
+            or config.random_atomic_config
+            or config.pretrained_encoder
+            or config.freeze_encoder
+        ):
+            raise ValueError(
+                "ESM-only requires sequence features and no atomic checkpoint or freeze flag"
+            )
+        return SequenceEncoder(config.width)
+    state = None
+    atomic_export = False
+    if config.random_atomic_config and config.pretrained_encoder:
+        raise ValueError("select either random atomic initialization or a pretrained checkpoint")
+    if config.pretrained_encoder:
+        path = Path(config.pretrained_encoder)
+        if path.is_dir():
+            path = path / "model.pt"
+        state = torch.load(path, map_location="cpu", weights_only=True)
+        if "encoder" in state:
+            config.atomic_config = state.get("config", {}).get("atomic_config")
+            state = state["encoder"]
+        atomic_export = any(name.startswith("atomic_encoder.") for name in state)
+        if atomic_export:
+            config.atomic_config = asdict(load_config(path.parent))
+    elif config.random_atomic_config:
+        config.atomic_config = asdict(load_config(Path(config.random_atomic_config)))
+    atomic_config = PretrainConfig(**config.atomic_config) if config.atomic_config else None
     encoder = ResidueEncoder(
         width=config.width,
         layers=config.encoder_layers,
         dropout=config.dropout,
         plm_dim=1280 if config.use_plm else None,
         use_cdr=config.use_cdr,
+        atomic_config=atomic_config,
     )
-    if config.pretrained_encoder:
-        state = torch.load(config.pretrained_encoder, map_location="cpu", weights_only=True)
-        state = state.get("encoder", state)
-        missing, unexpected = encoder.load_state_dict(state, strict=False)
-        print(f"loaded pretrained encoder: {len(missing)} missing, {len(unexpected)} unexpected")
+    if atomic_export:
+        allowed = ("atomic_encoder.", "export_head.")
+        if any(not name.startswith(allowed) for name in state):
+            raise ValueError("expected an atomic encoder export")
+        for prefix, module in zip(allowed, (encoder.atoms, encoder.export_head), strict=True):
+            module.load_state_dict(
+                {k[len(prefix) :]: v for k, v in state.items() if k.startswith(prefix)}, strict=True
+            )
+    elif state is not None:
+        encoder.load_state_dict(state, strict=True)
     if config.freeze_encoder:
-        for parameter in encoder.atoms.parameters():
-            parameter.requires_grad_(False)
+        encoder.atoms.requires_grad_(False)
+        encoder.export_head.requires_grad_(False)
+    return encoder
+
+
+def build_model(config: RunConfig) -> EpitopeModel:
+    encoder = build_encoder(config)
     head = InteractionHead(
         width=config.width,
         heads=config.heads,
@@ -151,7 +196,11 @@ def learning_rate_at(step: int, total: int, config: RunConfig) -> float:
 
 @torch.no_grad()
 def evaluate(
-    model: EpitopeModel, loader: DataLoader, device: torch.device, threshold: float | None = None
+    model: EpitopeModel,
+    loader: DataLoader,
+    device: torch.device,
+    threshold: float | None = None,
+    contact_threshold: float | None = None,
 ) -> dict[str, float]:
     """Pooled epitope and contact metrics over the loader's split."""
     model.eval()
@@ -175,7 +224,7 @@ def evaluate(
                 contact.add(contact_probability[row][pairs], contact_labels[row][pairs])
 
     metrics = epitope.summary("epitope", threshold)
-    metrics.update(contact.summary("contact"))
+    metrics.update(contact.summary("contact", contact_threshold))
     return metrics
 
 
@@ -184,12 +233,12 @@ def train(config: RunConfig) -> dict[str, float]:
     device = resolve_device(config.device)
     run_dir = Path(config.run_dir)
     run_dir.mkdir(parents=True, exist_ok=True)
-    (run_dir / "config.json").write_text(json.dumps(asdict(config), indent=2) + "\n")
-    log = (run_dir / "metrics.jsonl").open("a")
-
     train_loader = build_loader(config, "train", shuffle=True)
     validation_loader = build_loader(config, "validation", shuffle=False)
     model = build_model(config).to(device)
+    (run_dir / "config.json").write_text(json.dumps(asdict(config), indent=2) + "\n")
+    log = (run_dir / "metrics.jsonl").open("a")
+
     parameters = [p for p in model.parameters() if p.requires_grad]
     optimizer = torch.optim.AdamW(
         parameters, lr=config.learning_rate, weight_decay=config.weight_decay
@@ -216,7 +265,9 @@ def train(config: RunConfig) -> dict[str, float]:
             batch = move_to_device(batch, device)
             outputs = model(batch)
             losses = joint_loss(outputs, batch, loss_config)
-            (losses["loss"] / config.accumulate).backward()
+            group_start = index - index % config.accumulate
+            group_size = min(config.accumulate, len(train_loader) - group_start)
+            (losses["loss"] / group_size).backward()
             running += float(losses["loss"].detach())
             if (index + 1) % config.accumulate == 0 or index + 1 == len(train_loader):
                 for group in optimizer.param_groups:
@@ -265,11 +316,21 @@ def evaluate_checkpoint(config: RunConfig, checkpoint: str, split: str) -> dict[
     """Score a saved checkpoint on a split, reusing the validation threshold."""
     device = resolve_device(config.device)
     state = torch.load(checkpoint, map_location="cpu", weights_only=True)
+    saved = RunConfig(**state["config"])
+    config = replace(
+        saved,
+        data_root=config.data_root,
+        limit_eval=config.limit_eval,
+        num_workers=config.num_workers,
+        pretrained_encoder=None,
+        random_atomic_config=None,
+    )
     model = build_model(config).to(device)
     model.load_state_dict(state["model"])
-    threshold = state.get("validation", {}).get("epitope_threshold")
+    threshold = state["validation"]["epitope_threshold"]
+    contact_threshold = state["validation"]["contact_threshold"]
     loader = build_loader(config, split, shuffle=False)
-    metrics = evaluate(model, loader, device, threshold)
+    metrics = evaluate(model, loader, device, threshold, contact_threshold)
     print(json.dumps({key: round(float(value), 6) for key, value in metrics.items()}, indent=2))
     return metrics
 
@@ -297,7 +358,16 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--no-plm", dest="use_plm", action="store_false")
     parser.add_argument("--no-cdr", dest="use_cdr", action="store_false")
     parser.add_argument("--pdb-disjoint-validation", action="store_true")
-    parser.add_argument("--pretrained-encoder")
+    parser.add_argument(
+        "--pretrained-encoder", help="supervised encoder or atomic export with sibling config.json"
+    )
+    parser.add_argument(
+        "--random-atomic-config",
+        help="run directory supplying architecture for the matched random control",
+    )
+    parser.add_argument(
+        "--esm-only", action="store_true", help="use only frozen ESM features as residue inputs"
+    )
     parser.add_argument("--freeze-encoder", action="store_true")
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--num-workers", type=int, default=0)

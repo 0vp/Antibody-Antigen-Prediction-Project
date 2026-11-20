@@ -38,7 +38,7 @@ uv sync --locked --extra model
 ```
 
 On a CUDA machine install the matching build if the default wheel is wrong for the
-driver. `uv sync --locked` without `--extra model` removes torch again.
+driver. The development dependency group also includes torch for the test suite.
 
 ## Smoke test before paying for a GPU
 
@@ -93,7 +93,9 @@ measure throughput and peak memory before launching the full job.
 | `--no-plm` | Structure-only ablation, drops frozen ESM2 features |
 | `--no-cdr` | Drops antibody CDR annotation |
 | `--use-augmentation` | Adds training-only chi1 views with parent-aware sampling |
-| `--pretrained-encoder PATH --freeze-encoder` | Transfer from pretraining |
+| `--pretrained-encoder PATH --freeze-encoder` | Load an atomic export with its sibling config.json and freeze its atomic encoder and projection |
+| `--random-atomic-config RUN --freeze-encoder` | Same architecture and fusion with random atomic weights |
+| `--esm-only` | Only ESM residue embeddings enter the shared interaction head |
 | `--pdb-disjoint-validation` | Secondary sensitivity analysis, 516 validation examples |
 
 ## Label masks are a policy, not a fact
@@ -132,8 +134,7 @@ is made and no throughput number is available.
 
 - No surface branch. The published release has SASA, which is accessibility, not
   surface geometry, and ships no point cloud or mesh.
-- The pretraining objective on PDB-REDO graphs is not implemented here; the encoder
-  only accepts a checkpoint through `--pretrained-encoder`.
+- The step-10,000 and step-100,000 exports each contain 47 state tensors. On a synthetic graph their supervised adapter outputs matched the original exported features exactly on CPU. Downstream transfer performance still requires a matched benchmark.
 - No WALLE baseline implementation yet; the proposals require retraining it on the
   same split for a comparable number.
 - Metrics are pooled in memory, which is fine at this dataset size.
