@@ -12,7 +12,13 @@
 Use separate files for encoders and heads to reduce merge conflicts. Coordinate changes to
 `graphs/schema.py`, `pyproject.toml`, and `uv.lock`. Create feature branches such as
 `codex/data-preprocessing`, `codex/atomic-encoder`, and `codex/interaction-head`.
-This layout supports parallel development; model implementations are not included yet.
+This layout supports parallel development. The partner-conditioned interaction head,
+its losses, metrics and the training CLI are implemented; see
+`docs/models/interaction-head.md` for the run guide. The atomic encoder in
+`models/encoder.py` is a small swappable default so the head can be trained end to
+end; the encoder owner can replace it without changing the head's interface, which
+is a residue embedding tensor per partner. Pretraining on PDB-REDO graphs is not
+implemented; the encoder only consumes a checkpoint through `--pretrained-encoder`.
 
 ## Data preprocessing
 
