@@ -16,6 +16,13 @@ dependencies = [
     "scipy>=1.15,<2",
 ]
 
+[project.optional-dependencies]
+# Model training only. Preprocessing and packaging stay framework free, so
+# install this extra explicitly:  uv sync --locked --extra model
+model = [
+    "torch>=2.5,<3",
+]
+
 [project.scripts]
 epitope-data = "data.cli:main"
 pdbredo-data = "data.acquisition.pdb_redo.cli:main"
