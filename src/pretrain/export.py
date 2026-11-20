@@ -56,6 +56,7 @@ def load_config(ckpt_dir: Path) -> PretrainConfig:
     unknown = sorted(set(stored) - known)
     if unknown:
         raise ValueError(f"{path} records unknown configuration fields: {unknown}")
+    stored.setdefault("export_projection", "linear_norm")
     return PretrainConfig(**stored)
 
 

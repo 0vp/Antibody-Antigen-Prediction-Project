@@ -17,6 +17,7 @@ recorded verbatim in the run's ``config.json``.
 import argparse
 import dataclasses
 import json
+import traceback
 from pathlib import Path
 
 import torch
@@ -121,7 +122,13 @@ def main() -> None:
         resume=args.resume,
     )
     print(json.dumps({"out": str(args.out), "device": args.device}), flush=True)
-    trainer.run(validate_every=args.validate_every, validation_batches=args.validation_batches)
+    try:
+        trainer.run(validate_every=args.validate_every, validation_batches=args.validation_batches)
+    except Exception:
+        (Path(args.out) / "failure.json").write_text(
+            json.dumps({"error": traceback.format_exc(), "step": trainer.step}, indent=2)
+        )
+        raise
 
 
 if __name__ == "__main__":

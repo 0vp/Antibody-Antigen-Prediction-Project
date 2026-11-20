@@ -301,3 +301,80 @@ def test_a_training_step_changes_the_weights(tmp_path):
     assert not torch.allclose(before, after)
     assert math.isfinite(metrics["total"])
     assert metrics["grad_norm"] > 0.0
+    components = ("atomic_encoder", "surface_encoder", "quantizer", "decoder")
+    component_squared = sum(metrics[f"grad_norm_{name}"] ** 2 for name in components)
+    assert math.sqrt(component_squared) == pytest.approx(metrics["grad_norm"], rel=1e-5)
+    for name in components:
+        assert metrics[f"grad_norm_{name}"] > 0
+        assert metrics[f"parameter_norm_{name}"] > 0
+    assert metrics["gradient_clip_scale"] == pytest.approx(
+        min(1.0, trainer.config.grad_clip / (metrics["grad_norm"] + 1e-6))
+    )
+    assert 1 <= metrics["active_codes"] <= trainer.config.codebook_size
+    assert 1 / trainer.config.codebook_size <= metrics["dominant_code_fraction"] <= 1
+
+
+def test_resume_rejects_changed_worker_count(tmp_path):
+    trainer = build_trainer(tmp_path / "run")
+    trainer.save("interrupted")
+    with pytest.raises(ValueError, match="Resume contract"):
+        Trainer(
+            trainer.out,
+            TEST_CONFIG,
+            TEST_SURFACE,
+            trainer_records(),
+            [],
+            torch.device("cpu"),
+            workers=1,
+            resume=True,
+        )
+
+
+def test_resume_removes_uncheckpointed_metrics(tmp_path):
+    trainer = build_trainer(tmp_path / "run")
+    trainer.step = 2
+    trainer.save("interrupted")
+    trainer.log({"step": 2, "total": 1.0})
+    trainer.log({"step": 3, "total": 0.9})
+    build_trainer(trainer.out, resume=True)
+    rows = [json.loads(line) for line in (trainer.out / "metrics.jsonl").read_text().splitlines()]
+    assert [row["step"] for row in rows] == [2]
+
+
+def test_export_has_no_untrained_projection():
+    from pretrain.encoders.atomic import AtomicEncoder
+
+    model = DualEncoderPretrainer(TEST_CONFIG, chemistry_channels=2)
+    batch = build_batch(2)
+    expected = AtomicEncoder.pool_residues(model.atomic_encoder(batch), batch)
+    torch.testing.assert_close(model.residue_features(batch), expected)
+
+
+@pytest.mark.skipif(not torch.cuda.is_available(), reason="needs CUDA")
+def test_cuda_resume_next_update_matches(tmp_path):
+    def trainer(path, resume=False):
+        return Trainer(
+            path,
+            dataclasses.replace(TEST_CONFIG, amp_dtype="float32"),
+            TEST_SURFACE,
+            trainer_records(),
+            [],
+            torch.device("cuda"),
+            workers=0,
+            resume=resume,
+        )
+
+    original = trainer(tmp_path / "run")
+    batch = build_batch(2)
+    original.step_batch(batch)
+    original.step = 1
+    original.save("interrupted")
+    resumed = trainer(original.out, resume=True)
+    assert torch.equal(original.mask_generator.get_state(), resumed.mask_generator.get_state())
+    for a, b in zip(original.model.parameters(), resumed.model.parameters(), strict=True):
+        torch.testing.assert_close(a, b, rtol=0, atol=0)
+    expected = original.step_batch(batch)
+    actual = resumed.step_batch(batch)
+    assert actual["total"] == pytest.approx(expected["total"], rel=1e-5)
+    for a, b in zip(original.model.parameters(), resumed.model.parameters(), strict=True):
+        torch.testing.assert_close(a, b, rtol=1e-4, atol=1e-5)
