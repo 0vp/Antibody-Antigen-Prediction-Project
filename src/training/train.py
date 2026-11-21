@@ -30,9 +30,14 @@ from evaluation.metrics import ScoreCollector
 from models.encoder import ResidueEncoder, SequenceEncoder
 from models.heads import EpitopeModel, InteractionHead
 from models.losses import LossConfig, joint_loss
+from models.surface import FusedResidueEncoder, SurfaceResidueEncoder
 from pretrain.config import PretrainConfig
 from pretrain.export import load_config
 from training.dataset import DataConfig, ReleaseDataset, collate, move_to_device
+
+#: Surface chemistry channels the pretraining stage writes: hydrogen-bond potential and
+#: hydropathy. Fixed by `pretrain.surface.chemistry`, not a tunable.
+CHEMISTRY_CHANNELS = 2
 
 
 @dataclass
@@ -67,6 +72,8 @@ class RunConfig:
     random_atomic_config: str | None = None
     freeze_encoder: bool = False
     atom_pooling: str = "mean"
+    surface_cache: str | None = None
+    pretrained_surface: str | None = None
     seed: int = 0
     num_workers: int = 0
     limit_train: int | None = None
@@ -144,7 +151,25 @@ def build_encoder(config: RunConfig) -> torch.nn.Module:
     if config.freeze_encoder:
         encoder.atoms.requires_grad_(False)
         encoder.export_head.requires_grad_(False)
-    return encoder
+    if not config.surface_cache:
+        return encoder
+
+    # Fusion needs the surface encoder's own geometry settings, which live in the
+    # pretraining config beside whichever checkpoint supplies its weights.
+    source = config.pretrained_surface or config.pretrained_encoder or config.random_atomic_config
+    if source is None:
+        raise ValueError("fusion needs a pretraining run to read the surface settings from")
+    surface_root = Path(source)
+    surface_root = surface_root if surface_root.is_dir() else surface_root.parent
+    surface_config = PretrainConfig(**asdict(load_config(surface_root)))
+    surface = SurfaceResidueEncoder(surface_config, CHEMISTRY_CHANNELS, config.width)
+    if config.pretrained_surface:
+        full = torch.load(Path(config.pretrained_surface), map_location="cpu", weights_only=False)
+        loaded = surface.load_pretrained(full["model"] if "model" in full else full)
+        print(f"loaded {loaded} pretrained surface tensors", flush=True)
+    if config.freeze_encoder:
+        surface.encoder.requires_grad_(False)
+    return FusedResidueEncoder(encoder, surface, config.width)
 
 
 def build_model(config: RunConfig) -> EpitopeModel:
@@ -170,6 +195,7 @@ def build_loader(config: RunConfig, split: str, shuffle: bool) -> DataLoader:
         use_cdr=config.use_cdr,
         pdb_disjoint_validation=config.pdb_disjoint_validation,
         limit=config.limit_train if split == "train" else config.limit_eval,
+        surface_cache=Path(config.surface_cache) if config.surface_cache else None,
     )
     dataset = ReleaseDataset(data_config)
     sampler = None
@@ -374,6 +400,12 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         "--esm-only", action="store_true", help="use only frozen ESM features as residue inputs"
     )
     parser.add_argument("--freeze-encoder", action="store_true")
+    parser.add_argument(
+        "--surface-cache", help="cached partner surfaces; enables the fused surface branch"
+    )
+    parser.add_argument(
+        "--pretrained-surface", help="a pretraining state.pt whose surface_encoder rows to load"
+    )
     parser.add_argument(
         "--atom-pooling",
         choices=["mean", "attention"],
