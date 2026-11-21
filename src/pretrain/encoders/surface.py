@@ -89,7 +89,13 @@ class SurfFormerLayer(nn.Module):
         )
 
     def forward(self, features: Tensor, bias: Tensor, mask: Tensor) -> Tensor:
-        """Input ``[G, M, D]`` features, ``[G, M, M, bins]`` distance basis, ``[G, M]`` mask."""
+        """Input ``[G, M, D]`` features, ``[G, M, M, bins]`` distance basis, and a mask.
+
+        ``mask`` is ``[G, M]`` to say which patches may be attended to at all, or
+        ``[G, M, M]`` to say per query which keys it may read. The second form is what
+        lets objective B hide a patch from its neighbours while leaving it able to see
+        itself.
+        """
         chains, patches, _ = features.shape
         normed = self.norm_attention(features)
 
@@ -100,7 +106,8 @@ class SurfFormerLayer(nn.Module):
         scores = scores / self.head_width**0.5
         scores = scores + self.distance_bias(bias).permute(0, 3, 1, 2)
         # Padded patches must never receive attention mass.
-        scores = scores.masked_fill(~mask[:, None, None, :], float("-inf"))
+        allowed = mask[:, None, None, :] if mask.ndim == 2 else mask[:, None, :, :]
+        scores = scores.masked_fill(~allowed, float("-inf"))
         attention = torch.softmax(scores, dim=-1)
         mixed = torch.einsum("ghqk,ghkd->ghqd", attention, split(self.value(normed)))
         mixed = mixed.transpose(1, 2).reshape(chains, patches, -1)
@@ -151,20 +158,53 @@ class SurfaceEncoder(nn.Module):
         members = point_features[batch.patch_members]
         return self.patch_pool(torch.cat([members.mean(dim=1), members.amax(dim=1)], dim=1))
 
-    def forward(self, batch: PretrainBatch) -> Tensor:
-        """Encode every patch in the batch; output ``[M, feature_dim]``."""
-        patch_features = self.pool_patches(self.encode_points(batch), batch)
+    def contextualize(
+        self, patch_features: Tensor, batch: PretrainBatch, visible: Tensor | None = None
+    ) -> Tensor:
+        """Mix pooled patches with the geometry-biased transformer.
+
+        Input: ``[M, feature_dim]`` pooled patches and, optionally, an ``[M]`` boolean
+        saying which patches may be *attended to*. Output: ``[M, feature_dim]``.
+
+        ``visible`` is how objective B stops leaking. With it, a patch cannot read a
+        hidden patch's content, so the only route from a hidden patch to the decoder
+        runs through the atoms beneath it. A patch always keeps itself as a key, which
+        costs nothing for a visible patch (it was a key anyway) and keeps a hidden
+        patch's own row finite rather than an all ``-inf`` softmax. Hidden rows are
+        discarded by the decoder, but a NaN here would still poison the backward pass.
+        """
         padded, mask = to_padded(patch_features, batch.patch_batch, batch.n_chains)
         centers, _ = to_padded(batch.patch_centers, batch.patch_batch, batch.n_chains)
 
         order = sinusoidal_positions(padded.shape[1], padded.shape[2], padded.device)
         padded = padded + order.unsqueeze(0)
 
+        attend = mask
+        if visible is not None:
+            padded_visible, _ = to_padded(
+                visible.to(patch_features.dtype).unsqueeze(1), batch.patch_batch, batch.n_chains
+            )
+            keys = (padded_visible.squeeze(-1) > 0.5) & mask
+            identity = torch.eye(mask.shape[1], dtype=torch.bool, device=mask.device)
+            # [G, query, key]: every query additionally keeps itself.
+            attend = (keys.unsqueeze(1) | identity.unsqueeze(0)) & mask.unsqueeze(1)
+            # Padding rows, and any chain that happens to hide every patch, would
+            # otherwise face an all -inf softmax. Their outputs are discarded, but the
+            # NaN would survive into the backward pass, so fall back to the plain mask.
+            empty = ~attend.any(dim=2, keepdim=True)
+            attend = torch.where(empty, mask.unsqueeze(1).expand_as(attend), attend)
+
         separation = torch.cdist(centers, centers)
         bias = self.patch_basis(separation.reshape(-1)).view(*separation.shape, -1)
         for layer in self.surface_layers:
-            padded = layer(padded, bias, mask)
+            padded = layer(padded, bias, attend)
         features = from_padded(self.output_norm(padded), mask)
         if not torch.isfinite(features).all():
             raise ValueError("surface encoder produced non-finite features")
         return features
+
+    def forward(self, batch: PretrainBatch, visible: Tensor | None = None) -> Tensor:
+        """Encode every patch in the batch; output ``[M, feature_dim]``."""
+        return self.contextualize(
+            self.pool_patches(self.encode_points(batch), batch), batch, visible
+        )

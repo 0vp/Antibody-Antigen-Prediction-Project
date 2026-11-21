@@ -9,7 +9,7 @@ import dataclasses
 import numpy as np
 import pytest
 import torch
-from conftest import TEST_CONFIG, TEST_SURFACE, build_graph, build_sample
+from conftest import TEST_CONFIG, TEST_SURFACE, build_batch, build_graph, build_sample
 
 from pretrain.data.collate import collate, segment_mean, to_padded
 from pretrain.encoders.atomic import AtomicEncoder
@@ -285,3 +285,59 @@ def test_test_surface_configuration_is_self_consistent():
     """The shared test configuration must satisfy its own validation rules."""
     assert TEST_CONFIG.feature_dim % TEST_CONFIG.surface_heads == 0
     assert TEST_SURFACE.target_level == pytest.approx(1.4)
+
+
+def test_visible_mask_stops_hidden_patches_reaching_visible_ones():
+    """Objective B's context must not carry the content it asks the atoms to rebuild.
+
+    Without the mask a visible patch token absorbs its hidden neighbours through the
+    surface transformer, which is what let run ``full-11710024`` solve reconstruction
+    while ignoring the atomic encoder entirely.
+    """
+    torch.manual_seed(0)
+    batch = build_batch(3)
+    encoder = SurfaceEncoder(TEST_CONFIG, batch.chemistry.shape[1]).eval()
+    pooled = encoder.pool_patches(encoder.encode_points(batch), batch)
+    patches, width = pooled.shape
+    hidden = torch.rand(patches, generator=torch.Generator().manual_seed(3)) < 0.5
+    # A random perturbation, not a constant one: LayerNorm would absorb a shift that
+    # moves every channel of a patch equally, and the test would pass vacuously.
+    noise = torch.randn(patches, width, generator=torch.Generator().manual_seed(11)) * 5.0
+
+    def visible_drift(visible):
+        with torch.no_grad():
+            before = encoder.contextualize(pooled, batch, visible=visible)
+            moved = pooled.clone()
+            moved[hidden] += noise[hidden]
+            after = encoder.contextualize(moved, batch, visible=visible)
+        return (before[~hidden] - after[~hidden]).abs().max().item()
+
+    assert visible_drift(None) > 1.0e-3, "unmasked contextualisation should leak"
+    assert visible_drift(~hidden) == 0.0, "masked contextualisation must not leak"
+
+
+def test_visible_mask_keeps_every_row_finite():
+    """A hidden patch, and a chain that hides all of them, must not produce NaN."""
+    torch.manual_seed(0)
+    batch = build_batch(2)
+    encoder = SurfaceEncoder(TEST_CONFIG, batch.chemistry.shape[1]).eval()
+    pooled = encoder.pool_patches(encoder.encode_points(batch), batch)
+    patches = pooled.shape[0]
+    with torch.no_grad():
+        half = torch.rand(patches, generator=torch.Generator().manual_seed(5)) < 0.5
+        assert torch.isfinite(encoder.contextualize(pooled, batch, visible=half)).all()
+        none_visible = torch.zeros(patches, dtype=torch.bool)
+        assert torch.isfinite(encoder.contextualize(pooled, batch, visible=none_visible)).all()
+
+
+def test_visible_mask_changes_the_result():
+    """The mask must actually alter the encoding, or the experiment tests nothing."""
+    torch.manual_seed(0)
+    batch = build_batch(2)
+    encoder = SurfaceEncoder(TEST_CONFIG, batch.chemistry.shape[1]).eval()
+    pooled = encoder.pool_patches(encoder.encode_points(batch), batch)
+    hidden = torch.rand(pooled.shape[0], generator=torch.Generator().manual_seed(7)) < 0.5
+    with torch.no_grad():
+        full = encoder.contextualize(pooled, batch)
+        restricted = encoder.contextualize(pooled, batch, visible=~hidden)
+    assert (full[~hidden] - restricted[~hidden]).abs().max() > 1.0e-3
