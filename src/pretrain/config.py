@@ -214,6 +214,18 @@ class PretrainConfig:
 
     # -- Objectives -----------------------------------------------------------------
     mask_ratio: float = 0.5
+
+    mask_before_context: bool = False
+    """Hide masked patches from the surface transformer before objective B reads it.
+
+    With ``False`` the surface encoder attends over every patch and only then are
+    patches hidden, so a visible patch token can already carry its hidden neighbours'
+    content through overlap and attention. Measured on run ``full-11710024``, that let
+    the decoder ignore the atoms entirely: zeroing the atomic region features *lowered*
+    the total loss by 2.4%. With ``True`` a patch cannot attend to a hidden patch, so
+    the only route from a hidden patch to the decoder runs through its atoms, which is
+    the operator this stage is supposed to learn.
+    """
     """``delta``: fraction of patches masked for reconstruction."""
 
     codebook_size: int = 1024

@@ -77,12 +77,6 @@ class DualEncoderPretrainer(nn.Module):
 
         atom_features = self.atomic_encoder(batch)
         region_features, region_valid = AtomicEncoder.pool_regions(atom_features, batch)
-        patch_features = self.surface_encoder(batch)
-
-        quantized = self.quantizer(patch_features)
-        contrastive = info_nce(
-            patch_features, region_features, self.config.temperature, region_valid
-        )
 
         mask = mask_patches(batch.patch_batch, batch.n_chains, self.config.mask_ratio, generator)
         # A hidden patch with no atoms beneath it would have to be rebuilt from a zero
@@ -90,9 +84,24 @@ class DualEncoderPretrainer(nn.Module):
         masked = mask.masked & region_valid
         if not bool(masked.any()):
             raise ValueError("no masked patch has a non-empty atomic region")
-        reconstruct = self.decoder(
-            patch_features, region_features, quantized.indices, masked, batch
+
+        # The point convolution and patch pooling are masking-independent, so they run
+        # once and feed both contextualisations.
+        pooled = self.surface_encoder.pool_patches(self.surface_encoder.encode_points(batch), batch)
+        patch_features = self.surface_encoder.contextualize(pooled, batch)
+
+        quantized = self.quantizer(patch_features)
+        contrastive = info_nce(
+            patch_features, region_features, self.config.temperature, region_valid
         )
+
+        # Objective A and the code targets describe each patch itself, so they read the
+        # unrestricted encoding. The decoder's visible context is what must not have
+        # seen the patches it is asked to rebuild.
+        context = patch_features
+        if self.config.mask_before_context:
+            context = self.surface_encoder.contextualize(pooled, batch, visible=~masked)
+        reconstruct = self.decoder(context, region_features, quantized.indices, masked, batch)
 
         valid_count = region_valid.sum().float()
         code_counts = torch.bincount(quantized.indices, minlength=self.config.codebook_size)
