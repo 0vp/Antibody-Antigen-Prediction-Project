@@ -102,6 +102,52 @@ SurfBind reports AUC-ROC, AUC-PR, BAcc and F1. More consequentially, SurfBind
 accessible surface area threshold. We score by completeness policy (`observed` /
 `strict`), not RSA. Numbers computed under the two protocols are not comparable.
 
+## 2a. The pilot result, and what it already tells us
+
+Jobs `11807858`, `11807859` and `11807863` completed after this section was first
+drafted. Macro AP on the 48 held-out human-protein complexes, frozen encoders, one
+training seed:
+
+| Model | Macro AP | Pooled AP | F1 | MCC |
+| --- | ---: | ---: | ---: | ---: |
+| **Surface, pretrained attention** (the paper's blocks) | **0.2907** | 0.2196 | 0.2746 | 0.2022 |
+| Surface, random initialisation | 0.2828 | 0.2115 | 0.2853 | 0.2134 |
+| Atomic, 100k, code losses disabled (`no-code-11807855`) | 0.2658 | 0.2004 | 0.2715 | 0.2067 |
+| Atomic, 100k, original objective (`full-11710024`) | 0.2606 | 0.2020 | 0.2587 | 0.1986 |
+| Atomic, random initialisation | 0.2547 | 0.1894 | 0.2712 | 0.1900 |
+| Atomic, 10k, original objective | 0.2529 | 0.2013 | 0.2726 | 0.2074 |
+| ESM only | 0.2291 | 0.1727 | 0.2432 | 0.1503 |
+
+Paired differences for our best arm, resampling 26 antigen groups 5,000 times:
+
+| Comparator | Difference | 95% interval |
+| --- | ---: | --- |
+| Atomic, 100k, original objective | +0.0052 | [-0.0080, +0.0211] |
+| Atomic, random initialisation | **+0.0111** | **[-0.0055, +0.0323]** |
+| Surface, pretrained attention | -0.0249 | [-0.0511, +0.0078] |
+
+Three things follow, all provisional at this sample size.
+
+**Our atomic pretraining shows no detectable transfer.** Against a random encoder of the
+same architecture the gain is +0.0111 with an interval spanning zero. This agrees with
+the November 19 probe analysis, where a random encoder matched both checkpoints on
+residue identity at every training-set size. Disabling the code and VQ losses helped by
++0.0052, also not significant, so the dramatically healthier pretraining curves in
+section 1 have **not** translated into downstream gain.
+
+**The surface branch beats the atomic branch.** A *randomly initialised* surface model
+(0.2828) scores above our best pretrained atomic model (0.2658). Since the surface
+representation is the paper's approach and the atomic encoder is ours, this is the
+central comparison and it currently favours the paper.
+
+**Pretraining helps the surface branch little too** (0.2907 against 0.2828), which is
+hard to reconcile with SurfBind's reported +0.048 AUC-ROC from pretraining and points
+back at the protocol differences in section 2 as much as at the models.
+
+Every interval here spans or nearly spans zero at n = 48 with one seed. These results
+rank the arms consistently but cannot settle any of the differences, which is exactly
+the power problem flagged above. They should steer the next experiments, not the report.
+
 ## 3. What our method is, relative to the paper
 
 Worth stating plainly before designing the comparison, because it defines the claim.
@@ -190,14 +236,28 @@ affordable at 60 hours per run.
 
 ### 4.5 Sequencing
 
+Revised in light of section 2a, which makes two questions urgent that were not before.
+
 1. Get the code into git (section 2, P1) — blocks everything, costs nothing.
-2. Full-scale Track A arms 2, 3, 4 on the 973-complex test set. This answers "does our
-   pretraining transfer at all", which gates how much the rest is worth.
-3. WALLE implementation and retraining — the headline comparison, and the longest lead
-   time.
-4. The ablation ladder L1, L2, L4.
-5. Track B split reconstruction.
-6. Fine-tuned transfer (arm 5) and the downsample-ratio check at 0.1 against 0.2.
+2. **Repeat the existing pilot arms at full scale** on the 973-complex test set, with at
+   least three seeds. The ordering surface > atomic > ESM and the absence of a transfer
+   effect are the two results that decide what this project claims, and both currently
+   rest on 48 complexes and one seed. Nothing else is worth doing until this is settled.
+3. **Add the fine-tuned transfer arm.** Every atomic result so far froze the encoder. If
+   frozen transfer is flat but fine-tuned transfer is not, the conclusion changes
+   completely, and this is cheap to test.
+4. WALLE implementation and retraining — the headline published comparison, and the
+   longest lead time, so start it in parallel with 2.
+5. The ablation ladder L1, L2, L4, which also tests whether the paper's VQ formulation
+   recovers the codebook our version collapsed.
+6. Track B split reconstruction.
+7. The downsample-ratio check at 0.1 against 0.2.
+
+If step 2 confirms that a random atomic encoder matches the pretrained one at full
+scale, the honest framing of this project changes: the contribution becomes the
+atoms-to-surface pretext task and a careful negative result about its transfer, not a
+performance claim. That is a publishable outcome and the report should be prepared to
+make it, but only on the strength of the full-scale numbers.
 
 Steps 2 and 3 are independent and should run in parallel. Note the `main` QOS caps this
 account at 8 CPUs, 2 GPUs and 48 GB in total, so at most two of these jobs run at once
