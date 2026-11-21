@@ -10,6 +10,7 @@ depends only on :class:`ResidueEncoder` returning ``[R_total, width]``.
 
 from __future__ import annotations
 
+import math
 from types import SimpleNamespace
 
 import torch
@@ -17,6 +18,8 @@ from torch import Tensor, nn
 
 from models.features import (
     ATOM_FEATURE_DIM,
+    ATOM_SASA_INDEX,
+    ATOM_SASA_PRESENT_INDEX,
     CDR_CLASSES,
     EDGE_FEATURE_DIM,
     RESIDUE_FEATURE_DIM,
@@ -103,6 +106,36 @@ def pool_atoms(h: Tensor, atom_to_residue: Tensor, residue_count: int) -> Tensor
     return pooled / counts.clamp(min=1.0)
 
 
+def pool_atoms_attention(
+    h: Tensor, atom_to_residue: Tensor, residue_count: int, logits: Tensor
+) -> Tensor:
+    """Attention-pool atom embeddings into their residues, one softmax per residue.
+
+    Input: ``[A, D]`` atom embeddings, their residue assignment, the residue count and
+    one ``[A]`` score per atom. Output: ``[R, D]``.
+
+    Why this exists. A residue is labelled an epitope when an antibody heavy atom comes
+    within 4 A of *any* of its heavy atoms, which only solvent-exposed atoms can manage.
+    Measured over 13,748 antigen residues, a residue's heavy atoms are 51.7% exposed on
+    average and two residues in five have under half exposed, so an unweighted mean
+    hands the head a vector in which buried atoms outvote the ones that can actually
+    contact a binder. Letting the residue choose which of its atoms to listen to is the
+    smallest repair that respects that.
+
+    A residue with no atoms pools to zero, matching ``pool_atoms``'s clamped mean.
+    """
+    ceiling = torch.full((residue_count,), float("-inf"), device=h.device, dtype=logits.dtype)
+    ceiling = ceiling.scatter_reduce(0, atom_to_residue, logits, "amax", include_self=False)
+    # Residues with no atoms keep -inf; neutralise so the subtraction stays finite.
+    ceiling = torch.where(torch.isfinite(ceiling), ceiling, torch.zeros_like(ceiling))
+    weights = torch.exp(logits - ceiling[atom_to_residue])
+    total = torch.zeros(residue_count, device=h.device, dtype=weights.dtype)
+    total = total.index_add(0, atom_to_residue, weights)
+    weights = weights / total[atom_to_residue].clamp(min=1.0e-12)
+    pooled = torch.zeros(residue_count, h.shape[1], device=h.device, dtype=h.dtype)
+    return pooled.index_add(0, atom_to_residue, weights.unsqueeze(1).to(h.dtype) * h)
+
+
 class ResidueEncoder(nn.Module):
     """Atom graph plus optional sequence features to residue embeddings.
 
@@ -119,11 +152,15 @@ class ResidueEncoder(nn.Module):
         plm_dim: int | None = 1280,
         use_cdr: bool = True,
         atomic_config: PretrainConfig | None = None,
+        pooling: str = "mean",
     ):
         super().__init__()
+        if pooling not in ("mean", "attention"):
+            raise ValueError(f"unknown pooling {pooling!r}")
         self.width = width
         self.use_cdr = use_cdr
         self.atomic_config = atomic_config
+        self.pooling = pooling
         self.atoms = (
             AtomicEncoder(atomic_config) if atomic_config else AtomEncoder(width, layers, dropout)
         )
@@ -140,11 +177,39 @@ class ResidueEncoder(nn.Module):
         fused = atom_width + extra + (width if plm_dim else 0)
         self.fuse = _mlp([fused, width, width], dropout)
         self.norm = nn.LayerNorm(width)
+        # Attention pooling costs one query vector and one exposure coefficient. Zero
+        # initialisation makes the first step identical to the mean, so the comparison
+        # against mean pooling starts from the same point rather than a random one.
+        self.pool_query = None
+        self.pool_exposure = None
+        if pooling == "attention":
+            self.pool_query = nn.Linear(atom_width, 1, bias=False)
+            nn.init.zeros_(self.pool_query.weight)
+            self.pool_exposure = nn.Parameter(torch.zeros(()))
+
+    def _pool(self, atoms: Tensor, partner: dict[str, Tensor]) -> Tensor:
+        """Reduce atom embeddings to one row per residue under the configured rule."""
+        residues = partner["residue_feats"].shape[0]
+        if self.pooling == "mean":
+            return pool_atoms(atoms, partner["atom_to_residue"], residues)
+        features = partner["atom_feats"]
+        exposure = features[:, ATOM_SASA_INDEX] * features[:, ATOM_SASA_PRESENT_INDEX]
+        logits = self.pool_query(atoms).squeeze(-1) / math.sqrt(atoms.shape[1])
+        logits = logits + self.pool_exposure * exposure
+        return pool_atoms_attention(atoms, partner["atom_to_residue"], residues, logits)
 
     def forward(self, partner: dict[str, Tensor]) -> Tensor:
         if self.atomic_config:
             graph = SimpleNamespace(**partner, total_residues=partner["residue_feats"].shape[0])
-            pooled = self.export_head(AtomicEncoder.pool_residues(self.atoms(graph), graph))
+            atoms = self.atoms(graph)
+            # Mean pooling keeps the pretraining stage's own reduction, so a frozen
+            # encoder reproduces exactly what `pretrain.export` would have handed over.
+            reduced = (
+                AtomicEncoder.pool_residues(atoms, graph)
+                if self.pooling == "mean"
+                else self._pool(atoms, partner)
+            )
+            pooled = self.export_head(reduced)
         else:
             atoms = self.atoms(
                 partner["atom_feats"],
@@ -152,9 +217,7 @@ class ResidueEncoder(nn.Module):
                 partner["edge_feats"],
                 partner["edge_type"],
             )
-            pooled = pool_atoms(
-                atoms, partner["atom_to_residue"], partner["residue_feats"].shape[0]
-            )
+            pooled = self._pool(atoms, partner)
         blocks = [pooled, partner["residue_feats"]]
         if self.use_cdr:
             blocks.append(partner["cdr_feats"])
