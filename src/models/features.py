@@ -16,6 +16,12 @@ ELEMENTS: tuple[int, ...] = (6, 7, 8, 16, 15, 34)
 ATOM_FEATURE_DIM = len(ELEMENTS) + 1 + 6
 EDGE_FEATURE_DIM = 2 + 5 + 1 + 16
 RESIDUE_FEATURE_DIM = 8
+
+#: Column of the per-atom block holding normalised SASA, and the flag saying whether it
+#: was measured. PDB-REDO pretraining graphs carry no SASA, so the flag is what keeps an
+#: absent value distinct from a measured zero.
+ATOM_SASA_INDEX = len(ELEMENTS) + 1 + 4
+ATOM_SASA_PRESENT_INDEX = len(ELEMENTS) + 1 + 5
 CDR_CLASSES = 7  # framework plus HCDR1-3 and LCDR1-3.
 
 _RBF_CENTERS = np.linspace(0.0, 8.0, 16, dtype=np.float32)

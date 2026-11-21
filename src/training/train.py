@@ -66,6 +66,7 @@ class RunConfig:
     atomic_config: dict | None = None
     random_atomic_config: str | None = None
     freeze_encoder: bool = False
+    atom_pooling: str = "mean"
     seed: int = 0
     num_workers: int = 0
     limit_train: int | None = None
@@ -128,6 +129,7 @@ def build_encoder(config: RunConfig) -> torch.nn.Module:
         plm_dim=1280 if config.use_plm else None,
         use_cdr=config.use_cdr,
         atomic_config=atomic_config,
+        pooling=config.atom_pooling,
     )
     if atomic_export:
         allowed = ("atomic_encoder.", "export_head.")
@@ -372,6 +374,12 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         "--esm-only", action="store_true", help="use only frozen ESM features as residue inputs"
     )
     parser.add_argument("--freeze-encoder", action="store_true")
+    parser.add_argument(
+        "--atom-pooling",
+        choices=["mean", "attention"],
+        default="mean",
+        help="how atom embeddings reduce to a residue; attention biases by exposure",
+    )
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--num-workers", type=int, default=0)
     parser.add_argument("--limit-train", type=int)
