@@ -15,10 +15,12 @@ from pathlib import Path
 
 import numpy as np
 import torch
+from scipy.spatial import cKDTree
 from torch.utils.data import Dataset
 
 from data.packaging.reader import ReleaseReader
 from models import features as feat
+from models.surface import SurfaceInputs
 
 # Validation rows whose source deposition also appears in training. The primary
 # split keeps them; the PDB-disjoint sensitivity analysis excludes them.
@@ -45,6 +47,11 @@ class DataConfig:
     pdb_disjoint_validation: bool = False
     limit: int | None = None
     cohort: str | None = None
+    # Directory of pretraining-style partner surfaces keyed by graph SHA-256, built by
+    # scripts/benchmark/prepare_supervised_surfaces.py. Only the fusion model needs it.
+    surface_cache: Path | None = None
+    # Patch centres each residue interpolates from, as in the paper's propagation step.
+    surface_neighbours: int = 3
 
 
 class ReleaseDataset(Dataset):
@@ -137,6 +144,51 @@ class ReleaseDataset(Dataset):
             out[row] = values[position]
         return out
 
+    def _surface(self, part: dict, digest: str) -> dict:
+        """Attach this partner's cached surface and its residue interpolation.
+
+        The surface encoder works on patches, but every label is a residue, so each
+        residue borrows from the ``surface_neighbours`` patch centres nearest its own
+        centroid, weighted by inverse square distance. That is the propagation step the
+        SurfBind paper uses to return from patches to points, applied to residues.
+        """
+        path = Path(self.config.surface_cache) / f"{digest}.npz"
+        if not path.is_file():
+            raise FileNotFoundError(
+                f"no cached surface for graph {digest}; build it with "
+                f"prepare_supervised_surfaces.py before training the fusion model"
+            )
+        with np.load(path) as stored:
+            arrays = {name: stored[name] for name in stored.files}
+
+        mapping = part["atom_to_residue"]
+        residues = part["residue_count"]
+        counts = np.bincount(mapping, minlength=residues).astype(np.float32)
+        centroid = np.zeros((residues, 3), dtype=np.float32)
+        np.add.at(centroid, mapping, part["positions"])
+        centroid /= np.maximum(counts, 1.0)[:, None]
+
+        centers = arrays["patch_centers"]
+        neighbours = min(self.config.surface_neighbours, len(centers))
+        distance, near = cKDTree(centers).query(centroid, k=neighbours)
+        near = near.reshape(residues, neighbours).astype(np.int64)
+        distance = distance.reshape(residues, neighbours).astype(np.float32)
+        weight = np.maximum(distance, 1.0e-6) ** -2
+        weight /= weight.sum(axis=1, keepdims=True)
+
+        # Mean measured SASA per residue; zero where the source never measured it, which
+        # the gate reads alongside the two branches.
+        sasa = part["atom_feats"][:, feat.ATOM_SASA_INDEX]
+        present = part["atom_feats"][:, feat.ATOM_SASA_PRESENT_INDEX]
+        exposure = np.zeros(residues, dtype=np.float32)
+        np.add.at(exposure, mapping, sasa * present)
+        exposure /= np.maximum(counts, 1.0)
+
+        arrays["surface_near"] = near
+        arrays["surface_weight"] = weight
+        arrays["residue_exposure"] = exposure
+        return arrays
+
     def _partner(self, graph: dict, metadata: dict, cdr: dict | None) -> dict[str, np.ndarray]:
         residue_count = len(metadata["residues"])
         return {
@@ -167,6 +219,9 @@ class ReleaseDataset(Dataset):
 
         antibody = self._partner(loaded["antibody"], loaded["antibody_metadata"], cdr)
         antigen = self._partner(loaded["antigen"], loaded["antigen_metadata"], None)
+        if self.config.surface_cache:
+            for side, part in (("antibody", antibody), ("antigen", antigen)):
+                part["surface"] = self._surface(part, record["artifacts"][side]["sha256"])
         labels = loaded["labels"]
 
         epitope = np.asarray(labels["epitope_labels"], dtype=bool)
@@ -222,7 +277,53 @@ def _stack_partner(items: list[dict], key: str, use_plm: bool) -> dict[str, torc
         out["plm_feats"] = torch.from_numpy(np.concatenate([p["plm_feats"] for p in parts]))
     else:
         out["plm_feats"] = torch.zeros(out["atom_to_residue"].shape[0], 0)
+    if "surface" in parts[0]:
+        out.update(_stack_surface(parts))
     return out
+
+
+def _stack_surface(parts: list[dict]) -> dict:
+    """Concatenate the partners' surface tables, offsetting every index they carry.
+
+    Points and patches are flattened across the batch the same way atoms and residues
+    are, so one surface-encoder pass covers the batch. Three index tables need shifting:
+    point neighbours and patch membership address the point table, and each residue's
+    chosen patches address the patch table.
+    """
+    point_offset = patch_offset = 0
+    neighbors, members, near, patch_batch = [], [], [], []
+    for example, part in enumerate(parts):
+        surface = part["surface"]
+        points = surface["points"].shape[0]
+        patches = surface["patch_centers"].shape[0]
+        neighbors.append(surface["point_neighbors"].astype(np.int64) + point_offset)
+        members.append(surface["patch_member_index"].astype(np.int64) + point_offset)
+        near.append(surface["surface_near"] + patch_offset)
+        patch_batch.append(np.full(patches, example, dtype=np.int64))
+        point_offset += points
+        patch_offset += patches
+
+    def joined(name: str, dtype=None) -> torch.Tensor:
+        stacked = np.concatenate([part["surface"][name] for part in parts])
+        return torch.from_numpy(stacked if dtype is None else stacked.astype(dtype))
+
+    inputs = SurfaceInputs(
+        points=joined("points", np.float32),
+        normals=joined("normals", np.float32),
+        curvature=joined("curvature", np.float32),
+        chemistry=joined("chemistry", np.float32),
+        point_neighbors=torch.from_numpy(np.concatenate(neighbors)),
+        patch_centers=joined("patch_centers", np.float32),
+        patch_members=torch.from_numpy(np.concatenate(members)),
+        patch_batch=torch.from_numpy(np.concatenate(patch_batch)),
+        n_chains=len(parts),
+    )
+    return {
+        "surface": inputs,
+        "surface_near": torch.from_numpy(np.concatenate(near)),
+        "surface_weight": joined("surface_weight", np.float32),
+        "residue_exposure": joined("residue_exposure", np.float32),
+    }
 
 
 def collate(items: list[dict], label_policy: str = "observed", use_plm: bool = True) -> dict:
@@ -268,12 +369,14 @@ def collate(items: list[dict], label_policy: str = "observed", use_plm: bool = T
 
 
 def move_to_device(batch: dict, device: torch.device) -> dict:
-    out = {}
-    for key, value in batch.items():
+    def moved(value):
         if isinstance(value, torch.Tensor):
-            out[key] = value.to(device, non_blocking=True)
-        elif isinstance(value, dict):
-            out[key] = {k: v.to(device, non_blocking=True) for k, v in value.items()}
-        else:
-            out[key] = value
-    return out
+            return value.to(device, non_blocking=True)
+        if isinstance(value, dict):
+            return {key: moved(item) for key, item in value.items()}
+        # SurfaceInputs carries its own tensors and knows how to move them.
+        if hasattr(value, "to") and callable(value.to):
+            return value.to(device)
+        return value
+
+    return {key: moved(value) for key, value in batch.items()}
