@@ -19,6 +19,7 @@ from scipy.spatial import cKDTree
 from torch.utils.data import Dataset
 
 from data.packaging.reader import ReleaseReader
+from evaluation.rsa import surface_mask
 from models import features as feat
 from models.surface import SurfaceInputs
 
@@ -52,6 +53,10 @@ class DataConfig:
     surface_cache: Path | None = None
     # Patch centres each residue interpolates from, as in the paper's propagation step.
     surface_neighbours: int = 3
+    # Score only antigen residues at or above this relative solvent accessibility, the
+    # filter the SurfBind paper evaluates under. None scores every represented residue,
+    # which is this project's own default and a different population from theirs.
+    rsa_threshold: float | None = None
 
 
 class ReleaseDataset(Dataset):
@@ -229,6 +234,15 @@ class ReleaseDataset(Dataset):
             epitope_mask = np.asarray(labels["strict_label_mask"], dtype=bool)
         else:
             epitope_mask = np.asarray(labels["observed_residue_mask"], dtype=bool)
+        if self.config.rsa_threshold is not None:
+            # Buried residues are dropped from scoring, not relabelled: an epitope
+            # residue that falls below the threshold leaves the evaluation set entirely
+            # rather than becoming a negative.
+            epitope_mask = epitope_mask & surface_mask(
+                np.asarray(loaded["antigen"]["residue_sasa"], dtype=np.float32),
+                [r["name"] for r in loaded["antigen_metadata"]["residues"]],
+                self.config.rsa_threshold,
+            )
 
         return {
             "example_id": record["example_id"],
