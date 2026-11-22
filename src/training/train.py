@@ -73,6 +73,7 @@ class RunConfig:
     freeze_encoder: bool = False
     atom_pooling: str = "mean"
     surface_cache: str | None = None
+    rsa_threshold: float | None = None
     pretrained_surface: str | None = None
     seed: int = 0
     num_workers: int = 0
@@ -196,6 +197,7 @@ def build_loader(config: RunConfig, split: str, shuffle: bool) -> DataLoader:
         pdb_disjoint_validation=config.pdb_disjoint_validation,
         limit=config.limit_train if split == "train" else config.limit_eval,
         surface_cache=Path(config.surface_cache) if config.surface_cache else None,
+        rsa_threshold=config.rsa_threshold,
     )
     dataset = ReleaseDataset(data_config)
     sampler = None
@@ -402,6 +404,11 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--freeze-encoder", action="store_true")
     parser.add_argument(
         "--surface-cache", help="cached partner surfaces; enables the fused surface branch"
+    )
+    parser.add_argument(
+        "--rsa-threshold",
+        type=float,
+        help="score only antigen residues at or above this RSA, as the SurfBind paper does (0.15)",
     )
     parser.add_argument(
         "--pretrained-surface", help="a pretraining state.pt whose surface_encoder rows to load"
