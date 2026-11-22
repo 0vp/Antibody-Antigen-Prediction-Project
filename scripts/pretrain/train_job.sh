@@ -14,16 +14,26 @@
 #
 # Note the GRES names differ in memory: a100l is 80 GB, plain a100 is only 40 GB.
 #
+# Partition. long allows 7 days and puts no per-user cap on CPUs or GPUs, so several of
+# this project's jobs run beside each other; main caps one user at 8 CPUs and 2 GPUs in
+# total, which serialised everything. The cost is preemption, which the --requeue and
+# --signal settings below exist to survive.
+#
+# CPUs. An a100l node has 64 cores for 4 GPUs, so 16 is this job's fair share, and
+# input preparation needs them: building one chain's patches and neighbourhoods costs
+# far more than one optimiser step. Run 11710024 used 2 workers and left the A100 idle
+# 83% of the time; 7 workers took the next run to 87.7% busy.
+#
 # For a preemption or time limit, --signal (without the
 # B: prefix, so it reaches the srun step rather than the batch shell) lets the trainer
 # checkpoint, and a requeued job passes --resume so it continues instead of dying on
 # its own anti-overwrite rule.
 #SBATCH --job-name=pretrain-surface
-#SBATCH --partition=main
+#SBATCH --partition=long
 #SBATCH --ntasks=1
-#SBATCH --cpus-per-task=8
+#SBATCH --cpus-per-task=16
 #SBATCH --gpus-per-task=a100l:1
-#SBATCH --mem=48G
+#SBATCH --mem=96G
 #SBATCH --time=2-00:00:00
 #SBATCH --requeue
 # Ask for SIGTERM five minutes before the wall clock expires, so the loop can
