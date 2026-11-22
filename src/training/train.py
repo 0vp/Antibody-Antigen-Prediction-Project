@@ -38,6 +38,9 @@ from training.dataset import DataConfig, ReleaseDataset, collate, move_to_device
 #: hydropathy. Fixed by `pretrain.surface.chemistry`, not a tunable.
 CHEMISTRY_CHANNELS = 2
 
+#: The validation metric the best checkpoint is selected on.
+VALIDATION_METRIC = "epitope_auprc"
+
 
 @dataclass
 class RunConfig:
@@ -292,7 +295,7 @@ def train(config: RunConfig) -> dict[str, float]:
 
     total_steps = max(config.epochs * math.ceil(len(train_loader) / config.accumulate), 1)
     step = 0
-    best = {"epitope_auprc": -1.0}
+    best = {VALIDATION_METRIC: -1.0}
     stale = 0
 
     for epoch in range(config.epochs):
@@ -327,18 +330,31 @@ def train(config: RunConfig) -> dict[str, float]:
         log.flush()
         print(json.dumps(entry))
 
-        current = metrics.get("epitope_auprc", float("nan"))
-        if current == current and current > best["epitope_auprc"]:
-            best = {"epoch": epoch, **{k: float(v) for k, v in metrics.items()}}
+        current = metrics.get(VALIDATION_METRIC, float("nan"))
+        improved = current == current and current > best["epitope_auprc"]
+        # A validation split that is one-class, or small enough to make average
+        # precision undefined, leaves `current` NaN for every epoch. Selecting only on
+        # an improvement would then write no checkpoint at all, and the arm would fail
+        # at its own evaluation step after training successfully - a silent hole in the
+        # results table rather than a visible failure. Always leave a checkpoint behind.
+        if improved or not (run_dir / "best.pt").exists():
+            if improved:
+                best = {"epoch": epoch, **{k: float(v) for k, v in metrics.items()}}
+            else:
+                print(
+                    f"epoch {epoch}: validation {VALIDATION_METRIC} is undefined; "
+                    "saving this epoch so a checkpoint exists, selection unchanged"
+                )
             torch.save(
                 {
                     "model": model.state_dict(),
                     "encoder": model.encoder.state_dict(),
                     "config": asdict(config),
-                    "validation": best,
+                    "validation": best if improved else {"epoch": epoch, "selected": False},
                 },
                 run_dir / "best.pt",
             )
+        if improved:
             stale = 0
         else:
             stale += 1
