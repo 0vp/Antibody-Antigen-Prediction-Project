@@ -86,9 +86,22 @@ def prepare(item: dict) -> dict | None:
     }
 
 
-def load_split(root: Path, split: str, limit: int | None, cohort: str | None) -> list[dict]:
+def load_split(
+    root: Path,
+    split: str,
+    limit: int | None,
+    cohort: str | None,
+    rsa_threshold: float | None = None,
+) -> list[dict]:
     data = ReleaseDataset(
-        DataConfig(root=root, split=split, limit=limit, cohort=cohort, use_plm=True)
+        DataConfig(
+            root=root,
+            split=split,
+            limit=limit,
+            cohort=cohort,
+            use_plm=True,
+            rsa_threshold=rsa_threshold,
+        )
     )
     built, skipped = [], 0
     for index in range(len(data)):
@@ -135,18 +148,44 @@ def main() -> None:
     parser.add_argument("--limit-train", type=int)
     parser.add_argument("--limit-eval", type=int)
     parser.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
+    parser.add_argument(
+        "--rsa-threshold",
+        type=float,
+        help="score only antigen residues at or above this RSA, as the SurfBind paper does",
+    )
+    parser.add_argument(
+        "--eval-checkpoint", type=Path, help="score this checkpoint instead of training"
+    )
+    parser.add_argument("--eval-split", default="test")
+    parser.add_argument("--eval-out", type=Path, help="where to write the scores")
     args = parser.parse_args()
     args.run_dir.mkdir(parents=True, exist_ok=True)
 
     torch.manual_seed(args.seed)
     np.random.seed(args.seed)
     device = torch.device(args.device)
+    if args.eval_checkpoint:
+        # Eval-only: rebuild the split under whatever residue population was asked for
+        # and re-score a finished arm, so every arm can be reported both ways.
+        examples = load_split(
+            args.data_root, args.eval_split, args.limit_eval, args.cohort, args.rsa_threshold
+        )
+        width = examples[0]["antibody_feats"].shape[1]
+        model = Walle(width, width).to(device)
+        state = torch.load(args.eval_checkpoint, map_location=device, weights_only=False)
+        model.load_state_dict(state["model"])
+        scores = evaluate(model, examples, device, state["threshold"])
+        target = args.eval_out or (args.run_dir / f"{args.eval_split}.json")
+        target.write_text(json.dumps(scores, indent=2) + "\n")
+        print(json.dumps(scores), flush=True)
+        return
     data = {
         split: load_split(
             args.data_root,
             split,
             args.limit_train if split == "train" else args.limit_eval,
             args.cohort,
+            args.rsa_threshold,
         )
         for split in ("train", "validation", "test")
     }
