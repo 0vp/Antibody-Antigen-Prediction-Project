@@ -148,6 +148,66 @@ Every interval here spans or nearly spans zero at n = 48 with one seed. These re
 rank the arms consistently but cannot settle any of the differences, which is exactly
 the power problem flagged above. They should steer the next experiments, not the report.
 
+## 2b. Measured: the paper's RSA filter is most of why the numbers differ
+
+SurfBind scores only antigen residues above 15% relative solvent accessibility. Applying
+that filter to 250 of our test complexes, with RSA computed as `residue_sasa` over the
+Tien et al. 2013 theoretical maxima:
+
+| | Unfiltered | RSA ≥ 15% |
+| --- | ---: | ---: |
+| Scored antigen residues | 63,446 | **39,220** (61.8% retained) |
+| Epitope positives | 4,044 | 3,482 |
+| **Positive rate** | **6.37%** | **8.88%** |
+
+Two consequences, both material for the report.
+
+**Average precision is not comparable across the two populations.** AUC-PR rises with
+the positive rate by construction, and the filter raises it by a factor of 1.39. Part of
+the distance between our 0.18 and SurfBind's reported 0.3057 is this, not model quality.
+Any table putting the two side by side has to state which population each was computed
+over, and ours should be reported both ways.
+
+**The filter discards 13.9% of real epitope residues.** 562 of 4,044 positives sit below
+15% RSA, so the protocol treats about one epitope residue in seven as unscoreable rather
+than as a negative. That is a defensible choice — a buried residue is not a realistic
+antibody target — but it is a choice, and it makes the task easier in a way the headline
+number does not show.
+
+Every antigen residue in the sample had a canonical type, so none were kept through the
+unknown-residue fallback.
+
+## 2c. The WALLE baseline is not what the paper's table implies
+
+WALLE comes from **AsEP** (Liu, Denzler, Chen, Martin and Paige, NeurIPS 2024 Datasets
+and Benchmarks Track, arXiv:2407.18184; code at `github.com/biochunan/AsEP-dataset`,
+MIT). It is a two-tower graph autoencoder: two independent GCN branches, no
+cross-attention and no antibody-antigen message passing, meeting only in an inner-product
+bipartite decoder that scores every CDR-residue by antigen-residue pair.
+
+Three findings that change how we should treat it.
+
+**SurfBind's WALLE row is a retraining, not AsEP's published result.** AsEP reports, on
+its own epitope-ratio split, MCC 0.305 and AUC-ROC 0.695; SurfBind's table reports
+AUC-ROC 70.83 / AUC-PR 18.05 / BAcc 69.46 / F1 34.17 on *its* split under *its* protocol.
+Nothing in either source says how that retraining was configured. We cannot treat the
+SurfBind row as an independently established WALLE number.
+
+**The headline AsEP number needs embeddings that are not in their release.** MCC 0.305
+is the GCN + AntiBERTy + ESM2-650M row. The published AsEP dataset ships 480-dimensional
+ESM2-35M features, which correspond to MCC 0.264. A reimplementation from the released
+data reproduces the lower figure.
+
+**WALLE needs AntiBERTy for the antibody side, and we have only ESM2.** AsEP's own
+ablation puts ESM2-on-both-sides at MCC 0.196 against 0.264 for AntiBERTy + ESM2, so
+running WALLE on our features starts it roughly 26% of MCC below its own configuration.
+That handicap belongs in any table we publish, or the comparison reads as a win we did
+not earn.
+
+Two smaller contract mismatches: WALLE defines a contact at **4.5 Å** where our labels
+use 4 Å, and it restricts the antibody graph to AbM-definition CDR residues and the
+antigen graph to residues with RSA > 0.
+
 ## 3. What our method is, relative to the paper
 
 Worth stating plainly before designing the comparison, because it defines the claim.
