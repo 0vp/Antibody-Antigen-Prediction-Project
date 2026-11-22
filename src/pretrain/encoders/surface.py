@@ -13,6 +13,7 @@ Attention runs on the padded ``[G, M, D]`` form, so patches never attend across 
 
 import torch
 from torch import Tensor, nn
+from torch.utils.checkpoint import checkpoint
 
 from pretrain.config import PretrainConfig
 from pretrain.data.collate import PretrainBatch, from_padded, to_padded
@@ -198,6 +199,17 @@ class SurfaceEncoder(nn.Module):
             # would survive into the backward pass, so fall back to the plain mask.
             attend = torch.where(keys.any(dim=1, keepdim=True), keys, mask)
 
+        if self.config.checkpoint_surface and self.training and padded.requires_grad:
+            # Each layer keeps a [G, heads, M, M] score tensor alive for the backward
+            # pass; at the 4,096-patch cap that is gigabytes per layer, and hiding
+            # masked patches runs the stack twice. Recomputing in backward trades about
+            # a third more time for that memory, and leaves the result identical.
+            for layer in self.surface_layers:
+                padded = checkpoint(layer, padded, bias, attend, use_reentrant=False)
+            features = from_padded(self.output_norm(padded), mask)
+            if not torch.isfinite(features).all():
+                raise ValueError("surface encoder produced non-finite features")
+            return features
         for layer in self.surface_layers:
             padded = layer(padded, bias, attend)
         features = from_padded(self.output_norm(padded), mask)
