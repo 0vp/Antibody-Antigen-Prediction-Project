@@ -88,7 +88,10 @@ class DualEncoderPretrainer(nn.Module):
         # The point convolution and patch pooling are masking-independent, so they run
         # once and feed both contextualisations.
         pooled = self.surface_encoder.pool_patches(self.surface_encoder.encode_points(batch), batch)
-        patch_features = self.surface_encoder.contextualize(pooled, batch)
+        # The distance bias is the largest tensor in the forward pass, so it is built
+        # once and shared by both contextualisations.
+        geometry = self.surface_encoder.patch_geometry(batch)
+        patch_features = self.surface_encoder.contextualize(pooled, batch, geometry=geometry)
 
         quantized = self.quantizer(patch_features)
         contrastive = info_nce(
@@ -100,7 +103,9 @@ class DualEncoderPretrainer(nn.Module):
         # seen the patches it is asked to rebuild.
         context = patch_features
         if self.config.mask_before_context:
-            context = self.surface_encoder.contextualize(pooled, batch, visible=~masked)
+            context = self.surface_encoder.contextualize(
+                pooled, batch, visible=~masked, geometry=geometry
+            )
         reconstruct = self.decoder(context, region_features, quantized.indices, masked, batch)
 
         valid_count = region_valid.sum().float()

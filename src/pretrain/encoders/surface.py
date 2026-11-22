@@ -89,13 +89,7 @@ class SurfFormerLayer(nn.Module):
         )
 
     def forward(self, features: Tensor, bias: Tensor, mask: Tensor) -> Tensor:
-        """Input ``[G, M, D]`` features, ``[G, M, M, bins]`` distance basis, and a mask.
-
-        ``mask`` is ``[G, M]`` to say which patches may be attended to at all, or
-        ``[G, M, M]`` to say per query which keys it may read. The second form is what
-        lets objective B hide a patch from its neighbours while leaving it able to see
-        itself.
-        """
+        """Input ``[G, M, D]`` features, ``[G, M, M, bins]`` distance basis, ``[G, M]`` mask."""
         chains, patches, _ = features.shape
         normed = self.norm_attention(features)
 
@@ -106,8 +100,7 @@ class SurfFormerLayer(nn.Module):
         scores = scores / self.head_width**0.5
         scores = scores + self.distance_bias(bias).permute(0, 3, 1, 2)
         # Padded patches must never receive attention mass.
-        allowed = mask[:, None, None, :] if mask.ndim == 2 else mask[:, None, :, :]
-        scores = scores.masked_fill(~allowed, float("-inf"))
+        scores = scores.masked_fill(~mask[:, None, None, :], float("-inf"))
         attention = torch.softmax(scores, dim=-1)
         mixed = torch.einsum("ghqk,ghkd->ghqd", attention, split(self.value(normed)))
         mixed = mixed.transpose(1, 2).reshape(chains, patches, -1)
@@ -158,8 +151,24 @@ class SurfaceEncoder(nn.Module):
         members = point_features[batch.patch_members]
         return self.patch_pool(torch.cat([members.mean(dim=1), members.amax(dim=1)], dim=1))
 
+    def patch_geometry(self, batch: PretrainBatch) -> tuple[Tensor, Tensor]:
+        """The distance bias and padding mask the transformer needs.
+
+        Neither depends on the patch features, so a caller that contextualises the same
+        batch more than once computes this once and passes it back in. That matters:
+        the bias is ``[G, M, M, rbf_bins]``, which at the configured 4,096-patch cap is
+        over 8 GiB, and building it twice is what exhausted an 80 GB card.
+        """
+        centers, mask = to_padded(batch.patch_centers, batch.patch_batch, batch.n_chains)
+        separation = torch.cdist(centers, centers)
+        return self.patch_basis(separation.reshape(-1)).view(*separation.shape, -1), mask
+
     def contextualize(
-        self, patch_features: Tensor, batch: PretrainBatch, visible: Tensor | None = None
+        self,
+        patch_features: Tensor,
+        batch: PretrainBatch,
+        visible: Tensor | None = None,
+        geometry: tuple[Tensor, Tensor] | None = None,
     ) -> Tensor:
         """Mix pooled patches with the geometry-biased transformer.
 
@@ -168,13 +177,12 @@ class SurfaceEncoder(nn.Module):
 
         ``visible`` is how objective B stops leaking. With it, a patch cannot read a
         hidden patch's content, so the only route from a hidden patch to the decoder
-        runs through the atoms beneath it. A patch always keeps itself as a key, which
-        costs nothing for a visible patch (it was a key anyway) and keeps a hidden
-        patch's own row finite rather than an all ``-inf`` softmax. Hidden rows are
-        discarded by the decoder, but a NaN here would still poison the backward pass.
+        runs through the atoms beneath it. A visible patch is in its own key set
+        already; a hidden patch's row is discarded by the decoder, so it does not need
+        itself as a key and the mask stays ``[G, M]`` rather than per query.
         """
-        padded, mask = to_padded(patch_features, batch.patch_batch, batch.n_chains)
-        centers, _ = to_padded(batch.patch_centers, batch.patch_batch, batch.n_chains)
+        bias, mask = geometry if geometry is not None else self.patch_geometry(batch)
+        padded, _ = to_padded(patch_features, batch.patch_batch, batch.n_chains)
 
         order = sinusoidal_positions(padded.shape[1], padded.shape[2], padded.device)
         padded = padded + order.unsqueeze(0)
@@ -185,17 +193,11 @@ class SurfaceEncoder(nn.Module):
                 visible.to(patch_features.dtype).unsqueeze(1), batch.patch_batch, batch.n_chains
             )
             keys = (padded_visible.squeeze(-1) > 0.5) & mask
-            identity = torch.eye(mask.shape[1], dtype=torch.bool, device=mask.device)
-            # [G, query, key]: every query additionally keeps itself.
-            attend = (keys.unsqueeze(1) | identity.unsqueeze(0)) & mask.unsqueeze(1)
-            # Padding rows, and any chain that happens to hide every patch, would
-            # otherwise face an all -inf softmax. Their outputs are discarded, but the
-            # NaN would survive into the backward pass, so fall back to the plain mask.
-            empty = ~attend.any(dim=2, keepdim=True)
-            attend = torch.where(empty, mask.unsqueeze(1).expand_as(attend), attend)
+            # A chain that happened to hide every one of its patches would leave its
+            # queries facing an all -inf softmax. Those rows are discarded, but the NaN
+            # would survive into the backward pass, so fall back to the plain mask.
+            attend = torch.where(keys.any(dim=1, keepdim=True), keys, mask)
 
-        separation = torch.cdist(centers, centers)
-        bias = self.patch_basis(separation.reshape(-1)).view(*separation.shape, -1)
         for layer in self.surface_layers:
             padded = layer(padded, bias, attend)
         features = from_padded(self.output_norm(padded), mask)
