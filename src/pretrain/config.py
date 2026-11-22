@@ -215,6 +215,15 @@ class PretrainConfig:
     # -- Objectives -----------------------------------------------------------------
     mask_ratio: float = 0.5
 
+    checkpoint_surface: bool = False
+    """Recompute the surface transformer in backward instead of storing it.
+
+    Each layer holds a ``[G, heads, M, M]`` attention tensor for the backward pass,
+    which at the 4,096-patch cap is gigabytes per layer. With
+    ``mask_before_context`` the stack runs twice and an 80 GB card runs out. Costs
+    roughly a third more time per step and changes no result.
+    """
+
     mask_before_context: bool = False
     """Hide masked patches from the surface transformer before objective B reads it.
 
