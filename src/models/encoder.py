@@ -24,6 +24,7 @@ from models.features import (
     EDGE_FEATURE_DIM,
     RESIDUE_FEATURE_DIM,
 )
+from models.surface import SurfaceResidueEncoder
 from pretrain.config import PretrainConfig
 from pretrain.encoders.atomic import AtomicEncoder
 
@@ -153,28 +154,52 @@ class ResidueEncoder(nn.Module):
         use_cdr: bool = True,
         atomic_config: PretrainConfig | None = None,
         pooling: str = "mean",
+        branches: tuple[str, ...] = ("atomic",),
+        surface_config: PretrainConfig | None = None,
+        chemistry_channels: int = 2,
     ):
         super().__init__()
         if pooling not in ("mean", "attention"):
             raise ValueError(f"unknown pooling {pooling!r}")
+        unknown = set(branches) - {"atomic", "surface"}
+        if unknown or not branches:
+            raise ValueError(f"branches must be a non-empty subset of atomic/surface: {branches}")
+        if "surface" in branches and surface_config is None:
+            raise ValueError(
+                "the surface branch needs the pretraining configuration it was run under"
+            )
         self.width = width
         self.use_cdr = use_cdr
         self.atomic_config = atomic_config
         self.pooling = pooling
-        self.atoms = (
-            AtomicEncoder(atomic_config) if atomic_config else AtomEncoder(width, layers, dropout)
-        )
+        self.branches = tuple(branches)
         atom_width = atomic_config.feature_dim if atomic_config else width
+        self.atoms = None
         self.export_head = nn.Identity()
-        if atomic_config and atomic_config.export_projection == "linear_norm":
-            self.export_head = nn.Sequential(
-                nn.Linear(atom_width, atom_width), nn.LayerNorm(atom_width)
+        if "atomic" in self.branches:
+            self.atoms = (
+                AtomicEncoder(atomic_config)
+                if atomic_config
+                else AtomEncoder(width, layers, dropout)
             )
+            if atomic_config and atomic_config.export_projection == "linear_norm":
+                self.export_head = nn.Sequential(
+                    nn.Linear(atom_width, atom_width), nn.LayerNorm(atom_width)
+                )
+        self.surface = None
+        if "surface" in self.branches:
+            self.surface = SurfaceResidueEncoder(surface_config, chemistry_channels, width)
         extra = RESIDUE_FEATURE_DIM + (CDR_CLASSES + 1 if use_cdr else 0)
         self.plm = (
             nn.Sequential(nn.LayerNorm(plm_dim), nn.Linear(plm_dim, width)) if plm_dim else None
         )
-        fused = atom_width + extra + (width if plm_dim else 0)
+        # The two methods under comparison differ here and nowhere else: the paper's
+        # method concatenates the surface block, ours concatenates the surface block and
+        # the atomic one. Everything downstream - the fusion MLP, the head, the loss -
+        # is identical.
+        fused = extra + (width if plm_dim else 0)
+        fused += atom_width if "atomic" in self.branches else 0
+        fused += width if "surface" in self.branches else 0
         self.fuse = _mlp([fused, width, width], dropout)
         self.norm = nn.LayerNorm(width)
         # Attention pooling costs one query vector and one exposure coefficient. Zero
@@ -198,7 +223,8 @@ class ResidueEncoder(nn.Module):
         logits = logits + self.pool_exposure * exposure
         return pool_atoms_attention(atoms, partner["atom_to_residue"], residues, logits)
 
-    def forward(self, partner: dict[str, Tensor]) -> Tensor:
+    def _atomic_block(self, partner: dict[str, Tensor]) -> Tensor:
+        """The atomic branch's contribution: one pooled row per residue."""
         if self.atomic_config:
             graph = SimpleNamespace(**partner, total_residues=partner["residue_feats"].shape[0])
             atoms = self.atoms(graph)
@@ -209,16 +235,24 @@ class ResidueEncoder(nn.Module):
                 if self.pooling == "mean"
                 else self._pool(atoms, partner)
             )
-            pooled = self.export_head(reduced)
-        else:
-            atoms = self.atoms(
-                partner["atom_feats"],
-                partner["edge_index"],
-                partner["edge_feats"],
-                partner["edge_type"],
+            return self.export_head(reduced)
+        atoms = self.atoms(
+            partner["atom_feats"],
+            partner["edge_index"],
+            partner["edge_feats"],
+            partner["edge_type"],
+        )
+        return self._pool(atoms, partner)
+
+    def forward(self, partner: dict[str, Tensor]) -> Tensor:
+        blocks = []
+        if "atomic" in self.branches:
+            blocks.append(self._atomic_block(partner))
+        if "surface" in self.branches:
+            blocks.append(
+                self.surface(partner["surface"], partner["surface_near"], partner["surface_weight"])
             )
-            pooled = self._pool(atoms, partner)
-        blocks = [pooled, partner["residue_feats"]]
+        blocks.append(partner["residue_feats"])
         if self.use_cdr:
             blocks.append(partner["cdr_feats"])
         if self.plm is not None:

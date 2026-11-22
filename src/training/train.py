@@ -30,7 +30,6 @@ from evaluation.metrics import ScoreCollector
 from models.encoder import ResidueEncoder, SequenceEncoder
 from models.heads import EpitopeModel, InteractionHead
 from models.losses import LossConfig, joint_loss
-from models.surface import FusedResidueEncoder, SurfaceResidueEncoder
 from pretrain.config import PretrainConfig
 from pretrain.export import load_config
 from training.dataset import DataConfig, ReleaseDataset, collate, move_to_device
@@ -74,6 +73,7 @@ class RunConfig:
     atom_pooling: str = "mean"
     surface_cache: str | None = None
     rsa_threshold: float | None = None
+    branches: str = "atomic"
     pretrained_surface: str | None = None
     seed: int = 0
     num_workers: int = 0
@@ -130,6 +130,19 @@ def build_encoder(config: RunConfig) -> torch.nn.Module:
     elif config.random_atomic_config:
         config.atomic_config = asdict(load_config(Path(config.random_atomic_config)))
     atomic_config = PretrainConfig(**config.atomic_config) if config.atomic_config else None
+
+    branches = tuple(config.branches.split("+"))
+    surface_config = None
+    if "surface" in branches:
+        # The surface branch is the pretraining stage's own encoder, so it needs the
+        # geometry settings that run was configured with.
+        source = config.pretrained_surface or config.random_atomic_config
+        if source is None:
+            raise ValueError("the surface branch needs a pretraining run to read settings from")
+        root = Path(source)
+        root = root if root.is_dir() else root.parent
+        surface_config = PretrainConfig(**asdict(load_config(root)))
+
     encoder = ResidueEncoder(
         width=config.width,
         layers=config.encoder_layers,
@@ -138,6 +151,9 @@ def build_encoder(config: RunConfig) -> torch.nn.Module:
         use_cdr=config.use_cdr,
         atomic_config=atomic_config,
         pooling=config.atom_pooling,
+        branches=branches,
+        surface_config=surface_config,
+        chemistry_channels=CHEMISTRY_CHANNELS,
     )
     if atomic_export:
         allowed = ("atomic_encoder.", "export_head.")
@@ -149,28 +165,19 @@ def build_encoder(config: RunConfig) -> torch.nn.Module:
             )
     elif state is not None:
         encoder.load_state_dict(state, strict=True)
-    if config.freeze_encoder:
-        encoder.atoms.requires_grad_(False)
-        encoder.export_head.requires_grad_(False)
-    if not config.surface_cache:
-        return encoder
-
-    # Fusion needs the surface encoder's own geometry settings, which live in the
-    # pretraining config beside whichever checkpoint supplies its weights.
-    source = config.pretrained_surface or config.pretrained_encoder or config.random_atomic_config
-    if source is None:
-        raise ValueError("fusion needs a pretraining run to read the surface settings from")
-    surface_root = Path(source)
-    surface_root = surface_root if surface_root.is_dir() else surface_root.parent
-    surface_config = PretrainConfig(**asdict(load_config(surface_root)))
-    surface = SurfaceResidueEncoder(surface_config, CHEMISTRY_CHANNELS, config.width)
-    if config.pretrained_surface:
+    if config.pretrained_surface and encoder.surface is not None:
         full = torch.load(Path(config.pretrained_surface), map_location="cpu", weights_only=False)
-        loaded = surface.load_pretrained(full["model"] if "model" in full else full)
+        loaded = encoder.surface.load_pretrained(full["model"] if "model" in full else full)
         print(f"loaded {loaded} pretrained surface tensors", flush=True)
     if config.freeze_encoder:
-        surface.encoder.requires_grad_(False)
-    return FusedResidueEncoder(encoder, surface, config.width)
+        # Freeze whichever representation branches exist; the fusion MLP and the head
+        # stay trainable, which is what a frozen-feature comparison means.
+        if encoder.atoms is not None:
+            encoder.atoms.requires_grad_(False)
+            encoder.export_head.requires_grad_(False)
+        if encoder.surface is not None:
+            encoder.surface.encoder.requires_grad_(False)
+    return encoder
 
 
 def build_model(config: RunConfig) -> EpitopeModel:
@@ -412,6 +419,13 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     )
     parser.add_argument(
         "--pretrained-surface", help="a pretraining state.pt whose surface_encoder rows to load"
+    )
+    parser.add_argument(
+        "--branches",
+        choices=["atomic", "surface", "atomic+surface"],
+        default="atomic",
+        help="which representation feeds the head: surface is the paper's method, "
+        "atomic+surface adds ours",
     )
     parser.add_argument(
         "--atom-pooling",
