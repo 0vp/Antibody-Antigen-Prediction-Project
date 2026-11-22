@@ -34,7 +34,11 @@
 #SBATCH --cpus-per-task=16
 #SBATCH --gpus-per-task=a100l:1
 #SBATCH --mem=96G
-#SBATCH --time=2-00:00:00
+# long allows 7 days. Ask for real headroom rather than a tight estimate: a generous
+# limit costs only scheduling priority, while a short one throws away finished work. A
+# 100,000-step run took 8.4 hours at 87.7% GPU utilisation, but preemption and requeue
+# make the wall clock far less predictable than the step count.
+#SBATCH --time=4-00:00:00
 #SBATCH --requeue
 # Ask for SIGTERM five minutes before the wall clock expires, so the loop can
 # checkpoint. No B: prefix: with it Slurm signals only the batch shell, which does not
