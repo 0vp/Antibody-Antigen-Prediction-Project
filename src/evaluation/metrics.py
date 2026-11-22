@@ -45,6 +45,37 @@ def average_precision(scores: np.ndarray, labels: np.ndarray) -> float:
     return float(np.sum(np.diff(recall, prepend=0.0) * precision))
 
 
+def roc_auc(scores: np.ndarray, labels: np.ndarray) -> float:
+    """Area under the ROC curve, with tied scores resolved as one decision point.
+
+    Reported because the SurfBind paper's table leads with AUC-ROC; our own headline
+    stays average precision, which is the more honest summary at this class balance
+    (epitope residues are roughly 9% of those scored).
+    """
+    labels = labels.astype(bool)
+    positives = int(labels.sum())
+    negatives = labels.size - positives
+    if positives == 0 or negatives == 0:
+        return float("nan")
+    order, last = _tie_groups(scores)
+    ranked = labels[order]
+    true_positive = np.append(0.0, np.cumsum(ranked)[last])
+    false_positive = np.append(0.0, np.cumsum(~ranked)[last])
+    # Trapezoid over the tie-collapsed curve, so a constant score scores 0.5.
+    return float(
+        np.sum(np.diff(false_positive) * (true_positive[1:] + true_positive[:-1]) / 2.0)
+        / (positives * negatives)
+    )
+
+
+def balanced_accuracy(scores: np.ndarray, labels: np.ndarray, threshold: float = 0.5) -> float:
+    """Mean of sensitivity and specificity, the paper's BAcc column."""
+    tp, fp, fn, tn = confusion(scores, labels, threshold)
+    if tp + fn == 0 or tn + fp == 0:
+        return float("nan")
+    return float(0.5 * (tp / (tp + fn) + tn / (tn + fp)))
+
+
 def confusion(
     scores: np.ndarray, labels: np.ndarray, threshold: float
 ) -> tuple[int, int, int, int]:
@@ -115,10 +146,22 @@ class ScoreCollector:
             for score, label in zip(self.scores, self.labels, strict=True)
             if not np.isnan(value := average_precision(score, label))
         ]
+        per_example_roc = [
+            value
+            for score, label in zip(self.scores, self.labels, strict=True)
+            if not np.isnan(value := roc_auc(score, label))
+        ]
         return {
             f"{prefix}_auprc": average_precision(scores, labels),
             f"{prefix}_f1": f1_score(scores, labels, threshold),
             f"{prefix}_mcc": mcc(scores, labels, threshold),
+            # The paper's two remaining columns, so its table and ours can be put side
+            # by side once the protocols are matched.
+            f"{prefix}_auroc": roc_auc(scores, labels),
+            f"{prefix}_bacc": balanced_accuracy(scores, labels, threshold),
+            f"{prefix}_auroc_per_example": (
+                float(np.mean(per_example_roc)) if per_example_roc else float("nan")
+            ),
             f"{prefix}_threshold": float(threshold),
             f"{prefix}_auprc_per_example": (
                 float(np.mean(per_example)) if per_example else float("nan")
