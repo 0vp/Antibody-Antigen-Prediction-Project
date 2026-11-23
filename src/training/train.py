@@ -17,6 +17,7 @@ import argparse
 import json
 import math
 import random
+import sys
 import time
 from dataclasses import asdict, dataclass, replace
 from functools import partial
@@ -171,7 +172,7 @@ def build_encoder(config: RunConfig) -> torch.nn.Module:
     if config.pretrained_surface and encoder.surface is not None:
         full = torch.load(Path(config.pretrained_surface), map_location="cpu", weights_only=False)
         loaded = encoder.surface.load_pretrained(full["model"] if "model" in full else full)
-        print(f"loaded {loaded} pretrained surface tensors", flush=True)
+        print(f"loaded {loaded} pretrained surface tensors", file=sys.stderr, flush=True)
     if config.freeze_encoder:
         # Freeze whichever representation branches exist; the fusion MLP and the head
         # stay trainable, which is what a frozen-feature comparison means.
@@ -291,7 +292,10 @@ def train(config: RunConfig) -> dict[str, float]:
         contact_pos_weight=config.contact_pos_weight,
     )
     total_parameters = sum(p.numel() for p in model.parameters())
-    print(f"device={device} parameters={total_parameters:,} train={len(train_loader.dataset)}")
+    print(
+        f"device={device} parameters={total_parameters:,} train={len(train_loader.dataset)}",
+        file=sys.stderr,
+    )
 
     total_steps = max(config.epochs * math.ceil(len(train_loader) / config.accumulate), 1)
     step = 0
@@ -367,8 +371,15 @@ def train(config: RunConfig) -> dict[str, float]:
     return best
 
 
-def evaluate_checkpoint(config: RunConfig, checkpoint: str, split: str) -> dict[str, float]:
-    """Score a saved checkpoint on a split, reusing the validation threshold."""
+def evaluate_checkpoint(
+    config: RunConfig, checkpoint: str, split: str, out: str | None = None
+) -> dict[str, float]:
+    """Score a saved checkpoint on a split, reusing the validation threshold.
+
+    With ``out`` the scores are written there. Redirecting stdout instead is fragile:
+    any diagnostic a dependency prints lands inside the file and the result is silently
+    unparseable, which is how a smoke run produced valid metrics in a corrupt file.
+    """
     device = resolve_device(config.device)
     state = torch.load(checkpoint, map_location="cpu", weights_only=True)
     saved = RunConfig(**state["config"])
@@ -386,7 +397,10 @@ def evaluate_checkpoint(config: RunConfig, checkpoint: str, split: str) -> dict[
     contact_threshold = state["validation"]["contact_threshold"]
     loader = build_loader(config, split, shuffle=False)
     metrics = evaluate(model, loader, device, threshold, contact_threshold)
-    print(json.dumps({key: round(float(value), 6) for key, value in metrics.items()}, indent=2))
+    rendered = json.dumps({key: round(float(value), 6) for key, value in metrics.items()}, indent=2)
+    if out:
+        Path(out).write_text(rendered + "\n")
+    print(rendered)
     return metrics
 
 
@@ -457,6 +471,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--patience", type=int, default=5)
     parser.add_argument("--eval-checkpoint", help="score this checkpoint instead of training")
     parser.add_argument("--eval-split", default="test")
+    parser.add_argument("--eval-out", help="write the scores here instead of relying on stdout")
     return parser.parse_args(argv)
 
 
@@ -465,7 +480,7 @@ def main(argv: list[str] | None = None) -> None:
     fields = {key: value for key, value in vars(args).items() if key in RunConfig.__annotations__}
     config = RunConfig(**fields)
     if args.eval_checkpoint:
-        evaluate_checkpoint(config, args.eval_checkpoint, args.eval_split)
+        evaluate_checkpoint(config, args.eval_checkpoint, args.eval_split, args.eval_out)
     else:
         train(config)
 
