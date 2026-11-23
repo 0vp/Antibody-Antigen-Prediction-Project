@@ -371,6 +371,37 @@ def train(config: RunConfig) -> dict[str, float]:
     return best
 
 
+#: Settings that describe *this* evaluation rather than the trained model. The
+#: checkpoint's own configuration has to win everywhere else, since rebuilding a
+#: different architecture would fail to load its weights, but any of these taken from
+#: the checkpoint silently ignores what the caller asked for.
+EVALUATION_FIELDS = (
+    "data_root",
+    "limit_eval",
+    "num_workers",
+    "device",
+    "cohort",
+    "label_policy",
+    "rsa_threshold",
+    "pdb_disjoint_validation",
+)
+
+
+def evaluation_config(saved: RunConfig, current: RunConfig) -> RunConfig:
+    """Merge a checkpoint's configuration with the one this evaluation asked for.
+
+    Model-defining settings come from ``saved``; everything in
+    :data:`EVALUATION_FIELDS` comes from ``current``. Getting this wrong is invisible:
+    dropping ``rsa_threshold`` made the RSA-filtered and unfiltered scores come out
+    identical while both files stayed perfectly well-formed.
+    """
+    overrides = {name: getattr(current, name) for name in EVALUATION_FIELDS}
+    # The checkpoint supplies the weights here, so a fresh initialisation must not.
+    overrides["pretrained_encoder"] = None
+    overrides["random_atomic_config"] = None
+    return replace(saved, **overrides)
+
+
 def evaluate_checkpoint(
     config: RunConfig, checkpoint: str, split: str, out: str | None = None
 ) -> dict[str, float]:
@@ -382,15 +413,7 @@ def evaluate_checkpoint(
     """
     device = resolve_device(config.device)
     state = torch.load(checkpoint, map_location="cpu", weights_only=True)
-    saved = RunConfig(**state["config"])
-    config = replace(
-        saved,
-        data_root=config.data_root,
-        limit_eval=config.limit_eval,
-        num_workers=config.num_workers,
-        pretrained_encoder=None,
-        random_atomic_config=None,
-    )
+    config = evaluation_config(RunConfig(**state["config"]), config)
     model = build_model(config).to(device)
     model.load_state_dict(state["model"])
     threshold = state["validation"]["epitope_threshold"]
