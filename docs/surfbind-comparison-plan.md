@@ -47,7 +47,7 @@ not a fault.
 
 ### The transfer path is now correct
 
-The `codex/interaction-head` branch as pushed loads a pretrained encoder with
+The interaction-head branch as originally pushed loads a pretrained encoder with
 `load_state_dict(..., strict=False)` and only prints the missing and unexpected counts.
 Against the real checkpoint that silently loads **zero** tensors: the pretraining export
 uses `atomic_encoder.*` keys and the supervised encoder expects `atoms.*`, with no name
