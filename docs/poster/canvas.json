@@ -1,0 +1,20 @@
+{
+ "v": 3,
+ "createdOnFiles": { "v": 1, "at": "2026-11-23T12:00:00Z" },
+ "title": "Atomic-Surface Epitope Prediction Poster",
+ "launch": { "view": "focused", "file": "Main.dc.html" },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 3456,
+   "h": 4608,
+   "title": "Poster 36x48in",
+   "print": "fixed"
+  }
+ },
+ "order": ["Main.dc.html"],
+ "notes": {},
+ "designSystems": []
+}

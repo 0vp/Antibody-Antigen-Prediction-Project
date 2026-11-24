@@ -13,6 +13,7 @@ Attention runs on the padded ``[G, M, D]`` form, so patches never attend across 
 
 import torch
 from torch import Tensor, nn
+from torch.utils.checkpoint import checkpoint
 
 from pretrain.config import PretrainConfig
 from pretrain.data.collate import PretrainBatch, from_padded, to_padded
@@ -151,20 +152,73 @@ class SurfaceEncoder(nn.Module):
         members = point_features[batch.patch_members]
         return self.patch_pool(torch.cat([members.mean(dim=1), members.amax(dim=1)], dim=1))
 
-    def forward(self, batch: PretrainBatch) -> Tensor:
-        """Encode every patch in the batch; output ``[M, feature_dim]``."""
-        patch_features = self.pool_patches(self.encode_points(batch), batch)
-        padded, mask = to_padded(patch_features, batch.patch_batch, batch.n_chains)
-        centers, _ = to_padded(batch.patch_centers, batch.patch_batch, batch.n_chains)
+    def patch_geometry(self, batch: PretrainBatch) -> tuple[Tensor, Tensor]:
+        """The distance bias and padding mask the transformer needs.
+
+        Neither depends on the patch features, so a caller that contextualises the same
+        batch more than once computes this once and passes it back in. That matters:
+        the bias is ``[G, M, M, rbf_bins]``, which at the configured 4,096-patch cap is
+        over 8 GiB, and building it twice is what exhausted an 80 GB card.
+        """
+        centers, mask = to_padded(batch.patch_centers, batch.patch_batch, batch.n_chains)
+        separation = torch.cdist(centers, centers)
+        return self.patch_basis(separation.reshape(-1)).view(*separation.shape, -1), mask
+
+    def contextualize(
+        self,
+        patch_features: Tensor,
+        batch: PretrainBatch,
+        visible: Tensor | None = None,
+        geometry: tuple[Tensor, Tensor] | None = None,
+    ) -> Tensor:
+        """Mix pooled patches with the geometry-biased transformer.
+
+        Input: ``[M, feature_dim]`` pooled patches and, optionally, an ``[M]`` boolean
+        saying which patches may be *attended to*. Output: ``[M, feature_dim]``.
+
+        ``visible`` is how objective B stops leaking. With it, a patch cannot read a
+        hidden patch's content, so the only route from a hidden patch to the decoder
+        runs through the atoms beneath it. A visible patch is in its own key set
+        already; a hidden patch's row is discarded by the decoder, so it does not need
+        itself as a key and the mask stays ``[G, M]`` rather than per query.
+        """
+        bias, mask = geometry if geometry is not None else self.patch_geometry(batch)
+        padded, _ = to_padded(patch_features, batch.patch_batch, batch.n_chains)
 
         order = sinusoidal_positions(padded.shape[1], padded.shape[2], padded.device)
         padded = padded + order.unsqueeze(0)
 
-        separation = torch.cdist(centers, centers)
-        bias = self.patch_basis(separation.reshape(-1)).view(*separation.shape, -1)
+        attend = mask
+        if visible is not None:
+            padded_visible, _ = to_padded(
+                visible.to(patch_features.dtype).unsqueeze(1), batch.patch_batch, batch.n_chains
+            )
+            keys = (padded_visible.squeeze(-1) > 0.5) & mask
+            # A chain that happened to hide every one of its patches would leave its
+            # queries facing an all -inf softmax. Those rows are discarded, but the NaN
+            # would survive into the backward pass, so fall back to the plain mask.
+            attend = torch.where(keys.any(dim=1, keepdim=True), keys, mask)
+
+        if self.config.checkpoint_surface and self.training and padded.requires_grad:
+            # Each layer keeps a [G, heads, M, M] score tensor alive for the backward
+            # pass; at the 4,096-patch cap that is gigabytes per layer, and hiding
+            # masked patches runs the stack twice. Recomputing in backward trades about
+            # a third more time for that memory, and leaves the result identical.
+            for layer in self.surface_layers:
+                padded = checkpoint(layer, padded, bias, attend, use_reentrant=False)
+            features = from_padded(self.output_norm(padded), mask)
+            if not torch.isfinite(features).all():
+                raise ValueError("surface encoder produced non-finite features")
+            return features
         for layer in self.surface_layers:
-            padded = layer(padded, bias, mask)
+            padded = layer(padded, bias, attend)
         features = from_padded(self.output_norm(padded), mask)
         if not torch.isfinite(features).all():
             raise ValueError("surface encoder produced non-finite features")
         return features
+
+    def forward(self, batch: PretrainBatch, visible: Tensor | None = None) -> Tensor:
+        """Encode every patch in the batch; output ``[M, feature_dim]``."""
+        return self.contextualize(
+            self.pool_patches(self.encode_points(batch), batch), batch, visible
+        )
