@@ -11,6 +11,7 @@ The first term pulls the chosen code toward the latent and the second commits th
 latent to its code; ``sg`` is the stop-gradient.
 """
 
+import math
 from dataclasses import dataclass
 
 import torch
@@ -64,6 +65,52 @@ class VectorQuantizer(nn.Module):
         )
         return distances.argmin(dim=1)
 
+    def code_logits(self, latents: Tensor) -> Tensor:
+        """Unnormalised log-probabilities over the codebook, ``[M, K]``.
+
+        Negative squared distance, so the nearest code is the most probable one and the
+        relaxed posterior agrees with the hard assignment in the zero-temperature limit.
+        """
+        codes = self.codebook.weight
+        distances = (
+            latents.pow(2).sum(1, keepdim=True)
+            - 2.0 * latents @ codes.t()
+            + codes.pow(2).sum(1)[None, :]
+        )
+        return -distances
+
+    def relaxed(self, patch_features: Tensor) -> Quantized:
+        """The paper's formulation: a relaxed posterior with a KL to a uniform prior.
+
+        SurfBind follows the discrete-VAE paradigm, sampling a masked patch's latent
+        code through a Gumbel-Softmax relaxation and regularising the posterior toward a
+        uniform prior over the codebook. That KL is what makes collapse costly: it is
+        ``log K`` minus the entropy of the assignment distribution, so a model that
+        routes every patch to a handful of codes pays for it directly.
+
+        Our other formulation - hard nearest-neighbour assignment with a commitment
+        loss - has no such term, and on run ``full-11710024`` the codebook duly
+        collapsed to 28 of 1,024 codes.
+        """
+        latents = self.projection(patch_features)
+        logits = self.code_logits(latents) / self.config.gumbel_temperature
+        probabilities = torch.softmax(logits, dim=1)
+        # KL(q || uniform) = log K - H(q); minimising it spreads the posterior.
+        entropy = -(probabilities * torch.log(probabilities.clamp(min=1.0e-12))).sum(1)
+        divergence = math.log(self.config.codebook_size) - entropy.mean()
+        weights = nn.functional.gumbel_softmax(
+            logits, tau=self.config.gumbel_temperature, hard=not self.training
+        )
+        quantized = weights @ self.codebook.weight
+        indices = logits.argmax(dim=1)
+        return Quantized(
+            latents=latents,
+            quantized=quantized,
+            indices=indices,
+            loss=divergence,
+            perplexity=self._perplexity(indices),
+        )
+
     def forward(self, patch_features: Tensor) -> Quantized:
         """Project, quantise and score a batch of patch embeddings.
 
@@ -75,6 +122,8 @@ class VectorQuantizer(nn.Module):
             raise ValueError("patch_features must be [M, feature_dim]")
         if patch_features.shape[0] == 0:
             raise ValueError("cannot quantise an empty batch of patches")
+        if self.config.vq_mode == "relaxed":
+            return self.relaxed(patch_features)
         latents = self.projection(patch_features)
         indices = self.assign(latents)
         codes = self.codebook(indices)
