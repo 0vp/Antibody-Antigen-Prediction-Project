@@ -10,8 +10,8 @@
 | Shared | `training` | Dataset batching, training orchestration, integration |
 
 Use separate files for encoders and heads to reduce merge conflicts. Coordinate changes to
-`graphs/schema.py`, `pyproject.toml`, and `uv.lock`. Create feature branches such as
-`codex/data-preprocessing`, `codex/atomic-encoder`, and `codex/interaction-head`.
+`graphs/schema.py`, `pyproject.toml`, and `uv.lock`. Create feature branches named for the area they touch, such as
+`data-preprocessing`, `atomic-encoder`, and `interaction-head`.
 This layout supports parallel development. The partner-conditioned interaction head,
 its losses, metrics and the training CLI are implemented; see
 `docs/models/interaction-head.md` for the run guide. The atomic encoder in

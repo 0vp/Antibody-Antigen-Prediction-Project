@@ -214,6 +214,27 @@ class PretrainConfig:
 
     # -- Objectives -----------------------------------------------------------------
     mask_ratio: float = 0.5
+
+    checkpoint_surface: bool = False
+    """Recompute the surface transformer in backward instead of storing it.
+
+    Each layer holds a ``[G, heads, M, M]`` attention tensor for the backward pass,
+    which at the 4,096-patch cap is gigabytes per layer. With
+    ``mask_before_context`` the stack runs twice and an 80 GB card runs out. Costs
+    roughly a third more time per step and changes no result.
+    """
+
+    mask_before_context: bool = False
+    """Hide masked patches from the surface transformer before objective B reads it.
+
+    With ``False`` the surface encoder attends over every patch and only then are
+    patches hidden, so a visible patch token can already carry its hidden neighbours'
+    content through overlap and attention. Measured on run ``full-11710024``, that let
+    the decoder ignore the atoms entirely: zeroing the atomic region features *lowered*
+    the total loss by 2.4%. With ``True`` a patch cannot attend to a hidden patch, so
+    the only route from a hidden patch to the decoder runs through its atoms, which is
+    the operator this stage is supposed to learn.
+    """
     """``delta``: fraction of patches masked for reconstruction."""
 
     codebook_size: int = 1024
@@ -221,6 +242,20 @@ class PretrainConfig:
 
     code_dim: int = 64
     """``d_c``: dimension of each codebook vector."""
+
+    vq_mode: str = "hard"
+    """``hard`` is nearest-neighbour VQ with a commitment loss; ``relaxed`` is the
+    paper's discrete-VAE form.
+
+    SurfBind samples a masked patch's code through a Gumbel-Softmax relaxation and
+    regularises the posterior toward a uniform prior over the codebook. That KL term is
+    what makes collapse expensive, and the hard formulation has no equivalent: run
+    ``full-11710024`` ended with 28 of 1,024 codes carrying every patch, which turned
+    objective B's target into a near-constant.
+    """
+
+    gumbel_temperature: float = 1.0
+    """Relaxation temperature for ``vq_mode="relaxed"``; lower is closer to a hard pick."""
 
     commitment: float = 0.25
     """``beta``: weight of the vector-quantiser commitment term."""
@@ -318,6 +353,10 @@ class PretrainConfig:
             raise ValueError("mask_ratio must lie strictly inside (0, 1)")
         if self.commitment < 0.0:
             raise ValueError("commitment must not be negative")
+        if self.vq_mode not in ("hard", "relaxed"):
+            raise ValueError("vq_mode must be 'hard' or 'relaxed'")
+        if self.gumbel_temperature <= 0.0:
+            raise ValueError("gumbel_temperature must be positive")
         if self.temperature <= 0.0:
             raise ValueError("temperature must be positive")
         for name in (

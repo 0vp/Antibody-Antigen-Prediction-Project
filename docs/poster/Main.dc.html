@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Atomic graphs complement molecular surfaces</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap">
+<style>
+/* Explicit fallbacks with close metrics: the PDF exporter may render before the
+   web fonts arrive, and a substitute with wider glyphs would overflow the fixed
+   boxes in the architecture figure. */
+body { margin: 0; font-family: Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+a { color: #1a4f8a; } a:hover { color: #123a66; }
+.serif { font-family: 'Source Serif 4', 'Source Serif Pro', Georgia, 'Times New Roman', serif; }
+.mono { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
+</style>
+</helmet>
+
+<div style="width: 3456px; height: 4608px; box-sizing: border-box; background: #ffffff; color: #111111; padding: 104px 112px 88px; display: flex; flex-direction: column; gap: 48px">
+
+  <!-- ══ header ══ -->
+  <div style="display: flex; flex-direction: column; gap: 22px; border-bottom: 3px solid #111111; padding-bottom: 36px">
+    <h1 class="serif" style="margin: 0; font-size: 108px; line-height: 1.08; font-weight: 700; letter-spacing: -0.015em; text-wrap: balance; max-width: 3100px">Atomic Graphs Complement Molecular Surfaces for Antibody-Specific Epitope Prediction</h1>
+    <div style="display: flex; gap: 56px; align-items: baseline; font-size: 29px; color: #3d3d3d; margin-top: 6px">
+      <span style="font-weight: 600; color: #111111">CS230 &middot; CS224W</span>
+      <span>Baseline: SurfBind (Wu et al., KDD&nbsp;2026)</span>
+      <span>280,221 unlabelled chains pretrained &middot; 973 held-out complexes evaluated</span>
+    </div>
+  </div>
+
+  <!-- ══ three columns ══ -->
+  <div style="display: flex; gap: 64px; align-items: flex-start">
+
+    <!-- ═══ column 1 ═══ -->
+    <div style="width: 1056px; display: flex; flex-direction: column; gap: 40px">
+
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <div style="display: flex; align-items: baseline; gap: 18px; border-bottom: 2px solid #111111; padding-bottom: 12px">
+          <span class="serif" style="font-size: 38px; font-weight: 700; color: #8a8378">1</span>
+          <h2 class="serif" style="margin: 0; font-size: 44px; font-weight: 700">Motivation</h2>
+        </div>
+        <p style="margin: 0; font-size: 28px; line-height: 1.52">Antibodies bind the <i>surface</i> of an antigen, and surface-based models lead this task. But a molecular surface is a derived object: it is computed from atoms and then discards them. Local chemistry, bond topology and buried geometry do not survive the projection.</p>
+        <p style="margin: 0; font-size: 28px; line-height: 1.52"><b>We ask one question:</b> does restoring the atomic graph alongside the surface improve epitope prediction, and under what conditions?</p>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <div style="display: flex; align-items: baseline; gap: 18px; border-bottom: 2px solid #111111; padding-bottom: 12px">
+          <span class="serif" style="font-size: 38px; font-weight: 700; color: #8a8378">2</span>
+          <h2 class="serif" style="margin: 0; font-size: 44px; font-weight: 700">Contribution</h2>
+        </div>
+        <ul style="margin: 0; padding-left: 34px; font-size: 27px; line-height: 1.5">
+          <li style="margin-bottom: 15px">A dual-encoder pretext task in which a surface patch must be <b>reconstructed from the atoms beneath it</b>, making the atomic encoder an atoms&rarr;surface operator.</li>
+          <li style="margin-bottom: 15px">A <b>controlled single-variable comparison</b>: baseline and ours differ by one encoder and nothing else &mdash; same head, loss, split, seeds and evaluation.</li>
+          <li style="margin-bottom: 15px">Evidence that atoms and surface are <b>complementary rather than redundant</b>, with the gain conditional on the training protocol.</li>
+          <li>A diagnosis of <b>why surface pretraining fails to transfer</b>, traced to an information leak in the pretext task.</li>
+        </ul>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <div style="display: flex; align-items: baseline; gap: 18px; border-bottom: 2px solid #111111; padding-bottom: 12px">
+          <span class="serif" style="font-size: 38px; font-weight: 700; color: #8a8378">3</span>
+          <h2 class="serif" style="margin: 0; font-size: 44px; font-weight: 700">Architecture</h2>
+        </div>
+
+        <div style="position: relative; width: 1056px; height: 800px">
+          <!-- arrows first: paint order is click order -->
+          <svg role="img" aria-label="From the heavy-atom graph to the atomic encoder" width="8" height="69" viewBox="0 0 8 69" preserveAspectRatio="none" style="position: absolute; left: 264px; top: 100px; width: 8px; height: 69px; overflow: visible; fill: none; stroke: #eb6834; stroke-width: 3; stroke-linecap: round"><defs><marker id="dc-arrow-head-filled-1" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#eb6834" stroke="none" style="stroke: none; fill: #eb6834; fill: context-stroke"/></marker></defs><path d="M 4 0 L 4 63" marker-end="url(#dc-arrow-head-filled-1)"></path></svg>
+          <svg role="img" aria-label="From the surface point cloud to the patch transformer" width="8" height="69" viewBox="0 0 8 69" preserveAspectRatio="none" style="position: absolute; left: 784px; top: 100px; width: 8px; height: 69px; overflow: visible; fill: none; stroke: #2a78d6; stroke-width: 3; stroke-linecap: round"><defs><marker id="dc-arrow-head-filled-2" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#2a78d6" stroke="none" style="stroke: none; fill: #2a78d6; fill: context-stroke"/></marker></defs><path d="M 4 0 L 4 63" marker-end="url(#dc-arrow-head-filled-2)"></path></svg>
+          <svg role="img" aria-label="From the atomic encoder to per-residue fusion" width="8" height="89" viewBox="0 0 8 89" preserveAspectRatio="none" style="position: absolute; left: 264px; top: 270px; width: 8px; height: 89px; overflow: visible; fill: none; stroke: #eb6834; stroke-width: 3; stroke-linecap: round"><defs><marker id="dc-arrow-head-filled-3" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#eb6834" stroke="none" style="stroke: none; fill: #eb6834; fill: context-stroke"/></marker></defs><path d="M 4 0 L 4 83" marker-end="url(#dc-arrow-head-filled-3)"></path></svg>
+          <svg role="img" aria-label="From the patch transformer to per-residue fusion" width="8" height="89" viewBox="0 0 8 89" preserveAspectRatio="none" style="position: absolute; left: 784px; top: 270px; width: 8px; height: 89px; overflow: visible; fill: none; stroke: #2a78d6; stroke-width: 3; stroke-linecap: round"><defs><marker id="dc-arrow-head-filled-4" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#2a78d6" stroke="none" style="stroke: none; fill: #2a78d6; fill: context-stroke"/></marker></defs><path d="M 4 0 L 4 83" marker-end="url(#dc-arrow-head-filled-4)"></path></svg>
+          <svg role="img" aria-label="From per-residue fusion to binder-aware cross-attention" width="8" height="69" viewBox="0 0 8 69" preserveAspectRatio="none" style="position: absolute; left: 524px; top: 460px; width: 8px; height: 69px; overflow: visible; fill: none; stroke: #111111; stroke-width: 3; stroke-linecap: round"><defs><marker id="dc-arrow-head-filled-5" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#111111" stroke="none" style="stroke: none; fill: #111111; fill: context-stroke"/></marker></defs><path d="M 4 0 L 4 63" marker-end="url(#dc-arrow-head-filled-5)"></path></svg>
+          <svg aria-hidden="true" width="8" height="35" viewBox="0 0 8 35" preserveAspectRatio="none" style="position: absolute; left: 524px; top: 630px; width: 8px; height: 35px; overflow: visible; fill: none; stroke: #111111; stroke-width: 3; stroke-linecap: round"><path d="M 4 0 L 4 35"></path></svg>
+          <svg aria-hidden="true" width="520" height="8" viewBox="0 0 520 8" preserveAspectRatio="none" style="position: absolute; left: 268px; top: 661px; width: 520px; height: 8px; overflow: visible; fill: none; stroke: #111111; stroke-width: 3; stroke-linecap: round"><path d="M 0 4 L 520 4"></path></svg>
+          <svg role="img" aria-label="To the epitope head" width="8" height="34" viewBox="0 0 8 34" preserveAspectRatio="none" style="position: absolute; left: 264px; top: 665px; width: 8px; height: 34px; overflow: visible; fill: none; stroke: #111111; stroke-width: 3; stroke-linecap: round"><defs><marker id="dc-arrow-head-filled-6" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#111111" stroke="none" style="stroke: none; fill: #111111; fill: context-stroke"/></marker></defs><path d="M 4 0 L 4 28" marker-end="url(#dc-arrow-head-filled-6)"></path></svg>
+          <svg role="img" aria-label="To the contact head" width="8" height="34" viewBox="0 0 8 34" preserveAspectRatio="none" style="position: absolute; left: 784px; top: 665px; width: 8px; height: 34px; overflow: visible; fill: none; stroke: #111111; stroke-width: 3; stroke-linecap: round"><defs><marker id="dc-arrow-head-filled-7" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#111111" stroke="none" style="stroke: none; fill: #111111; fill: context-stroke"/></marker></defs><path d="M 4 0 L 4 28" marker-end="url(#dc-arrow-head-filled-7)"></path></svg>
+
+          <!-- cards: 100px tall with generous padding, so a fallback font cannot spill -->
+          <div style="position: absolute; left: 48px; top: 0px; width: 440px; height: 100px; box-sizing: border-box; padding: 8px 16px; display: flex; align-items: center; justify-content: center; text-align: center; background: #fdf3ee; border: 2px solid #eb6834; border-radius: 10px; font-size: 25px; line-height: 1.28"><span>Heavy-atom graph<br><span style="font-size: 20px; color: #3d3d3d">covalent + 5&nbsp;&#8491; spatial edges</span></span></div>
+          <div style="position: absolute; left: 568px; top: 0px; width: 440px; height: 100px; box-sizing: border-box; padding: 8px 16px; display: flex; align-items: center; justify-content: center; text-align: center; background: #eef4fc; border: 2px solid #2a78d6; border-radius: 10px; font-size: 25px; line-height: 1.28"><span>Surface point cloud<br><span style="font-size: 20px; color: #3d3d3d">1.4&nbsp;&#8491; probe, 32-point patches</span></span></div>
+
+          <div style="position: absolute; left: 48px; top: 170px; width: 440px; height: 100px; box-sizing: border-box; padding: 8px 16px; display: flex; align-items: center; justify-content: center; text-align: center; background: #ffffff; border: 2px solid #eb6834; border-radius: 10px; font-size: 25px; line-height: 1.28"><span><b>Atomic encoder</b> &mdash; ours<br><span style="font-size: 20px; color: #3d3d3d">4 relational MPNN layers, d=128</span></span></div>
+          <div style="position: absolute; left: 568px; top: 170px; width: 440px; height: 100px; box-sizing: border-box; padding: 8px 16px; display: flex; align-items: center; justify-content: center; text-align: center; background: #ffffff; border: 2px solid #2a78d6; border-radius: 10px; font-size: 25px; line-height: 1.28"><span><b>Patch transformer</b><br><span style="font-size: 20px; color: #3d3d3d">2 layers, geodesic-RBF bias</span></span></div>
+
+          <div style="position: absolute; left: 208px; top: 360px; width: 640px; height: 100px; box-sizing: border-box; padding: 8px 16px; display: flex; align-items: center; justify-content: center; text-align: center; background: #f6f5f2; border: 2px solid #111111; border-radius: 10px; font-size: 25px; line-height: 1.28"><span><b>Per-residue fusion</b> &mdash; concatenate + MLP<br><span style="font-size: 20px; color: #3d3d3d">+ completeness, CDR one-hot, frozen ESM2-650M</span></span></div>
+
+          <div style="position: absolute; left: 208px; top: 530px; width: 640px; height: 100px; box-sizing: border-box; padding: 8px 16px; display: flex; align-items: center; justify-content: center; text-align: center; background: #111111; color: #ffffff; border-radius: 10px; font-size: 25px; line-height: 1.28"><span><b>Binder-aware cross-attention</b><br><span style="font-size: 20px; color: #cfcdc6">antigen queries, antibody keys &middot; 8 heads &times; 3</span></span></div>
+
+          <div style="position: absolute; left: 48px; top: 700px; width: 440px; height: 100px; box-sizing: border-box; padding: 8px 16px; display: flex; align-items: center; justify-content: center; text-align: center; background: #ffffff; border: 2px solid #111111; border-radius: 10px; font-size: 25px; line-height: 1.28"><span>Epitope head<br><span style="font-size: 20px; color: #3d3d3d">one score per antigen residue</span></span></div>
+          <div style="position: absolute; left: 568px; top: 700px; width: 440px; height: 100px; box-sizing: border-box; padding: 8px 16px; display: flex; align-items: center; justify-content: center; text-align: center; background: #ffffff; border: 2px solid #111111; border-radius: 10px; font-size: 25px; line-height: 1.28"><span>Contact head<br><span style="font-size: 20px; color: #3d3d3d">one score per residue pair</span></span></div>
+        </div>
+
+        <div style="font-size: 23px; line-height: 1.45; color: #3d3d3d; border-left: 4px solid #ded9cf; padding-left: 20px"><b style="color: #111111">Figure 1.</b> The baseline (<span style="color: #2a78d6; font-weight: 600">blue</span>) reads the surface only. Ours adds the atomic encoder (<span style="color: #eb6834; font-weight: 600">orange</span>) &mdash; 430,624 parameters and a wider fusion input. Every other module is shared.</div>
+      </div>
+
+    </div>
+
+    <!-- ═══ column 2 ═══ -->
+    <div style="width: 1056px; display: flex; flex-direction: column; gap: 40px">
+
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <div style="display: flex; align-items: baseline; gap: 18px; border-bottom: 2px solid #111111; padding-bottom: 12px">
+          <span class="serif" style="font-size: 38px; font-weight: 700; color: #8a8378">4</span>
+          <h2 class="serif" style="margin: 0; font-size: 44px; font-weight: 700">Pretext task &amp; why</h2>
+        </div>
+        <p style="margin: 0; font-size: 27px; line-height: 1.5">Half the surface patches are hidden. The decoder must rebuild each one, and the <i>only</i> route to a hidden patch is the atomic neighbourhood beneath it. If the atoms can predict the surface, they have learned to carry it.</p>
+        <div class="mono" style="background: #111111; color: #f2f1ed; border-radius: 12px; padding: 26px 30px; font-size: 24px; line-height: 1.8">
+          L<sub>pre</sub> = <span style="color: #f3a884">&lambda;&#8321;</span> L<sub>InfoNCE</sub>(patch, atoms)<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+ <span style="color: #f3a884">&lambda;&#8322;</span> [ Chamfer + curvature + chemistry ]<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+ <span style="color: #f3a884">&lambda;<sub>vq</sub></span> KL( q(z|x) &#8214; uniform )
+        </div>
+        <table style="width: 100%; border-collapse: collapse; font-size: 24px">
+          <tbody>
+            <tr style="border-bottom: 1px solid #e6e2da"><td style="padding: 12px 16px 12px 0; width: 250px; font-weight: 600; vertical-align: top">InfoNCE</td><td style="padding: 12px 0; line-height: 1.4">aligns each patch with its own atoms against every other patch in the batch &mdash; a correspondence the atoms must earn</td></tr>
+            <tr style="border-bottom: 1px solid #e6e2da"><td style="padding: 12px 16px 12px 0; font-weight: 600; vertical-align: top">Chamfer</td><td style="padding: 12px 0; line-height: 1.4">patch shape in the patch's own frame, so the target is pose-invariant</td></tr>
+            <tr style="border-bottom: 1px solid #e6e2da"><td style="padding: 12px 16px 12px 0; font-weight: 600; vertical-align: top">Curvature + chemistry</td><td style="padding: 12px 0; line-height: 1.4">H-bond potential and hydropathy &mdash; what a binding partner actually reads</td></tr>
+            <tr><td style="padding: 12px 16px 12px 0; font-weight: 600; vertical-align: top">KL to uniform</td><td style="padding: 12px 0; line-height: 1.4">spreads the discrete codebook; without it ours collapsed to <b>28 of 1,024</b> codes</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <div style="display: flex; align-items: baseline; gap: 18px; border-bottom: 2px solid #111111; padding-bottom: 12px">
+          <span class="serif" style="font-size: 38px; font-weight: 700; color: #8a8378">5</span>
+          <h2 class="serif" style="margin: 0; font-size: 44px; font-weight: 700">Supervised objective</h2>
+        </div>
+        <div class="mono" style="background: #f6f5f2; border-radius: 12px; padding: 24px 30px; font-size: 26px; line-height: 1.7">L = L<sub>contact</sub> + &lambda; L<sub>epitope</sub></div>
+        <p style="margin: 0; font-size: 26px; line-height: 1.5">Both terms are masked BCE. <b>Masking is a policy, not a fact:</b> a residue with missing atoms can hide a contact, so a non-contact is only scored where completeness makes a negative meaningful. The contact term carries <span class="mono">pos_weight&nbsp;=&nbsp;50</span> &mdash; its positive rate is 0.048%.</p>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <div style="display: flex; align-items: baseline; gap: 18px; border-bottom: 2px solid #111111; padding-bottom: 12px">
+          <span class="serif" style="font-size: 38px; font-weight: 700; color: #8a8378">6</span>
+          <h2 class="serif" style="margin: 0; font-size: 44px; font-weight: 700">Results</h2>
+        </div>
+        <div style="font-size: 23px; color: #3d3d3d; line-height: 1.4">973 test complexes &middot; 3 seeds &middot; mean &plusmn; SD &middot; &Delta; carries the standard error of the difference</div>
+        <table style="width: 100%; border-collapse: collapse; font-size: 25px">
+          <thead>
+            <tr style="border-top: 3px solid #111111; border-bottom: 1px solid #111111">
+              <th style="text-align: left; padding: 14px 12px 14px 0; font-weight: 600">Encoders</th>
+              <th style="text-align: left; padding: 14px 12px; font-weight: 600">Method</th>
+              <th style="text-align: right; padding: 14px 12px; font-weight: 600">Macro AP</th>
+              <th style="text-align: right; padding: 14px 12px; font-weight: 600">AUC-ROC</th>
+              <th style="text-align: right; padding: 14px 0 14px 12px; font-weight: 600">MCC</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td rowspan="3" style="padding: 14px 12px 14px 0; vertical-align: top; font-weight: 600">Frozen</td><td style="padding: 14px 12px; color: #1f5ca6">SurfBind</td><td style="text-align: right; padding: 14px 12px">0.1663</td><td style="text-align: right; padding: 14px 12px">0.7423</td><td style="text-align: right; padding: 14px 0 14px 12px">0.1306</td></tr>
+            <tr style="background: #fdf3ee"><td style="padding: 14px 12px; color: #c04a1c; font-weight: 600">+ atomic (ours)</td><td style="text-align: right; padding: 14px 12px; font-weight: 700">0.1743</td><td style="text-align: right; padding: 14px 12px; font-weight: 700">0.7556</td><td style="text-align: right; padding: 14px 0 14px 12px; font-weight: 700">0.1469</td></tr>
+            <tr style="border-bottom: 1px solid #ded9cf"><td style="padding: 14px 12px; color: #3d3d3d">&Delta;</td><td style="text-align: right; padding: 14px 12px; color: #0b6b43; font-weight: 600">+.0081&plusmn;.0035</td><td style="text-align: right; padding: 14px 12px; color: #0b6b43; font-weight: 600">+.0133&plusmn;.0076</td><td style="text-align: right; padding: 14px 0 14px 12px; color: #0b6b43; font-weight: 600">+.0163</td></tr>
+            <tr><td rowspan="3" style="padding: 14px 12px 14px 0; vertical-align: top; font-weight: 600">Fine-tuned</td><td style="padding: 14px 12px; color: #1f5ca6">SurfBind</td><td style="text-align: right; padding: 14px 12px">0.1861</td><td style="text-align: right; padding: 14px 12px">0.7554</td><td style="text-align: right; padding: 14px 0 14px 12px">0.1665</td></tr>
+            <tr><td style="padding: 14px 12px; color: #c04a1c; font-weight: 600">+ atomic (ours)</td><td style="text-align: right; padding: 14px 12px">0.1921</td><td style="text-align: right; padding: 14px 12px">0.7615</td><td style="text-align: right; padding: 14px 0 14px 12px">0.1737</td></tr>
+            <tr style="border-bottom: 3px solid #111111"><td style="padding: 14px 12px; color: #3d3d3d">&Delta;</td><td style="text-align: right; padding: 14px 12px; color: #3d3d3d">+.0060&plusmn;.0056</td><td style="text-align: right; padding: 14px 12px; color: #3d3d3d">+.0061&plusmn;.0119</td><td style="text-align: right; padding: 14px 0 14px 12px; color: #3d3d3d">+.0072</td></tr>
+          </tbody>
+        </table>
+        <div style="font-size: 23px; line-height: 1.45; color: #3d3d3d; border-left: 4px solid #ded9cf; padding-left: 20px"><b style="color: #111111">Table 1.</b> Epitope head. Frozen, the atomic encoder wins every metric. Fine-tuned, every difference falls inside one standard error.</div>
+        <div style="background: #f6f5f2; border-radius: 12px; padding: 22px 28px; font-size: 25px; line-height: 1.5"><b>Contact head</b> (71M residue pairs, 0.048% positive): &Delta;AUC-ROC <b style="color: #0b6b43">+.0060&plusmn;.0023</b> frozen and <b style="color: #0b6b43">+.0050&plusmn;.0030</b> fine-tuned. Here the gain <b>survives fine-tuning</b>.</div>
+      </div>
+
+    </div>
+
+    <!-- ═══ column 3 ═══ -->
+    <div style="width: 1056px; display: flex; flex-direction: column; gap: 40px">
+
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <div style="display: flex; align-items: baseline; gap: 18px; border-bottom: 2px solid #111111; padding-bottom: 12px">
+          <span class="serif" style="font-size: 38px; font-weight: 700; color: #8a8378">7</span>
+          <h2 class="serif" style="margin: 0; font-size: 44px; font-weight: 700">What we found</h2>
+        </div>
+
+        <div style="border: 3px solid #111111; border-radius: 12px; padding: 28px 30px; display: flex; flex-direction: column; gap: 14px">
+          <div class="serif" style="font-size: 33px; font-weight: 700; line-height: 1.25">I. Atoms and surface are complementary, not redundant</div>
+          <p style="margin: 0; font-size: 26px; line-height: 1.5">They fail on <i>different</i> complexes. After removing per-complex difficulty, their residual error correlation is <b>&minus;0.582</b>; each wins exactly half of 48 held-out cases. An oracle choosing the better one per complex would gain <b>+0.027</b> macro AP &mdash; three times the realised gain.</p>
+        </div>
+
+        <div style="border: 2px solid #ded9cf; border-radius: 12px; padding: 28px 30px; display: flex; flex-direction: column; gap: 14px">
+          <div class="serif" style="font-size: 33px; font-weight: 700; line-height: 1.25">II. Protocol dominates architecture</div>
+          <div style="display: flex; gap: 32px; align-items: baseline"><span class="serif" style="font-size: 42px; font-weight: 700; color: #c04a1c">+.0198</span><span style="font-size: 25px; line-height: 1.4">from <b>fine-tuning</b> the baseline</span></div>
+          <div style="display: flex; gap: 32px; align-items: baseline"><span class="serif" style="font-size: 42px; font-weight: 700; color: #1f5ca6">+.0081</span><span style="font-size: 25px; line-height: 1.4">from <b>adding the atomic encoder</b>, at most</span></div>
+          <p style="margin: 0; font-size: 24px; line-height: 1.45; color: #3d3d3d; border-top: 1px solid #e6e2da; padding-top: 14px">Whether the encoder trains matters more than whether the atoms are there at all. Frozen features understate both methods.</p>
+        </div>
+
+        <div style="border: 2px solid #ded9cf; border-radius: 12px; padding: 28px 30px; display: flex; flex-direction: column; gap: 14px">
+          <div class="serif" style="font-size: 33px; font-weight: 700; line-height: 1.25">III. The surface pretext task leaked</div>
+          <p style="margin: 0; font-size: 26px; line-height: 1.5">Pretraining the atomic encoder on surfaces transferred <b>nothing</b>: pretrained matched random across three protocols (&minus;.0032 frozen, +.0004 fine-tuned).</p>
+          <p style="margin: 0; font-size: 26px; line-height: 1.5">A decoder intervention found why. Deleting the atomic features <b>lowered</b> the pretraining loss by 2.4% &mdash; the transformer attended over all patches <i>before</i> any were hidden, so visible patches already carried their hidden neighbours. The task never needed the atoms.</p>
+          <p style="margin: 0; font-size: 25px; line-height: 1.5; background: #fdf3ee; border-radius: 10px; padding: 18px 22px"><b>The atoms help; pretraining them does not.</b> The atomic graph carries chemistry the surface lacks, whether or not we taught it to.</p>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <div style="display: flex; align-items: baseline; gap: 18px; border-bottom: 2px solid #111111; padding-bottom: 12px">
+          <span class="serif" style="font-size: 38px; font-weight: 700; color: #8a8378">8</span>
+          <h2 class="serif" style="margin: 0; font-size: 44px; font-weight: 700">Limitations</h2>
+        </div>
+        <ul style="margin: 0; padding-left: 34px; font-size: 25px; line-height: 1.5">
+          <li style="margin-bottom: 13px">Three seeds bound the resolution: +.0081 at 2.3 standard errors is suggestive, not decisive, and errors come from seed variation alone.</li>
+          <li style="margin-bottom: 13px">Our baseline reimplements the paper's method; it is not a verified replication, and its codebook required repair.</li>
+          <li>Cross-paper numbers are not comparable &mdash; the published protocol scores only residues above 15% RSA, a population with 1.39&times; our positive rate.</li>
+        </ul>
+      </div>
+
+      <div style="margin-top: auto; border-top: 3px solid #111111; padding-top: 24px; font-size: 22px; color: #3d3d3d; line-height: 1.5">
+        <b style="color: #111111">References.</b> Wu, Xuan, Leskovec, Choi &amp; Li. <i>Deciphering Fingerprints of 3D Molecular Surfaces for Accurate Epitope Prediction.</i> KDD&nbsp;2026. &nbsp;&middot;&nbsp; Liu, Denzler, Chen, Martin &amp; Paige. <i>AsEP: Benchmarking Deep Learning Methods for Antibody-specific Epitope Prediction.</i> NeurIPS&nbsp;2024. &nbsp;&middot;&nbsp; Pretraining on PDB-REDO; supervised data from SAbDab2 v0.2.0 with frozen ESM2-t33-650M features.
+      </div>
+
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":3456,"height":4608}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

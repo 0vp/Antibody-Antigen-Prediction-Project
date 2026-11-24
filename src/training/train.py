@@ -17,6 +17,7 @@ import argparse
 import json
 import math
 import random
+import sys
 import time
 from dataclasses import asdict, dataclass, replace
 from functools import partial
@@ -33,6 +34,13 @@ from models.losses import LossConfig, joint_loss
 from pretrain.config import PretrainConfig
 from pretrain.export import load_config
 from training.dataset import DataConfig, ReleaseDataset, collate, move_to_device
+
+#: Surface chemistry channels the pretraining stage writes: hydrogen-bond potential and
+#: hydropathy. Fixed by `pretrain.surface.chemistry`, not a tunable.
+CHEMISTRY_CHANNELS = 2
+
+#: The validation metric the best checkpoint is selected on.
+VALIDATION_METRIC = "epitope_auprc"
 
 
 @dataclass
@@ -66,6 +74,11 @@ class RunConfig:
     atomic_config: dict | None = None
     random_atomic_config: str | None = None
     freeze_encoder: bool = False
+    atom_pooling: str = "mean"
+    surface_cache: str | None = None
+    rsa_threshold: float | None = None
+    branches: str = "atomic"
+    pretrained_surface: str | None = None
     seed: int = 0
     num_workers: int = 0
     limit_train: int | None = None
@@ -121,6 +134,19 @@ def build_encoder(config: RunConfig) -> torch.nn.Module:
     elif config.random_atomic_config:
         config.atomic_config = asdict(load_config(Path(config.random_atomic_config)))
     atomic_config = PretrainConfig(**config.atomic_config) if config.atomic_config else None
+
+    branches = tuple(config.branches.split("+"))
+    surface_config = None
+    if "surface" in branches:
+        # The surface branch is the pretraining stage's own encoder, so it needs the
+        # geometry settings that run was configured with.
+        source = config.pretrained_surface or config.random_atomic_config
+        if source is None:
+            raise ValueError("the surface branch needs a pretraining run to read settings from")
+        root = Path(source)
+        root = root if root.is_dir() else root.parent
+        surface_config = PretrainConfig(**asdict(load_config(root)))
+
     encoder = ResidueEncoder(
         width=config.width,
         layers=config.encoder_layers,
@@ -128,6 +154,10 @@ def build_encoder(config: RunConfig) -> torch.nn.Module:
         plm_dim=1280 if config.use_plm else None,
         use_cdr=config.use_cdr,
         atomic_config=atomic_config,
+        pooling=config.atom_pooling,
+        branches=branches,
+        surface_config=surface_config,
+        chemistry_channels=CHEMISTRY_CHANNELS,
     )
     if atomic_export:
         allowed = ("atomic_encoder.", "export_head.")
@@ -139,9 +169,18 @@ def build_encoder(config: RunConfig) -> torch.nn.Module:
             )
     elif state is not None:
         encoder.load_state_dict(state, strict=True)
+    if config.pretrained_surface and encoder.surface is not None:
+        full = torch.load(Path(config.pretrained_surface), map_location="cpu", weights_only=False)
+        loaded = encoder.surface.load_pretrained(full["model"] if "model" in full else full)
+        print(f"loaded {loaded} pretrained surface tensors", file=sys.stderr, flush=True)
     if config.freeze_encoder:
-        encoder.atoms.requires_grad_(False)
-        encoder.export_head.requires_grad_(False)
+        # Freeze whichever representation branches exist; the fusion MLP and the head
+        # stay trainable, which is what a frozen-feature comparison means.
+        if encoder.atoms is not None:
+            encoder.atoms.requires_grad_(False)
+            encoder.export_head.requires_grad_(False)
+        if encoder.surface is not None:
+            encoder.surface.encoder.requires_grad_(False)
     return encoder
 
 
@@ -168,6 +207,8 @@ def build_loader(config: RunConfig, split: str, shuffle: bool) -> DataLoader:
         use_cdr=config.use_cdr,
         pdb_disjoint_validation=config.pdb_disjoint_validation,
         limit=config.limit_train if split == "train" else config.limit_eval,
+        surface_cache=Path(config.surface_cache) if config.surface_cache else None,
+        rsa_threshold=config.rsa_threshold,
     )
     dataset = ReleaseDataset(data_config)
     sampler = None
@@ -251,11 +292,14 @@ def train(config: RunConfig) -> dict[str, float]:
         contact_pos_weight=config.contact_pos_weight,
     )
     total_parameters = sum(p.numel() for p in model.parameters())
-    print(f"device={device} parameters={total_parameters:,} train={len(train_loader.dataset)}")
+    print(
+        f"device={device} parameters={total_parameters:,} train={len(train_loader.dataset)}",
+        file=sys.stderr,
+    )
 
     total_steps = max(config.epochs * math.ceil(len(train_loader) / config.accumulate), 1)
     step = 0
-    best = {"epitope_auprc": -1.0}
+    best = {VALIDATION_METRIC: -1.0}
     stale = 0
 
     for epoch in range(config.epochs):
@@ -290,18 +334,31 @@ def train(config: RunConfig) -> dict[str, float]:
         log.flush()
         print(json.dumps(entry))
 
-        current = metrics.get("epitope_auprc", float("nan"))
-        if current == current and current > best["epitope_auprc"]:
-            best = {"epoch": epoch, **{k: float(v) for k, v in metrics.items()}}
+        current = metrics.get(VALIDATION_METRIC, float("nan"))
+        improved = current == current and current > best["epitope_auprc"]
+        # A validation split that is one-class, or small enough to make average
+        # precision undefined, leaves `current` NaN for every epoch. Selecting only on
+        # an improvement would then write no checkpoint at all, and the arm would fail
+        # at its own evaluation step after training successfully - a silent hole in the
+        # results table rather than a visible failure. Always leave a checkpoint behind.
+        if improved or not (run_dir / "best.pt").exists():
+            if improved:
+                best = {"epoch": epoch, **{k: float(v) for k, v in metrics.items()}}
+            else:
+                print(
+                    f"epoch {epoch}: validation {VALIDATION_METRIC} is undefined; "
+                    "saving this epoch so a checkpoint exists, selection unchanged"
+                )
             torch.save(
                 {
                     "model": model.state_dict(),
                     "encoder": model.encoder.state_dict(),
                     "config": asdict(config),
-                    "validation": best,
+                    "validation": best if improved else {"epoch": epoch, "selected": False},
                 },
                 run_dir / "best.pt",
             )
+        if improved:
             stale = 0
         else:
             stale += 1
@@ -314,26 +371,59 @@ def train(config: RunConfig) -> dict[str, float]:
     return best
 
 
-def evaluate_checkpoint(config: RunConfig, checkpoint: str, split: str) -> dict[str, float]:
-    """Score a saved checkpoint on a split, reusing the validation threshold."""
+#: Settings that describe *this* evaluation rather than the trained model. The
+#: checkpoint's own configuration has to win everywhere else, since rebuilding a
+#: different architecture would fail to load its weights, but any of these taken from
+#: the checkpoint silently ignores what the caller asked for.
+EVALUATION_FIELDS = (
+    "data_root",
+    "limit_eval",
+    "num_workers",
+    "device",
+    "cohort",
+    "label_policy",
+    "rsa_threshold",
+    "pdb_disjoint_validation",
+)
+
+
+def evaluation_config(saved: RunConfig, current: RunConfig) -> RunConfig:
+    """Merge a checkpoint's configuration with the one this evaluation asked for.
+
+    Model-defining settings come from ``saved``; everything in
+    :data:`EVALUATION_FIELDS` comes from ``current``. Getting this wrong is invisible:
+    dropping ``rsa_threshold`` made the RSA-filtered and unfiltered scores come out
+    identical while both files stayed perfectly well-formed.
+    """
+    overrides = {name: getattr(current, name) for name in EVALUATION_FIELDS}
+    # The checkpoint supplies the weights here, so a fresh initialisation must not.
+    overrides["pretrained_encoder"] = None
+    overrides["random_atomic_config"] = None
+    return replace(saved, **overrides)
+
+
+def evaluate_checkpoint(
+    config: RunConfig, checkpoint: str, split: str, out: str | None = None
+) -> dict[str, float]:
+    """Score a saved checkpoint on a split, reusing the validation threshold.
+
+    With ``out`` the scores are written there. Redirecting stdout instead is fragile:
+    any diagnostic a dependency prints lands inside the file and the result is silently
+    unparseable, which is how a smoke run produced valid metrics in a corrupt file.
+    """
     device = resolve_device(config.device)
     state = torch.load(checkpoint, map_location="cpu", weights_only=True)
-    saved = RunConfig(**state["config"])
-    config = replace(
-        saved,
-        data_root=config.data_root,
-        limit_eval=config.limit_eval,
-        num_workers=config.num_workers,
-        pretrained_encoder=None,
-        random_atomic_config=None,
-    )
+    config = evaluation_config(RunConfig(**state["config"]), config)
     model = build_model(config).to(device)
     model.load_state_dict(state["model"])
     threshold = state["validation"]["epitope_threshold"]
     contact_threshold = state["validation"]["contact_threshold"]
     loader = build_loader(config, split, shuffle=False)
     metrics = evaluate(model, loader, device, threshold, contact_threshold)
-    print(json.dumps({key: round(float(value), 6) for key, value in metrics.items()}, indent=2))
+    rendered = json.dumps({key: round(float(value), 6) for key, value in metrics.items()}, indent=2)
+    if out:
+        Path(out).write_text(rendered + "\n")
+    print(rendered)
     return metrics
 
 
@@ -372,6 +462,30 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         "--esm-only", action="store_true", help="use only frozen ESM features as residue inputs"
     )
     parser.add_argument("--freeze-encoder", action="store_true")
+    parser.add_argument(
+        "--surface-cache", help="cached partner surfaces; enables the fused surface branch"
+    )
+    parser.add_argument(
+        "--rsa-threshold",
+        type=float,
+        help="score only antigen residues at or above this RSA, as the SurfBind paper does (0.15)",
+    )
+    parser.add_argument(
+        "--pretrained-surface", help="a pretraining state.pt whose surface_encoder rows to load"
+    )
+    parser.add_argument(
+        "--branches",
+        choices=["atomic", "surface", "atomic+surface"],
+        default="atomic",
+        help="which representation feeds the head: surface is the paper's method, "
+        "atomic+surface adds ours",
+    )
+    parser.add_argument(
+        "--atom-pooling",
+        choices=["mean", "attention"],
+        default="mean",
+        help="how atom embeddings reduce to a residue; attention biases by exposure",
+    )
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--num-workers", type=int, default=0)
     parser.add_argument("--limit-train", type=int)
@@ -380,6 +494,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--patience", type=int, default=5)
     parser.add_argument("--eval-checkpoint", help="score this checkpoint instead of training")
     parser.add_argument("--eval-split", default="test")
+    parser.add_argument("--eval-out", help="write the scores here instead of relying on stdout")
     return parser.parse_args(argv)
 
 
@@ -388,7 +503,7 @@ def main(argv: list[str] | None = None) -> None:
     fields = {key: value for key, value in vars(args).items() if key in RunConfig.__annotations__}
     config = RunConfig(**fields)
     if args.eval_checkpoint:
-        evaluate_checkpoint(config, args.eval_checkpoint, args.eval_split)
+        evaluate_checkpoint(config, args.eval_checkpoint, args.eval_split, args.eval_out)
     else:
         train(config)
 
