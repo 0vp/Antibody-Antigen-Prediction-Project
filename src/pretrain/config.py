@@ -243,6 +243,20 @@ class PretrainConfig:
     code_dim: int = 64
     """``d_c``: dimension of each codebook vector."""
 
+    vq_mode: str = "hard"
+    """``hard`` is nearest-neighbour VQ with a commitment loss; ``relaxed`` is the
+    paper's discrete-VAE form.
+
+    SurfBind samples a masked patch's code through a Gumbel-Softmax relaxation and
+    regularises the posterior toward a uniform prior over the codebook. That KL term is
+    what makes collapse expensive, and the hard formulation has no equivalent: run
+    ``full-11710024`` ended with 28 of 1,024 codes carrying every patch, which turned
+    objective B's target into a near-constant.
+    """
+
+    gumbel_temperature: float = 1.0
+    """Relaxation temperature for ``vq_mode="relaxed"``; lower is closer to a hard pick."""
+
     commitment: float = 0.25
     """``beta``: weight of the vector-quantiser commitment term."""
 
@@ -339,6 +353,10 @@ class PretrainConfig:
             raise ValueError("mask_ratio must lie strictly inside (0, 1)")
         if self.commitment < 0.0:
             raise ValueError("commitment must not be negative")
+        if self.vq_mode not in ("hard", "relaxed"):
+            raise ValueError("vq_mode must be 'hard' or 'relaxed'")
+        if self.gumbel_temperature <= 0.0:
+            raise ValueError("gumbel_temperature must be positive")
         if self.temperature <= 0.0:
             raise ValueError("temperature must be positive")
         for name in (
