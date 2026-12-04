@@ -5,3 +5,5 @@ tmp/
 data/raw/
 data/processed/
 results/checkpoints/
+/report/
+/reports/
